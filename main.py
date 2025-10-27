@@ -9,9 +9,11 @@ from typing import Union, Tuple, List
 import logging
 from datetime import datetime
 from tqdm import tqdm
-from utils import TablesAnalyzer
+from utils import TablesAnalyzer, _load_env
 
 import json
+
+_load_env()
 
 def load_jsonl(file_path):
     """Load a JSON Lines file into a list of dictionaries."""
@@ -20,7 +22,12 @@ def load_jsonl(file_path):
     
 
 class MultiTableRecursiveSemanticParser:
-    def __init__(self, openai_api_key: str = None, temp_dataset: str = "temp_recursive_parser", project_id: str = "spider-471218"):
+    def __init__(
+        self,
+        openai_api_key: str = None,
+        temp_dataset: str = "temp_recursive_parser",
+        project_id: str = None,
+    ):
         """
         Initialize the recursive semantic parser for multiple tables.
         
@@ -29,15 +36,24 @@ class MultiTableRecursiveSemanticParser:
             temp_dataset: BigQuery dataset for storing intermediate tables
             project_id: Google Cloud project ID for BigQuery
         """
+        if project_id is None:
+            project_id = os.environ.get("PROJECT_ID")
+        if not project_id:
+            raise EnvironmentError("PROJECT_ID must be set in .env or environment variables.")
+
+        credentials_path = os.environ.get("CREDENTIALS_PATH")
+        if not credentials_path:
+            raise EnvironmentError("CREDENTIALS_PATH must be set in .env or environment variables.")
+
         self.project_id = project_id
         self.openai_client = AzureOpenAI(
             api_key=os.environ.get("AZURE_OPENAI_API_KEY", openai_api_key),
             api_version="2024-12-01-preview",
             azure_endpoint="https://ovalnairr.openai.azure.com/",
         )
-        credentials = service_account.Credentials.from_service_account_file('spider-471218-77fec1ca4fcf.json')
+        credentials = service_account.Credentials.from_service_account_file(credentials_path)
 
-        self.bq_client = bigquery.Client(credentials=credentials)
+        self.bq_client = bigquery.Client(project=self.project_id, credentials=credentials)
         self.temp_dataset = temp_dataset
         
         # Set up logging
@@ -59,6 +75,7 @@ class MultiTableRecursiveSemanticParser:
             self.logger.info(f"Using existing dataset: {dataset_id}")
         except Exception:
             # Dataset doesn't exist, create it
+            self.logger.info(f"Creating dataset: {dataset_id}")
             dataset = bigquery.Dataset(dataset_id)
             dataset.location = "US"
             dataset.description = "Temporary dataset for recursive semantic parser intermediate tables"
@@ -528,7 +545,7 @@ def main():
     # Initialize the parser
     parser = MultiTableRecursiveSemanticParser(
         temp_dataset="temp_recursive_parser",
-        project_id="spider-471218"
+        project_id=os.environ.get("PROJECT_ID")
     )    
     
     dataset = load_jsonl("spider2-lite.jsonl")
@@ -549,7 +566,7 @@ def main():
 
     dataset = [d for d in dataset if f"{d['instance_id']}.sql" in all_gold_sqls]
     dataset = [d for d in dataset if f"{d['instance_id']}.csv" in all_gold_results]
-    credentials = service_account.Credentials.from_service_account_file('spider-471218-77fec1ca4fcf.json')
+    credentials = service_account.Credentials.from_service_account_file(os.environ.get("CREDENTIALS_PATH"))
     client = bigquery.Client(credentials=credentials)
     
     def check_for_table_availability(data_point):

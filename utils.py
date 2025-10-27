@@ -12,6 +12,24 @@ from google.cloud.bigquery import SchemaField
 import os
 
 
+def _load_env():
+    """Load key=value pairs from .env into os.environ if present."""
+    env_path = ".env"
+    if not os.path.exists(env_path):
+        return
+    with open(env_path, "r") as env_file:
+        for line in env_file:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            os.environ.setdefault(key, value)
+
+
+_load_env()
+
 class TablesAnalyzer:
     def __init__(self, table_names: List[str], api_key: str = None):
         """
@@ -22,8 +40,16 @@ class TablesAnalyzer:
             table_names: List of table names that can be loaded using client.get_table
             api_key: API key for Azure OpenAI
         """
-        credentials = service_account.Credentials.from_service_account_file('spider-471218-77fec1ca4fcf.json')
-        self.client = bigquery.Client(credentials=credentials)
+        credentials_path = os.environ.get("CREDENTIALS_PATH")
+        if not credentials_path:
+            raise EnvironmentError("CREDENTIALS_PATH must be set in .env or environment variables.")
+
+        project_id = os.environ.get("PROJECT_ID")
+        if not project_id:
+            raise EnvironmentError("PROJECT_ID must be set in .env or environment variables.")
+
+        credentials = service_account.Credentials.from_service_account_file(credentials_path)
+        self.client = bigquery.Client(project=project_id, credentials=credentials)
         
         self.table_names = table_names
         self.azure_client = AzureOpenAI(

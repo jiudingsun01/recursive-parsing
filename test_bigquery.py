@@ -1,7 +1,7 @@
 from google.oauth2 import service_account
 from google.cloud import bigquery
 
-credential_path = 'revursing-parsing-027e442c8b2c.json' # path/to/your/keyfile.json
+credential_path = 'precise-asset-476421-t5-c068c88aa800.json' # path/to/your/keyfile.json
 credentials = service_account.Credentials.from_service_account_file(credential_path)
 client = bigquery.Client(credentials=credentials)
 

@@ -54,8 +54,8 @@ class TablesAnalyzer:
         self.table_names = table_names
         self.azure_client = AzureOpenAI(
             api_key=os.environ.get("AZURE_OPENAI_API_KEY", api_key),
-            api_version="2024-12-01-preview",
-            azure_endpoint="https://ovalnairr.openai.azure.com/",
+            api_version="2025-01-01-preview",
+            azure_endpoint="https://cs224vhw2genieworksheet.openai.azure.com/",
         )
         
         # Set up logging
@@ -170,7 +170,7 @@ class TablesAnalyzer:
         
         try:
             response = self.azure_client.chat.completions.create(
-                model="o3",  # your Azure deployment name
+                model="gpt-4.1",  # your Azure deployment name
                 messages=[{"role": "user", "content": prompt}],
             )
             return response.choices[0].message.content.strip()

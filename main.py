@@ -48,8 +48,8 @@ class MultiTableRecursiveSemanticParser:
         self.project_id = project_id
         self.openai_client = AzureOpenAI(
             api_key=os.environ.get("AZURE_OPENAI_API_KEY", openai_api_key),
-            api_version="2024-12-01-preview",
-            azure_endpoint="https://ovalnairr.openai.azure.com/",
+            api_version="2025-01-01-preview",
+            azure_endpoint="https://cs224vhw2genieworksheet.openai.azure.com/",
         )
         credentials = service_account.Credentials.from_service_account_file(credentials_path)
 
@@ -104,7 +104,7 @@ class MultiTableRecursiveSemanticParser:
         
         try:
             response = self.openai_client.chat.completions.create(
-                model="o3",
+                model="gpt-4.1",
                 messages=messages,
             )
             return response.choices[0].message.content.strip()
@@ -585,7 +585,7 @@ def main():
         query = example['question']
         tables = example['gold_tables']
 
-        output_path = "./lite_result/o3/" + example['instance_id']
+        output_path = "./lite_result/gpt-4.1/" + example['instance_id']
     
         try:
             # Use context manager for automatic cleanup

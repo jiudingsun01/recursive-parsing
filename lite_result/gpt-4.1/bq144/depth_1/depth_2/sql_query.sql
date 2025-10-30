@@ -1,0 +1,20 @@
+SELECT
+  season,
+  label,
+  team_seed,
+  team_school_ncaa,
+  team_pace_rating,
+  team_pace_rank,
+  team_efficiency_rating,
+  team_efficiency_rank,
+  opponent_seed,
+  opponent_school_ncaa,
+  opponent_pace_rating,
+  opponent_pace_rank,
+  opponent_efficiency_rating,
+  opponent_efficiency_rank,
+  team_pace_rating - opponent_pace_rating AS pace_rating_diff,
+  team_pace_rank - opponent_pace_rank AS pace_rank_diff,
+  team_efficiency_rating - opponent_efficiency_rating AS efficiency_rating_diff,
+  team_efficiency_rank - opponent_efficiency_rank AS efficiency_rank_diff
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_1_20251030_012725_1d284d1c`

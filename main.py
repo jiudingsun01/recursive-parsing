@@ -599,7 +599,7 @@ def main():
                 # print(result)
 
             json.dump(example, open(os.path.join(output_path, "metadata.json"), "w"), indent=2)
-            break
+            # break
         
         except Exception as e:
             print(f"Error: {e}")

@@ -1,0 +1,4 @@
+SELECT team_market, player_count
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_0_20251030_012223_429f969f`
+ORDER BY player_count DESC
+LIMIT 5

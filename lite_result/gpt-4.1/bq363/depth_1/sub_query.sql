@@ -1,0 +1,2 @@
+SELECT DISTINCT trip_minutes, trip_count, avg_fare
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_0_20251030_013410_312e6d71`

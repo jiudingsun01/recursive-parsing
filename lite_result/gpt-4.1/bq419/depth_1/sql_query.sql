@@ -1,0 +1,5 @@
+SELECT state_abbreviation, SUM(event_count) AS total_event_count
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_0_20251029_234747_77e9034e`
+GROUP BY state_abbreviation
+ORDER BY total_event_count DESC
+LIMIT 5

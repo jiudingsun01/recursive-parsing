@@ -1,0 +1,8 @@
+SELECT 
+  start_station_name, 
+  start_station_latitude_rounded, 
+  start_station_longitude_rounded
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_4_20251030_001011_29385a9f`
+WHERE avg_bike_trip_duration_minutes < avg_taxi_trip_duration_minutes
+ORDER BY avg_bike_trip_duration_minutes DESC
+LIMIT 1

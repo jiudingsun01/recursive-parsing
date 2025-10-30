@@ -1,0 +1,4 @@
+SELECT traffic_source, total_revenue
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_2_20251029_231358_0ba2b44b`
+ORDER BY total_revenue DESC
+LIMIT 1

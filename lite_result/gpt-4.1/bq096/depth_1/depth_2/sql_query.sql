@@ -1,0 +1,4 @@
+SELECT year, min_qualifying_eventdate
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_1_20251030_013735_1bc7a84a`
+ORDER BY min_qualifying_eventdate ASC
+LIMIT 1

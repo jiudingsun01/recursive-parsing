@@ -1,0 +1,2 @@
+SELECT drug_name
+FROM `revursing-parsing.temp_recursive_parser.multitable_subquery_depth_1_20251029_234230_c33949a1`

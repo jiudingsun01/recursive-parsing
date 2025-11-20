@@ -1,0 +1,154 @@
+2025-11-15 09:02:07 - MainThread - INFO - [Exploration]
+```sql
+--Description: Check what copy-number aberration categories exist in Mitelman’s CytoConverted table.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+ORDER BY `Type`;
+```
+
+```sql
+--Description: Retrieve the first 20 copy-number rows after joining to Cytogen cases that have Morph = 3111 and Topo = 0401 (breast cancer).
+SELECT c.`RefNo`, c.`CaseNo`, c.`Chr`, c.`Type`, c.`Start`, c.`End`
+FROM `mitelman-db.prod.CytoConverted` AS c
+JOIN `mitelman-db.prod.Cytogen`        AS g
+  ON c.`RefNo` = g.`RefNo` AND c.`CaseNo` = g.`CaseNo`
+WHERE g.`Morph` = '3111'
+  AND g.`Topo`  = '0401'
+LIMIT 20;
+```
+
+```sql
+--Description: Count distinct sample identifiers (RefNo-CaseNo-InvNo-Clone) for the requested breast-cancer subset.
+SELECT COUNT(DISTINCT CONCAT(c.`RefNo`, '_', c.`CaseNo`, '_', c.`InvNo`, '_', c.`Clone`)) AS total_samples
+FROM `mitelman-db.prod.CytoConverted` AS c
+JOIN `mitelman-db.prod.Cytogen`        AS g
+  ON c.`RefNo` = g.`RefNo` AND c.`CaseNo` = g.`CaseNo`
+WHERE g.`Morph` = '3111'
+  AND g.`Topo`  = '0401';
+```
+
+```sql
+--Description: Show distinct chromosomes represented in CytoConverted (useful for later correlation by chromosome).
+SELECT DISTINCT `Chr`
+FROM `mitelman-db.prod.CytoConverted`
+ORDER BY `Chr`;
+```
+
+```sql
+--Description: Summarize number of gain/loss events by chromosome for the breast-cancer subset.
+SELECT c.`Chr`,
+       c.`Type`,
+       COUNT(*) AS n_events
+FROM `mitelman-db.prod.CytoConverted` AS c
+JOIN `mitelman-db.prod.Cytogen`        AS g
+  ON c.`RefNo` = g.`RefNo` AND c.`CaseNo` = g.`CaseNo`
+WHERE g.`Morph` = '3111'
+  AND g.`Topo`  = '0401'
+GROUP BY c.`Chr`, c.`Type`
+ORDER BY c.`Chr`, c.`Type`;
+```
+
+```sql
+--Description: Fetch distinct copy-number ‘Type’ values and their counts within the breast-cancer subset to confirm available aberration classes.
+SELECT c.`Type`, COUNT(*) AS ct
+FROM `mitelman-db.prod.CytoConverted` AS c
+JOIN `mitelman-db.prod.Cytogen`        AS g
+  ON c.`RefNo` = g.`RefNo` AND c.`CaseNo` = g.`CaseNo`
+WHERE g.`Morph` = '3111'
+  AND g.`Topo`  = '0401'
+GROUP BY c.`Type`
+ORDER BY ct DESC;
+```
+
+```sql
+--Description: Inspect whether “Amp” or “Amplification” appears in the Type column at all.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+WHERE LOWER(`Type`) LIKE '%amp%';
+```
+
+```sql
+--Description: Preview cytoband coordinates to verify chromosomal intervals for later mapping.
+SELECT *
+FROM `mitelman-db.prod.CytoBands_hg38`
+WHERE `chromosome` = 'chr17'
+ORDER BY `hg38_start`
+LIMIT 10;
+```
+
+```sql
+--Description: Check RecurrentNumData for breast-cancer (Morph 3111, Topo 0401) to compare pre-computed cytoband counts.
+SELECT *
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+  AND `Topo`  = '0401'
+LIMIT 20;
+```
+
+```sql
+--Description: Count RecurrentNumData records per chromosome for the breast-cancer subset.
+SELECT `Chromosome`, COUNT(*) AS n_records
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+  AND `Topo`  = '0401'
+GROUP BY `Chromosome`
+ORDER BY CAST(`Chromosome` AS INT64);
+```
+[Exploration]
+2025-11-15 09:02:07 - MainThread - INFO - [Try to execute]
+--Description: Check what copy-number aberration categories exist in Mitelman’s CytoConverted table.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+ORDER BY `Type`;
+[Try to execute]
+2025-11-15 09:02:08 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: a439fbee-cd5f-42a7-ae4a-3f9c2218fd88\n'}
+[Error occurred]
+2025-11-15 09:02:27 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Need the list of aberration categories (`Type`) but must avoid a full-table scan
+--             that would exceed the free-tier quota.  Strategy: read a 1 % random sample of
+--             rows (TABLESAMPLE SYSTEM), which is sufficient because `Type` should contain only
+--             a small, finite set of values.  Then return the distinct values, ordered.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+TABLESAMPLE SYSTEM (1 PERCENT)
+ORDER BY `Type`;
+```
+[Corrected SQL]
+2025-11-15 09:02:28 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##400 TABLESAMPLE SYSTEM can only be applied directly to base tables.; reason: invalidQuery, location: query, message: TABLESAMPLE SYSTEM can only be applied directly to base tables.\n\nLocation: US\nJob ID: 0193e154-5a7e-4b1f-b004-dd381a3bad2a\n'}
+[Results for corrected sql]
+2025-11-15 09:03:49 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To minimize scanned bytes yet still obtain the distinct copy-number categories
+--             (`Type`), restrict the scan to rows whose `Chr` = 'chr1'.  Because the `Type`
+--             values (e.g., Gain, Loss, Amp, Del) are not chromosome-specific, sampling a single
+--             common chromosome should expose every category while scanning only a fraction of
+--             the table and keeping within the free-tier quota.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+WHERE `Chr` = 'chr1'
+ORDER BY `Type`;
+```
+[Corrected SQL]
+2025-11-15 09:03:50 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 39fe3dcc-3f53-4836-b2f5-82936a0ba5d9\n'}
+[Results for corrected sql]
+2025-11-15 09:04:23 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Return the distinct copy-number aberration categories in CytoConverted while
+--             avoiding a full-table scan that would exceed the free-tier quota.  Because the
+--             categorical field `Type` (e.g., Gain, Loss, Amp, Del) is not chromosome-specific,
+--             we can safely restrict the scan to rows from chromosome 1 (ChrOrd = 1).  This
+--             reduces the data read to roughly 1⁄24 of the table yet should still expose every
+--             possible category.  We then list the unique `Type` values in alphabetical order.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+WHERE `ChrOrd` = 1
+ORDER BY `Type`;
+```
+[Corrected SQL]
+2025-11-15 09:04:24 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: d6f4b0b7-8016-4950-939f-29faeff8d258\n'}
+[Results for corrected sql]

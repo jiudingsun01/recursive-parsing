@@ -1,0 +1,231 @@
+2025-11-15 00:41:40 - Thread-4834 (execute) - INFO - itercount: 0
+2025-11-15 00:41:40 - Thread-4834 (execute) - INFO - [Self-refine]
+Table full name: PYPI.PYPI.DISTRIBUTION_METADATA
+Column name: filename Type: TEXT
+Column name: platform Type: VARIANT
+Column name: python_version Type: TEXT
+Column name: upload_time Type: NUMBER
+Column name: path Type: TEXT
+Column name: summary Type: TEXT
+Column name: author Type: TEXT
+Column name: obsoletes_dist Type: VARIANT
+Column name: download_url Type: TEXT
+Column name: comment_text Type: TEXT
+Column name: description_content_type Type: TEXT
+Column name: author_email Type: TEXT
+Column name: has_signature Type: BOOLEAN
+Column name: requires_python Type: TEXT
+Column name: maintainer Type: TEXT
+Column name: maintainer_email Type: TEXT
+Column name: name Type: TEXT
+Column name: sha256_digest Type: TEXT
+Column name: keywords Type: TEXT
+Column name: description Type: TEXT
+Column name: requires_external Type: VARIANT
+Column name: classifiers Type: VARIANT
+Column name: requires Type: VARIANT
+Column name: project_urls Type: VARIANT
+Column name: license Type: TEXT
+Column name: packagetype Type: TEXT
+Column name: provides_dist Type: VARIANT
+Column name: md5_digest Type: TEXT
+Column name: requires_dist Type: VARIANT
+Column name: blake2_256_digest Type: TEXT
+Column name: uploaded_via Type: TEXT
+Column name: provides Type: VARIANT
+Column name: size Type: NUMBER
+Column name: version Type: TEXT
+Column name: home_page Type: TEXT
+Column name: obsoletes Type: VARIANT
+Column name: metadata_version Type: TEXT
+Sample rows:
+[{'metadata_version': '2.1', 'name': 'uttl.buildout', 'version': '1.2.2', 'summary': 'Utilities for Buildout developed for Up There They Love.', 'description': 'uttl.buildout\n=============\n\nUtilities for [zc.buildout](buildout.org/) for different build systems on Windows, as used by [Up There They Love](https://uptheretheylove.com) for developing their titles.\n\n# Usage\n\nThe `uttl.buildout` package will be automatically installed from [PyPi](https://pypi.org/project/uttl.buildout/) using `easy_install` when you use it in your buildout configuration.\n\nYou can also clone the repository to disk and use the recipes directly without installing a package.\n\n    [buildout]\n    develop = C:\\Downloads\\uttl-buildout\n\nThe downside of this approach is that your configuration will be invalidated (and thus your dependencies rebuilt) when the recipes change.\n\n# Example\n\n    [buildout]\n    parts =\n        devenv\n        game\n\n    # find devenv executable from visual studio path\n\n    [devenv]\n    recipe = uttl.buildout:versioncheck\n    required-major = 2017\n    required-minor = 15\n    body = ... path = None\n        ... args = [ \n        ...   r\'%ProgramFiles(x86)%\\Microsoft Visual Studio\\Installer\\vswhere.exe\',\n        ...   \'-version\',\n        ...   \'%s.0\' % (self.options[\'required-minor\']),\n        ...   \'-property\',\n        ...   \'installationPath\'\n        ... ]\n        ...\n        ... try:\n        ...   with subprocess.Popen(args, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:\n        ...     for line in iter(proc.stdout.readline, b\'\'):\n        ...       path = os.path.abspath(str(line.rstrip(), encoding=\'ascii\'))\n        ...       break\n        ... except FileNotFoundError:\n        ...   self.log.error(\'Visual Studio is not installed.\')\n        ...   return (False, 0, 0, 0, \'\')\n        ...\n        ... if not path:\n        ...   self.log.error(\'Cannot find Visual Studio executable.\')\n        ...   return (False, 0, 0, 0, \'\')\n        ...\n        ... path = os.path.abspath(path + r\'\\Common7\\IDE\\devenv.com\')\n        ... if not os.path.exists(path):\n        ...   self.log.error(\'Failed to find path to devenv.\')\n        ...   return (False, 0, 0, 0, \'\')\n        ...\n        ... return (True, self.options[\'required-major\'], self.options[\'required-minor\'], 64, path)\n\n    # build game executable\n\n    [game]\n    recipe = uttl.buildout:devenv\n    executable = ${devenv:path}\n    solution = SSSG.sln\n    project = SSSG\n    build = Release\n\n# Recipes\n\nThe following recipes (scripts) for `zc.buildout` are available in this package:\n\n* [uttl.buildout.cmake](uttl/buildout/cmake/README.md) - Run CMake commands\n* [uttl.buildout.command](uttl/buildout/README.md) - Run an executable with arguments\n* [uttl.buildout.copyfile](uttl/buildout/copyfile/README.md) - Copy files between directories\n* [uttl.buildout.devenv](uttl/buildout/devenv/README.md) - Build projects with Visual Studio\n* [uttl.buildout.dotnet-restore](uttl/buildout/dotnet/restore/README.md) - Restore .NET packages using NuGet\n* [uttl.buildout.inklecate](uttl/buildout/inklecate/README.md) - Compile .ink files to JSON\n* [uttl.buildout.qmake](uttl/buildout/qmake/README.md) - Run QMake commands\n* [uttl.buildout.qtdeploy](uttl/buildout/qtdeploy/README.md) - Deploy Qt libraries\n* [uttl.buildout.versioncheck](uttl/buildout/versioncheck/README.md) - Get versioned executables\n\nCheck the source folders for detailed documentation about each recipe.\n\n# Building from source\n\nCheck that you\'re running at least Python 3.9:\n\n    D:\\Projects\\uttl-buildout>python --version\n    Python 3.9.5\n\nBuild and install egg on system:\n\n    python setup.py install\n\nCreate egg in `dist/` folder:\n\n    python setup.py bdist_egg\n\nInstall on your system using `easy_install`:\n\n    python -m easy_install -a dist\\uttl_buildout-1.0.0-py3.9.egg\n\nUpload packaged egg to repository:\n\n    python -m twine upload --repository pypi dist/*\n# Changes\n\n## 1.2.2 - 2021-09-30\n\n* Small fix to README in package\n\n## 1.2.1 - 2021-09-30\n\n* Command: Added missing `always-install` option to documentation\n* Command: Added `working-dir` option\n* CopyFile: Renamed `source-path`, `destination-path` to `-dir` (old names treated as synonymous)\n* CMake: Renamed `source-path`, `install-path`, `configure-path`, and `build-path` to `-dir` (old names treated as synonymous)\n* CMake: Added `working-dir` option\n* DotnetRestore: Fixed recipe being registered with the wrong name\n* DotnetRestore: Renamed `config-file` to `config-path` (old name treated as synonymous)\n* DotnetRestore: Renamed `packages-path` to `packages-dir` (old name treated as synonymous)\n* DotnetRestore: Added `working-dir` option\n* Devenv: Renamed `solution` to `solution-path` (old name treated as synonymous)\n* Devenv: Added `working-dir` option\n* Inklecate: Renamed `output-directory` to `output-dir` (old name treated as synonymous)\n* Inklecate: Renamed `input` to `inputs` (old name treated as synonymous)\n* Inklecate: Added `working-dir` option\n* QMake: Added `working-dir` option\n* QtDeploy: Added `dir`, `libraries-dir`, `plugins-dir`, `libraries`, `qml-dir`, `qml-import`, `plugins`, and `patch-qt` options\n* QtDeploy: Added `lib-` option to explicity add or skip libaries\n* QtDeploy: Added `working-dir` option\n* VersionCheck: Made `body` option mandatory\n\n\n## 1.2.0 - 2021-09-28\n\n* All: Added optional artefacts and arguments options\n* CMake: Made the path to source option mandatory to prevent user error\n* Command: New recipe for calling executables\n* CopyFile: Install files before copying them\n\n## 1.1.0 - 2021-09-27\n\n* All: Changed all options from snake_case to kebab-case\n* DotnetRestore: New recipe for invoking dotnet commands\n* CMake: Fixed source path option\n* CMake: Made target option a synonym for targets\n* CopyFile: Copies files if they do not exist or if they were modified\n* CopyFile: Added documentation\n* Devenv: Cleaned up script\n* Devenv: Added documentation\n* QMake: Fixed files option throwing an error\n* QMake: Expanded documentation\n* QMake: Fixed typos in documentation\n\n## 1.0.0 - 2021-09-26\n\n* Initial release\n\n# License\n\nMIT No Attribution\n\nCopyright 2021 Mr. Hands <mrhands31@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this\nsoftware and associated documentation files (the "Software"), to deal in the Software\nwithout restriction, including without limitation the rights to use, copy, modify,\nmerge, publish, distribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\nINCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT\nHOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.', 'description_content_type': 'text/markdown', 'author': 'Mr. Hands', 'author_email': 'mrhands31@gmail.com', 'maintainer': None, 'maintainer_email': None, 'license': 'MIT-0', 'keywords': 'buildout extension uttl cmake qmake qt copyfile version', 'classifiers': '[\n  "Framework :: Buildout",\n  "Intended Audience :: Developers",\n  "Topic :: Software Development :: Build Tools",\n  "License :: OSI Approved :: MIT No Attribution License (MIT-0)"\n]', 'platform': '[]', 'home_page': 'https://github.com/MrHands/uttl-buildout', 'download_url': None, 'requires_python': '>=3', 'requires': '[]', 'provides': '[]', 'obsoletes': '[]', 'requires_dist': '[]', 'provides_dist': '[]', 'obsoletes_dist': '[]', 'requires_external': '[]', 'project_urls': '[]', 'uploaded_via': 'twine/3.4.2 importlib_metadata/4.8.1 pkginfo/1.7.1 requests/2.26.0 requests-toolbelt/0.9.1 tqdm/4.62.3 CPython/3.9.1', 'upload_time': 1632989731907552, 'filename': 'uttl.buildout-1.2.2-py3.9.egg', 'size': 39065, 'path': 'e8/44/c7b6e88b860cdc7908b3be665c7f90eb818c715112ac3232017dc3bef31e/uttl.buildout-1.2.2-py3.9.egg', 'python_version': '1.2.2', 'packagetype': 'bdist_egg', 'comment_text': None, 'has_signature': False, 'md5_digest': '8703ae2cbeedb760a2e3100621ef5958', 'sha256_digest': '989ecce3803b23bea32b212bc00d93e7ec9ca052aaf66062bb7321ffdb90ea98', 'blake2_256_digest': 'e844c7b6e88b860cdc7908b3be665c7f90eb818c715112ac3232017dc3bef31e'}, {'metadata_version': '2.1', 'name': 'tfields', 'version': '0.3.8', 'summary': 'Tensors, tensor fields, graphs, mesh manipulation, CAD and more on the basis of numpy.ndarrays. All objects keep track of their coordinate system. Symbolic math operations work for object manipulation.', 'description': '=========================\nIntroduction to `tfields`\n=========================\n\n\n.. pypi\n.. image:: https://img.shields.io/pypi/v/tfields.svg\n    :target: https://pypi.python.org/pypi/tfields\n\n.. ci\n    .. image:: https://img.shields.io/travis/dboe/tfields.svg\n        :target: https://travis-ci.com/dboe/tfields\n.. image:: https://gitlab.mpcdf.mpg.de/dboe/tfields/badges/master/pipeline.svg\n    :target: https://gitlab.mpcdf.mpg.de/dboe/tfields/commits/master\n\n.. coverage\n.. image:: https://gitlab.mpcdf.mpg.de/dboe/tfields/badges/master/coverage.svg\n    :target: https://gitlab.mpcdf.mpg.de/dboe/tfields/commits/master\n\n.. readthedocs\n.. image:: https://readthedocs.org/projects/tfields/badge/?version=latest\n    :target: https://tfields.readthedocs.io/en/latest/?badge=latest\n    :alt: Documentation Status\n\n.. pyup crosschecks your dependencies. Github is default, gitlab more complicated: https://pyup.readthedocs.io/en/latest/readme.html#run-your-first-update \n    .. image:: https://pyup.io/repos/github/dboe/tfield
+--------------------------------------------------
+Table full name: PYPI.PYPI.FILE_DOWNLOADS
+Column name: url Type: TEXT
+Column name: project Type: TEXT
+Column name: details Type: VARIANT
+Column name: tls_cipher Type: TEXT
+Column name: tls_protocol Type: TEXT
+Column name: country_code Type: TEXT
+Column name: file Type: VARIANT
+Column name: timestamp Type: NUMBER
+Sample rows:
+[{'timestamp': 1705053937000000, 'country_code': 'US', 'url': '/packages/f5/3a/74a29b11cf2cdfcd6ba89c0cecd70b37cd1ba7b77978ce611eb7a146a832/dill-0.3.7-py3-none-any.whl', 'project': 'dill', 'file': '{\n  "filename": "dill-0.3.7-py3-none-any.whl",\n  "project": "dill",\n  "type": "bdist_wheel",\n  "version": "0.3.7"\n}', 'details': '{\n  "cpu": "x86_64",\n  "distro": {\n    "id": "Karoo",\n    "libc": {\n      "lib": "glibc",\n      "version": "2.26"\n    },\n    "name": "Amazon Linux",\n    "version": "2"\n  },\n  "implementation": {\n    "name": "CPython",\n    "version": "3.7.16"\n  },\n  "installer": {\n    "name": "pip",\n    "version": "23.3.2"\n  },\n  "openssl_version": "OpenSSL 1.0.2k-fips  26 Jan 2017",\n  "python": "3.7.16",\n  "setuptools_version": "49.1.3",\n  "system": {\n    "name": "Linux",\n    "release": "4.14.330-250.540.amzn2.x86_64"\n  }\n}', 'tls_protocol': 'TLSv1.2', 'tls_cipher': 'ECDHE-RSA-AES128-GCM-SHA256'}, {'timestamp': 1705018091000000, 'country_code': 'US', 'url': '/packages/f5/3a/74a29b11cf2cdfcd6ba89c0cecd70b37cd1ba7b77978ce611eb7a146a832/dill-0.3.7-py3-none-any.whl', 'project': 'dill', 'file': '{\n  "filename": "dill-0.3.7-py3-none-any.whl",\n  "project": "dill",\n  "type": "bdist_wheel",\n  "version": "0.3.7"\n}', 'details': '{\n  "cpu": "x86_64",\n  "distro": {\n    "id": "Karoo",\n    "libc": {\n      "lib": "glibc",\n      "version": "2.26"\n    },\n    "name": "Amazon Linux",\n    "version": "2"\n  },\n  "implementation": {\n    "name": "CPython",\n    "version": "3.7.16"\n  },\n  "installer": {\n    "name": "pip",\n    "version": "23.3.2"\n  },\n  "openssl_version": "OpenSSL 1.0.2k-fips  26 Jan 2017",\n  "python": "3.7.16",\n  "setuptools_version": "49.1.3",\n  "system": {\n    "name": "Linux",\n    "release": "4.14.320-243.544.amzn2.x86_64"\n  }\n}', 'tls_protocol': 'TLSv1.2', 'tls_cipher': 'ECDHE-RSA-AES128-GCM-SHA256'}, {'timestamp': 1705029968000000, 'country_code': 'US', 'url': '/packages/f5/3a/74a29b11cf2cdfcd6ba89c0cecd70b37cd1ba7b77978ce611eb7a146a832/dill-0.3.7-py3-none-any.whl', 'project': 'dill', 'file': '{\n  "filename": "dill-0.3.7-py3-none-any.whl",\n  "project": "dill",\n  "type": "bdist_wheel",\n  "version": "0.3.7"\n}', 'details': '{\n  "cpu": "aarch64",\n  "distro": {\n    "id": "Karoo",\n    "libc": {\n      "lib": "glibc",\n      "version": "2.26"\n    },\n    "name": "Amazon Linux",\n    "version": "2"\n  },\n  "implementation": {\n    "name": "CPython",\n    "version": "3.7.16"\n  },\n  "installer": {\n    "name": "pip",\n    "version": "23.3.2"\n  },\n  "openssl_version": "OpenSSL 1.0.2k-fips  26 Jan 2017",\n  "python": "3.7.16",\n  "setuptools_version": "59.5.0",\n  "system": {\n    "name": "Linux",\n    "release": "4.14.330-250.540.amzn2.aarch64"\n  }\n}', 'tls_protocol': 'TLSv1.2', 'tls_cipher': 'ECDHE-RSA-AES128-GCM-SHA256'}, {'timestamp': 1705031526000000, 'country_code': 'US', 'url': '/packages/f5/3a/74a29b11cf2cdfcd6ba89c0cecd70b37cd1ba7b77978ce611eb7a146a832/dill-0.3.7-py3-none-any.whl', 'project': 'dill', 'file': '{\n  "filename": "dill-0.3.7-py3-none-any.whl",\n  "project": "dill",\n  "type": "bdist_wheel",\n  "version": "0.3.7"\n}', 'details': '{\n  "cpu": "x86_64",\n  "distro": {\n    "libc": {\n      "lib": "glibc",\n      "version": "2.26"\n    },\n    "name": "Amazon Linux",\n    "version": "2"\n  },\n  "implementation": {\n    "name": "CPython",\n    "version": "3.7.10"\n  },\n  "installer": {\n    "name": "pip",\n    "version": "21.3.1"\n  },\n  "openssl_version": "OpenSSL 1.0.2k-fips  26 Jan 2017",\n  "python": "3.7.10",\n  "setuptools_version": "49.1.3",\n  "system": {\n    "name": "Linux",\n    "release": "4.14.330-250.540.amzn2.x86_64"\n  }\n}', 'tls_protocol': 'TLSv1.2', 'tls_cipher': 'ECDHE-RSA-AES128-GCM-SHA256'}, {'timestamp': 1705031940000000, 'country_code': 'US', 'url': '/packages/f5/3a/74a29b11cf2cdfcd6ba89c0cecd70b37cd1ba7b77978ce611eb7a146a832/dill-0.3.7-py3-none-any.whl', 'project': 'dill', 'file': '{\n  "filename": "dill-0.3.7-py3-none-any.whl",\n  "project": "dill",\n  "type": "bdist_wheel",\n  "version": "0.3.7"\n}', 'details': '{\n  "cpu": "x86_64",\n  "distro": {\n    "id": "Karoo",\n    "libc": {\n      "lib": "glibc",\n      "version": "2.26"\n    },\n    "name": "Amazon Linux",\n    "version": "2"\n  },\n  "implementation": {\n    "name": "CPython",\n    "version": "3.7.16"\n  },\n  "installer": {\n    "name": "pip",\n    "version": "23.3.2"\n  },\n  "openssl_version": "OpenSSL 1.0.2k-fips  26 Jan 2017",\n  "python": "3.7.16",\n  "setuptools_version": "49.1.3",\n  "system": {\n    "name": "Linux",\n    "release": "4.14.330-250.540.amzn2.x86_64"\n  }\n}', 'tls_protocol': 'TLSv1.2', 'tls_cipher': 'ECDHE-RSA-AES128-GCM-SHA256'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'PYPI': {'PYPI': ['DISTRIBUTION_METADATA', 'FILE_DOWNLOADS']}}
+
+Task: I want to know the GitHub project URLs for the top 3 most downloaded PyPI packages based on download count. First, extract PyPI package metadata including name, version, and project URLs. Filter these URLs to only include those that link to GitHub repositories. Use a regular expression to clean the GitHub URLs by removing unnecessary parts like 'issues', 'pull', 'blob', and 'tree' paths, keeping only the main repository URL. For packages with multiple versions, use only the most recent version based on upload time. Join this data with download metrics to determine the most downloaded packages. Return only the cleaned GitHub repository URLs (without quotation marks) for the top 3 packages by total download count, ensuring that only packages with valid GitHub URLs are included in the results.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'PYPI': {'PYPI': ['DISTRIBUTION_METADATA', 'FILE_DOWNLOADS']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:42:12 - Thread-4834 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_md AS (
+    SELECT
+        "name",
+        "version",
+        "project_urls",
+        "home_page",
+        "upload_time",
+        ROW_NUMBER() OVER (PARTITION BY "name" ORDER BY "upload_time" DESC) AS rn
+    FROM PYPI.PYPI.DISTRIBUTION_METADATA
+),
+md AS (   -- take only newest version, collect all candidate URLs
+    SELECT
+        "name",
+        "version",
+        "home_page" AS url
+    FROM latest_md
+    WHERE rn = 1 AND "home_page" IS NOT NULL
+
+    UNION ALL
+
+    SELECT
+        l."name",
+        l."version",
+        f.value::string AS url
+    FROM latest_md l,
+         LATERAL FLATTEN (INPUT => l."project_urls") f
+    WHERE l.rn = 1
+),
+github_urls AS (   -- keep only github links, clean to repo root
+    SELECT
+        "name",
+        REGEXP_REPLACE(
+            REGEXP_REPLACE(
+                url,
+                'https?://github\.com/([^/]+/[^/]+?)(?:\.git)?(/.*)?',
+                'https://github.com/\\1',
+                1, 0, 'i'
+            ),
+            '\.git$',
+            '',
+            1, 0, 'i'
+        ) AS cleaned_url
+    FROM md
+    WHERE url ILIKE '%github.com/%'
+),
+distinct_urls AS (   -- one canonical URL per package
+    SELECT
+        "name",
+        MIN(cleaned_url) AS cleaned_url
+    FROM github_urls
+    GROUP BY "name"
+),
+downloads AS (   -- total download counts
+    SELECT
+        LOWER("project") AS name,
+        COUNT(*) AS download_count
+    FROM PYPI.PYPI.FILE_DOWNLOADS
+    GROUP BY LOWER("project")
+),
+joined AS (   -- combine counts with github URLs
+    SELECT
+        d.name,
+        d.download_count,
+        du.cleaned_url
+    FROM downloads d
+    JOIN distinct_urls du
+      ON d.name = LOWER(du."name")
+)
+SELECT
+    cleaned_url
+FROM joined
+ORDER BY download_count DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:43:36 - Thread-4834 (execute) - INFO - itercount: 1
+2025-11-15 00:43:36 - Thread-4834 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##100048 (2201B): Invalid regular expression: 'https?://github.com/([^/]+/[^/]+?)(?:.git)?(/.*)?', no argument for repetition operator: ?"}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:44:09 - Thread-4834 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_md AS (
+    SELECT
+        "name",
+        "version",
+        "project_urls",
+        "home_page",
+        "upload_time",
+        ROW_NUMBER() OVER (PARTITION BY "name" ORDER BY "upload_time" DESC) AS rn
+    FROM PYPI.PYPI.DISTRIBUTION_METADATA
+),
+md AS (   -- newest version, gather all candidate URLs
+    SELECT
+        "name",
+        "home_page" AS url
+    FROM latest_md
+    WHERE rn = 1 AND "home_page" IS NOT NULL
+
+    UNION ALL
+
+    SELECT
+        l."name",
+        f.value::string AS url
+    FROM latest_md l,
+         LATERAL FLATTEN(INPUT => l."project_urls") f
+    WHERE l.rn = 1
+),
+github_urls AS (   -- keep only github links, clean to repo root
+    SELECT
+        "name",
+        REGEXP_REPLACE(
+            REGEXP_REPLACE(
+                url,
+                '^https?://github\.com/([^/]+/[^/]+)/?.*$',
+                'https://github.com/\\1',
+                1, 0, 'i'
+            ),
+            '\.git$',
+            '',
+            1, 0, 'i'
+        ) AS cleaned_url
+    FROM md
+    WHERE url ILIKE '%github.com/%'
+),
+distinct_urls AS (   -- one canonical URL per package
+    SELECT
+        "name",
+        MIN(cleaned_url) AS cleaned_url
+    FROM github_urls
+    GROUP BY "name"
+),
+downloads AS (   -- total download counts
+    SELECT
+        LOWER("project") AS name,
+        COUNT(*) AS download_count
+    FROM PYPI.PYPI.FILE_DOWNLOADS
+    GROUP BY LOWER("project")
+),
+joined AS (   -- combine counts with github URLs
+    SELECT
+        d.name,
+        d.download_count,
+        du.cleaned_url
+    FROM downloads d
+    JOIN distinct_urls du
+      ON d.name = LOWER(du."name")
+)
+SELECT
+    cleaned_url
+FROM joined
+ORDER BY download_count DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:46:50 - Thread-4834 (execute) - INFO - Total iteration counts: 1

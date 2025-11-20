@@ -1,0 +1,167 @@
+2025-11-14 22:48:23 - Thread-396 (execute) - INFO - itercount: 0
+2025-11-14 22:48:23 - Thread-396 (execute) - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: problem
+Column name: name Type: TEXT
+Column name: path Type: TEXT
+Column name: type Type: TEXT
+Column name: target Type: TEXT
+Sample rows:
+[('iris', 'https://www.kaggle.com/datasets/uciml/iris', 'classification', 'variety'), ('concrete', 'https://www.kaggle.com/datasets/prathamtripathi/regression-with-neural-networking', 'regression', 'Concrete compressive strength(MPa, megapascals) '), ('Delaney solubility', 'https://www.kaggle.com/datasets/prashanthbairu/delaney-solubility-with-descriptors', 'regression', 'logS')]
+--------------------------------------------------
+Table full name: eda
+Column name: name Type: TEXT
+Column name: version Type: INTEGER
+Column name: feature Type: TEXT
+Column name: type Type: TEXT
+Column name: range Type: BLOB
+Column name: drop_user Type: INTEGER
+Column name: drop_correlation Type: INTEGER
+Column name: target Type: INTEGER
+Sample rows:
+[('iris', 1, 'sepal_length', 'num', '[4.3, 7.9]', 0, 0, 0), ('iris', 1, 'sepal_width', 'num', '[2.0, 4.4]', 0, 0, 0), ('iris', 1, 'petal_length', 'num', '[1.0, 6.9]', 0, 1, 0)]
+--------------------------------------------------
+Table full name: feature_importance
+Column name: name Type: TEXT
+Column name: version Type: INTEGER
+Column name: step Type: INTEGER
+Column name: feature Type: TEXT
+Column name: importance Type: NUMERIC
+Sample rows:
+[('iris', 1, 1, 'petal_length', 0), ('iris', 1, 1, 'petal_width', 0), ('iris', 1, 1, 'sepal_width', 0.28125)]
+--------------------------------------------------
+Table full name: solution
+Column name: name Type: TEXT
+Column name: version Type: INTEGER
+Column name: correlation Type: NUMERIC
+Column name: nb_model Type: INTEGER
+Column name: nb_feature Type: INTEGER
+Column name: score Type: NUMERIC
+Column name: test_size Type: NUMERIC
+Column name: resampling Type: INTEGER
+Sample rows:
+[('iris', 1, 0.75, 5, 5, 0.7, 0.33, 0), ('iris', 2, 0.75, 2, 5, 0.7, 0.33, 0), ('iris', 3, 0.75, 2, 5, 0.7, 0.33, 0)]
+--------------------------------------------------
+Table full name: model_score
+Column name: name Type: TEXT
+Column name: version Type: INTEGER
+Column name: step Type: INTEGER
+Column name: model Type: TEXT
+Column name: train_score Type: NUMERIC
+Column name: test_score Type: NUMERIC
+Sample rows:
+[('iris', 1, 1, 'DTCG', 0.96, 0.66), ('iris', 1, 1, 'DTCE', 0.96, 0.74), ('iris', 1, 1, 'RFCG', 0.96, 0.74)]
+--------------------------------------------------
+Table full name: model_importance
+Column name: name Type: TEXT
+Column name: version Type: INTEGER
+Column name: step Type: INTEGER
+Column name: model Type: TEXT
+Column name: importance Type: NUMERIC
+Sample rows:
+[('iris', 1, 1, 'LOGRSCV', 0.0027022443424496926), ('iris', 1, 1, 'LOGRLCV', 0.0027583162720716957), ('iris', 1, 1, 'MLPC1', 0.0076949449019090045)]
+--------------------------------------------------
+Table full name: model
+Column name: name Type: TEXT
+Column name: version Type: INTEGER
+Column name: step Type: INTEGER
+Column name: L1_model Type: TEXT
+Sample rows:
+[('iris', 1, 1, 'regression'), ('iris', 1, 2, 'regression'), ('iris', 1, 3, 'regression')]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['problem', 'eda', 'feature_importance', 'solution', 'model_score', 'model_importance', 'model']
+
+Task: Identify the L1_model associated with each model (specified by name and version) that occurs most frequently for each status ('strong' or 'soft'), along with the number of times it occurs. A model has a 'strong' status if, for any of its steps, the maximum test score among non-'Stack' models is less than the 'Stack' model's test score. It has a 'soft' status if the maximum test score among non-'Stack' models equals the 'Stack' model's test score. Count how many times each L1_model is associated with a 'strong' or 'soft' status across all models, and determine which L1_model has the highest occurrence for each status.
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:48:52 - Thread-396 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH non_stack_max AS (                -- best non-Stack score for every step
+    SELECT name,
+           version,
+           step,
+           MAX(test_score) AS non_stack_max
+    FROM   model_score
+    WHERE  model <> 'Stack'
+    GROUP  BY name, version, step
+),
+stack_scores AS (                      -- Stack score for every step
+    SELECT name,
+           version,
+           step,
+           test_score AS stack_test
+    FROM   model_score
+    WHERE  model = 'Stack'
+),
+comp AS (                              -- compare Stack vs non-Stack for each step
+    SELECT n.name,
+           n.version,
+           n.step,
+           CASE WHEN s.stack_test > n.non_stack_max THEN 1 ELSE 0 END AS strong_flag,
+           CASE WHEN s.stack_test = n.non_stack_max THEN 1 ELSE 0 END AS soft_flag
+    FROM   non_stack_max n
+    JOIN   stack_scores  s
+           ON  s.name    = n.name
+           AND s.version = n.version
+           AND s.step    = n.step
+),
+statuses AS (                          -- status of every (name,version)
+    SELECT name,
+           version,
+           CASE
+               WHEN MAX(strong_flag) = 1                      THEN 'strong'
+               WHEN MAX(strong_flag) = 0
+                    AND MAX(soft_flag)  = 1                  THEN 'soft'
+           END AS status
+    FROM   comp
+    GROUP  BY name, version
+    HAVING status IS NOT NULL
+),
+model_status AS (                      -- attach L1_model to every status
+    SELECT m.name,
+           m.version,
+           m.L1_model,
+           s.status
+    FROM   model     m
+    JOIN   statuses  s
+           ON  s.name    = m.name
+           AND s.version = m.version
+),
+status_counts AS (                     -- how many times each L1_model occurs per status
+    SELECT status,
+           L1_model,
+           COUNT(*) AS cnt
+    FROM   model_status
+    GROUP  BY status, L1_model
+),
+best_per_status AS (                   -- highest occurring L1_model for each status
+    SELECT sc1.status,
+           sc1.L1_model,
+           sc1.cnt
+    FROM   status_counts sc1
+    JOIN  (
+            SELECT status,
+                   MAX(cnt) AS max_cnt
+            FROM   status_counts
+            GROUP  BY status
+          ) sc2
+      ON  sc1.status = sc2.status
+     AND sc1.cnt    = sc2.max_cnt
+)
+SELECT status,
+       L1_model,
+       cnt AS occurrence_count
+FROM   best_per_status
+ORDER  BY status;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:48:52 - Thread-396 (execute) - INFO - Total iteration counts: 0

@@ -1,0 +1,160 @@
+2025-11-15 08:32:07 - MainThread - INFO - [Exploration]
+```sql
+-- Description: List distinct debt indicator codes for Russia with non-NULL value = 0
+SELECT DISTINCT `indicator_code`
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+
+```sql
+-- Description: Count of distinct debt indicator codes for Russia that have at least one record with value = 0
+SELECT COUNT(DISTINCT indicator_code) AS zero_value_indicator_count
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+
+```sql
+-- Description: Retrieve sample records (first 20) of Russia’s debt indicators where value = 0 (to inspect years and indicator names)
+SELECT country_name,
+       indicator_name,
+       indicator_code,
+       year,
+       value
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0
+ORDER BY year
+LIMIT 20;
+```
+
+```sql
+-- Description: Show each indicator and the number of years it records value = 0 for Russia
+SELECT indicator_code,
+       COUNT(*) AS zero_value_years
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0
+GROUP BY indicator_code
+ORDER BY zero_value_years DESC;
+```
+
+```sql
+-- Description: Check if any NULL values exist for Russia’s debt indicators to confirm exclusion criteria
+SELECT COUNT(*) AS null_value_rows
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value IS NULL;
+```
+
+```sql
+-- Description: Verify that selected indicators belong to the “Economic Policy & Debt” topic using series_summary
+SELECT ss.series_code,
+       ss.topic,
+       ss.indicator_name
+FROM `bigquery-public-data.world_bank_intl_debt.series_summary` AS ss
+WHERE ss.series_code IN (
+    SELECT DISTINCT indicator_code
+    FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+    WHERE country_code = 'RUS'
+      AND value = 0
+);
+```
+
+```sql
+-- Description: Count total number of Russia debt-related indicator codes (regardless of value) for comparison
+SELECT COUNT(DISTINCT indicator_code) AS total_russia_debt_indicators
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS';
+```
+
+```sql
+-- Description: Identify years where all Russia’s debt indicators have value 0 (helps validate data sparsity)
+SELECT year,
+       COUNTIF(value = 0) AS zero_value_count,
+       COUNT(*) AS total_indicators
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+GROUP BY year
+HAVING zero_value_count = total_indicators
+ORDER BY year;
+```
+
+```sql
+-- Description: Display indicators for Russia with both zero and non-zero values across years to understand variability
+SELECT indicator_code,
+       SUM(CASE WHEN value = 0 THEN 1 ELSE 0 END) AS zero_years,
+       SUM(CASE WHEN value <> 0 THEN 1 ELSE 0 END) AS non_zero_years
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+GROUP BY indicator_code
+HAVING zero_years > 0 AND non_zero_years > 0
+ORDER BY zero_years DESC;
+```
+
+```sql
+-- Description: Retrieve first and last year for which each zero-valued indicator appears for Russia
+SELECT indicator_code,
+       MIN(year) AS first_zero_year,
+       MAX(year) AS last_zero_year,
+       COUNT(*) AS zero_value_years
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0
+GROUP BY indicator_code
+ORDER BY indicator_code;
+```
+[Exploration]
+2025-11-15 08:32:07 - MainThread - INFO - [Try to execute]
+-- Description: List distinct debt indicator codes for Russia with non-NULL value = 0
+SELECT DISTINCT `indicator_code`
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+[Try to execute]
+2025-11-15 08:32:08 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: f66d683c-832a-4863-bb69-a36254b376c5\n'}
+[Error occurred]
+2025-11-15 08:32:46 - MainThread - INFO - [Corrected SQL]
+```sql
+-- Thinking process:
+-- Goal: Determine how many distinct debt-related indicators for Russia have at least one recorded value exactly equal to 0 (excluding NULLs).
+-- Steps:
+--   1. Work on `bigquery-public-data.world_bank_intl_debt.international_debt`, which stores debt indicator values by country and year.
+--   2. Filter rows where country_code = 'RUS' to focus on Russia.
+--   3. Keep only rows with value = 0; this naturally excludes NULLs because NULL != 0.
+--   4. Use COUNT(DISTINCT indicator_code) so that each indicator is counted once even if multiple years show value 0.
+SELECT COUNT(DISTINCT indicator_code) AS zero_value_indicator_count
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+[Corrected SQL]
+2025-11-15 08:32:47 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: fbd9c264-1d65-4ee8-b76c-fc4187629347\n'}
+[Results for corrected sql]
+2025-11-15 08:33:13 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Count the number of distinct debt-related indicators (indicator_code) that have at least one recorded value of 0 for Russia, excluding NULLs, by filtering on country_code = 'RUS' and value = 0, then counting DISTINCT indicator_code.
+SELECT COUNT(DISTINCT indicator_code) AS zero_value_indicator_count
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+[Corrected SQL]
+2025-11-15 08:33:14 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 19b1741a-8794-4cab-9a84-122f22169242\n'}
+[Results for corrected sql]
+2025-11-15 08:33:48 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Count (approximately, for efficiency) the number of distinct debt indicator codes that ever record a value of 0 for Russia (country_code = 'RUS'); NULLs are excluded by requiring value = 0.
+SELECT APPROX_COUNT_DISTINCT(indicator_code) AS approx_zero_value_indicator_count
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+[Corrected SQL]
+2025-11-15 08:33:49 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: efa2c8db-6f5a-4d94-a5db-3b0a227476a9\n'}
+[Results for corrected sql]

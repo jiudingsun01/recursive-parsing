@@ -1,0 +1,686 @@
+2025-11-14 23:20:31 - Thread-1923 (execute) - INFO - itercount: 0
+2025-11-14 23:20:31 - Thread-1923 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.usda_nass_agriculture.census2012
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: STRING Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: STRING Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: STRING Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: STRING Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: STRING Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: STRING Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: STRING Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: STRING Description: US Congressional District 2-digit code.
+Column name: country_code Type: STRING Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: STRING Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: STRING Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: STRING Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: STRING Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: STRING Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: STRING Description: Published data value.
+Column name: cv_percent Type: STRING Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'CROP INSURANCE', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, CROP INSURANCE - ACRES', 'domain_desc': 'ORGANIZATION', 'domaincat_desc': 'ORGANIZATION: (TAX PURPOSES, CORPORATION, FAMILY HELD)', 'agg_level_desc': 'STATE', 'state_ansi': '19', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2012', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '3,732,756', 'cv_percent': '2.5'}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'PRACTICES', 'class_desc': 'LAND USE, CROPLAND', 'prodn_practice_desc': 'CONSERVATION TILLAGE, (EXCL NO-TILL)', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'PRACTICES, LAND USE, CROPLAND, CONSERVATION TILLAGE, (EXCL NO-TILL) - ACRES', 'domain_desc': 'ORGANIZATION', 'domaincat_desc': 'ORGANIZATION: (TAX PURPOSES, CORPORATION, (EXCL FAMILY HELD), LE 10 STOCKHOLDERS)', 'agg_level_desc': 'STATE', 'state_ansi': '19', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2012', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '41,171', 'cv_percent': '32.2'}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'RENTED FROM OTHERS, IN FARMS', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, RENTED FROM OTHERS, IN FARMS - ACRES', 'domain_desc': 'AREA OPERATED', 'domaincat_desc': 'AREA OPERATED: (2,000 OR MORE ACRES)', 'agg_level_desc': 'STATE', 'state_ansi': '19', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2012', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '3,236,695', 'cv_percent': '10.4'}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'CROPLAND, HARVESTED', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'OPERATIONS', 'short_desc': 'AG LAND, CROPLAND, HARVESTED - NUMBER OF OPERATIONS', 'domain_desc': 'ECONOMIC CLASS AND AREA HARVESTED', 'domaincat_desc': 'ECONOMIC CLASS: (25,000 TO 49,999 $) AND AREA HARVESTED: (200 TO 499 ACRES)', 'agg_level_desc': 'STATE', 'state_ansi': '19', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2012', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '47', 'cv_percent': '26.9'}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'IRRIGATED', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, IRRIGATED - ACRES', 'domain_desc': 'AREA OPERATED AND AREA CROPLAND, HARVESTED', 'domaincat_desc': 'AREA OPERATED: (180 TO 219 ACRES) AND AREA CROPLAND, HARVESTED: (ANY)', 'agg_level_desc': 'STATE', 'state_ansi': '19', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2012', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '1,619', 'cv_percent': '15.9'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.census2002
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: STRING Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: STRING Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: STRING Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: STRING Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: STRING Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: STRING Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: STRING Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: STRING Description: US Congressional District 2-digit code.
+Column name: country_code Type: STRING Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: STRING Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: STRING Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: STRING Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: STRING Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: STRING Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: STRING Description: Published data value.
+Column name: cv_percent Type: STRING Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'ANIMALS & PRODUCTS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'HOGS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'CONTRACTOR OR INTEGRATOR', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': 'OPERATIONS', 'short_desc': 'HOGS, CONTRACTOR OR INTEGRATOR - OPERATIONS WITH SALES', 'domain_desc': 'SALES OF HOGS', 'domaincat_desc': 'SALES OF HOGS: (25 TO 49 HEAD)', 'agg_level_desc': 'STATE', 'state_ansi': '19.0', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2002', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '2', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'CROPS', 'group_desc': 'CROP TOTALS', 'commodity_desc': 'CROP TOTALS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': '$', 'short_desc': 'CROP TOTALS - SALES, MEASURED IN $', 'domain_desc': 'NAICS CLASSIFICATION', 'domaincat_desc': 'NAICS CLASSIFICATION: (111331)', 'agg_level_desc': 'STATE', 'state_ansi': '19.0', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2002', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '3,106,000', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'HAY', 'class_desc': 'SMALL GRAIN', 'prodn_practice_desc': 'IRRIGATED, PART OF CROP, IRRIGATED PORTION', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA HARVESTED', 'unit_desc': 'ACRES', 'short_desc': 'HAY, SMALL GRAIN, IRRIGATED, PART OF CROP, IRRIGATED PORTION - ACRES HARVESTED', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '19.0', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2002', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '(D)', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'HAY', 'class_desc': 'WILD', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA HARVESTED', 'unit_desc': 'ACRES', 'short_desc': 'HAY, WILD - ACRES HARVESTED', 'domain_desc': 'AREA HARVESTED', 'domaincat_desc': 'AREA HARVESTED: (15.0 TO 24.9 ACRES)', 'agg_level_desc': 'STATE', 'state_ansi': '19.0', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2002', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '(D)', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'ANIMAL TOTALS', 'class_desc': '(EXCL BREEDING)', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'EXPENSE', 'unit_desc': '$', 'short_desc': 'ANIMAL TOTALS, (EXCL BREEDING) - EXPENSE, MEASURED IN $', 'domain_desc': 'EXPENSE', 'domaincat_desc': 'EXPENSE: (1,000 TO 4,999 $)', 'agg_level_desc': 'STATE', 'state_ansi': '19.0', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2002', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '6,885,000', 'cv_percent': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.crops
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: INT64 Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: INT64 Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: INT64 Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: INT64 Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: INT64 Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: INT64 Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: INT64 Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: INT64 Description: US Congressional District 2-digit code.
+Column name: country_code Type: INT64 Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: INT64 Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: DATE Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: TIMESTAMP Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: FLOAT64 Description: Published data value.
+Column name: value_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Column name: cv_percent Type: FLOAT64 Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Column name: cv_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Sample rows:
+[{'source_desc': 'SURVEY', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'HAY', 'class_desc': 'ALFALFA', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'PRICE RECEIVED', 'unit_desc': '$ / TON', 'short_desc': 'HAY, ALFALFA - PRICE RECEIVED, MEASURED IN $ / TON', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 1964, 'freq_desc': 'MONTHLY', 'begin_code': 4, 'end_code': 4, 'reference_period_desc': 'APR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 18.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'SURVEY', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'HAY', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'PRICE RECEIVED', 'unit_desc': '$ / TON', 'short_desc': 'HAY - PRICE RECEIVED, MEASURED IN $ / TON', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2020, 'freq_desc': 'MONTHLY', 'begin_code': 4, 'end_code': 4, 'reference_period_desc': 'APR', 'week_ending': 'NaT', 'load_time': '2022-08-31 15:06:19+00:00', 'value': 114.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'SURVEY', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'HAY', 'class_desc': 'ALFALFA', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'PRICE RECEIVED', 'unit_desc': '$ / TON', 'short_desc': 'HAY, ALFALFA - PRICE RECEIVED, MEASURED IN $ / TON', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 1950, 'freq_desc': 'MONTHLY', 'begin_code': 4, 'end_code': 4, 'reference_period_desc': 'APR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 21.5, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'SURVEY', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'SOYBEANS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'PRICE RECEIVED', 'unit_desc': '$ / BU', 'short_desc': 'SOYBEANS - PRICE RECEIVED, MEASURED IN $ / BU', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 1964, 'freq_desc': 'MONTHLY', 'begin_code': 4, 'end_code': 4, 'reference_period_desc': 'APR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 2.42, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'SURVEY', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'SOYBEANS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'PRICE RECEIVED', 'unit_desc': '$ / BU', 'short_desc': 'SOYBEANS - PRICE RECEIVED, MEASURED IN $ / BU', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 1977, 'freq_desc': 'MONTHLY', 'begin_code': 4, 'end_code': 4, 'reference_period_desc': 'APR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 8.62, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.census2007
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: STRING Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: STRING Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: STRING Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: STRING Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: STRING Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: STRING Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: STRING Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: STRING Description: US Congressional District 2-digit code.
+Column name: country_code Type: STRING Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: STRING Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: STRING Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: STRING Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: STRING Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: STRING Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: STRING Description: Published data value.
+Column name: cv_percent Type: STRING Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND AREA CROPLAND, HARVESTED', 'domaincat_desc': 'AREA OPERATED: (500 TO 999 ACRES) AND AREA CROPLAND, HARVESTED: (ANY)', 'agg_level_desc': 'STATE', 'state_ansi': '39.0', 'state_fips_code': '39', 'state_alpha': 'OH', 'state_name': 'OHIO', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'OHIO', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '2,688,277', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND IRRIGATION STATUS', 'domaincat_desc': 'AREA OPERATED: (180 TO 219 ACRES) AND IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': '39.0', 'state_fips_code': '39', 'state_alpha': 'OH', 'state_name': 'OHIO', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'OHIO', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '8,457', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'IRRIGATION STATUS', 'domaincat_desc': 'IRRIGATION STATUS: (NONE ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': '16.0', 'state_fips_code': '16', 'state_alpha': 'ID', 'state_name': 'IDAHO', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IDAHO', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '4,132,119', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND AREA CROPLAND, HARVESTED', 'domaincat_desc': 'AREA OPERATED: (50.0 TO 69.9 ACRES) AND AREA CROPLAND, HARVESTED: (ANY)', 'agg_level_desc': 'STATE', 'state_ansi': '48.0', 'state_fips_code': '48', 'state_alpha': 'TX', 'state_name': 'TEXAS', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'TEXAS', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '459,021', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND IRRIGATION STATUS', 'domaincat_desc': 'AREA OPERATED: (5,000 OR MORE ACRES) AND IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': '2.0', 'state_fips_code': '2', 'state_alpha': 'AK', 'state_name': 'ALASKA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'ALASKA', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '(D)', 'cv_percent': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.animals_products
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: STRING Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: STRING Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: STRING Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: STRING Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: STRING Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: STRING Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: STRING Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: STRING Description: US Congressional District 2-digit code.
+Column name: country_code Type: STRING Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: STRING Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: STRING Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: STRING Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: STRING Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: STRING Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: STRING Description: Published data value.
+Column name: cv_percent Type: STRING Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'ANIMALS & PRODUCTS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'CATTLE', 'class_desc': 'CALVES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': 'OPERATIONS', 'short_desc': 'CATTLE, CALVES - OPERATIONS WITH SALES', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '17.0', 'state_fips_code': '17', 'state_alpha': 'IL', 'state_name': 'ILLINOIS', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'ILLINOIS', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '6,802', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ANIMALS & PRODUCTS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'CATTLE', 'class_desc': 'CALVES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': 'OPERATIONS', 'short_desc': 'CATTLE, CALVES - OPERATIONS WITH SALES', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '26.0', 'state_fips_code': '26', 'state_alpha': 'MI', 'state_name': 'MICHIGAN', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'MICHIGAN', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '4,307', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ANIMALS & PRODUCTS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'CATTLE', 'class_desc': 'CALVES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': 'OPERATIONS', 'short_desc': 'CATTLE, CALVES - OPERATIONS WITH SALES', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '28.0', 'state_fips_code': '28', 'state_alpha': 'MS', 'state_name': 'MISSISSIPPI', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'MISSISSIPPI', 'year': '2007', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '10,702', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ANIMALS & PRODUCTS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'CATTLE', 'class_desc': 'CALVES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': 'OPERATIONS', 'short_desc': 'CATTLE, CALVES - OPERATIONS WITH SALES', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '50.0', 'state_fips_code': '50', 'state_alpha': 'VT', 'state_name': 'VERMONT', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'VERMONT', 'year': '2002', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-01-01 00:00:00', 'value': '1,389', 'cv_percent': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ANIMALS & PRODUCTS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'CATTLE', 'class_desc': 'CALVES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'SALES', 'unit_desc': 'OPERATIONS', 'short_desc': 'CATTLE, CALVES - OPERATIONS WITH SALES', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '55.0', 'state_fips_code': '55', 'state_alpha': 'WI', 'state_name': 'WISCONSIN', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'WISCONSIN', 'year': '2012', 'freq_desc': 'ANNUAL', 'begin_code': '0', 'end_code': '0', 'reference_period_desc': 'YEAR', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '12,357', 'cv_percent': '2.7'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.census_2012
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: INT64 Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: INT64 Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: INT64 Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: INT64 Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: INT64 Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: INT64 Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: INT64 Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: INT64 Description: US Congressional District 2-digit code.
+Column name: country_code Type: INT64 Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: INT64 Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: DATE Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: TIMESTAMP Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: FLOAT64 Description: Published data value.
+Column name: value_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Column name: cv_percent Type: FLOAT64 Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Column name: cv_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'IRRIGATION STATUS', 'domaincat_desc': 'IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2012, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-12-31 00:00:00+00:00', 'value': 773192.0, 'value_suppression_code': None, 'cv_percent': 3.7, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'OWNED', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, OWNED - ACRES', 'domain_desc': 'ORGANIZATION', 'domaincat_desc': 'ORGANIZATION: (TAX PURPOSES, CORPORATION, FAMILY HELD)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2012, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-12-31 00:00:00+00:00', 'value': 2508093.0, 'value_suppression_code': None, 'cv_percent': 2.6, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'WOODLAND', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, WOODLAND - ACRES', 'domain_desc': 'AREA OPERATED', 'domaincat_desc': 'AREA OPERATED: (180 TO 219 ACRES)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2012, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-12-31 00:00:00+00:00', 'value': 72183.0, 'value_suppression_code': None, 'cv_percent': 5.8, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'CROP INSURANCE', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, CROP INSURANCE - ACRES', 'domain_desc': 'TENURE', 'domaincat_desc': 'TENURE: (FULL OWNER)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2012, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-12-31 00:00:00+00:00', 'value': 2440748.0, 'value_suppression_code': None, 'cv_percent': 7.7, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'CROP INSURANCE', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND, CROP INSURANCE - ACRES', 'domain_desc': 'NAICS CLASSIFICATION', 'domaincat_desc': 'NAICS CLASSIFICATION: (1123)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2012, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-12-31 00:00:00+00:00', 'value': 46245.0, 'value_suppression_code': None, 'cv_percent': 5.9, 'cv_suppression_code': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.census_2007
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: INT64 Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: INT64 Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: INT64 Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: INT64 Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: INT64 Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: INT64 Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: INT64 Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: INT64 Description: US Congressional District 2-digit code.
+Column name: country_code Type: INT64 Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: INT64 Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: DATE Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: TIMESTAMP Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: FLOAT64 Description: Published data value.
+Column name: value_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Column name: cv_percent Type: FLOAT64 Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Column name: cv_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND IRRIGATION STATUS', 'domaincat_desc': 'AREA OPERATED: (180 TO 219 ACRES) AND IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': 39, 'state_fips_code': 39, 'state_alpha': 'OH', 'state_name': 'OHIO', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'OHIO', 'year': 2007, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 8457.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND IRRIGATION STATUS', 'domaincat_desc': 'AREA OPERATED: (100 TO 139 ACRES) AND IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': 16, 'state_fips_code': 16, 'state_alpha': 'ID', 'state_name': 'IDAHO', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IDAHO', 'year': 2007, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 85214.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND IRRIGATION STATUS', 'domaincat_desc': 'AREA OPERATED: (70.0 TO 99.9 ACRES) AND IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': 23, 'state_fips_code': 23, 'state_alpha': 'ME', 'state_name': 'MAINE', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'MAINE', 'year': 2007, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 5358.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'IRRIGATION STATUS', 'domaincat_desc': 'IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': 2, 'state_fips_code': 2, 'state_alpha': 'AK', 'state_name': 'ALASKA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'ALASKA', 'year': 2007, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 71074.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'FARMS & LAND & ASSETS', 'commodity_desc': 'AG LAND', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA', 'unit_desc': 'ACRES', 'short_desc': 'AG LAND - ACRES', 'domain_desc': 'AREA OPERATED AND IRRIGATION STATUS', 'domaincat_desc': 'AREA OPERATED: (10.0 TO 49.9 ACRES) AND IRRIGATION STATUS: (ANY ON OPERATION)', 'agg_level_desc': 'STATE', 'state_ansi': 2, 'state_fips_code': 2, 'state_alpha': 'AK', 'state_name': 'ALASKA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'ALASKA', 'year': 2007, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 926.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.census_2002
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: INT64 Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: INT64 Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: INT64 Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: INT64 Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: INT64 Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: INT64 Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: INT64 Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: INT64 Description: US Congressional District 2-digit code.
+Column name: country_code Type: INT64 Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: INT64 Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: DATE Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: TIMESTAMP Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: FLOAT64 Description: Published data value.
+Column name: value_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Column name: cv_percent Type: FLOAT64 Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Column name: cv_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'HAY', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA HARVESTED', 'unit_desc': 'ACRES', 'short_desc': 'HAY - ACRES HARVESTED', 'domain_desc': 'AREA HARVESTED', 'domaincat_desc': 'AREA HARVESTED: (25.0 TO 49.9 ACRES)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2002, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 269090.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'AG SERVICES', 'class_desc': 'OTHER', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'EXPENSE', 'unit_desc': '$', 'short_desc': 'AG SERVICES, OTHER - EXPENSE, MEASURED IN $', 'domain_desc': 'EXPENSE', 'domaincat_desc': 'EXPENSE: (100,000 OR MORE $)', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2002, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 169668000.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'OPERATORS', 'commodity_desc': 'OPERATORS, PRINCIPAL', 'class_desc': 'HISPANIC, FEMALE', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'OPERATORS', 'unit_desc': 'OPERATORS', 'short_desc': 'OPERATORS, PRINCIPAL, HISPANIC, FEMALE - NUMBER OF OPERATORS', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2002, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 33.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'CROPS', 'group_desc': 'FRUIT & TREE NUTS', 'commodity_desc': 'GRAPES', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'AREA BEARING', 'unit_desc': 'OPERATIONS', 'short_desc': 'GRAPES - OPERATIONS WITH AREA BEARING', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2002, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 79.0, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}, {'source_desc': 'CENSUS', 'sector_desc': 'CROPS', 'group_desc': 'FIELD CROPS', 'commodity_desc': 'SOYBEANS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'IRRIGATED, PART OF CROP', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'YIELD', 'unit_desc': 'BU / ACRE', 'short_desc': 'SOYBEANS, IRRIGATED, PART OF CROP - YIELD, MEASURED IN BU / ACRE', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': 19, 'state_fips_code': 19, 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': 0, 'watershed_desc': None, 'congr_district_code': None, 'country_code': 9000, 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': 2002, 'freq_desc': 'ANNUAL', 'begin_code': 0, 'end_code': 0, 'reference_period_desc': 'YEAR', 'week_ending': 'NaT', 'load_time': '2012-01-01 00:00:00+00:00', 'value': 41.2, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.environmental
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: INT64 Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: INT64 Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: INT64 Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: INT64 Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: INT64 Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: INT64 Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: INT64 Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: INT64 Description: US Congressional District 2-digit code.
+Column name: country_code Type: INT64 Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: INT64 Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: INT64 Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: DATE Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: TIMESTAMP Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: FLOAT64 Description: Published data value.
+Column name: value_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Column name: cv_percent Type: FLOAT64 Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Column name: cv_suppression_code Type: STRING Description: Any suppression codes used to avoid displaying data that should not be disclosed or from putting out data lower than the precision level defined by NASS. Code definitions can be found in the NASS publications.
+Sample rows:
+[{'source_desc': None, 'sector_desc': None, 'group_desc': None, 'commodity_desc': None, 'class_desc': None, 'prodn_practice_desc': None, 'util_practice_desc': None, 'statisticcat_desc': None, 'unit_desc': None, 'short_desc': None, 'domain_desc': None, 'domaincat_desc': None, 'agg_level_desc': None, 'state_ansi': None, 'state_fips_code': None, 'state_alpha': None, 'state_name': None, 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': None, 'watershed_desc': None, 'congr_district_code': None, 'country_code': None, 'country_name': None, 'location_desc': None, 'year': None, 'freq_desc': None, 'begin_code': None, 'end_code': None, 'reference_period_desc': None, 'week_ending': 'NaT', 'load_time': 'NaT', 'value': nan, 'value_suppression_code': None, 'cv_percent': nan, 'cv_suppression_code': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.economics
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: STRING Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: STRING Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: STRING Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: STRING Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: STRING Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: STRING Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: STRING Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: STRING Description: US Congressional District 2-digit code.
+Column name: country_code Type: STRING Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: STRING Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: STRING Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: STRING Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: STRING Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: STRING Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: STRING Description: Published data value.
+Column name: cv_percent Type: STRING Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Sample rows:
+[{'source_desc': 'SURVEY', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'LABOR', 'class_desc': 'HIRED', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'WAGE RATE', 'unit_desc': '$ / HOUR', 'short_desc': 'LABOR, HIRED - WAGE RATE, MEASURED IN $ / HOUR', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '6.0', 'state_fips_code': '6', 'state_alpha': 'CA', 'state_name': 'CALIFORNIA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'CALIFORNIA', 'year': '2001', 'freq_desc': 'MONTHLY', 'begin_code': '7', 'end_code': '7', 'reference_period_desc': 'JUL', 'week_ending': None, 'load_time': '2013-01-15 10:22:40', 'value': '8.76', 'cv_percent': None}, {'source_desc': 'SURVEY', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'LABOR', 'class_desc': 'HIRED', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'WAGE RATE', 'unit_desc': '$ / HOUR', 'short_desc': 'LABOR, HIRED - WAGE RATE, MEASURED IN $ / HOUR', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '6.0', 'state_fips_code': '6', 'state_alpha': 'CA', 'state_name': 'CALIFORNIA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'CALIFORNIA', 'year': '2005', 'freq_desc': 'MONTHLY', 'begin_code': '10', 'end_code': '10', 'reference_period_desc': 'OCT', 'week_ending': None, 'load_time': '2013-01-15 10:22:40', 'value': '10.13', 'cv_percent': None}, {'source_desc': 'SURVEY', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'LABOR', 'class_desc': 'HIRED', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'WAGE RATE', 'unit_desc': '$ / HOUR', 'short_desc': 'LABOR, HIRED - WAGE RATE, MEASURED IN $ / HOUR', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '6.0', 'state_fips_code': '6', 'state_alpha': 'CA', 'state_name': 'CALIFORNIA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'CALIFORNIA', 'year': '2011', 'freq_desc': 'MONTHLY', 'begin_code': '1', 'end_code': '1', 'reference_period_desc': 'JAN', 'week_ending': None, 'load_time': '2013-01-15 10:22:40', 'value': '11.12', 'cv_percent': None}, {'source_desc': 'SURVEY', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'LABOR', 'class_desc': 'HIRED', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'WAGE RATE', 'unit_desc': '$ / HOUR', 'short_desc': 'LABOR, HIRED - WAGE RATE, MEASURED IN $ / HOUR', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '12.0', 'state_fips_code': '12', 'state_alpha': 'FL', 'state_name': 'FLORIDA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'FLORIDA', 'year': '1990', 'freq_desc': 'MONTHLY', 'begin_code': '1', 'end_code': '1', 'reference_period_desc': 'JAN', 'week_ending': None, 'load_time': '2013-01-15 10:22:40', 'value': '5.94', 'cv_percent': None}, {'source_desc': 'SURVEY', 'sector_desc': 'ECONOMICS', 'group_desc': 'EXPENSES', 'commodity_desc': 'LABOR', 'class_desc': 'HIRED', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'WAGE RATE', 'unit_desc': '$ / HOUR', 'short_desc': 'LABOR, HIRED - WAGE RATE, MEASURED IN $ / HOUR', 'domain_desc': 'TOTAL', 'domaincat_desc': 'NOT SPECIFIED', 'agg_level_desc': 'STATE', 'state_ansi': '12.0', 'state_fips_code': '12', 'state_alpha': 'FL', 'state_name': 'FLORIDA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'FLORIDA', 'year': '1991', 'freq_desc': 'MONTHLY', 'begin_code': '10', 'end_code': '10', 'reference_period_desc': 'OCT', 'week_ending': None, 'load_time': '2013-01-15 10:22:40', 'value': '6.37', 'cv_percent': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usda_nass_agriculture.demographics
+Column name: source_desc Type: STRING Description: Source of data (CENSUS or SURVEY). Census program includes the Census of Ag as well as follow up projects. Survey program includes national, state, and county surveys.
+Column name: sector_desc Type: STRING Description: Five high level, broad categories useful to narrow down choices (CROPS, ANIMALS & PRODUCTS, ECONOMICS, DEMOGRAPHICS, and ENVIRONMENTAL).
+Column name: group_desc Type: STRING Description: Subsets within sector (e.g., under sector = CROPS, the groups are FIELD CROPS, FRUIT & TREE NUTS, HORTICULTURE, and VEGETABLES).
+Column name: commodity_desc Type: STRING Description: The primary subject of interest (e.g., CORN, CATTLE, LABOR, TRACTORS, OPERATORS).
+Column name: class_desc Type: STRING Description: Generally a physical attribute (e.g., variety, size, color, gender) of the commodity.
+Column name: prodn_practice_desc Type: STRING Description: A method of production or action taken on the commodity (e.g., IRRIGATED, ORGANIC, ON FEED).
+Column name: util_practice_desc Type: STRING Description: Utilizations (e.g., GRAIN, FROZEN, SLAUGHTER) or marketing channels (e.g., FRESH MARKET, PROCESSING, RETAIL).
+Column name: statisticcat_desc Type: STRING Description: The aspect of a commodity being measured (e.g., AREA HARVESTED, PRICE RECEIVED, INVENTORY, SALES).
+Column name: unit_desc Type: STRING Description: The unit associated with the statistic category (e.g., ACRES, $ / LB, HEAD, $, OPERATIONS).
+Column name: short_desc Type: STRING Description: A concatenation of six columns: commodity_desc, class_desc, prodn_practice_desc, util_practice_desc, statisticcat_desc, and unit_desc.
+Column name: domain_desc Type: STRING Description: Generally another characteristic of operations that produce a particular commodity (e.g., ECONOMIC CLASS, AREA OPERATED, NAICS CLASSIFICATION, SALES). For chemical usage data, the domain describes the type of chemical applied to the commodity. The domain = TOTAL will have no further breakouts; i.e., the data value pertains completely to the short_desc.
+Column name: domaincat_desc Type: STRING Description: Categories or partitions within a domain (e.g., under domain = SALES, domain categories include $1,000 TO $9,999, $10,000 TO $19,999, etc).
+Column name: agg_level_desc Type: STRING Description: Aggregation level or geographic granularity of the data (e.g., STATE, AG DISTRICT, COUNTY, REGION, ZIP CODE).
+Column name: state_ansi Type: STRING Description: American National Standards Institute (ANSI) standard 2-digit state codes.
+Column name: state_fips_code Type: STRING Description: NASS 2-digit state codes; include 99 and 98 for US TOTAL and OTHER STATES, respectively; otherwise match ANSI codes.
+Column name: state_alpha Type: STRING Description: State abbreviation, 2-character alpha code.
+Column name: state_name Type: STRING Description: State full name.
+Column name: asd_code Type: STRING Description: NASS defined county groups, unique within a state, 2-digit ag statistics district code.
+Column name: asd_desc Type: STRING Description: Ag statistics district name.
+Column name: county_ansi Type: STRING Description: ANSI standard 3-digit county codes.
+Column name: county_code Type: STRING Description: NASS 3-digit county codes; includes 998 for OTHER (COMBINED) COUNTIES and Alaska county codes; otherwise match ANSI codes.
+Column name: county_name Type: STRING Description: County name.
+Column name: region_desc Type: STRING Description: NASS defined geographic entities not readily defined by other standard geographic levels. A region can be a less than a state (SUB-STATE) or a group of states (MULTI-STATE), and may be specific to a commodity.
+Column name: zip_5 Type: STRING Description: US Postal Service 5-digit zip code.
+Column name: watershed_code Type: STRING Description: US Geological Survey (USGS) 8-digit Hydrologic Unit Code (HUC) for watersheds.
+Column name: watershed_desc Type: STRING Description: Name assigned to the HUC.
+Column name: congr_district_code Type: STRING Description: US Congressional District 2-digit code.
+Column name: country_code Type: STRING Description: US Census Bureau, Foreign Trade Division 4-digit country code, as of April, 2007.
+Column name: country_name Type: STRING Description: Country name.
+Column name: location_desc Type: STRING Description: Full description for the location dimension.
+Column name: year Type: STRING Description: The numeric year of the data.
+Column name: freq_desc Type: STRING Description: Length of time covered (ANNUAL, SEASON, MONTHLY, WEEKLY, POINT IN TIME). MONTHLY often covers more than one month. POINT IN TIME is as of a particular day.
+Column name: begin_code Type: STRING Description: If applicable, a 2-digit code corresponding to the beginning of the reference period (e.g., for freq_desc = MONTHLY, begin_code ranges from 01 (January) to 12 (December)).
+Column name: end_code Type: STRING Description: If applicable, a 2-digit code corresponding to the end of the reference period (e.g., the reference period of JAN THRU MAR will have begin_code = 01 and end_code = 03).
+Column name: reference_period_desc Type: STRING Description: The specific time frame, within a freq_desc.
+Column name: week_ending Type: STRING Description: Week ending date, used when freq_desc = WEEKLY.
+Column name: load_time Type: STRING Description: Date and time indicating when record was inserted into Quick Stats database.
+Column name: value Type: STRING Description: Published data value.
+Column name: cv_percent Type: STRING Description: Coefficient of variation. Available for the 2012 Census of Agriculture only. County-level CVs are generalized.
+Sample rows:
+[{'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'SPECIALTY', 'commodity_desc': 'DEER', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'INVENTORY', 'unit_desc': 'HEAD', 'short_desc': 'DEER - INVENTORY', 'domain_desc': 'OPERATORS', 'domaincat_desc': 'OPERATORS: (RACE = WHITE, ALONE OR COMBINED WITH OTHER RACES)', 'agg_level_desc': 'COUNTY', 'state_ansi': '12.0', 'state_fips_code': '12', 'state_alpha': 'FL', 'state_name': 'FLORIDA', 'asd_code': '10.0', 'asd_desc': 'NORTHWEST', 'county_ansi': '113.0', 'county_code': '113.0', 'county_name': 'SANTA ROSA', 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'FLORIDA, NORTHWEST, SANTA ROSA', 'year': '2012', 'freq_desc': 'POINT IN TIME', 'begin_code': '12', 'end_code': '12', 'reference_period_desc': 'END OF DEC', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '(D)', 'cv_percent': '(L)'}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'SPECIALTY', 'commodity_desc': 'DEER', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'INVENTORY', 'unit_desc': 'HEAD', 'short_desc': 'DEER - INVENTORY', 'domain_desc': 'OPERATORS', 'domaincat_desc': 'OPERATORS: (RACE = WHITE, ALONE OR COMBINED WITH OTHER RACES)', 'agg_level_desc': 'COUNTY', 'state_ansi': '22.0', 'state_fips_code': '22', 'state_alpha': 'LA', 'state_name': 'LOUISIANA', 'asd_code': '30.0', 'asd_desc': 'NORTHEAST', 'county_ansi': '41.0', 'county_code': '41.0', 'county_name': 'FRANKLIN', 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'LOUISIANA, NORTHEAST, FRANKLIN', 'year': '2012', 'freq_desc': 'POINT IN TIME', 'begin_code': '12', 'end_code': '12', 'reference_period_desc': 'END OF DEC', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '(D)', 'cv_percent': '(L)'}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'SPECIALTY', 'commodity_desc': 'DEER', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'INVENTORY', 'unit_desc': 'HEAD', 'short_desc': 'DEER - INVENTORY', 'domain_desc': 'OPERATORS, PRINCIPAL', 'domaincat_desc': 'OPERATORS, PRINCIPAL: (GENDER = FEMALE)', 'agg_level_desc': 'COUNTY', 'state_ansi': '17.0', 'state_fips_code': '17', 'state_alpha': 'IL', 'state_name': 'ILLINOIS', 'asd_code': '80.0', 'asd_desc': 'SOUTHWEST', 'county_ansi': '189.0', 'county_code': '189.0', 'county_name': 'WASHINGTON', 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'ILLINOIS, SOUTHWEST, WASHINGTON', 'year': '2012', 'freq_desc': 'POINT IN TIME', 'begin_code': '12', 'end_code': '12', 'reference_period_desc': 'END OF DEC', 'week_ending': None, 'load_time': '2012-12-31 00:00:00', 'value': '(D)', 'cv_percent': '(L)'}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'HOGS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'INVENTORY', 'unit_desc': 'HEAD', 'short_desc': 'HOGS - INVENTORY', 'domain_desc': 'OPERATORS, AGE', 'domaincat_desc': 'OPERATORS, AGE: (LESS THAN 35 YEARS)', 'agg_level_desc': 'PUERTO RICO & OUTLYING AREAS', 'state_ansi': '66.0', 'state_fips_code': '66', 'state_alpha': 'GU', 'state_name': 'GUAM', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': 'GUAM', 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9350', 'country_name': 'GUAM', 'location_desc': 'GUAM', 'year': '2018', 'freq_desc': 'POINT IN TIME', 'begin_code': '12', 'end_code': '12', 'reference_period_desc': 'END OF DEC', 'week_ending': None, 'load_time': '2018-02-01 00:00:00', 'value': '(D)', 'cv_percent': '(D)'}, {'source_desc': 'CENSUS', 'sector_desc': 'DEMOGRAPHICS', 'group_desc': 'LIVESTOCK', 'commodity_desc': 'HOGS', 'class_desc': 'ALL CLASSES', 'prodn_practice_desc': 'ALL PRODUCTION PRACTICES', 'util_practice_desc': 'ALL UTILIZATION PRACTICES', 'statisticcat_desc': 'INVENTORY', 'unit_desc': 'HEAD', 'short_desc': 'HOGS - INVENTORY', 'domain_desc': 'ORGANIZATION', 'domaincat_desc': 'ORGANIZATION: (TAX PURPOSES, INSTITUTIONAL & RESEARCH & RESERVATION & OTHER)', 'agg_level_desc': 'STATE', 'state_ansi': '19.0', 'state_fips_code': '19', 'state_alpha': 'IA', 'state_name': 'IOWA', 'asd_code': None, 'asd_desc': None, 'county_ansi': None, 'county_code': None, 'county_name': None, 'region_desc': None, 'zip_5': None, 'watershed_code': '0', 'watershed_desc': None, 'congr_district_code': None, 'country_code': '9000', 'country_name': 'UNITED STATES', 'location_desc': 'IOWA', 'year': '2017', 'freq_desc': 'POINT IN TIME', 'begin_code': '12', 'end_code': '12', 'reference_period_desc': 'END OF DEC', 'week_ending': None, 'load_time': '2018-02-01 00:00:00', 'value': '201,384', 'cv_percent': '9.4'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'usda_nass_agriculture': ['census2012', 'census2002', 'crops', 'census2007', 'animals_products', 'census_2012', 'census_2007', 'census_2002', 'environmental', 'economics', 'demographics']}}
+
+Task: Using the crops dataset, find the total 2022 production figures, measured in bushels, for corn from the 'FIELD CROPS' category and mushrooms from the 'HORTICULTURE' group for each U.S. state. Only include data rows where 'statisticcat_desc' is 'PRODUCTION', 'agg_level_desc' is 'STATE', 'value' is not null, and ensure that for corn the 'unit_desc' is 'BU'. Combine both results so that each state’s 2022 corn and mushroom totals are presented.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:20:51 - Thread-1923 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH corn AS (
+  SELECT
+    state_alpha,
+    state_name,
+    SUM(value) AS corn_bu
+  FROM
+    `bigquery-public-data.usda_nass_agriculture.crops`
+  WHERE
+    year = 2022
+    AND sector_desc = 'CROPS'
+    AND group_desc = 'FIELD CROPS'
+    AND commodity_desc = 'CORN'
+    AND statisticcat_desc = 'PRODUCTION'
+    AND agg_level_desc = 'STATE'
+    AND unit_desc = 'BU'          -- ensure corn is measured in bushels
+    AND value IS NOT NULL
+  GROUP BY
+    state_alpha, state_name
+),
+mushrooms AS (
+  SELECT
+    state_alpha,
+    state_name,
+    SUM(value) AS mushrooms_total
+  FROM
+    `bigquery-public-data.usda_nass_agriculture.crops`
+  WHERE
+    year = 2022
+    AND sector_desc = 'CROPS'
+    AND group_desc = 'HORTICULTURE'
+    AND commodity_desc = 'MUSHROOMS'
+    AND statisticcat_desc = 'PRODUCTION'
+    AND agg_level_desc = 'STATE'
+    AND value IS NOT NULL
+  GROUP BY
+    state_alpha, state_name
+)
+
+SELECT
+  COALESCE(c.state_alpha, m.state_alpha) AS state_alpha,
+  COALESCE(c.state_name,  m.state_name)  AS state_name,
+  c.corn_bu,
+  m.mushrooms_total
+FROM corn c
+FULL JOIN mushrooms m
+  ON c.state_alpha = m.state_alpha
+ORDER BY
+  state_alpha;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:20:52 - Thread-1923 (execute) - INFO - itercount: 1
+2025-11-14 23:20:52 - Thread-1923 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: b7fb542e-c034-4ad3-a696-d05d864d34d8\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:21:15 - Thread-1923 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+SELECT
+  state_alpha,
+  MAX(state_name) AS state_name,
+  SUM(CASE
+        WHEN commodity_desc = 'CORN' THEN value
+      END) AS corn_bu,
+  SUM(CASE
+        WHEN commodity_desc = 'MUSHROOMS' THEN value
+      END) AS mushrooms_total
+FROM
+  `bigquery-public-data.usda_nass_agriculture.crops`
+WHERE
+  year = 2022
+  AND statisticcat_desc = 'PRODUCTION'
+  AND agg_level_desc = 'STATE'
+  AND (
+        (commodity_desc = 'CORN'       AND group_desc = 'FIELD CROPS'   AND unit_desc = 'BU')
+        OR
+        (commodity_desc = 'MUSHROOMS'  AND group_desc = 'HORTICULTURE') 
+      )
+  AND value IS NOT NULL
+GROUP BY
+  state_alpha
+ORDER BY
+  state_alpha;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:21:16 - Thread-1923 (execute) - INFO - itercount: 2
+2025-11-14 23:21:16 - Thread-1923 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: dc9bdaa5-def5-4414-bc35-3f38bb33cc33\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:21:33 - Thread-1923 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+SELECT
+  state_alpha,
+  ANY_VALUE(state_name) AS state_name,
+  SUM(IF(commodity_desc = 'CORN',       value, NULL)) AS corn_bu,
+  SUM(IF(commodity_desc = 'MUSHROOMS',  value, NULL)) AS mushrooms_total
+FROM
+  `bigquery-public-data.usda_nass_agriculture.crops`
+WHERE
+  year = 2022
+  AND statisticcat_desc = 'PRODUCTION'
+  AND agg_level_desc = 'STATE'
+  AND (
+        (commodity_desc = 'CORN'      AND group_desc = 'FIELD CROPS'  AND unit_desc = 'BU')
+        OR
+        (commodity_desc = 'MUSHROOMS' AND group_desc = 'HORTICULTURE')
+      )
+  AND value IS NOT NULL
+GROUP BY
+  state_alpha
+ORDER BY
+  state_alpha;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:21:34 - Thread-1923 (execute) - INFO - itercount: 3
+2025-11-14 23:21:34 - Thread-1923 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 926e5740-5687-4c76-9ec5-c6c829f3399d\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:22:03 - Thread-1923 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+SELECT
+  state_alpha,
+  ANY_VALUE(state_name)                            AS state_name,
+  SUM(IF(commodity_desc = 'CORN',       value, 0)) AS corn_bu,
+  SUM(IF(commodity_desc = 'MUSHROOMS',  value, 0)) AS mushrooms_total
+FROM
+  `bigquery-public-data.usda_nass_agriculture.crops`
+WHERE
+  year = 2022
+  AND source_desc       = 'SURVEY'            -- 2022 data come from surveys
+  AND statisticcat_desc = 'PRODUCTION'
+  AND agg_level_desc    = 'STATE'
+  AND (
+        (commodity_desc = 'CORN'      AND group_desc = 'FIELD CROPS'  AND unit_desc = 'BU')
+        OR
+        (commodity_desc = 'MUSHROOMS' AND group_desc = 'HORTICULTURE')
+      )
+  AND value IS NOT NULL
+GROUP BY
+  state_alpha
+ORDER BY
+  state_alpha;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:22:04 - Thread-1923 (execute) - INFO - itercount: 4
+2025-11-14 23:22:04 - Thread-1923 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 55d02142-7d97-4c94-8aea-cca598ef0a67\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:22:40 - Thread-1923 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- 2022 state-level production totals (bushels) for corn and mushrooms
+SELECT
+  state_alpha,
+  ANY_VALUE(state_name) AS state_name,
+  SUM(CASE WHEN commodity_desc = 'CORN'      THEN value END) AS corn_bu,
+  SUM(CASE WHEN commodity_desc = 'MUSHROOMS' THEN value END) AS mushrooms_total
+FROM
+  `bigquery-public-data.usda_nass_agriculture.crops`
+WHERE
+  -- read only the 2022 data we need
+  year = 2022
+  AND statisticcat_desc = 'PRODUCTION'
+  AND agg_level_desc    = 'STATE'
+  AND commodity_desc IN ('CORN', 'MUSHROOMS')
+  AND (
+        (commodity_desc = 'CORN'      AND group_desc = 'FIELD CROPS'  AND unit_desc = 'BU')
+        OR
+        (commodity_desc = 'MUSHROOMS' AND group_desc = 'HORTICULTURE')
+      )
+  AND value IS NOT NULL
+GROUP BY
+  state_alpha
+ORDER BY
+  state_alpha;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:22:41 - Thread-1923 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:22:41 - Thread-1923 (execute) - INFO - Max Iter, remove file

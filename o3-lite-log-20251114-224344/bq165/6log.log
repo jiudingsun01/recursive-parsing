@@ -1,0 +1,915 @@
+2025-11-14 23:19:15 - Thread-1859 (execute) - INFO - itercount: 0
+2025-11-14 23:19:15 - Thread-1859 (execute) - INFO - [Self-refine]
+Table full name: mitelman-db.prod.AuthorReference
+Column name: Refno Type: INT64 Description: this reference number is always an integer, between 1 and 50000
+Column name: Name Type: STRING Description: eg 'Mitelman F', or 'Rowley JD'
+Column name: NameOrder Type: INT64 Description: an integer between 1 and 228, indicating the position of this author's name in the list of authors for this reference
+Sample rows:
+[{'Refno': 1, 'Name': 'LUND UNPUBLISHED', 'NameOrder': 1}, {'Refno': 1, 'Name': 'LUND UNPUBLISHED', 'NameOrder': 1}, {'Refno': 10, 'Name': 'Hayata I', 'NameOrder': 1}, {'Refno': 11, 'Name': 'Hayata I', 'NameOrder': 1}, {'Refno': 12, 'Name': 'Muldal S', 'NameOrder': 1}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.CytoConvertedLog
+Column name: RefNo Type: INT64
+Column name: CaseNo Type: STRING
+Column name: InvNo Type: INT64
+Column name: Clone Type: INT64
+Column name: Type Type: STRING
+Column name: Message Type: STRING
+Sample rows:
+[{'RefNo': 777, 'CaseNo': '1', 'InvNo': 1, 'Clone': 1, 'Type': 'Warning', 'Message': 'Warning in some chromosomes unaccounted for'}, {'RefNo': 5316, 'CaseNo': '1', 'InvNo': 1, 'Clone': 1, 'Type': 'Warning', 'Message': 'Warning in some chromosomes unaccounted for'}, {'RefNo': 7214, 'CaseNo': '1', 'InvNo': 1, 'Clone': 2, 'Type': 'Warning', 'Message': 'Warning in some chromosomes unaccounted for'}, {'RefNo': 7214, 'CaseNo': '1', 'InvNo': 1, 'Clone': 3, 'Type': 'Warning', 'Message': 'Warning in some chromosomes unaccounted for'}, {'RefNo': 7214, 'CaseNo': '1', 'InvNo': 1, 'Clone': 4, 'Type': 'Warning', 'Message': 'Warning in some chromosomes unaccounted for'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.KaryBreak
+Column name: RefNo Type: INT64 Description: reference number, eg '14617'
+Column name: CaseNo Type: STRING Description: case number, usually between 1 and 10, but can also be an arbitrary string, eg 'A11'
+Column name: InvNo Type: INT64 Description: investigation number, between 1 and 9
+Column name: CloneNo Type: INT64 Description: clone number, between 1 and 58
+Column name: OrderNo Type: INT64 Description: order number, between 1 and 392
+Column name: Breakpoint Type: STRING Description: arbitrary string, eg '14q32', or '9', or '?10q?11'
+Sample rows:
+[{'RefNo': 4169, 'CaseNo': '384', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Breakpoint': '?'}, {'RefNo': 5553, 'CaseNo': '56', 'InvNo': 1, 'CloneNo': 2, 'OrderNo': 1, 'Breakpoint': '?'}, {'RefNo': 7703, 'CaseNo': '254', 'InvNo': 1, 'CloneNo': 2, 'OrderNo': 1, 'Breakpoint': '?'}, {'RefNo': 8463, 'CaseNo': '43', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Breakpoint': '?'}, {'RefNo': 8473, 'CaseNo': '1B', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Breakpoint': '?'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.CytoConverted
+Column name: RefNo Type: INT64
+Column name: CaseNo Type: STRING
+Column name: InvNo Type: INT64
+Column name: Clone Type: INT64
+Column name: Chr Type: STRING
+Column name: ChrOrd Type: INT64
+Column name: Start Type: INT64
+Column name: End Type: INT64
+Column name: Type Type: STRING
+Column name: CellsPresent Type: STRING
+Sample rows:
+[{'RefNo': 9843, 'CaseNo': '1', 'InvNo': 1, 'Clone': 1, 'Chr': 'chr14', 'ChrOrd': 14, 'Start': 0, 'End': 50400000, 'Type': 'Gain', 'CellsPresent': 'unknown'}, {'RefNo': 1486, 'CaseNo': '3', 'InvNo': 2, 'Clone': 1, 'Chr': 'chr14', 'ChrOrd': 14, 'Start': 0, 'End': 50400000, 'Type': 'Gain', 'CellsPresent': 'unknown'}, {'RefNo': 10708, 'CaseNo': '1', 'InvNo': 1, 'Clone': 1, 'Chr': 'chr14', 'ChrOrd': 14, 'Start': 17200000, 'End': 50400000, 'Type': 'Gain', 'CellsPresent': 'unknown'}, {'RefNo': 7836, 'CaseNo': '32', 'InvNo': 1, 'Clone': 2, 'Chr': 'chr14', 'ChrOrd': 14, 'Start': 0, 'End': 50400000, 'Type': 'Gain', 'CellsPresent': 'unknown'}, {'RefNo': 12067, 'CaseNo': '56', 'InvNo': 1, 'Clone': 1, 'Chr': 'chr14', 'ChrOrd': 14, 'Start': 0, 'End': 50400000, 'Type': 'Gain', 'CellsPresent': 'unknown'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.KaryBit
+Column name: RefNo Type: INT64 Description: reference number
+Column name: CaseNo Type: STRING Description: case number, usually an integer but can be a string, eg 'A11'
+Column name: InvNo Type: INT64 Description: investigation number
+Column name: CloneNo Type: INT64 Description: clone number
+Column name: OrderNo Type: INT64 Description: order number
+Column name: Bit Type: STRING Description: karyotype 'bit', eg '46', or 'Xy', or 'idem', etc
+Sample rows:
+[{'RefNo': 500, 'CaseNo': '1', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Bit': '??'}, {'RefNo': 524, 'CaseNo': '1', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Bit': '??'}, {'RefNo': 623, 'CaseNo': '1', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Bit': '??'}, {'RefNo': 631, 'CaseNo': '1', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Bit': '??'}, {'RefNo': 632, 'CaseNo': '1', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Bit': '??'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.Koder
+Column name: Kod Type: STRING Description: this field contains the 'code' which can be something like '5230' or '02' or 'O' -- there are 470 unique codes
+Column name: KodTyp Type: STRING Description: this field indicates the type of the code -- there are 7 types: 'MORPH' (morphology), 'GEO' (geography), 'TOP' (topography), 'HER' (heredity), 'TISSUE', 'TREAT' (treatment), and 'RACE'
+Column name: Aktiv Type: STRING Description: whether or not this code is active -- almost always 'J' (yes), but is 'N' once and blank once
+Column name: Intern Type: STRING Description: whether or not this code is internal -- almost always 'J' (yes), but is 'N' once and blank once
+Column name: Benamning Type: STRING Description: the 'long' name corresponding to this code, eg 'Vascular and perivascular tumors (all subtypes)'
+Column name: Kortnamn Type: STRING Description: the 'short' name corresponding to this code, eg 'Adipo'
+Column name: Notering Type: STRING Description: this field is always blank
+Column name: Inregdatum Type: STRING Description: this field contains a date, eg 'Jul 7 2000 12:00AM' or 'Jan 9 2014 12:00AM'
+Column name: GiltigFran Type: STRING Description: this field appears to contain the same date
+Column name: GiltigTill Type: STRING Description: this field contains a date far into the future, eg 'Dec 27 2063 12:00AM'
+Column name: Flagga1 Type: STRING Description: unknown field -- either blank (443 rows) or '1' (41 rows)
+Column name: Flagga2 Type: STRING Description: this field is always blank
+Column name: Flagga3 Type: STRING Description: this field is always blank
+Column name: Flagga4 Type: STRING Description: this field is always blank
+Sample rows:
+[{'Kod': ' ', 'KodTyp': 'GEO', 'Aktiv': ' ', 'Intern': ' ', 'Benamning': ' ', 'Kortnamn': None, 'Notering': None, 'Inregdatum': None, 'GiltigFran': None, 'GiltigTill': None, 'Flagga1': None, 'Flagga2': None, 'Flagga3': None, 'Flagga4': None}, {'Kod': '1000', 'KodTyp': 'GEO', 'Aktiv': 'J', 'Intern': 'N', 'Benamning': 'Africa unspec', 'Kortnamn': 'Afr', 'Notering': None, 'Inregdatum': None, 'GiltigFran': None, 'GiltigTill': None, 'Flagga1': None, 'Flagga2': None, 'Flagga3': None, 'Flagga4': None}, {'Kod': '1075', 'KodTyp': 'GEO', 'Aktiv': 'J', 'Intern': 'N', 'Benamning': 'Tunisia', 'Kortnamn': 'TN', 'Notering': None, 'Inregdatum': None, 'GiltigFran': None, 'GiltigTill': None, 'Flagga1': None, 'Flagga2': None, 'Flagga3': None, 'Flagga4': None}, {'Kod': '2000', 'KodTyp': 'GEO', 'Aktiv': 'J', 'Intern': 'N', 'Benamning': 'Latin America unspec', 'Kortnamn': 'Lat Am', 'Notering': None, 'Inregdatum': None, 'GiltigFran': None, 'GiltigTill': None, 'Flagga1': None, 'Flagga2': None, 'Flagga3': None, 'Flagga4': None}, {'Kod': '2043', 'KodTyp': 'GEO', 'Aktiv': 'J', 'Intern': 'N', 'Benamning': 'Dominican Republic', 'Kortnamn': 'DO', 'Notering': None, 'Inregdatum': None, 'GiltigFran': None, 'GiltigTill': None, 'Flagga1': None, 'Flagga2': None, 'Flagga3': None, 'Flagga4': None}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.RecurrentNumData
+Column name: Chromosome Type: STRING Description: number between 1 and 48
+Column name: Abnormality Type: STRING Description: abnormality description, eg '-22', or '-X', or '+15', etc
+Column name: Morph Type: STRING Description: morphology code, eg '3111'
+Column name: Topo Type: STRING Description: topography code, eg '0902' (or blank)
+Column name: TotalCases Type: STRING Description: total number of cases (up to 2211)
+Column name: ChrOrder Type: INT64 Description: numeric order of the chromosome
+Sample rows:
+[{'Chromosome': '1', 'Abnormality': '+1', 'Morph': '1101', 'Topo': None, 'TotalCases': '182', 'ChrOrder': 1}, {'Chromosome': '1', 'Abnormality': '+1', 'Morph': '1104', 'Topo': None, 'TotalCases': '37', 'ChrOrder': 1}, {'Chromosome': '1', 'Abnormality': '+1', 'Morph': '1107', 'Topo': None, 'TotalCases': '32', 'ChrOrder': 1}, {'Chromosome': '1', 'Abnormality': '+1', 'Morph': '1112', 'Topo': None, 'TotalCases': '37', 'ChrOrder': 1}, {'Chromosome': '1', 'Abnormality': '+1', 'Morph': '1202', 'Topo': None, 'TotalCases': '36', 'ChrOrder': 1}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.CytoBands_hg38
+Column name: chromosome Type: STRING
+Column name: cytoband_name Type: STRING
+Column name: hg38_start Type: INT64
+Column name: hg38_stop Type: INT64
+Sample rows:
+[{'chromosome': 'chr1', 'cytoband_name': '1p36', 'hg38_start': 0, 'hg38_stop': 27600000}, {'chromosome': 'chr1', 'cytoband_name': '1p35', 'hg38_start': 27600000, 'hg38_stop': 34300000}, {'chromosome': 'chr1', 'cytoband_name': '1p34', 'hg38_start': 34300000, 'hg38_stop': 46300000}, {'chromosome': 'chr1', 'cytoband_name': '1p33', 'hg38_start': 46300000, 'hg38_stop': 50200000}, {'chromosome': 'chr1', 'cytoband_name': '1p32', 'hg38_start': 50200000, 'hg38_stop': 60800000}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.KaryClone
+Column name: RefNo Type: INT64 Description: reference number, eg '14620'
+Column name: CaseNo Type: STRING Description: case number, usually between 1 and 10, but can also be an arbitrary string, eg 'A11'
+Column name: InvNo Type: INT64 Description: investigation number, between 1 and 9
+Column name: CloneNo Type: INT64 Description: clone number, between 1 and 58
+Column name: ChromoMin Type: INT64 Description: most common values are between '42' and '51', but minimum value is '0' and maximum is '409'
+Column name: ChromoMax Type: INT64 Description: most common values are between '43' and '52', but minimum value is '0' and maximum is '409'
+Column name: CloneShort Type: STRING Description: shorter, sometimes truncated clone description, eg '45,X,-Y' or '46,Xy,t(8;21)(q22;q22)'
+Column name: CloneLong Type: STRING Description: usually blank, but if the clone description is very long, that string will be stored here
+Column name: CloneLength Type: INT64 Description: length of clone description string -- usually between 8 and 24 characters, but can be up to 2199 characters
+Column name: Sole Type: STRING Description: T/F flag indicating whether or not this is the sole abnormality
+Sample rows:
+[{'RefNo': 3822, 'CaseNo': '1', 'InvNo': 1, 'CloneNo': 5, 'ChromoMin': 45, 'ChromoMax': 45, 'CloneShort': '45,X,-X', 'CloneLong': None, 'CloneLength': 7, 'Sole': 'T'}, {'RefNo': 4018, 'CaseNo': '33', 'InvNo': 1, 'CloneNo': 6, 'ChromoMin': 45, 'ChromoMax': 45, 'CloneShort': '45,X,-X', 'CloneLong': None, 'CloneLength': 7, 'Sole': 'T'}, {'RefNo': 8240, 'CaseNo': '8B', 'InvNo': 1, 'CloneNo': 7, 'ChromoMin': 45, 'ChromoMax': 45, 'CloneShort': '45,X,-X', 'CloneLong': None, 'CloneLength': 7, 'Sole': 'T'}, {'RefNo': 11389, 'CaseNo': '8', 'InvNo': 1, 'CloneNo': 5, 'ChromoMin': 45, 'ChromoMax': 45, 'CloneShort': '45,X,-X', 'CloneLong': None, 'CloneLength': 7, 'Sole': 'T'}, {'RefNo': 9341, 'CaseNo': '5', 'InvNo': 1, 'CloneNo': 9, 'ChromoMin': 45, 'ChromoMax': 45, 'CloneShort': '45,X,-Y', 'CloneLong': None, 'CloneLength': 7, 'Sole': 'T'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.Cytogen
+Column name: RefNo Type: INT64 Description: reference number (but treated as a string)
+Column name: CaseNo Type: STRING Description: case number (usually a number, but can be a string, therefore treating as string)
+Column name: Sex Type: STRING Description: one of 'M', 'F', or blank
+Column name: Age Type: INT64 Description: can be blank, otherwise an integer between 0 and 100
+Column name: Race Type: STRING Description: one of 'W', 'A', 'B', or 'O' (or blank)
+Column name: Series Type: STRING Description: one of 'U', 'S', or 'D' (never blank)
+Column name: Country Type: STRING Description: country code, eg '3020'
+Column name: PrevTum Type: STRING Description: previous-tumor flag, either blank or 'Y'
+Column name: PrevMorph Type: STRING Description: morphology code (eg '3111') for previous-tumor (frequently blank)
+Column name: PrevTopo Type: STRING Description: topology code (eg '0401') for previous-tumor (frequently blank)
+Column name: PrevTreat Type: STRING Description: one or more characters indicating previous treatment type(s), eg 'C', or 'C,R', or 'R,S' (or blank)
+Column name: HerDis Type: STRING Description: hereditary disease code (eg '110')
+Column name: SpecHerDis Type: STRING Description: specific hereditary disease, eg 'Fanconi anemia' or 'inv(9)(p11q13)'
+Column name: Morph Type: STRING Description: morphology code, eg '1602'
+Column name: SpecMorph Type: STRING Description: specific morphology, eg 'Aplastic anemia', or 'AML with cup-like nuclei'
+Column name: Topo Type: STRING Description: topology code, eg '0902'
+Column name: Immunology Type: STRING Description: most frequently blank, otherwise 'B' or 'T'
+Column name: SpecObs Type: STRING Description: unknown/unnecessary field -- always blank
+Column name: Origin Type: STRING Description: blank about half the time, otherwise 'L'
+Column name: PatientID Type: STRING Description: unknown/unnecessary field -- always blank
+Column name: PatientName Type: STRING Description: unknown/unnecessary field -- always blank
+Column name: CaseOrder Type: INT64 Description: unknown integer field between 0 and 991807
+Sample rows:
+[{'RefNo': 223, 'CaseNo': '1', 'Sex': 'M', 'Age': 60, 'Race': 'W', 'Series': 'S', 'Country': '3020', 'PrevTum': ' ', 'PrevMorph': None, 'PrevTopo': None, 'PrevTreat': None, 'HerDis': None, 'SpecHerDis': None, 'Morph': '1010', 'SpecMorph': None, 'Topo': ' ', 'Immunology': None, 'SpecObs': None, 'Origin': ' ', 'PatientID': None, 'PatientName': None, 'CaseOrder': 1}, {'RefNo': 234, 'CaseNo': '4', 'Sex': 'F', 'Age': 67, 'Race': None, 'Series': 'U', 'Country': '6101', 'PrevTum': ' ', 'PrevMorph': None, 'PrevTopo': None, 'PrevTreat': None, 'HerDis': None, 'SpecHerDis': None, 'Morph': '1010', 'SpecMorph': None, 'Topo': ' ', 'Immunology': None, 'SpecObs': None, 'Origin': ' ', 'PatientID': None, 'PatientName': None, 'CaseOrder': 4}, {'RefNo': 427, 'CaseNo': '1', 'Sex': 'F', 'Age': 3, 'Race': None, 'Series': 'S', 'Country': '5270', 'PrevTum': ' ', 'PrevMorph': None, 'PrevTopo': None, 'PrevTreat': None, 'HerDis': None, 'SpecHerDis': None, 'Morph': '1010', 'SpecMorph': None, 'Topo': ' ', 'Immunology': None, 'SpecObs': None, 'Origin': ' ', 'PatientID': None, 'PatientName': None, 'CaseOrder': 1}, {'RefNo': 427, 'CaseNo': '2', 'Sex': 'F', 'Age': 2, 'Race': None, 'Series': 'S', 'Country': '5270', 'PrevTum': ' ', 'PrevMorph': None, 'PrevTopo': None, 'PrevTreat': None, 'HerDis': None, 'SpecHerDis': None, 'Morph': '1010', 'SpecMorph': None, 'Topo': ' ', 'Immunology': None, 'SpecObs': None, 'Origin': ' ', 'PatientID': None, 'PatientName': None, 'CaseOrder': 2}, {'RefNo': 428, 'CaseNo': '1', 'Sex': 'M', 'Age': 76, 'Race': None, 'Series': 'S', 'Country': '5260', 'PrevTum': ' ', 'PrevMorph': None, 'PrevTopo': None, 'PrevTreat': None, 'HerDis': None, 'SpecHerDis': None, 'Morph': '1010', 'SpecMorph': None, 'Topo': ' ', 'Immunology': None, 'SpecObs': None, 'Origin': ' ', 'PatientID': None, 'PatientName': None, 'CaseOrder': 1}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.MolClinGene
+Column name: MolClin Type: STRING Description: flag indicating either molecular 'M', or clinical 'C'
+Column name: RefNo Type: INT64 Description: reference number, eg '15563'
+Column name: InvNo Type: INT64 Description: investigation number, usually between 1 and 10
+Column name: OrderNo Type: INT64 Description: order number, between 1 and 15
+Column name: Prefix Type: STRING Description: prefix string -- either blank or '+' 
+Column name: Gene Type: STRING Description: gene symbol(s), eg 'KMT2A' or 'BCR/ABL1'
+Column name: Suffix Type: STRING Description: suffix string -- either blank or '+'
+Sample rows:
+[{'MolClin': 'C', 'RefNo': 3967, 'InvNo': 1, 'OrderNo': 1, 'Prefix': None, 'Gene': 'BCR::ABL1', 'Suffix': None}, {'MolClin': 'C', 'RefNo': 3976, 'InvNo': 1, 'OrderNo': 1, 'Prefix': None, 'Gene': 'BCR::ABL1', 'Suffix': None}, {'MolClin': 'C', 'RefNo': 3976, 'InvNo': 2, 'OrderNo': 1, 'Prefix': None, 'Gene': 'BCR::ABL1', 'Suffix': None}, {'MolClin': 'C', 'RefNo': 4541, 'InvNo': 1, 'OrderNo': 1, 'Prefix': None, 'Gene': 'PML::RARA', 'Suffix': None}, {'MolClin': 'C', 'RefNo': 4624, 'InvNo': 1, 'OrderNo': 1, 'Prefix': None, 'Gene': 'BCR::ABL1', 'Suffix': None}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.RecurrentData
+Column name: Chromosome Type: STRING Description: chromosome number (1- 22, X or Y)
+Column name: Arm Type: STRING Description: arm of the chromosome (p or q)
+Column name: Band Type: STRING Description: position of the gene on the p or q arm
+Column name: Abnormality Type: STRING Description: abnormality description, eg 'add(19)(q13)' or 'del(20)(q11q13)'
+Column name: Morph Type: STRING Description: morphology code, eg '1602'
+Column name: Topo Type: STRING Description: topography code, eg '0902' (or blank)
+Column name: TotalCases Type: STRING Description: total number of cases (up to 2150)
+Column name: Gene Type: STRING Description: gene symbol(s), eg 'KMT2A+' or 'BCR/ABL1' or blank
+Column name: ChrOrder Type: INT64 Description: numeric order of the chromosome
+Column name: Type Type: STRING Description: indicate balanced ('B') or unbalanced ('U')
+Sample rows:
+[{'Chromosome': 'Y', 'Arm': 'q', 'Band': '10', 'Abnormality': 'i(Y)(q10)', 'Morph': '1820', 'Topo': None, 'TotalCases': '2', 'Gene': None, 'ChrOrder': 24, 'Type': 'U'}, {'Chromosome': '1', 'Arm': 'q', 'Band': '10', 'Abnormality': 'der(1;2)(q10;p10)', 'Morph': '1702', 'Topo': None, 'TotalCases': '2', 'Gene': None, 'ChrOrder': 1, 'Type': 'U'}, {'Chromosome': '1', 'Arm': 'q', 'Band': '10', 'Abnormality': 'der(1;2)(q10;q10)', 'Morph': '8804', 'Topo': '0801', 'TotalCases': '2', 'Gene': None, 'ChrOrder': 1, 'Type': 'U'}, {'Chromosome': '1', 'Arm': 'q', 'Band': '10', 'Abnormality': 'der(1;3)(q10;q10)', 'Morph': '1702', 'Topo': None, 'TotalCases': '2', 'Gene': None, 'ChrOrder': 1, 'Type': 'U'}, {'Chromosome': '1', 'Arm': 'q', 'Band': '10', 'Abnormality': 'der(1;3)(q10;q10)', 'Morph': '3111', 'Topo': '0401', 'TotalCases': '2', 'Gene': None, 'ChrOrder': 1, 'Type': 'U'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.KaryAbnorm
+Column name: RefNo Type: INT64 Description: reference number, eg '14620'
+Column name: CaseNo Type: STRING Description: case number, most frequently an integer between 1 and 10, but can also be an arbitrary string, eg '11H046'
+Column name: InvNo Type: INT64 Description: investigation number (between 1 and 9)
+Column name: CloneNo Type: INT64 Description: clone number (between 1 and 58)
+Column name: OrderNo Type: INT64 Description: order number (between 1 and 198)
+Column name: Abnormality Type: STRING Description: eg '46', or 'XY', or 'XX', or '-22', etc
+Sample rows:
+[{'RefNo': 401, 'CaseNo': '109', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Abnormality': '??'}, {'RefNo': 737, 'CaseNo': '105', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Abnormality': '??'}, {'RefNo': 737, 'CaseNo': '124', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Abnormality': '??'}, {'RefNo': 737, 'CaseNo': '63', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Abnormality': '??'}, {'RefNo': 737, 'CaseNo': '66', 'InvNo': 1, 'CloneNo': 1, 'OrderNo': 1, 'Abnormality': '??'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.MolClinBreak
+Column name: MolClin Type: STRING Description: flag indicating either molecular 'M', or clinical 'C'
+Column name: RefNo Type: INT64 Description: reference number, eg '15563'
+Column name: InvNo Type: INT64 Description: investigation number, usually between 1 and 10
+Column name: OrderNo Type: INT64 Description: order number, between 1 and 68
+Column name: Breakpoint Type: STRING Description: breakpoint description, eg '19p13' or '12q2?3', etc
+Sample rows:
+[{'MolClin': 'C', 'RefNo': 579, 'InvNo': 1, 'OrderNo': 1, 'Breakpoint': '1'}, {'MolClin': 'C', 'RefNo': 2514, 'InvNo': 1, 'OrderNo': 1, 'Breakpoint': '1'}, {'MolClin': 'C', 'RefNo': 5581, 'InvNo': 1, 'OrderNo': 1, 'Breakpoint': '1'}, {'MolClin': 'C', 'RefNo': 6551, 'InvNo': 1, 'OrderNo': 1, 'Breakpoint': '1'}, {'MolClin': 'C', 'RefNo': 7542, 'InvNo': 1, 'OrderNo': 1, 'Breakpoint': '1'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.Reference
+Column name: RefNo Type: INT64 Description: reference number from 10 to 15880
+Column name: TitleLength Type: INT64 Description: length of title, up to 334
+Column name: TitleShort Type: STRING Description: short or truncated title, eg aThe myeloperoxidase gene in acute promyelocytic leukemia'
+Column name: TitleLong Type: STRING Description: blank for shorter titles, otherwise the full title is in this field
+Column name: Volume Type: STRING Description: journal volume, eg '95:96-101'
+Column name: Year Type: INT64 Description: publication year, eg '1998'
+Column name: Journal Type: STRING Description: journal name abbreviation, eg 'Cancer Genet Cytogenet'
+Column name: Text Type: STRING Description: this field is always blank
+Column name: Abbreviation Type: STRING Description: author abbreviation, eg 'Park et al 2009'
+Column name: AuthorsLength Type: STRING Description: author string length, up to 2411
+Column name: AuthorsShort Type: STRING Description: short or truncated author string, eg 'Atkin NB, Baker MC'
+Column name: AuthorsLong Type: STRING Description: blank or complete, long author string
+Column name: Flag Type: STRING Description: this field is always blank
+Column name: Pubmed Type: STRING Description: PubMed identifier, if available, eg '17334343'
+Sample rows:
+[{'RefNo': 79, 'TitleLength': 130, 'TitleShort': 'An extra C chromosome and various metabolic abnormalities in the bone marrow from a patient with refractory sideroblastic anaemia.', 'TitleLong': None, 'Volume': '8:293-306', 'Year': 1971, 'Journal': 'Scand J Haematol', 'Text': None, 'Abbreviation': 'Hellstrom et al 1971', 'AuthorsLength': '71', 'AuthorsShort': 'Hellstrom K, Hagenfeldt L, Larsson A, Lindsten J, Sundelin P, Tiepolo L', 'AuthorsLong': None, 'Flag': ' ', 'Pubmed': '5134476'}, {'RefNo': 114, 'TitleLength': 98, 'TitleShort': 'On the specificity of the G abnormality in human meningomas studied by the fluorescence technique.', 'TitleLong': None, 'Volume': '80:812-820', 'Year': 1972, 'Journal': 'APMIS', 'Text': None, 'Abbreviation': 'Mark et al 1972', 'AuthorsLength': '27', 'AuthorsShort': 'Mark J, Mitelman F, Levan G', 'AuthorsLong': None, 'Flag': ' ', 'Pubmed': None}, {'RefNo': 32, 'TitleLength': 56, 'TitleShort': 'Identification of isochromosome 17 in myeloid leukaemia.', 'TitleLong': None, 'Volume': '(1):849-850', 'Year': 1972, 'Journal': 'Lancet', 'Text': None, 'Abbreviation': 'Lobb et al 1972', 'AuthorsLength': '29', 'AuthorsShort': 'Lobb DS, Reeves BR, Lawler SD', 'AuthorsLong': None, 'Flag': ' ', 'Pubmed': '4111610'}, {'RefNo': 106, 'TitleLength': 56, 'TitleShort': 'Marker band in one chromosome 14 from Burkitt lymphomas.', 'TitleLong': None, 'Volume': '237:33-34', 'Year': 1972, 'Journal': 'Nature', 'Text': None, 'Abbreviation': 'Manolov & Manolova 1972', 'AuthorsLength': '21', 'AuthorsShort': 'Manolov G, Manolova Y', 'AuthorsLong': None, 'Flag': ' ', 'Pubmed': '4113130'}, {'RefNo': 102, 'TitleLength': 60, 'TitleShort': 'Multiple chromosome aberrations in a lymphosarcomatous tumor', 'TitleLong': None, 'Volume': '70:243-258', 'Year': 1972, 'Journal': 'Hereditas', 'Text': None, 'Abbreviation': 'Fleischmann et al 1972', 'AuthorsLength': '46', 'AuthorsShort': 'Fleischmann T, Hakansson CH, Levan A, Moller T', 'AuthorsLong': None, 'Flag': ' ', 'Pubmed': '4681795'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.MolClinAbnorm
+Column name: MolClin Type: STRING Description: flag indicating molecular 'M', or clinical 'C'
+Column name: RefNo Type: INT64 Description: reference number, eg '15563'
+Column name: InvNo Type: INT64 Description: investigation number, usually between 1 and 10
+Column name: OrderNo Type: INT64 Description: order number, between 1 and 54
+Column name: Abnormality Type: STRING Description: abnormality description, eg 't(19;19)(p13;p13)' or 'del(7)(q?)'
+Sample rows:
+[{'MolClin': 'C', 'RefNo': 1696, 'InvNo': 1, 'OrderNo': 1, 'Abnormality': 'r'}, {'MolClin': 'C', 'RefNo': 2844, 'InvNo': 1, 'OrderNo': 1, 'Abnormality': 'r'}, {'MolClin': 'C', 'RefNo': 4556, 'InvNo': 1, 'OrderNo': 11, 'Abnormality': 'r'}, {'MolClin': 'C', 'RefNo': 15564, 'InvNo': 1, 'OrderNo': 1, 'Abnormality': 'r'}, {'MolClin': 'C', 'RefNo': 15564, 'InvNo': 2, 'OrderNo': 1, 'Abnormality': 'r'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.CytogenInv
+Column name: RefNo Type: INT64 Description: reference number
+Column name: CaseNo Type: STRING Description: case number -- usually an intger, but can also be an arbitrary string
+Column name: InvNo Type: INT64 Description: investigation number -- always an integer between 1 and 9
+Column name: InvDate Type: STRING Description: investigation date -- eg '19730327' or '20170627' but can also be blank or simply '1'
+Column name: Tissue Type: STRING Description: one of: 'BM', 'TB', 'LN', 'EX', or 'CSF' or (rarely) blank
+Column name: Clones Type: INT64 Description: an integer between 1 and 58
+Column name: KaryLength Type: INT64 Description: length of the karyotype description -- can be as long as thousands of characters, but is usually < 30
+Column name: KaryShort Type: STRING Description: short (possibly truncated) karyotype description
+Column name: KaryLong Type: STRING Description: if the karyotype description exceeds a certain length, the full string is in this column, otherwise this field is null
+Column name: CaseOrder Type: STRING Description: unknown integer field between 0 and 9638369
+Sample rows:
+[{'RefNo': 23, 'CaseNo': '1', 'InvNo': 1, 'InvDate': '1', 'Tissue': 'BM', 'Clones': 1, 'KaryLength': 72, 'KaryShort': '48,XX,t(9;22)(q34;q11),t(13;14)(q14;q24-32),+19,+der(22)t(9;22)(q34;q11)', 'KaryLong': None, 'CaseOrder': '1'}, {'RefNo': 48, 'CaseNo': '1', 'InvNo': 1, 'InvDate': '1', 'Tissue': 'BM', 'Clones': 1, 'KaryLength': 80, 'KaryShort': '52-54,XY,+3,+6,+7,+8,t(9;22)(q34;q11),+19,+21,+der(22)t(9;22)(q34;q11)x2,+1-3mar', 'KaryLong': None, 'CaseOrder': '1'}, {'RefNo': 96, 'CaseNo': '1', 'InvNo': 1, 'InvDate': '1', 'Tissue': 'LN', 'Clones': 1, 'KaryLength': 80, 'KaryShort': '48,XX,del(1)(q22q25),+ider(1)(q10)del(1)(q22q25),+5,del(12)(p12),dup(14)(q24q32)', 'KaryLong': None, 'CaseOrder': '1'}, {'RefNo': 99, 'CaseNo': '1', 'InvNo': 1, 'InvDate': '1', 'Tissue': 'LN', 'Clones': 1, 'KaryLength': 156, 'KaryShort': '82,XXX,-X,-1,-2,-4,del(6)(q21),-7,-9,t(9;15)(q11-12;p12),-10,-11,-11,-12,-13,-13,add(14)(q32),-15,-15,del(16)(q13),-17,-18,i(18)(p10),i(18)(q10),-19,-22,inc', 'KaryLong': None, 'CaseOrder': '1'}, {'RefNo': 107, 'CaseNo': '1', 'InvNo': 1, 'InvDate': '1', 'Tissue': 'TB', 'Clones': 1, 'KaryLength': 91, 'KaryShort': '54,XY,+del(2)(q11),t(2;14)(q11;q32),t(3;11)(p13;p15),+i(5)(p10),+8,+9,+12,+16,+17,+21,+2mar', 'KaryLong': None, 'CaseOrder': '1'}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.MolBiolClinAssoc
+Column name: MolClin Type: STRING Description: this flag indicates whether this row describes a molecular 'M' or clinical 'C' association
+Column name: RefNo Type: INT64 Description: reference number, eg '15563'
+Column name: InvNo Type: INT64 Description: investigation number, usually between 1 and 10
+Column name: Morph Type: STRING Description: morphology code, eg '3111'
+Column name: Topo Type: STRING Description: topography code, eg '0401'
+Column name: Immunology Type: STRING Description: immunology flag, usually blank, other values are 'B' or 'T'
+Column name: GeneLength Type: STRING Description: length of gene string -- usually an integer between 0 and 15
+Column name: GeneShort Type: STRING Description: gene symbol(s), eg 'BCR/ABL1', or 'IGH+', etc
+Column name: GeneLong Type: STRING Description: this field is always blank (never needed)
+Column name: KaryLength Type: INT64 Description: length of karyotype description string (up to 569)
+Column name: KaryShort Type: STRING Description: short or truncated karyotype string, eg 't(19;19)(p13;p13)' or '+12,+19'
+Column name: KaryLong Type: STRING Description: blank or long karyotype description
+Sample rows:
+[{'MolClin': 'C', 'RefNo': 2578, 'InvNo': 1, 'Morph': '1501', 'Topo': ' ', 'Immunology': ' ', 'GeneLength': None, 'GeneShort': None, 'GeneLong': None, 'KaryLength': None, 'KaryShort': None, 'KaryLong': None}, {'MolClin': 'C', 'RefNo': 2668, 'InvNo': 1, 'Morph': '1602', 'Topo': ' ', 'Immunology': ' ', 'GeneLength': None, 'GeneShort': None, 'GeneLong': None, 'KaryLength': None, 'KaryShort': None, 'KaryLong': None}, {'MolClin': 'C', 'RefNo': 2889, 'InvNo': 1, 'Morph': '1602', 'Topo': ' ', 'Immunology': ' ', 'GeneLength': None, 'GeneShort': None, 'GeneLong': None, 'KaryLength': None, 'KaryShort': None, 'KaryLong': None}, {'MolClin': 'C', 'RefNo': 2993, 'InvNo': 1, 'Morph': '1501', 'Topo': ' ', 'Immunology': ' ', 'GeneLength': None, 'GeneShort': None, 'GeneLong': None, 'KaryLength': None, 'KaryShort': None, 'KaryLong': None}, {'MolClin': 'C', 'RefNo': 2994, 'InvNo': 1, 'Morph': '1602', 'Topo': ' ', 'Immunology': ' ', 'GeneLength': None, 'GeneShort': None, 'GeneLong': None, 'KaryLength': None, 'KaryShort': None, 'KaryLong': None}]
+--------------------------------------------------
+Table full name: mitelman-db.prod.CytogenInvValid
+Column name: RefNo Type: INT64 Description: reference number
+Column name: CaseNo Type: STRING Description: case number -- usually an intger, but can also be an arbitrary string
+Column name: InvNo Type: INT64 Description: investigation number -- always an integer between 1 and 9
+Column name: KaryLength Type: INT64 Description: length of the karyotype description -- can be as long as thousands of characters, but is usually < 30
+Column name: KaryShort Type: STRING Description: short (possibly truncated) karyotype description
+Column name: KaryLong Type: STRING Description: if the karyotype description exceeds a certain length, the full string is in this column, otherwise this field is null
+Column name: Message Type: STRING Description: Indicates if the karyotype has been corrected by the syntax checker
+Column name: Reason Type: STRING Description: Error Messages
+Column name: CytoConvInput Type: STRING Description: A full karyotype value adjusted to work with CytoConverter's tool
+Sample rows:
+[{'RefNo': 17264, 'CaseNo': '403', 'InvNo': 1, 'KaryLength': 256, 'KaryShort': '45,XY,der(4)t(4;11)(p15;q21)t(4;11)(q13;q21)t(4;11)(q13;q14),der(5)t(5;17)(q11;q11),del(7)(q22q36),der(9)t(9;15)(q34;q26),r(11)(p11q11),der(15)t(11;15)(q14;p11)t(11;15)(q14;q14),der(16)t(15;16)(q21;q24)t(12;15)(q24;q21),del(17)(q11),der(20)t(4;20)(p15;p11', 'KaryLong': '45,XY,der(4)t(4;11)(p15;q21)t(4;11)(q13;q21)t(4;11)(q13;q14),der(5)t(5;17)(q11;q11),del(7)(q22q36),der(9)t(9;15)(q34;q26),r(11)(p11q11),der(15)t(11;15)(q14;p11)t(11;15)(q14;q14),der(16)t(15;16)(q21;q24)t(12;15)(q24;q21),del(17)(q11),der(20)t(4;20)(p15;p11)', 'Message': 'Original', 'Reason': ' ', 'CytoConvInput': '45,XY,der(4)t(4;11)(p15;q21)t(4;11)(q13;q21)t(4;11)(q13;q14),der(5)t(5;17)(q11;q11),del(7)(q22q36),der(9)t(9;15)(q34;q26),r(11)(p11q11),der(15)t(11;15)(q14;p11)t(11;15)(q14;q14),der(16)t(15;16)(q21;q24)t(12;15)(q24;q21),del(17)(q11),der(20)t(4;20)(p15;p11)'}, {'RefNo': 14318, 'CaseNo': '6', 'InvNo': 3, 'KaryLength': 256, 'KaryShort': '46,XY,der(8)t(8;9)(p22;p24)t(8;22)(q24;q11),der(9)t(8;9)(p21;p24)x2,der(21)t(1;21)(q21;p11),der(22)t(8;22)(q24;q11)/46,XY,der(8)t(8;9)(p22;p24)t(8;22)(q24;q11),der(9)t(8;9)(p21;p24)x2,der(21)t(1;21)(q21;p11),der(22)t(8;22)(q24;q11),der(16)t(16;22)(q24;q11', 'KaryLong': '46,XY,der(8)t(8;9)(p22;p24)t(8;22)(q24;q11),der(9)t(8;9)(p21;p24)x2,der(21)t(1;21)(q21;p11),der(22)t(8;22)(q24;q11)/46,XY,der(8)t(8;9)(p22;p24)t(8;22)(q24;q11),der(9)t(8;9)(p21;p24)x2,der(21)t(1;21)(q21;p11),der(22)t(8;22)(q24;q11),der(16)t(16;22)(q24;q11)', 'Message': 'Has been altered', 'Reason': ' ', 'CytoConvInput': '46,XY,der(8)t(8;9)(p22;p24)t(8;22)(q24;q11),der(9)t(8;9)(p21;p24)x2,der(21)t(1;21)(q21;p11),der(22)t(8;22)(q24;q11)/46,XY,der(8)t(8;9)(p22;p24)t(8;22)(q24;q11),der(9)t(8;9)(p21;p24)x2,der(21)t(1;21)(q21;p11),der(22)t(8;22)(q24;q11),der(16)t(16;22)(q24;q11)'}, {'RefNo': 11275, 'CaseNo': '1', 'InvNo': 1, 'KaryLength': 0, 'KaryShort': ' ', 'KaryLong': ' ', 'Message': 'Original', 'Reason': ' ', 'CytoConvInput': ' '}, {'RefNo': 7355, 'CaseNo': '1', 'InvNo': 1, 'KaryLength': 0, 'KaryShort': ' ', 'KaryLong': ' ', 'Message': 'Original', 'Reason': ' ', 'CytoConvInput': ' '}, {'RefNo': 12035, 'CaseNo': '7', 'InvNo': 1, 'KaryLength': 0, 'KaryShort': ' ', 'KaryLong': ' ', 'Message': 'Original', 'Reason': ' ', 'CytoConvInput': ' '}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'mitelman-db': {'prod': ['AuthorReference', 'CytoConvertedLog', 'KaryBreak', 'CytoConverted', 'KaryBit', 'Koder', 'RecurrentNumData', 'CytoBands_hg38', 'KaryClone', 'Cytogen', 'MolClinGene', 'RecurrentData', 'KaryAbnorm', 'MolClinBreak', 'Reference', 'MolClinAbnorm', 'CytogenInv', 'MolBiolClinAssoc', 'CytogenInvValid']}}
+
+Task: Can you use CytoConverter genomic coordinates to calculate the frequency of chromosomal gains and losses across a cohort of breast cancer (morphology='3111') and adenocarcinoma (topology='0401') samples? Concretely, please include the number and frequency (2 decimals in percentage) of amplifications (gains of more than 1 copy), gains (1 extra copy), losses (1 copy) and homozygous deletions (loss of 2 copies) for each chromosomal band. And sort the result by the ordinal of each chromosome and the starting-ending base-pair position of each band in ascending order.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:19:54 - Thread-1859 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*--------------------------------------------------------------------
+  Chromosomal copy-number profile in breast adenocarcinoma
+  (Morphology = '3111'  AND  Topology = '0401')
+
+  For every cytogenetic band:
+       – number of samples that show
+            * Amplification   ( >1 extra copy )
+            * Gain            ( +1 copy )
+            * Loss            ( –1 copy )
+            * Homozygous Del. ( –2 copies )
+       – corresponding frequency in the cohort ( %, 2 decimals )
+
+  The result is ordered by chromosome ordinal and genomic position
+--------------------------------------------------------------------*/
+WITH
+/* --- 1. cohort selection ----------------------------------------- */
+samples AS (          -- one row = one analysed case
+  SELECT DISTINCT
+         CAST(RefNo AS INT64)     AS RefNo,
+         TRIM(CaseNo)             AS CaseNo,
+         CONCAT(CAST(RefNo AS STRING),'_',TRIM(CaseNo)) AS sample_id
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE TRIM(Morph) = '3111'          -- breast cancer
+    AND TRIM(Topo)  = '0401'          -- adenocarcinoma
+),
+
+/* --- 2. total number of cases in cohort --------------------------- */
+tot AS (
+  SELECT COUNT(*) AS n_cases
+  FROM samples
+),
+
+/* --- 3. CytoConverter segments for the cohort --------------------- */
+segments AS (
+  SELECT
+      s.sample_id,
+      c.Chr,
+      c.Start,
+      c.End,
+      CASE
+        WHEN LOWER(c.Type) LIKE 'amp%'                THEN 'Amplification'
+        WHEN LOWER(c.Type) LIKE 'high%gain%'          THEN 'Amplification'
+        WHEN LOWER(c.Type) =  'amplification'         THEN 'Amplification'
+        WHEN LOWER(c.Type) LIKE 'gain%'               THEN 'Gain'
+        WHEN LOWER(c.Type) LIKE 'hom%'                THEN 'HomozygousDeletion'
+        WHEN LOWER(c.Type) LIKE 'homozygous%'         THEN 'HomozygousDeletion'
+        WHEN LOWER(c.Type) LIKE 'loss%'               THEN 'Loss'
+        WHEN LOWER(c.Type) LIKE 'del%'                THEN 'Loss'
+      END                                            AS event_class
+  FROM `mitelman-db.prod.CytoConverted` c
+  JOIN samples s
+    ON c.RefNo  = s.RefNo
+   AND c.CaseNo = s.CaseNo
+  WHERE event_class IS NOT NULL                      -- keep recognised CN events
+),
+
+/* --- 4. overlap segment ↔ cytoband ------------------------------- */
+band_events AS (
+  SELECT
+      cb.chromosome,
+      cb.cytoband_name,
+      cb.hg38_start,
+      cb.hg38_stop,
+      seg.sample_id,
+      seg.event_class
+  FROM `mitelman-db.prod.CytoBands_hg38` cb
+  JOIN segments seg
+    ON cb.chromosome   = seg.Chr
+   AND cb.hg38_start  < seg.End          -- interval overlap
+   AND cb.hg38_stop   > seg.Start
+),
+
+/* --- 5. aggregate counts per band -------------------------------- */
+band_counts AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      hg38_start,
+      hg38_stop,
+      COUNT(DISTINCT IF(event_class = 'Amplification'      , sample_id , NULL)) AS n_amp,
+      COUNT(DISTINCT IF(event_class = 'Gain'               , sample_id , NULL)) AS n_gain,
+      COUNT(DISTINCT IF(event_class = 'Loss'               , sample_id , NULL)) AS n_loss,
+      COUNT(DISTINCT IF(event_class = 'HomozygousDeletion' , sample_id , NULL)) AS n_homdel
+  FROM band_events
+  GROUP BY chromosome, cytoband_name, hg38_start, hg38_stop
+),
+
+/* --- 6. add frequencies ------------------------------------------ */
+final AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      n_amp,
+      ROUND(100.0 * n_amp    / t.n_cases , 2) AS amp_pct,
+      n_gain,
+      ROUND(100.0 * n_gain   / t.n_cases , 2) AS gain_pct,
+      n_loss,
+      ROUND(100.0 * n_loss   / t.n_cases , 2) AS loss_pct,
+      n_homdel,
+      ROUND(100.0 * n_homdel / t.n_cases , 2) AS homdel_pct,
+      hg38_start,
+      hg38_stop
+  FROM band_counts, tot t
+)
+
+/* --- 7. present ordered result ----------------------------------- */
+SELECT
+    chromosome,
+    cytoband_name,
+    n_amp     AS amplifications,
+    amp_pct   AS amplification_pct,
+    n_gain    AS gains,
+    gain_pct  AS gain_pct,
+    n_loss    AS losses,
+    loss_pct  AS loss_pct,
+    n_homdel  AS homozygous_deletions,
+    homdel_pct AS homdel_pct
+FROM final
+ORDER BY
+  CASE                                             -- chromosome ordinal
+       WHEN chromosome = 'chrX' THEN 23
+       WHEN chromosome = 'chrY' THEN 24
+       ELSE CAST(REGEXP_EXTRACT(chromosome, r'chr(\d+)') AS INT64)
+  END,
+  hg38_start,
+  hg38_stop;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:19:55 - Thread-1859 (execute) - INFO - itercount: 1
+2025-11-14 23:19:55 - Thread-1859 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: event_class at [54:9]; reason: invalidQuery, location: query, message: Unrecognized name: event_class at [54:9]\n\nLocation: US\nJob ID: c4c4de69-3ef3-41ad-ab86-b62cdc8dee0c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:20:13 - Thread-1859 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*--------------------------------------------------------------------
+  Frequency of copy-number events in breast adenocarcinoma
+  (Morphology = '3111' AND Topology = '0401')
+--------------------------------------------------------------------*/
+WITH
+/* 1. Cohort -------------------------------------------------------- */
+samples AS (
+  SELECT DISTINCT
+         CAST(RefNo AS INT64)                AS RefNo,
+         TRIM(CaseNo)                        AS CaseNo,
+         CONCAT(CAST(RefNo AS STRING),'_',TRIM(CaseNo)) AS sample_id
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE TRIM(Morph) = '3111'     -- breast cancer
+    AND TRIM(Topo)  = '0401'     -- adenocarcinoma
+),
+
+/* 2. Total number of cases ---------------------------------------- */
+tot AS (
+  SELECT COUNT(*) AS n_cases
+  FROM samples
+),
+
+/* 3. CytoConverter segments --------------------------------------- */
+segments_raw AS (
+  SELECT
+      s.sample_id,
+      c.Chr,
+      c.Start,
+      c.End,
+      c.Type
+  FROM `mitelman-db.prod.CytoConverted` c
+  JOIN samples s
+    ON c.RefNo  = s.RefNo
+   AND c.CaseNo = s.CaseNo
+),
+
+/* classify events */
+segments AS (
+  SELECT
+      sample_id,
+      Chr,
+      Start,
+      End,
+      CASE
+        WHEN LOWER(Type) IN ('amplification','amp','high gain','highgain') THEN 'Amplification'
+        WHEN LOWER(Type) = 'gain'                                            THEN 'Gain'
+        WHEN LOWER(Type) IN ('homloss','homozygous deletion','homozygousdeletion') THEN 'HomozygousDeletion'
+        WHEN LOWER(Type) = 'loss'                                            THEN 'Loss'
+        ELSE NULL
+      END AS event_class
+  FROM segments_raw
+),
+
+/* 4. Overlap segments with cytobands ------------------------------- */
+band_events AS (
+  SELECT
+      cb.chromosome,
+      cb.cytoband_name,
+      cb.hg38_start,
+      cb.hg38_stop,
+      seg.sample_id,
+      seg.event_class
+  FROM `mitelman-db.prod.CytoBands_hg38` cb
+  JOIN segments seg
+    ON cb.chromosome  = seg.Chr
+   AND cb.hg38_start < seg.End     -- intervals overlap
+   AND cb.hg38_stop  > seg.Start
+  WHERE seg.event_class IS NOT NULL
+),
+
+/* 5. Aggregate counts per band ------------------------------------ */
+band_counts AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      hg38_start,
+      hg38_stop,
+      COUNT(DISTINCT IF(event_class = 'Amplification'     , sample_id, NULL)) AS n_amp,
+      COUNT(DISTINCT IF(event_class = 'Gain'              , sample_id, NULL)) AS n_gain,
+      COUNT(DISTINCT IF(event_class = 'Loss'              , sample_id, NULL)) AS n_loss,
+      COUNT(DISTINCT IF(event_class = 'HomozygousDeletion', sample_id, NULL)) AS n_homdel
+  FROM band_events
+  GROUP BY chromosome, cytoband_name, hg38_start, hg38_stop
+),
+
+/* 6. Add frequencies ---------------------------------------------- */
+final AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      n_amp,
+      ROUND(100.0 * n_amp    / t.n_cases, 2) AS amp_pct,
+      n_gain,
+      ROUND(100.0 * n_gain   / t.n_cases, 2) AS gain_pct,
+      n_loss,
+      ROUND(100.0 * n_loss   / t.n_cases, 2) AS loss_pct,
+      n_homdel,
+      ROUND(100.0 * n_homdel / t.n_cases, 2) AS homdel_pct,
+      hg38_start,
+      hg38_stop
+  FROM band_counts, tot t
+)
+
+/* 7. Output -------------------------------------------------------- */
+SELECT
+    chromosome,
+    cytoband_name,
+    n_amp        AS amplifications,
+    amp_pct      AS amplification_pct,
+    n_gain       AS gains,
+    gain_pct     AS gain_pct,
+    n_loss       AS losses,
+    loss_pct     AS loss_pct,
+    n_homdel     AS homozygous_deletions,
+    homdel_pct   AS homdel_pct
+FROM final
+ORDER BY
+  CASE
+    WHEN chromosome = 'chrX' THEN 23
+    WHEN chromosome = 'chrY' THEN 24
+    ELSE CAST(REGEXP_EXTRACT(chromosome, r'chr(\d+)') AS INT64)
+  END,
+  hg38_start,
+  hg38_stop;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:20:14 - Thread-1859 (execute) - INFO - itercount: 2
+2025-11-14 23:20:14 - Thread-1859 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Syntax error: Expected ")" but got keyword END at [43:7]; reason: invalidQuery, location: query, message: Syntax error: Expected ")" but got keyword END at [43:7]\n\nLocation: US\nJob ID: 404b6b9a-44e3-46bd-b405-28ff69ab45bf\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:20:39 - Thread-1859 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*---------------------------------------------------------------
+  Frequency of copy-number events in breast adenocarcinoma cohort
+  (Morphology = '3111'  AND  Topology = '0401')
+----------------------------------------------------------------*/
+WITH
+/* 1. Identify cohort (one row per case) --------------------------- */
+samples AS (
+  SELECT DISTINCT
+         CAST(RefNo AS INT64)                AS RefNo,
+         TRIM(CaseNo)                        AS CaseNo,
+         CONCAT(CAST(RefNo AS STRING), '_', TRIM(CaseNo)) AS sample_id
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE TRIM(Morph) = '3111'      -- breast cancer
+    AND TRIM(Topo)  = '0401'      -- adenocarcinoma
+),
+
+/* 2. Total number of cases in cohort ------------------------------ */
+tot AS (
+  SELECT COUNT(*) AS n_cases FROM samples
+),
+
+/* 3. CytoConverter segments for the cohort ------------------------ */
+segments_raw AS (
+  SELECT
+      s.sample_id,
+      c.`Chr`                              AS chromosome,
+      c.Start                              AS start_pos,
+      c.End                                AS end_pos,
+      c.`Type`                             AS copy_type
+  FROM `mitelman-db.prod.CytoConverted` c
+  JOIN samples s
+    ON c.RefNo  = s.RefNo
+   AND c.CaseNo = s.CaseNo
+),
+
+/* 4. Classify copy-number events ---------------------------------- */
+segments AS (
+  SELECT
+      sample_id,
+      chromosome,
+      start_pos,
+      end_pos,
+      CASE
+        WHEN LOWER(copy_type) IN ('amplification','amp','high gain','highgain') THEN 'Amplification'
+        WHEN LOWER(copy_type) = 'gain'                                          THEN 'Gain'
+        WHEN LOWER(copy_type) IN ('homozygous deletion','homozygousdeletion','homloss','homdel') THEN 'HomozygousDeletion'
+        WHEN LOWER(copy_type) = 'loss'                                          THEN 'Loss'
+        ELSE NULL
+      END AS event_class
+  FROM segments_raw
+  WHERE copy_type IS NOT NULL
+),
+
+/* 5. Intersect segments with cytobands ---------------------------- */
+band_events AS (
+  SELECT
+      cb.chromosome,
+      cb.cytoband_name,
+      cb.hg38_start,
+      cb.hg38_stop,
+      seg.sample_id,
+      seg.event_class
+  FROM `mitelman-db.prod.CytoBands_hg38` cb
+  JOIN segments seg
+    ON cb.chromosome   = seg.chromosome
+   AND cb.hg38_start  < seg.end_pos      -- interval overlap condition
+   AND cb.hg38_stop   > seg.start_pos
+  WHERE seg.event_class IS NOT NULL
+),
+
+/* 6. Count events per band ---------------------------------------- */
+band_counts AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      hg38_start,
+      hg38_stop,
+      COUNT(DISTINCT IF(event_class = 'Amplification'     , sample_id, NULL)) AS n_amp,
+      COUNT(DISTINCT IF(event_class = 'Gain'              , sample_id, NULL)) AS n_gain,
+      COUNT(DISTINCT IF(event_class = 'Loss'              , sample_id, NULL)) AS n_loss,
+      COUNT(DISTINCT IF(event_class = 'HomozygousDeletion', sample_id, NULL)) AS n_homdel
+  FROM band_events
+  GROUP BY chromosome, cytoband_name, hg38_start, hg38_stop
+),
+
+/* 7. Add frequencies ---------------------------------------------- */
+final AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      n_amp,
+      ROUND(100.0 * n_amp    / t.n_cases, 2) AS amp_pct,
+      n_gain,
+      ROUND(100.0 * n_gain   / t.n_cases, 2) AS gain_pct,
+      n_loss,
+      ROUND(100.0 * n_loss   / t.n_cases, 2) AS loss_pct,
+      n_homdel,
+      ROUND(100.0 * n_homdel / t.n_cases, 2) AS homdel_pct,
+      hg38_start,
+      hg38_stop
+  FROM band_counts, tot t
+)
+
+/* 8. Return ordered result ---------------------------------------- */
+SELECT
+    chromosome,
+    cytoband_name,
+    n_amp      AS amplifications,
+    amp_pct    AS amplification_pct,
+    n_gain     AS gains,
+    gain_pct   AS gain_pct,
+    n_loss     AS losses,
+    loss_pct   AS loss_pct,
+    n_homdel   AS homozygous_deletions,
+    homdel_pct AS homdel_pct
+FROM final
+ORDER BY
+  CASE
+    WHEN chromosome = 'chrX' THEN 23
+    WHEN chromosome = 'chrY' THEN 24
+    ELSE CAST(REGEXP_EXTRACT(chromosome, r'chr(\d+)') AS INT64)
+  END,
+  hg38_start,
+  hg38_stop;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:20:40 - Thread-1859 (execute) - INFO - itercount: 3
+2025-11-14 23:20:40 - Thread-1859 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 673beb48-745a-4c89-8e1b-71c1e9b1f99c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:21:19 - Thread-1859 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*---------------------------------------------------------------
+  Frequency of copy-number events in breast-cancer adenocarcinoma
+  (Morphology = '3111'   AND   Topology = '0401')
+----------------------------------------------------------------*/
+WITH
+/* 1. Cases that fulfil the requested phenotype -------------------- */
+cohort AS (
+  SELECT DISTINCT
+         CAST(RefNo AS INT64)                AS RefNo,
+         TRIM(CaseNo)                        AS CaseNo,
+         CONCAT(CAST(RefNo AS STRING), '_', TRIM(CaseNo)) AS sample_id
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE TRIM(Morph) = '3111'          -- breast cancer
+    AND TRIM(Topo)  = '0401'          -- adenocarcinoma
+),
+
+/* 2. Number of cases in the cohort -------------------------------- */
+tot AS (
+  SELECT COUNT(*) AS n_cases FROM cohort
+),
+
+/* 3. Copy-number segments produced by CytoConverter for the cohort */
+segments AS (
+  SELECT
+      coh.sample_id,
+      c.`Chr`      AS chromosome,
+      c.Start      AS start_pos,
+      c.End        AS end_pos,
+      c.`Type`     AS copy_type,
+      CASE
+        WHEN LOWER(c.`Type`) IN (
+               'amplification','amp','high gain','highgain') THEN 'Amplification'
+        WHEN LOWER(c.`Type`) =  'gain'                        THEN 'Gain'
+        WHEN LOWER(c.`Type`) IN (
+               'homozygous deletion','homozygousdeletion',
+               'homloss','homdel','-2')                       THEN 'HomozygousDeletion'
+        WHEN LOWER(c.`Type`) =  'loss'                        THEN 'Loss'
+      END AS event_class
+  FROM `mitelman-db.prod.CytoConverted` c
+  JOIN cohort coh
+    ON c.RefNo  = coh.RefNo
+   AND c.CaseNo = coh.CaseNo
+  WHERE event_class IS NOT NULL                                -- keep recognised CN events
+),
+
+/* 4. Intersect segments with hg38 cytobands ----------------------- */
+band_events AS (
+  SELECT
+      cb.chromosome,
+      cb.cytoband_name,
+      cb.hg38_start,
+      cb.hg38_stop,
+      seg.sample_id,
+      seg.event_class
+  FROM `mitelman-db.prod.CytoBands_hg38` cb
+  JOIN segments seg
+    ON cb.chromosome  = seg.chromosome
+   AND cb.hg38_start < seg.end_pos      -- intervals overlap
+   AND cb.hg38_stop  > seg.start_pos
+),
+
+/* 5. Count distinct samples per band and event class -------------- */
+band_counts AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      hg38_start,
+      hg38_stop,
+      COUNT(DISTINCT IF(event_class = 'Amplification'     , sample_id, NULL)) AS n_amp,
+      COUNT(DISTINCT IF(event_class = 'Gain'              , sample_id, NULL)) AS n_gain,
+      COUNT(DISTINCT IF(event_class = 'Loss'              , sample_id, NULL)) AS n_loss,
+      COUNT(DISTINCT IF(event_class = 'HomozygousDeletion', sample_id, NULL)) AS n_homdel
+  FROM band_events
+  GROUP BY chromosome, cytoband_name, hg38_start, hg38_stop
+),
+
+/* 6. Add frequencies (percent, 2 decimals) ------------------------ */
+final AS (
+  SELECT
+      bc.chromosome,
+      bc.cytoband_name,
+      bc.n_amp,
+      ROUND(100 * bc.n_amp   / t.n_cases, 2) AS amp_pct,
+      bc.n_gain,
+      ROUND(100 * bc.n_gain  / t.n_cases, 2) AS gain_pct,
+      bc.n_loss,
+      ROUND(100 * bc.n_loss  / t.n_cases, 2) AS loss_pct,
+      bc.n_homdel,
+      ROUND(100 * bc.n_homdel/ t.n_cases, 2) AS homdel_pct,
+      bc.hg38_start,
+      bc.hg38_stop
+  FROM band_counts bc
+  CROSS JOIN tot t
+)
+
+/* 7. Return ordered result ---------------------------------------- */
+SELECT
+    chromosome,
+    cytoband_name,
+    n_amp        AS amplifications,
+    amp_pct      AS amplification_pct,
+    n_gain       AS gains,
+    gain_pct     AS gain_pct,
+    n_loss       AS losses,
+    loss_pct     AS loss_pct,
+    n_homdel     AS homozygous_deletions,
+    homdel_pct   AS homdel_pct
+FROM final
+ORDER BY
+  CASE
+    WHEN chromosome = 'chrX' THEN 23
+    WHEN chromosome = 'chrY' THEN 24
+    ELSE CAST(REGEXP_EXTRACT(chromosome, r'chr(\\d+)') AS INT64)
+  END,
+  hg38_start,
+  hg38_stop;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:21:20 - Thread-1859 (execute) - INFO - itercount: 4
+2025-11-14 23:21:20 - Thread-1859 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: event_class at [43:9]; reason: invalidQuery, location: query, message: Unrecognized name: event_class at [43:9]\n\nLocation: US\nJob ID: 7f2f48e5-24bd-488c-a9de-6df46593ad8d\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:21:37 - Thread-1859 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*------------------------------------------------------------------
+  Frequency of copy-number events in breast-cancer adenocarcinoma
+  (Morphology = '3111'  AND  Topology = '0401')
+------------------------------------------------------------------*/
+WITH
+/* 1. Cohort ------------------------------------------------------- */
+cohort AS (
+  SELECT DISTINCT
+         CAST(RefNo AS INT64)                AS RefNo,
+         TRIM(CaseNo)                        AS CaseNo,
+         CONCAT(CAST(RefNo AS STRING), '_', TRIM(CaseNo)) AS sample_id
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE TRIM(Morph) = '3111'        -- breast cancer
+    AND TRIM(Topo)  = '0401'        -- adenocarcinoma
+),
+
+/* 2. Number of cases in cohort ----------------------------------- */
+tot AS (
+  SELECT COUNT(*) AS n_cases FROM cohort
+),
+
+/* 3. CytoConverter segments -------------------------------------- */
+segments AS (
+  SELECT
+      coh.sample_id,
+      c.`Chr`            AS chromosome,
+      c.Start            AS start_pos,
+      c.End              AS end_pos,
+      -- original type value
+      c.`Type`           AS copy_type,
+      -- map to four event classes
+      CASE
+        WHEN LOWER(c.`Type`) IN ('amplification','amp','high gain','highgain')
+             THEN 'Amplification'
+        WHEN LOWER(c.`Type`) = 'gain'
+             THEN 'Gain'
+        WHEN LOWER(c.`Type`) IN ('homozygous deletion','homozygousdeletion',
+                                 'homloss','homdel','-2')
+             THEN 'HomozygousDeletion'
+        WHEN LOWER(c.`Type`) = 'loss'
+             THEN 'Loss'
+        ELSE NULL
+      END                AS event_class
+  FROM `mitelman-db.prod.CytoConverted` c
+  JOIN cohort coh
+    ON c.RefNo  = coh.RefNo
+   AND c.CaseNo = coh.CaseNo
+),
+
+/* 4. Intersect segments with cytogenetic bands ------------------- */
+band_events AS (
+  SELECT
+      cb.chromosome,
+      cb.cytoband_name,
+      cb.hg38_start,
+      cb.hg38_stop,
+      seg.sample_id,
+      seg.event_class
+  FROM `mitelman-db.prod.CytoBands_hg38` cb
+  JOIN segments seg
+    ON cb.chromosome  = seg.chromosome
+   AND cb.hg38_start < seg.end_pos            -- interval overlap
+   AND cb.hg38_stop  > seg.start_pos
+  WHERE seg.event_class IS NOT NULL
+),
+
+/* 5. Count distinct samples per band and event class ------------- */
+band_counts AS (
+  SELECT
+      chromosome,
+      cytoband_name,
+      hg38_start,
+      hg38_stop,
+      COUNT(DISTINCT IF(event_class = 'Amplification'     , sample_id, NULL)) AS n_amp,
+      COUNT(DISTINCT IF(event_class = 'Gain'              , sample_id, NULL)) AS n_gain,
+      COUNT(DISTINCT IF(event_class = 'Loss'              , sample_id, NULL)) AS n_loss,
+      COUNT(DISTINCT IF(event_class = 'HomozygousDeletion', sample_id, NULL)) AS n_homdel
+  FROM band_events
+  GROUP BY chromosome, cytoband_name, hg38_start, hg38_stop
+),
+
+/* 6. Add frequencies -------------------------------------------- */
+final AS (
+  SELECT
+      bc.chromosome,
+      bc.cytoband_name,
+      bc.n_amp,
+      ROUND(100 * bc.n_amp    / t.n_cases, 2) AS amp_pct,
+      bc.n_gain,
+      ROUND(100 * bc.n_gain   / t.n_cases, 2) AS gain_pct,
+      bc.n_loss,
+      ROUND(100 * bc.n_loss   / t.n_cases, 2) AS loss_pct,
+      bc.n_homdel,
+      ROUND(100 * bc.n_homdel / t.n_cases, 2) AS homdel_pct,
+      bc.hg38_start,
+      bc.hg38_stop
+  FROM band_counts bc
+  CROSS JOIN tot t
+)
+
+/* 7. Produce ordered result -------------------------------------- */
+SELECT
+    chromosome,
+    cytoband_name,
+    n_amp      AS amplifications,
+    amp_pct    AS amplification_pct,
+    n_gain     AS gains,
+    gain_pct   AS gain_pct,
+    n_loss     AS losses,
+    loss_pct   AS loss_pct,
+    n_homdel   AS homozygous_deletions,
+    homdel_pct AS homdel_pct
+FROM final
+ORDER BY
+  CASE
+    WHEN chromosome = 'chrX' THEN 23
+    WHEN chromosome = 'chrY' THEN 24
+    ELSE CAST(REGEXP_EXTRACT(chromosome, r'chr(\d+)') AS INT64)
+  END,
+  hg38_start,
+  hg38_stop;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:21:37 - Thread-1859 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:21:37 - Thread-1859 (execute) - INFO - Max Iter, remove file

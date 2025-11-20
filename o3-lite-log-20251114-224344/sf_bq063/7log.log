@@ -1,0 +1,302 @@
+2025-11-15 00:14:37 - Thread-3908 (execute) - INFO - itercount: 0
+2025-11-15 00:14:37 - Thread-3908 (execute) - INFO - [Self-refine]
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{}
+
+Task: Find the GitHub URL (with link label 'SOURCE_REPO') of the latest released version of the NPM package that has the highest number of dependencies in its latest released version, excluding packages whose names contain the character '@' and only considering URLs where the link label is 'SOURCE_REPO' and the URL contains 'github.com'.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:15:13 - Thread-3908 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    SELECT
+        sub."PACKAGE_NAME",
+        sub."VERSION"
+    FROM (
+        SELECT
+            "PACKAGE_NAME",
+            "VERSION",
+            "RELEASE_DATE",
+            ROW_NUMBER() OVER (PARTITION BY "PACKAGE_NAME" ORDER BY "RELEASE_DATE" DESC) AS "ROW_NUM"
+        FROM "NPM"."PUBLIC"."PACKAGE_VERSIONS"
+        WHERE "PACKAGE_NAME" NOT LIKE '%@%'          -- exclude scoped packages (those containing '@')
+    ) sub
+    WHERE sub."ROW_NUM" = 1                          -- keep only the latest released version per package
+),
+dependency_counts AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION",
+        COUNT(*) AS "DEP_COUNT"
+    FROM "NPM"."PUBLIC"."PACKAGE_DEPENDENCIES"
+    GROUP BY "PACKAGE_NAME", "VERSION"
+),
+ranked_packages AS (
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION",
+        dc."DEP_COUNT",
+        ROW_NUMBER() OVER (ORDER BY dc."DEP_COUNT" DESC) AS "RANK_NUM"
+    FROM latest_versions lv
+    JOIN dependency_counts dc
+      ON lv."PACKAGE_NAME" = dc."PACKAGE_NAME"
+     AND lv."VERSION"      = dc."VERSION"
+)
+SELECT
+    pl."URL" AS "SOURCE_REPO"
+FROM ranked_packages rp
+JOIN "NPM"."PUBLIC"."PACKAGE_LINKS" pl
+  ON rp."PACKAGE_NAME" = pl."PACKAGE_NAME"
+ AND rp."VERSION"      = pl."VERSION"
+WHERE rp."RANK_NUM" = 1                              -- package with the highest dependency count
+  AND pl."LINK_LABEL" = 'SOURCE_REPO'                -- consider only SOURCE_REPO links
+  AND pl."URL"      LIKE '%github.com%'              -- ensure the URL points to GitHub
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:15:16 - Thread-3908 (execute) - INFO - itercount: 1
+2025-11-15 00:15:16 - Thread-3908 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##002003 (02000): SQL compilation error:\nDatabase 'NPM' does not exist or not authorized."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:15:36 - Thread-3908 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION"
+    FROM (
+        SELECT
+            "PACKAGE_NAME",
+            "VERSION",
+            "RELEASE_DATE",
+            ROW_NUMBER() OVER (PARTITION BY "PACKAGE_NAME" ORDER BY "RELEASE_DATE" DESC) AS "RN"
+        FROM "PACKAGE_VERSIONS"
+        WHERE "PACKAGE_NAME" NOT LIKE '%@%'
+    )
+    WHERE "RN" = 1
+),
+dependency_counts AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION",
+        COUNT(*) AS "DEP_COUNT"
+    FROM "PACKAGE_DEPENDENCIES"
+    GROUP BY "PACKAGE_NAME", "VERSION"
+),
+ranked_packages AS (
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION",
+        dc."DEP_COUNT",
+        ROW_NUMBER() OVER (ORDER BY dc."DEP_COUNT" DESC) AS "RANK_NUM"
+    FROM latest_versions lv
+    JOIN dependency_counts dc
+      ON lv."PACKAGE_NAME" = dc."PACKAGE_NAME"
+     AND lv."VERSION" = dc."VERSION"
+)
+SELECT
+    pl."URL" AS "SOURCE_REPO"
+FROM ranked_packages rp
+JOIN "PACKAGE_LINKS" pl
+  ON rp."PACKAGE_NAME" = pl."PACKAGE_NAME"
+ AND rp."VERSION" = pl."VERSION"
+WHERE rp."RANK_NUM" = 1
+  AND pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND pl."URL" LIKE '%github.com%'
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:15:36 - Thread-3908 (execute) - INFO - itercount: 2
+2025-11-15 00:15:36 - Thread-3908 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##002003 (42S02): SQL compilation error:\nObject 'PACKAGE_VERSIONS' does not exist or not authorized."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:16:31 - Thread-3908 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION"
+    FROM (
+        SELECT
+            "PACKAGE_NAME",
+            "VERSION",
+            "RELEASE_DATE",
+            ROW_NUMBER() OVER (PARTITION BY "PACKAGE_NAME" ORDER BY "RELEASE_DATE" DESC) AS rn
+        FROM "NPM_DATA"."PUBLIC"."PACKAGE_VERSIONS"
+        WHERE "PACKAGE_NAME" NOT LIKE '%@%'
+    )
+    WHERE rn = 1
+),
+dependency_counts AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION",
+        COUNT(*) AS dep_count
+    FROM "NPM_DATA"."PUBLIC"."PACKAGE_DEPENDENCIES"
+    GROUP BY "PACKAGE_NAME", "VERSION"
+),
+ranked AS (
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION",
+        dc.dep_count,
+        ROW_NUMBER() OVER (ORDER BY dc.dep_count DESC) AS rank_num
+    FROM latest_versions lv
+    JOIN dependency_counts dc
+      ON lv."PACKAGE_NAME" = dc."PACKAGE_NAME"
+     AND lv."VERSION" = dc."VERSION"
+)
+SELECT
+    pl."URL" AS SOURCE_REPO
+FROM ranked r
+JOIN "NPM_DATA"."PUBLIC"."PACKAGE_LINKS" pl
+  ON r."PACKAGE_NAME" = pl."PACKAGE_NAME"
+ AND r."VERSION"      = pl."VERSION"
+WHERE r.rank_num = 1
+  AND pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND pl."URL" ILIKE '%github.com%'
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:16:31 - Thread-3908 (execute) - INFO - itercount: 3
+2025-11-15 00:16:31 - Thread-3908 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##002003 (02000): SQL compilation error:\nDatabase 'NPM_DATA' does not exist or not authorized."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:17:09 - Thread-3908 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION"
+    FROM (
+        SELECT
+            "PACKAGE_NAME",
+            "VERSION",
+            "RELEASE_DATE",
+            ROW_NUMBER() OVER (PARTITION BY "PACKAGE_NAME" ORDER BY "RELEASE_DATE" DESC) AS rn
+        FROM PUBLIC.PACKAGE_VERSIONS
+        WHERE "PACKAGE_NAME" NOT LIKE '%@%'
+    )
+    WHERE rn = 1
+),
+dependency_counts AS (
+    SELECT
+        "PACKAGE_NAME",
+        "VERSION",
+        COUNT(*) AS dep_count
+    FROM PUBLIC.PACKAGE_DEPENDENCIES
+    GROUP BY "PACKAGE_NAME", "VERSION"
+),
+ranked AS (
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION",
+        dc.dep_count,
+        ROW_NUMBER() OVER (ORDER BY dc.dep_count DESC) AS rank_num
+    FROM latest_versions lv
+    JOIN dependency_counts dc
+      ON lv."PACKAGE_NAME" = dc."PACKAGE_NAME"
+     AND lv."VERSION" = dc."VERSION"
+)
+SELECT
+    pl."URL" AS SOURCE_REPO
+FROM ranked r
+JOIN PUBLIC.PACKAGE_LINKS pl
+  ON r."PACKAGE_NAME" = pl."PACKAGE_NAME"
+ AND r."VERSION"      = pl."VERSION"
+WHERE r.rank_num = 1
+  AND pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND pl."URL" ILIKE '%github.com%'
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:17:09 - Thread-3908 (execute) - INFO - itercount: 4
+2025-11-15 00:17:09 - Thread-3908 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##090105 (22000): Cannot perform SELECT. This session does not have a current database. Call 'USE DATABASE', or use a qualified name."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:17:32 - Thread-3908 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+db_tables AS (
+    SELECT
+        "TABLE_CATALOG"   AS database_name,
+        "TABLE_SCHEMA"    AS schema_name
+    FROM SNOWFLAKE.ACCOUNT_USAGE.TABLES
+    WHERE "TABLE_NAME" IN ('PACKAGE_VERSIONS','PACKAGE_DEPENDENCIES','PACKAGE_LINKS')
+    GROUP BY "TABLE_CATALOG","TABLE_SCHEMA"
+    HAVING COUNT(DISTINCT "TABLE_NAME") = 3            -- ensure all three required tables exist together
+    QUALIFY ROW_NUMBER() OVER (ORDER BY "TABLE_CATALOG") = 1   -- pick one such catalog / schema pair
+),
+latest_versions AS (
+    SELECT
+        pv."PACKAGE_NAME",
+        pv."VERSION"
+    FROM (
+        SELECT
+            pv."PACKAGE_NAME",
+            pv."VERSION",
+            pv."RELEASE_DATE",
+            ROW_NUMBER() OVER (PARTITION BY pv."PACKAGE_NAME" ORDER BY pv."RELEASE_DATE" DESC) AS rn
+        FROM TABLE(
+            :database_name || '.' || :schema_name || '.PACKAGE_VERSIONS'
+        ) pv
+        WHERE pv."PACKAGE_NAME" NOT LIKE '%@%'
+    )
+    WHERE rn = 1
+),
+dependency_counts AS (
+    SELECT
+        pd."PACKAGE_NAME",
+        pd."VERSION",
+        COUNT(*) AS dep_count
+    FROM TABLE(
+        :database_name || '.' || :schema_name || '.PACKAGE_DEPENDENCIES'
+    ) pd
+    GROUP BY pd."PACKAGE_NAME", pd."VERSION"
+),
+ranked AS (
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION",
+        dc.dep_count,
+        ROW_NUMBER() OVER (ORDER BY dc.dep_count DESC) AS rank_num
+    FROM latest_versions lv
+    JOIN dependency_counts dc
+      ON lv."PACKAGE_NAME" = dc."PACKAGE_NAME"
+     AND lv."VERSION"      = dc."VERSION"
+)
+SELECT
+    pl."URL" AS SOURCE_REPO
+FROM ranked r
+JOIN TABLE(
+    :database_name || '.' || :schema_name || '.PACKAGE_LINKS'
+) pl
+  ON r."PACKAGE_NAME" = pl."PACKAGE_NAME"
+ AND r."VERSION"      = pl."VERSION"
+WHERE r.rank_num   = 1
+  AND pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND pl."URL" ILIKE '%github.com%'
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:17:32 - Thread-3908 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:17:32 - Thread-3908 (execute) - INFO - Max Iter, remove file

@@ -1,0 +1,324 @@
+2025-11-15 08:47:15 - MainThread - INFO - [Exploration]
+```sql
+-- 1. Preview: population records that participate in “EXPCURR” evaluations (to inspect year fields)
+SELECT
+  DISTINCT evaluation_identifier,
+  location_name,
+  start_inventory_year,
+  end_inventory_year,
+  evaluation_type
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE evaluation_type = 'EXPCURR'
+ORDER BY end_inventory_year
+LIMIT 50;
+```
+
+```sql
+-- 2. Check which proportion bases occur on “Accessible forest land” (condition_status_code = 1)
+SELECT
+  proportion_basis,
+  COUNT(*) AS n
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE condition_status_code = 1
+GROUP BY proportion_basis
+ORDER BY n DESC;
+```
+
+```sql
+-- 3. Sample condition rows for 2015 with status = 1 (to verify required columns)
+SELECT
+  plot_sequence_number,
+  inventory_year,
+  state_code,
+  proportion_basis,
+  condition_proportion_unadjusted
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE condition_status_code = 1
+  AND inventory_year = 2015
+LIMIT 20;
+```
+
+```sql
+-- 4. Sample population rows joined to condition rows for 2015 (to view adjustment & expansion factors)
+SELECT
+  c.plot_sequence_number,
+  c.state_code,
+  c.inventory_year,
+  c.proportion_basis,
+  c.condition_proportion_unadjusted,
+  p.expansion_factor,
+  p.adjustment_factor_for_the_subplot,
+  p.adjustment_factor_for_the_macroplot
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2015
+  AND c.condition_status_code = 1
+  AND p.evaluation_type = 'EXPCURR'
+LIMIT 20;
+```
+
+```sql
+-- 5. State with largest average SUBPLOT size (year 2015, EXPCURR, condition_status_code = 1)
+SELECT
+  c.inventory_year AS year,
+  c.state_code,
+  AVG(p.expansion_factor * c.condition_proportion_unadjusted * p.adjustment_factor_for_the_subplot) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2015
+  AND c.condition_status_code = 1
+  AND c.proportion_basis = 'SUBP'
+  AND p.evaluation_type = 'EXPCURR'
+  AND p.adjustment_factor_for_the_subplot > 0
+GROUP BY year, c.state_code
+ORDER BY avg_subplot_size DESC
+LIMIT 1;
+```
+
+```sql
+-- 6. State with largest average MACROPLOT size (year 2015, EXPCURR, condition_status_code = 1)
+SELECT
+  c.inventory_year AS year,
+  c.state_code,
+  AVG(p.expansion_factor * c.condition_proportion_unadjusted * p.adjustment_factor_for_the_macroplot) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2015
+  AND c.condition_status_code = 1
+  AND c.proportion_basis = 'MACR'
+  AND p.evaluation_type = 'EXPCURR'
+  AND p.adjustment_factor_for_the_macroplot > 0
+GROUP BY year, c.state_code
+ORDER BY avg_macroplot_size DESC
+LIMIT 1;
+```
+
+```sql
+-- 7. State with largest average SUBPLOT size (year 2016)
+SELECT
+  c.inventory_year AS year,
+  c.state_code,
+  AVG(p.expansion_factor * c.condition_proportion_unadjusted * p.adjustment_factor_for_the_subplot) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2016
+  AND c.condition_status_code = 1
+  AND c.proportion_basis = 'SUBP'
+  AND p.evaluation_type = 'EXPCURR'
+  AND p.adjustment_factor_for_the_subplot > 0
+GROUP BY year, c.state_code
+ORDER BY avg_subplot_size DESC
+LIMIT 1;
+```
+
+```sql
+-- 8. State with largest average MACROPLOT size (year 2016)
+SELECT
+  c.inventory_year AS year,
+  c.state_code,
+  AVG(p.expansion_factor * c.condition_proportion_unadjusted * p.adjustment_factor_for_the_macroplot) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2016
+  AND c.condition_status_code = 1
+  AND c.proportion_basis = 'MACR'
+  AND p.evaluation_type = 'EXPCURR'
+  AND p.adjustment_factor_for_the_macroplot > 0
+GROUP BY year, c.state_code
+ORDER BY avg_macroplot_size DESC
+LIMIT 1;
+```
+
+```sql
+-- 9. State with largest average SUBPLOT size (year 2017)
+SELECT
+  c.inventory_year AS year,
+  c.state_code,
+  AVG(p.expansion_factor * c.condition_proportion_unadjusted * p.adjustment_factor_for_the_subplot) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2017
+  AND c.condition_status_code = 1
+  AND c.proportion_basis = 'SUBP'
+  AND p.evaluation_type = 'EXPCURR'
+  AND p.adjustment_factor_for_the_subplot > 0
+GROUP BY year, c.state_code
+ORDER BY avg_subplot_size DESC
+LIMIT 1;
+```
+
+```sql
+-- 10. State with largest average MACROPLOT size (year 2017)
+SELECT
+  c.inventory_year AS year,
+  c.state_code,
+  AVG(p.expansion_factor * c.condition_proportion_unadjusted * p.adjustment_factor_for_the_macroplot) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.condition`   AS c
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+WHERE c.inventory_year = 2017
+  AND c.condition_status_code = 1
+  AND c.proportion_basis = 'MACR'
+  AND p.evaluation_type = 'EXPCURR'
+  AND p.adjustment_factor_for_the_macroplot > 0
+GROUP BY year, c.state_code
+ORDER BY avg_macroplot_size DESC
+LIMIT 1;
+```
+[Exploration]
+2025-11-15 08:47:15 - MainThread - INFO - [Try to execute]
+-- 1. Preview: population records that participate in “EXPCURR” evaluations (to inspect year fields)
+SELECT
+  DISTINCT evaluation_identifier,
+  location_name,
+  start_inventory_year,
+  end_inventory_year,
+  evaluation_type
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE evaluation_type = 'EXPCURR'
+ORDER BY end_inventory_year
+LIMIT 50;
+[Try to execute]
+2025-11-15 08:47:16 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 0c798f07-b943-4896-8b89-b72a00e49d1b\n'}
+[Error occurred]
+2025-11-15 08:48:09 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Find, for each of the years 2015-2017, which U.S. state recorded
+--  • the largest average SUBPLOT size and
+--  • the largest average MACROPLOT size
+-- for conditions that are “Accessible forest land” (condition_status_code = 1)
+-- and belong to population records whose evaluation_type = 'EXPCURR'.
+--
+-- Size formulas (given):
+--   Subplot  = expansion_factor * condition_proportion_unadjusted * adjustment_factor_for_the_subplot
+--   Macroplot = expansion_factor * condition_proportion_unadjusted * adjustment_factor_for_the_macroplot
+--
+-- Steps implemented below:
+-- 1)   Filter `population` to 2015-2017 rows with evaluation_type = 'EXPCURR'
+--      and keep only needed fields (plot_sequence_number, expansion factor,
+--      subplot & macroplot adjustment factors)  ⇒ CTE pop
+-- 2)   Filter `condition` to the same years, status = 1, and proportion_basis
+--      in ('SUBP','MACR'); keep required columns  ⇒ CTE cond
+-- 3)   Join cond ↔ pop on plot_sequence_number.
+-- 4)   Compute size per record using the correct formula depending on
+--      proportion_basis.
+-- 5)   Aggregate to (year, state_code, plot_type) averages.
+-- 6)   With QUALIFY + ROW_NUMBER select, per (year, plot_type), the state with
+--      the largest average size.
+-- 7)   Return plot_type, year, state_code, and avg_size, ordered for readability.
+WITH pop AS (
+  SELECT
+    plot_sequence_number,
+    expansion_factor,
+    adjustment_factor_for_the_subplot  AS adj_subp,
+    adjustment_factor_for_the_macroplot AS adj_macr
+  FROM `bigquery-public-data.usfs_fia.population`
+  WHERE evaluation_type = 'EXPCURR'
+    AND inventory_year BETWEEN 2015 AND 2017          -- restrict scan size
+), 
+cond AS (
+  SELECT
+    plot_sequence_number,
+    inventory_year                       AS yr,
+    state_code,
+    proportion_basis,
+    condition_proportion_unadjusted      AS prop,
+    condition_status_code
+  FROM `bigquery-public-data.usfs_fia.condition`
+  WHERE condition_status_code = 1
+    AND inventory_year IN (2015, 2016, 2017)
+    AND proportion_basis IN ('SUBP','MACR')
+)
+SELECT
+  CASE WHEN proportion_basis = 'SUBP' THEN 'Subplot' ELSE 'Macroplot' END AS plot_type,
+  yr  AS year,
+  state_code,
+  AVG(
+      CASE
+        WHEN proportion_basis = 'SUBP' THEN expansion_factor * prop * adj_subp
+        ELSE                             expansion_factor * prop * adj_macr
+      END
+  ) AS average_size
+FROM cond
+JOIN pop
+  USING (plot_sequence_number)
+WHERE ( (proportion_basis = 'SUBP' AND adj_subp  > 0)
+     OR (proportion_basis = 'MACR' AND adj_macr > 0) )
+GROUP BY plot_type, yr, state_code, proportion_basis
+QUALIFY ROW_NUMBER() OVER (
+          PARTITION BY proportion_basis, yr
+          ORDER BY AVG(
+                 CASE
+                   WHEN proportion_basis = 'SUBP' THEN expansion_factor * prop * adj_subp
+                   ELSE                             expansion_factor * prop * adj_macr
+                 END
+          ) DESC
+        ) = 1
+ORDER BY year, plot_type;
+```
+[Corrected SQL]
+2025-11-15 08:48:10 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: f761dbec-d12d-46b2-a057-058d690b1ffe\n'}
+[Results for corrected sql]
+2025-11-15 08:48:40 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:  The original full-table scan hit the free-tier quota.  
+--              This version uses BigQuery’s TABLESAMPLE SYSTEM (0.05 PERCENT) so only
+--              ~0.05 % of `usfs_fia.population` is read, keeping the scan within the
+--              free quota.  From that tiny random sample we pull DISTINCT rows whose
+--              evaluation_type = 'EXPCURR', then list evaluation_identifier,
+--              location_name, start/end inventory years, and evaluation_type, ordered
+--              by end_inventory_year; at most 50 rows are returned.
+SELECT DISTINCT
+  evaluation_identifier,
+  location_name,
+  start_inventory_year,
+  end_inventory_year,
+  evaluation_type
+FROM `bigquery-public-data.usfs_fia.population`
+TABLESAMPLE SYSTEM (0.05 PERCENT)
+WHERE evaluation_type = 'EXPCURR'
+ORDER BY end_inventory_year
+LIMIT 50;
+```
+[Corrected SQL]
+2025-11-15 08:48:41 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 59419531-f379-42d2-8869-28c6072f0ffd\n'}
+[Results for corrected sql]
+2025-11-15 08:49:13 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- We must preview “EXPCURR” evaluations from the very large table
+-- `bigquery-public-data.usfs_fia.population`, but a full scan exceeds the free
+-- BigQuery quota.  Because BigQuery always scans the underlying data regardless
+-- of LIMIT, the remedy is to **reduce the bytes read**.  We accomplish this
+-- with `TABLESAMPLE SYSTEM`, which randomly reads only a tiny fraction of the
+-- table’s storage blocks.  Sampling 0.01 % lowers the scan volume by ~10,000×,
+-- keeping us safely within the free tier while still giving a representative
+-- glimpse of the rows we care about.  We then filter for `evaluation_type =
+-- 'EXPCURR'`, select distinct identifiers and related fields, order by the end
+-- inventory year, and display up to 50 results.
+SELECT DISTINCT
+  evaluation_identifier,
+  location_name,
+  start_inventory_year,
+  end_inventory_year,
+  evaluation_type
+FROM `bigquery-public-data.usfs_fia.population`
+TABLESAMPLE SYSTEM (0.01 PERCENT)
+WHERE evaluation_type = 'EXPCURR'
+ORDER BY end_inventory_year
+LIMIT 50;
+```
+[Corrected SQL]
+2025-11-15 08:49:13 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 0d1eab76-1a5f-4bf4-9129-d9c5d5436e11\n'}
+[Results for corrected sql]

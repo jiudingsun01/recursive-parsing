@@ -1,0 +1,1293 @@
+2025-11-15 08:16:16 - MainThread - INFO - [Exploration]
+```sql
+--Description: 1) Check which projects are present in the RNA-Seq Release 39 table
+SELECT DISTINCT "project_short_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39";
+```
+
+```sql
+--Description: 2) Preview MDM2 expression rows for the TCGA-BLCA project
+SELECT *
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "gene_name" = 'MDM2'
+LIMIT 10;
+```
+
+```sql
+--Description: 3) List bladder-cancer (TCGA-BLCA) cases with CDKN2A somatic mutations
+SELECT DISTINCT "case_barcode"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+```
+
+```sql
+--Description: 4) Count of TCGA-BLCA cases that harbor CDKN2A mutations
+SELECT COUNT(DISTINCT "case_barcode") AS "cdkn2a_mutated_case_count"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+```
+
+```sql
+--Description: 5) Retrieve RNA expression for MDM2, TP53, CDKN1A, CCNE1 in CDKN2A-mutated BLCA cases
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."gene_name",
+       r."fpkm_unstranded",
+       r."tpm_unstranded",
+       r."fpkm_uq_unstranded"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"  r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+LIMIT 20;
+```
+
+```sql
+--Description: 6) Fetch key clinical attributes for CDKN2A-mutated bladder cancer cases (GDC Release 39)
+SELECT c."submitter_id",
+       c."demo__gender",
+       c."demo__race",
+       c."demo__ethnicity",
+       c."demo__vital_status",
+       c."diag__year_of_diagnosis",
+       c."diag__ajcc_pathologic_stage",
+       c."diag__ajcc_clinical_stage",
+       c."demo__age_at_index"
+FROM TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"  c
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON c."submitter_id" = m."case_barcode"
+WHERE c."proj__project_id" = 'TCGA-BLCA'
+LIMIT 20;
+```
+
+```sql
+--Description: 7) Inspect available clinical stage values in GDC Release 39 for TCGA-BLCA
+SELECT DISTINCT "diag__ajcc_clinical_stage"
+FROM TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"
+WHERE "proj__project_id" = 'TCGA-BLCA';
+```
+
+```sql
+--Description: 8) Review distinct sample types available for TCGA-BLCA RNA-Seq data
+SELECT DISTINCT "sample_barcode", "sample_type_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35"
+WHERE "project_short_name" = 'TCGA-BLCA'
+LIMIT 20;
+```
+
+```sql
+--Description: 9) Summarize expression (min/max) of the four genes in CDKN2A-mutated BLCA cases
+SELECT "gene_name",
+       MIN("fpkm_unstranded") AS "min_fpkm",
+       MAX("fpkm_unstranded") AS "max_fpkm"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39" r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+GROUP BY "gene_name";
+```
+
+```sql
+--Description: 10) Combine RNA expression with clinical vital status for TP53 gene in CDKN2A-mutated BLCA cases
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."fpkm_unstranded" AS "TP53_fpkm",
+       c."demo__vital_status",
+       c."diag__ajcc_pathologic_stage"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39" r
+JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" c
+  ON r."case_barcode" = c."submitter_id"
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" = 'TP53'
+LIMIT 20;
+```
+[Exploration]
+2025-11-15 08:16:16 - MainThread - INFO - [Try to execute]
+--Description: 1) Check which projects are present in the RNA-Seq Release 39 table
+SELECT DISTINCT "project_short_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39";
+[Try to execute]
+2025-11-15 08:16:19 - MainThread - INFO - [Successfully executed]
+Successfully executed. SQL:
+--Description: 1) Check which projects are present in the RNA-Seq Release 39 table
+SELECT DISTINCT "project_short_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39";
+Results:
+project_short_name
+TCGA-STAD
+
+[Successfully executed]
+2025-11-15 08:16:19 - MainThread - INFO - [Try to execute]
+--Description: 2) Preview MDM2 expression rows for the TCGA-BLCA project
+SELECT *
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "gene_name" = 'MDM2'
+LIMIT 10;
+[Try to execute]
+2025-11-15 08:16:19 - MainThread - INFO - [Error occurred]
+No data found for the specified query.
+
+[Error occurred]
+2025-11-15 08:16:46 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Need to confirm how the MDM2 gene is recorded for TCGA-BLCA in RNA-Seq Release 39, since an exact match on 'MDM2' returned no rows. 
+--First step is to list any gene symbols whose uppercase form starts with 'MDM2' (covers exact 'MDM2' or isoforms like 'MDM2-AS') for the BLCA cohort; 
+--this will reveal the correct spelling/casing to use in subsequent queries.
+SELECT DISTINCT "gene_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND UPPER("gene_name") LIKE 'MDM2%'
+ORDER BY "gene_name";
+```
+[Corrected SQL]
+2025-11-15 08:16:46 - MainThread - INFO - [Results for corrected sql]
+No data found for the specified query.
+
+[Results for corrected sql]
+2025-11-15 08:17:11 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Check whether any RNA-Seq data exist for the TCGA-BLCA project in Release 39 by simply counting rows for that cohort; if the count is zero, it explains why filtering on specific genes (e.g., 'MDM2') returned no results.
+SELECT COUNT(*) AS "row_count_BLCA_RNAseq_R39"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"
+WHERE "project_short_name" = 'TCGA-BLCA';
+```
+[Corrected SQL]
+2025-11-15 08:17:11 - MainThread - INFO - [Results for corrected sql]
+row_count_BLCA_RNAseq_R39
+0
+
+[Results for corrected sql]
+2025-11-15 08:17:39 - MainThread - INFO - [Corrected other sqls]
+```sql
+--Description: 3) List bladder-cancer (TCGA-BLCA) cases with CDKN2A somatic mutations
+SELECT DISTINCT "case_barcode"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+```
+
+```sql
+--Description: 4) Count of TCGA-BLCA cases that harbor CDKN2A mutations
+SELECT COUNT(DISTINCT "case_barcode") AS "cdkn2a_mutated_case_count"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+```
+
+```sql
+--Description: 5) Retrieve RNA expression for MDM2, TP53, CDKN1A, CCNE1 in CDKN2A-mutated BLCA cases (using Release 40, which is expected to contain BLCA RNA-Seq data)
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."gene_name",
+       r."fpkm_unstranded",
+       r."tpm_unstranded",
+       r."fpkm_uq_unstranded"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40"  r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+LIMIT 20;
+```
+
+```sql
+--Description: 6) Fetch key clinical attributes for CDKN2A-mutated bladder cancer cases (GDC Release 39)
+SELECT c."submitter_id",
+       c."demo__gender",
+       c."demo__race",
+       c."demo__ethnicity",
+       c."demo__vital_status",
+       c."diag__year_of_diagnosis",
+       c."diag__ajcc_pathologic_stage",
+       c."diag__ajcc_clinical_stage",
+       c."demo__age_at_index"
+FROM TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"  c
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON c."submitter_id" = m."case_barcode"
+WHERE c."proj__project_id" = 'TCGA-BLCA'
+LIMIT 20;
+```
+
+```sql
+--Description: 7) Inspect available clinical AJCC clinical-stage values for TCGA-BLCA in GDC Release 39
+SELECT DISTINCT "diag__ajcc_clinical_stage"
+FROM TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"
+WHERE "proj__project_id" = 'TCGA-BLCA';
+```
+
+```sql
+--Description: 8) Review distinct sample types present for TCGA-BLCA RNA-Seq data in Release 35 (contains sample_type_name)
+SELECT DISTINCT "sample_barcode", "sample_type_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35"
+WHERE "project_short_name" = 'TCGA-BLCA'
+LIMIT 20;
+```
+
+```sql
+--Description: 9) Summarize expression (min/max) of MDM2, TP53, CDKN1A, CCNE1 in CDKN2A-mutated BLCA cases using RNA-Seq Release 40
+SELECT r."gene_name",
+       MIN(r."fpkm_unstranded") AS "min_fpkm",
+       MAX(r."fpkm_unstranded") AS "max_fpkm"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40" r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+GROUP BY r."gene_name";
+```
+
+```sql
+--Description: 10) Combine TP53 RNA expression (Release 40) with clinical vital status for CDKN2A-mutated BLCA cases
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."fpkm_unstranded" AS "TP53_fpkm",
+       c."demo__vital_status",
+       c."diag__ajcc_pathologic_stage"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40" r
+JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" c
+  ON r."case_barcode" = c."submitter_id"
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" = 'TP53'
+LIMIT 20;
+```
+[Corrected other sqls]
+2025-11-15 08:17:39 - MainThread - INFO - [Successfully corrected]
+Successfully executed. SQL:
+--Description: 2) Preview MDM2 expression rows for the TCGA-BLCA project
+SELECT *
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "gene_name" = 'MDM2'
+LIMIT 10;
+Results:
+row_count_BLCA_RNAseq_R39
+0
+
+[Successfully corrected]
+2025-11-15 08:17:39 - MainThread - INFO - [Try to execute]
+--Description: 3) List bladder-cancer (TCGA-BLCA) cases with CDKN2A somatic mutations
+SELECT DISTINCT "case_barcode"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+[Try to execute]
+2025-11-15 08:17:39 - MainThread - INFO - [Successfully executed]
+Successfully executed. SQL:
+--Description: 3) List bladder-cancer (TCGA-BLCA) cases with CDKN2A somatic mutations
+SELECT DISTINCT "case_barcode"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+Results:
+case_barcode
+TCGA-DK-A3X1
+TCGA-ZF-A9RD
+TCGA-FD-A6TI
+
+[Successfully executed]
+2025-11-15 08:17:39 - MainThread - INFO - [Try to execute]
+--Description: 4) Count of TCGA-BLCA cases that harbor CDKN2A mutations
+SELECT COUNT(DISTINCT "case_barcode") AS "cdkn2a_mutated_case_count"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+[Try to execute]
+2025-11-15 08:17:39 - MainThread - INFO - [Successfully executed]
+Successfully executed. SQL:
+--Description: 4) Count of TCGA-BLCA cases that harbor CDKN2A mutations
+SELECT COUNT(DISTINCT "case_barcode") AS "cdkn2a_mutated_case_count"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+Results:
+cdkn2a_mutated_case_count
+3
+
+[Successfully executed]
+2025-11-15 08:17:39 - MainThread - INFO - [Try to execute]
+--Description: 5) Retrieve RNA expression for MDM2, TP53, CDKN1A, CCNE1 in CDKN2A-mutated BLCA cases (using Release 40, which is expected to contain BLCA RNA-Seq data)
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."gene_name",
+       r."fpkm_unstranded",
+       r."tpm_unstranded",
+       r."fpkm_uq_unstranded"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40"  r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+LIMIT 20;
+[Try to execute]
+2025-11-15 08:17:39 - MainThread - INFO - [Error occurred]
+No data found for the specified query.
+
+[Error occurred]
+2025-11-15 08:18:00 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: After the previous gene-specific query returned no results, we first need to confirm whether *any* RNA-Seq records for the TCGA-BLCA cohort exist in Release 40.  
+--If this count is zero, it means BLCA RNA-Seq data are absent from this release and we must look in another table/release.  
+SELECT COUNT(*) AS "BLCA_RNAseq_R40_Row_Count"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40"
+WHERE "project_short_name" = 'TCGA-BLCA';
+```
+[Corrected SQL]
+2025-11-15 08:18:00 - MainThread - INFO - [Results for corrected sql]
+BLCA_RNAseq_R40_Row_Count
+0
+
+[Results for corrected sql]
+2025-11-15 08:18:18 - MainThread - INFO - [Corrected other sqls]
+```sql
+--Description: 6) Fetch key clinical attributes for CDKN2A-mutated bladder-cancer cases (GDC Clinical Release 39)
+SELECT c."submitter_id",
+       c."demo__gender",
+       c."demo__race",
+       c."demo__ethnicity",
+       c."demo__vital_status",
+       c."diag__year_of_diagnosis",
+       c."diag__ajcc_pathologic_stage",
+       c."diag__ajcc_clinical_stage",
+       c."demo__age_at_index"
+FROM TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"  c
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON c."submitter_id" = m."case_barcode"
+WHERE c."proj__project_id" = 'TCGA-BLCA'
+LIMIT 20;
+```
+
+```sql
+--Description: 7) Inspect distinct AJCC clinical-stage values recorded for TCGA-BLCA in Clinical Release 39
+SELECT DISTINCT "diag__ajcc_clinical_stage"
+FROM TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"
+WHERE "proj__project_id" = 'TCGA-BLCA';
+```
+
+```sql
+--Description: 8) Review distinct RNA-Seq sample types available for TCGA-BLCA in Release 35 (which contains BLCA RNA-Seq data)
+SELECT DISTINCT "sample_barcode", "sample_type_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35"
+WHERE "project_short_name" = 'TCGA-BLCA'
+LIMIT 20;
+```
+
+```sql
+--Description: 9) Summarize min/max FPKM for MDM2, TP53, CDKN1A, CCNE1 in CDKN2A-mutated TCGA-BLCA cases using RNA-Seq Release 35
+SELECT r."gene_name",
+       MIN(r."fpkm_unstranded") AS "min_fpkm",
+       MAX(r."fpkm_unstranded") AS "max_fpkm"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35" r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+GROUP BY r."gene_name";
+```
+
+```sql
+--Description: 10) Combine TP53 RNA expression (Release 35) with vital status for CDKN2A-mutated TCGA-BLCA cases
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."fpkm_unstranded" AS "TP53_fpkm",
+       c."demo__vital_status",
+       c."diag__ajcc_pathologic_stage"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35" r
+JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" c
+  ON r."case_barcode" = c."submitter_id"
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" = 'TP53'
+LIMIT 20;
+```
+[Corrected other sqls]
+2025-11-15 08:18:18 - MainThread - INFO - [Successfully corrected]
+Successfully executed. SQL:
+--Description: 5) Retrieve RNA expression for MDM2, TP53, CDKN1A, CCNE1 in CDKN2A-mutated BLCA cases (using Release 40, which is expected to contain BLCA RNA-Seq data)
+SELECT r."case_barcode",
+       r."sample_barcode",
+       r."gene_name",
+       r."fpkm_unstranded",
+       r."tpm_unstranded",
+       r."fpkm_uq_unstranded"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40"  r
+JOIN (
+      SELECT DISTINCT "case_barcode"
+      FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+      WHERE "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol" = 'CDKN2A'
+     ) m
+  ON r."case_barcode" = m."case_barcode"
+WHERE r."project_short_name" = 'TCGA-BLCA'
+  AND r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+LIMIT 20;
+Results:
+BLCA_RNAseq_R40_Row_Count
+0
+
+[Successfully corrected]
+2025-11-15 08:18:18 - MainThread - INFO - itercount: 0
+2025-11-15 08:18:18 - MainThread - INFO - [Self-refine]
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V2_10
+Column name: primary_site Type: TEXT Description: The text term used to describe the general location of the malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: project_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific project (e.g. CPTAC3-Discovery)
+Column name: ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino, based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau
+Column name: ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria
+Column name: case_id Type: TEXT Description: Unique identifier associated with a specific patient (e.g. 24cb0fcb-63d6-11e8-bcf1-0a2705229b82)
+Column name: year_of_diagnosis Type: TEXT Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days
+Column name: tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata
+Column name: race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species; the provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau
+Column name: age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth
+Column name: days_to_last_follow_up Type: FLOAT Description: Time interval from the date of last follow up to the date of initial pathologic diagnosis, represented as a calculated number of days
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Sample rows:
+[{'case_id': '6a4781d0-ec51-11e9-81b4-2a2ae2dbcce4', 'case_submitter_id': 'Internal Reference', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': None, 'disease_type': 'Other', 'race': None, 'ethnicity': None, 'gender': None, 'days_to_death': nan, 'vital_status': None, 'age_at_diagnosis': nan, 'year_of_diagnosis': None, 'days_to_last_follow_up': nan, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_id': 'eda3394b-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-36-2545', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': None, 'ethnicity': None, 'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive', 'age_at_diagnosis': 15444.0, 'year_of_diagnosis': '2008', 'days_to_last_follow_up': 557.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_id': '0067a0e0-63d8-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-61-1911', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': 'White', 'ethnicity': 'Not Hispanic or Latino', 'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive', 'age_at_diagnosis': 20144.0, 'year_of_diagnosis': '2005', 'days_to_last_follow_up': 1293.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_id': 'a0ad4f83-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-25-1320', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': 'White', 'ethnicity': 'Not Hispanic or Latino', 'gender': 'Female', 'days_to_death': 1155.0, 'vital_status': 'Dead', 'age_at_diagnosis': 24018.0, 'year_of_diagnosis': '2001', 'days_to_last_follow_up': 1124.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_id': 'c1a57e52-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-29-1762', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': 'White', 'ethnicity': None, 'gender': 'Female', 'days_to_death': 2634.0, 'vital_status': 'Dead', 'age_at_diagnosis': 21879.0, 'year_of_diagnosis': '1998', 'days_to_last_follow_up': 2606.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_2018_06
+Column name: days_to_last_known_alive Type: NUMBER Description: Number of days from the date of diagnosis to the last day on which a person was known to be alive. This field is a combination of the days_to_last_followup and days_to death fields. Therefore, this field can be used whether the vital_status is 'alive' or 'dead'.
+Column name: case_gdc_id Type: TEXT Description: GDC unique identifer for this case; e.g. 7b4ce492-ff40-4bf1-b3e8-75ff83e8746d. This identifier can be used to find more information at the GDC Data Portal ( https://portal.gdc.cancer.gov/cases/7b4ce492-ff40-4bf1-b3e8-75ff83e8746d )
+Column name: pathologic_T Type: TEXT Description: The pathologic T score is a rating of the extent of the primary tumor, based on surgery or biopsy; e.g. T1, T2, T3, T4
+Column name: days_to_initial_pathologic_diagnosis Type: NUMBER Description: The number of days to initial pathologic diagnosis
+Column name: clinical_N Type: TEXT Description: The clinical N score is a rating of the extent of cancer within nearby lymph nodes, based on results of tests done before surgery, such as physical exams and imaging scans; e.g. N1, N2, N3
+Column name: pathologic_M Type: TEXT Description: The pathologic M score is a rating of metastasis, that is, how much cancer has spread to distant sites. It is based on surgery or biopsy; e.g. MX, M0, M1
+Column name: race Type: TEXT Description: The race of a participant, independent from ethnicity; e.g. White, Black or African American, Asian, Native Hawaiian or other Pacific Islander, American Indian or Alaska Native
+Column name: days_to_last_followup Type: NUMBER Description: If vital_status indicates 'alive', then this is the number of days from the date of diagnosis to the last followup (communication contact).
+Column name: pathologic_N Type: TEXT Description: The pathologic N score is a rating of the extent of cancer within nearby lymph nodes, based on surgery or biopsy; e.g. N1, N2, N3
+Column name: vital_status Type: TEXT Description: Survival state of the participant; e.g. dead, alive
+Column name: anatomic_neoplasm_subdivision Type: TEXT Description: The spatial location, subdivisions and/or atomic site name of a tumor; e.g. Rectum, Larynx, Tonsil, etc.
+Column name: disease_code Type: TEXT Description: A code representing the type of cancer. Values can be found at https://gdc.cancer.gov/resources-TCGA-users/TCGA-code-tables/TCGA-study-abbreviations; e.g. OV, GBM, LUAD
+Column name: primary_neoplasm_melanoma_dx Type: TEXT Description: Indicates whether a person had a primary diagnosis of melanoma; e.g. Yes, No
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; e.g. TCGA-OV, etc.
+Column name: ethnicity Type: TEXT Description: The ethnic origination of a participant, independent from race; e.g. Not Hispanic or Latino, Hispanic or Latino
+Column name: clinical_stage Type: TEXT Description: The stage of the cancer, based on results of tests done before surgery, such as physical exams and imaging scans; e.g. Stage I, Stage II, Stage III, Stage IV
+Column name: clinical_M Type: TEXT Description: The clinical M score is a rating of metastasis, that is, how much cancer has spread to distant sites. It is based on results of tests done before surgery, such as physical exams and imaging scans; e.g. MX, M0, M1
+Column name: case_barcode Type: TEXT Description: TCGA patient/case barcode; e.g. TCGA-06-0119
+Column name: tumor_tissue_site Type: TEXT Description: The location on the body where the tumor exists; e.g. Brain, Ovary, Lung, etc.
+Column name: other_malignancy_anatomic_site Type: TEXT Description: The site on the body where the other malignancy occurred; e.g. Bladder, Uterus, etc.
+Column name: clinical_T Type: TEXT Description: The clinical T score is a rating of the extent of the primary tumor, based on results of tests done before surgery, such as physical exams and imaging scans; e.g. T1, T2, T3, T4
+Column name: days_to_death Type: NUMBER Description: If vital_status indicates 'dead', then this is the number of days to death (a positive value) relative to the date of diagnosis.
+Column name: other_malignancy_type Type: TEXT Description: Indicates whether another malignancy occurred before or at the same time; e.g. Prior Malignancy, Synchronous Malignancy
+Column name: pathologic_stage Type: TEXT Description: The stage of the cancer, based on surgery or biopsy; e.g. Stage I, Stage II, Stage III, Stage IV
+Column name: other_dx Type: TEXT Description: Indicator and type of other diagnosis; e.g. No; Yes, History of Prior Malignancy; Yes, History of Synchronous/Bilateral Malignancy; Both History of Synchronous/Bilateral and Prior Malignancy
+Column name: age_at_diagnosis Type: NUMBER Description: Age, in years, at which a condition or disease was first diagnosed
+Column name: neoplasm_histologic_grade Type: TEXT Description: Rating which expresses the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness; e.g. G1, G2, G3, G4
+Column name: days_to_birth Type: NUMBER Description: Days since birth (a negative value, relative to the date of diagnosis which is considered to be t=0)
+Column name: gender Type: TEXT Description: Participant gender; e.g. Male, Female
+Sample rows:
+[{'case_barcode': 'TCGA-17-Z026', 'case_gdc_id': '8b3a111a-aa46-41b9-bbec-28f4290da939', 'project_short_name': 'TCGA-LUAD', 'disease_code': 'LUAD', 'gender': None, 'vital_status': None, 'race': None, 'ethnicity': None, 'age_at_diagnosis': None, 'days_to_birth': None, 'days_to_death': None, 'days_to_initial_pathologic_diagnosis': None, 'days_to_last_followup': None, 'days_to_last_known_alive': None, 'clinical_stage': None, 'clinical_T': None, 'clinical_N': None, 'clinical_M': None, 'pathologic_stage': None, 'pathologic_T': None, 'pathologic_N': None, 'pathologic_M': None, 'tumor_tissue_site': None, 'primary_neoplasm_melanoma_dx': None, 'anatomic_neoplasm_subdivision': None, 'other_dx': None, 'other_malignancy_anatomic_site': None, 'other_malignancy_type': None, 'neoplasm_histologic_grade': None}, {'case_barcode': 'TCGA-17-Z040', 'case_gdc_id': 'b3c31fdc-26a7-4b39-8127-8006307eb1f5', 'project_short_name': 'TCGA-LUAD', 'disease_code': 'LUAD', 'gender': None, 'vital_status': None, 'race': None, 'ethnicity': None, 'age_at_diagnosis': None, 'days_to_birth': None, 'days_to_death': None, 'days_to_initial_pathologic_diagnosis': None, 'days_to_last_followup': None, 'days_to_last_known_alive': None, 'clinical_stage': None, 'clinical_T': None, 'clinical_N': None, 'clinical_M': None, 'pathologic_stage': None, 'pathologic_T': None, 'pathologic_N': None, 'pathologic_M': None, 'tumor_tissue_site': None, 'primary_neoplasm_melanoma_dx': None, 'anatomic_neoplasm_subdivision': None, 'other_dx': None, 'other_malignancy_anatomic_site': None, 'other_malignancy_type': None, 'neoplasm_histologic_grade': None}, {'case_barcode': 'TCGA-72-4233', 'case_gdc_id': '80690bbb-05db-413c-b1bc-96b744dea49e', 'project_short_name': 'TCGA-OV', 'disease_code': 'OV', 'gender': None, 'vital_status': None, 'race': None, 'ethnicity': None, 'age_at_diagnosis': None, 'days_to_birth': None, 'days_to_death': None, 'days_to_initial_pathologic_diagnosis': None, 'days_to_last_followup': None, 'days_to_last_known_alive': None, 'clinical_stage': None, 'clinical_T': None, 'clinical_N': None, 'clinical_M': None, 'pathologic_stage': None, 'pathologic_T': None, 'pathologic_N': None, 'pathologic_M': None, 'tumor_tissue_site': None, 'primary_neoplasm_melanoma_dx': None, 'anatomic_neoplasm_subdivision': None, 'other_dx': None, 'other_malignancy_anatomic_site': None, 'other_malignancy_type': None, 'neoplasm_histologic_grade': None}, {'case_barcode': 'TCGA-17-Z041', 'case_gdc_id': '94ee639e-3cb4-4943-b5f1-a89eb902153c', 'project_short_name': 'TCGA-LUAD', 'disease_code': 'LUAD', 'gender': None, 'vital_status': None, 'race': None, 'ethnicity': None, 'age_at_diagnosis': None, 'days_to_birth': None, 'days_to_death': None, 'days_to_initial_pathologic_diagnosis': None, 'days_to_last_followup': None, 'days_to_last_known_alive': None, 'clinical_stage': None, 'clinical_T': None, 'clinical_N': None, 'clinical_M': None, 'pathologic_stage': None, 'pathologic_T': None, 'pathologic_N': None, 'pathologic_M': None, 'tumor_tissue_site': None, 'primary_neoplasm_melanoma_dx': None, 'anatomic_neoplasm_subdivision': None, 'other_dx': None, 'other_malignancy_anatomic_site': None, 'other_malignancy_type': None, 'neoplasm_histologic_grade': None}, {'case_barcode': 'TCGA-FL-A1YT', 'case_gdc_id': '1e5053ae-9a78-41ed-81cd-1a43756fca09', 'project_short_name': 'TCGA-UCEC', 'disease_code': 'UCEC', 'gender': None, 'vital_status': None, 'race': None, 'ethnicity': None, 'age_at_diagnosis': None, 'days_to_birth': None, 'days_to_death': None, 'days_to_initial_pathologic_diagnosis': None, 'days_to_last_followup': None, 'days_to_last_known_alive': None, 'clinical_stage': None, 'clinical_T': None, 'clinical_N': None, 'clinical_M': None, 'pathologic_stage': None, 'pathologic_T': None, 'pathologic_N': None, 'pathologic_M': None, 'tumor_tissue_site': None, 'primary_neoplasm_melanoma_dx': None, 'anatomic_neoplasm_subdivision': None, 'other_dx': None, 'other_malignancy_anatomic_site': None, 'other_malignancy_type': None, 'neoplasm_histologic_grade': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R38
+Column name: diag__masaoka_stage Type: TEXT Description: The text term used to describe the Masaoka staging system, a classification that defines prognostic indicators for thymic malignancies and predicts tumor recurrence.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: diag__age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Sample rows:
+[{'case_id': 'b3c31fdc-26a7-4b39-8127-8006307eb1f5', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__masaoka_stage': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'case_id': '0b0a54ac-bb74-40a4-b647-d067fb9de1ff', 'primary_site': 'Uterus, NOS', 'disease_type': None, 'proj__project_id': 'TCGA-UCEC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__masaoka_stage': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'case_id': '257c9416-e86a-4c71-9dee-7212c2e56351', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__masaoka_stage': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'case_id': 'dac5f5db-1a2a-47f9-8d46-a3d4eed0864b', 'primary_site': 'Hematopoietic and reticuloendothelial systems', 'disease_type': None, 'proj__project_id': 'TCGA-DLBC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__masaoka_stage': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'case_id': 'e44e279b-103e-436e-8988-1139b000bdfd', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__masaoka_stage': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R25
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: program_name Type: TEXT Description: Program name, eg TCGA or TARGET
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'sample_barcode': 'TCGA-25-1877-01A', 'project_short_name': 'TCGA-OV', 'program_name': 'TCGA', 'data_type': 'Genotypes', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/6e067ff9-7e6a-497e-8f36-f7486b950475/LOGIC_p_TCGA_B21_SNP_N_GenomeWideSNP_6_G12_517904.birdseed.data.txt'}, {'sample_barcode': 'TCGA-13-0764-01A', 'project_short_name': 'TCGA-OV', 'program_name': 'TCGA', 'data_type': 'Genotypes', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/cd497e7f-47cf-47c4-831b-644a10ef5da5/TOUSE_p_TCGAaffxB9_10a_N_GenomeWideSNP_6_D02_397098.birdseed.data.txt'}, {'sample_barcode': 'TCGA-25-1318-01A', 'project_short_name': 'TCGA-OV', 'program_name': 'TCGA', 'data_type': 'Genotypes', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/dec64164-50b7-4e23-86e1-fc84a9ab4cd6/NEWLY_p_TCGA_Batch13_CN_GenomeWideSNP_6_F08_446050.birdseed.data.txt'}, {'sample_barcode': 'TCGA-29-1688-01A', 'project_short_name': 'TCGA-OV', 'program_name': 'TCGA', 'data_type': 'Genotypes', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/8c66ee73-4517-4a02-ac28-a1b13a6048ee/SAROS_p_TCGA_B18_SNP_N_GenomeWideSNP_6_G02_489686.birdseed.data.txt'}, {'sample_barcode': 'TCGA-29-1774-01A', 'project_short_name': 'TCGA-OV', 'program_name': 'TCGA', 'data_type': 'Genotypes', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/70cf28fd-13d3-449e-89dc-4ac5cb079819/THING_p_TCGA_B19_SNP_N_GenomeWideSNP_6_E03_495058.birdseed.data.txt'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R28
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: sample_barcode Type: TEXT Description: sample barcode, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: HTSeq__FPKM Type: FLOAT Description: FPKM is implemented at the GDC on gene-level read counts that are produced by HTSeq1 and generated using custom. scripts https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: gene_name Type: TEXT Description: Gene name e.g. TTN, DDR1, etc.
+Column name: HTSeq__FPKM_UQ Type: FLOAT Description: Fragments Per Kilobase of transcript per Million mapped reads (FPKM) is a simple expression level normalization method. The FPKM normalizes read count based on gene length and the total number of mapped reads. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: HTSeq__Counts Type: NUMBER Description: Number of mapped reads to each gene as calculated by the Python package HTSeq. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-Counts/
+Sample rows:
+[{'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'sample_barcode': 'TCGA-BA-A6DJ-01A', 'gene_name': 'Y_RNA', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'sample_barcode': 'TCGA-BA-A6DJ-01A', 'gene_name': 'AC009065.1', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'sample_barcode': 'TCGA-BA-A6DJ-01A', 'gene_name': 'RP11-586K12.1', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'sample_barcode': 'TCGA-BA-A6DJ-01A', 'gene_name': 'HIST1H2AI', 'HTSeq__Counts': 15, 'HTSeq__FPKM': 0.514392112073, 'HTSeq__FPKM_UQ': 14469.2254045}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'sample_barcode': 'TCGA-BA-A6DJ-01A', 'gene_name': 'RP11-178C3.6', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R27
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: sample_type_name Type: TEXT Description: Sample type, eg Primary Tumor, Solid Tissue Normal
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file. This can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba44
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Sample rows:
+[{'file_gdc_id': '9dd8512f-432c-4332-b2d6-f3d4e98ef41b', 'case_barcode': 'TCGA-25-1322', 'sample_barcode': 'TCGA-25-1322-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_type': 'Genotypes', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/9dd8512f-432c-4332-b2d6-f3d4e98ef41b/NEWLY_p_TCGA_Batch13_CN_GenomeWideSNP_6_C01_446200.birdseed.data.txt'}, {'file_gdc_id': 'a8d9a2b1-d398-44f9-b6ea-cae3f7152dcf', 'case_barcode': 'TCGA-13-0919', 'sample_barcode': 'TCGA-13-0919-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_type': 'Genotypes', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/a8d9a2b1-d398-44f9-b6ea-cae3f7152dcf/RACKS_p_TCGAaffxB10b_11_S_GenomeWideSNP_6_F03_429426.birdseed.data.txt'}, {'file_gdc_id': '6e75d62b-f100-400b-adcf-1e7171b7876f', 'case_barcode': 'TCGA-13-0717', 'sample_barcode': 'TCGA-13-0717-10B', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-OV', 'data_type': 'Genotypes', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/6e75d62b-f100-400b-adcf-1e7171b7876f/COTES_p_TCGAaffxB8_9a_S_GenomeWideSNP_6_H03_293068.birdseed.data.txt'}, {'file_gdc_id': '48dd62aa-511c-4486-9186-06974b333438', 'case_barcode': 'TCGA-25-1628', 'sample_barcode': 'TCGA-25-1628-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_type': 'Genotypes', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/48dd62aa-511c-4486-9186-06974b333438/ACOLD_p_TCGA_Batch17_SNP_N_GenomeWideSNP_6_A05_466082.birdseed.data.txt'}, {'file_gdc_id': 'd97ad424-e255-4594-a8c2-e57be3805f98', 'case_barcode': 'TCGA-04-1364', 'sample_barcode': 'TCGA-04-1364-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_type': 'Genotypes', 'experimental_strategy': 'Genotyping array', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/d97ad424-e255-4594-a8c2-e57be3805f98/NEWLY_p_TCGA_Batch13_CN_GenomeWideSNP_6_C03_446204.birdseed.data.txt'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R36
+Column name: sample_gdc_id Type: TEXT Description: Unique GDC identifier for sample, eg a1ec9279-c1a6-4e58-97ed-9ec1f36187c5, associated with data file. May be null
+Column name: data_format Type: TEXT Description: File format of the underlying data, eg BCR XML, BAM
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: platform Type: TEXT Description: Platform used to generate data (null, Illumina)
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'sample_gdc_id': '4d3783d5-0488-497a-96d4-0ca4a21acfcd', 'sample_barcode': 'TCGA-D3-A3BZ-06A', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'data_format': 'TXT', 'platform': 'Illumina HiSeq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/8cfaa516-3d7f-4f26-a434-fc8ebeea3b87/unc.edu.c572c558-9451-46c1-817b-2322f4d0d61a.1288034.rsem.genes.normalized_results'}, {'sample_gdc_id': 'ba2a173a-96f0-415a-ac8d-9ad6480317e8', 'sample_barcode': 'TCGA-D9-A6EA-06A', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'data_format': 'TXT', 'platform': 'Illumina HiSeq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/fded2457-b3bc-4094-bb64-751c23a286a1/unc.edu.3b2af3d9-31f1-4075-8a42-2e4f371cd0a6.2147729.rsem.genes.results'}, {'sample_gdc_id': '6b1b9edb-34fa-4642-9d68-b77ecfe09abd', 'sample_barcode': 'TCGA-EB-A3XB-01A', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'data_format': 'TXT', 'platform': 'Illumina HiSeq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/a404d9f4-4b16-4bb4-a07f-8ffddb512d25/unc.edu.16e9cf50-2b80-4501-b7c9-b44494842a14.1642575.rsem.genes.normalized_results'}, {'sample_gdc_id': 'a118f12f-cd13-4d91-b72d-8fa08a894227', 'sample_barcode': 'TCGA-EB-A82B-01A', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'data_format': 'TXT', 'platform': 'Illumina HiSeq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/299bc9ca-30e8-4425-ba31-47ab058ba273/unc.edu.48b96bbc-d36e-4f95-ae88-ea708d2d33ff.2389696.rsem.genes.results'}, {'sample_gdc_id': '73f64a60-023c-4e6e-9b2d-242e4d39e889', 'sample_barcode': 'TCGA-ER-A19W-06A', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'data_format': 'TXT', 'platform': 'Illumina HiSeq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/f203589b-ffa1-487f-99f7-183017b622cd/unc.edu.381b7a17-fcac-45cf-90e8-8663262ec2ac.1677166.rsem.genes.normalized_results'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R32
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: program_name Type: TEXT Description: Program name, eg TCGA or TARGET
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Sample rows:
+[{'case_barcode': 'TCGA-MA-AA3X', 'sample_barcode': 'TCGA-MA-AA3X-01A', 'project_short_name': 'TCGA-CESC', 'program_name': 'TCGA', 'data_type': 'Transcript Fusion', 'data_category': 'Structural Variation', 'experimental_strategy': 'RNA-Seq'}, {'case_barcode': 'TCGA-FU-A770', 'sample_barcode': 'TCGA-FU-A770-01A', 'project_short_name': 'TCGA-CESC', 'program_name': 'TCGA', 'data_type': 'Transcript Fusion', 'data_category': 'Structural Variation', 'experimental_strategy': 'RNA-Seq'}, {'case_barcode': 'TCGA-EA-A3HT', 'sample_barcode': 'TCGA-EA-A3HT-01A', 'project_short_name': 'TCGA-CESC', 'program_name': 'TCGA', 'data_type': 'Transcript Fusion', 'data_category': 'Structural Variation', 'experimental_strategy': 'RNA-Seq'}, {'case_barcode': 'TCGA-FU-A3WB', 'sample_barcode': 'TCGA-FU-A3WB-01A', 'project_short_name': 'TCGA-CESC', 'program_name': 'TCGA', 'data_type': 'Transcript Fusion', 'data_category': 'Structural Variation', 'experimental_strategy': 'RNA-Seq'}, {'case_barcode': 'TCGA-JX-A3Q8', 'sample_barcode': 'TCGA-JX-A3Q8-01A', 'project_short_name': 'TCGA-CESC', 'program_name': 'TCGA', 'data_type': 'Transcript Fusion', 'data_category': 'Structural Variation', 'experimental_strategy': 'RNA-Seq'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.SOMATIC_MUTATION_HG19_MC3_2017_02
+Column name: Tumor_Seq_Allele1 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 1. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Tumor_Seq_Allele2 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 2. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: End_Position Type: NUMBER Description: End position, in 1-based integer coordinates
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-12-1089  --  note that each case typically has a primary-tumor sample and a matched-normal (blood or adjacent tissue) sample; please refer to the TCGA Biospecimen table for more details
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Reference_Allele Type: TEXT Description: The plus strand reference allele at this position. Includes the deleted sequence for a deletion or - for an insertion
+Sample rows:
+[{'project_short_name': 'TCGA-STAD', 'case_barcode': 'TCGA-R5-A7ZI', 'Hugo_Symbol': 'CPEB1', 'Start_Position': 83240328, 'End_Position': 83240328, 'Variant_Classification': 'Intron', 'Variant_Type': 'DEL', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-D1-A168', 'Hugo_Symbol': 'ANKRD49', 'Start_Position': 94231221, 'End_Position': 94231221, 'Variant_Classification': 'Intron', 'Variant_Type': 'DEL', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-COAD', 'case_barcode': 'TCGA-AM-5821', 'Hugo_Symbol': 'GLB1L2', 'Start_Position': 134244962, 'End_Position': 134244962, 'Variant_Classification': "3'UTR", 'Variant_Type': 'DEL', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-CV-7103', 'Hugo_Symbol': 'PSG6', 'Start_Position': 43406456, 'End_Position': 43406456, 'Variant_Classification': "3'Flank", 'Variant_Type': 'DEL', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-KICH', 'case_barcode': 'TCGA-KL-8344', 'Hugo_Symbol': 'TSHZ1', 'Start_Position': 73001037, 'End_Position': 73001039, 'Variant_Classification': "3'UTR", 'Variant_Type': 'DEL', 'Reference_Allele': 'AAG', 'Tumor_Seq_Allele1': 'AAG', 'Tumor_Seq_Allele2': '-'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V1_9
+Column name: project_submitter_id Type: TEXT Description: Project Name (e.g. CPTAC-2)
+Column name: age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata
+Sample rows:
+[{'project_submitter_id': 'CPTAC-TCGA', 'vital_status': None, 'primary_diagnosis': None, 'age_at_diagnosis': nan, 'tumor_stage': None}, {'project_submitter_id': 'CPTAC-TCGA', 'vital_status': 'Alive', 'primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'age_at_diagnosis': 24242.0, 'tumor_stage': 'Stage I'}, {'project_submitter_id': 'CPTAC-TCGA', 'vital_status': 'Alive', 'primary_diagnosis': 'Adenocarcinoma, NOS', 'age_at_diagnosis': 25752.0, 'tumor_stage': 'Stage I'}, {'project_submitter_id': 'CPTAC-TCGA', 'vital_status': 'Alive', 'primary_diagnosis': 'Adenocarcinoma, NOS', 'age_at_diagnosis': 26967.0, 'tumor_stage': 'Stage I'}, {'project_submitter_id': 'CPTAC-TCGA', 'vital_status': 'Alive', 'primary_diagnosis': 'Adenocarcinoma, NOS', 'age_at_diagnosis': 23986.0, 'tumor_stage': 'Stage I'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_DIAGNOSES_TREATMENTS_GDC_R29
+Column name: diag__treat__treatment_type Type: TEXT Description: Text term that describes the kind of treatment administered.
+Column name: diag__treat__treatment_or_therapy Type: TEXT Description: A yes/no/unknown/not applicable indicator related to the administration of therapeutic agents received.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: diag__diagnosis_id Type: TEXT Description: GDC-assigned identifier for a case's diagnosis.
+Sample rows:
+[{'diag__diagnosis_id': 'f1207955-f463-570c-b29c-7577ec63f8c2', 'case_id': '6ee6ca0a-8702-480d-b2d1-9224e7dd9211', 'diag__treat__treatment_type': 'Radiation Therapy, NOS', 'diag__treat__treatment_or_therapy': 'no'}, {'diag__diagnosis_id': 'dbb15873-9487-57d6-a65b-7c8e10a50b2f', 'case_id': '2a2f2663-d813-41ff-a4e2-dfe0f16d236d', 'diag__treat__treatment_type': 'Radiation Therapy, NOS', 'diag__treat__treatment_or_therapy': 'no'}, {'diag__diagnosis_id': 'fd19e47b-cbaa-5a26-aef7-0ba6758500b0', 'case_id': '0e084325-ba97-4c0a-9d00-12d01b4bc0bb', 'diag__treat__treatment_type': 'Radiation Therapy, NOS', 'diag__treat__treatment_or_therapy': 'no'}, {'diag__diagnosis_id': '9a229056-7b85-508c-8bc5-064651d7cc60', 'case_id': '6020ec67-8f3b-409f-a0ed-2af849b4d76f', 'diag__treat__treatment_type': 'Radiation Therapy, NOS', 'diag__treat__treatment_or_therapy': 'no'}, {'diag__diagnosis_id': 'a9117477-ee48-564f-b57d-141e83666a38', 'case_id': '962fd4e7-9199-43d9-abce-e3dfa46da62c', 'diag__treat__treatment_type': 'Radiation Therapy, NOS', 'diag__treat__treatment_or_therapy': 'no'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R25
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Sample rows:
+[{'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'not reported', 'demo__ethnicity': 'not reported', 'demo__vital_status': 'Alive', 'demo__age_at_index': 81, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 2008}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'not reported', 'demo__ethnicity': 'not reported', 'demo__vital_status': 'Alive', 'demo__age_at_index': 40, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 2009}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'not reported', 'demo__ethnicity': 'not reported', 'demo__vital_status': 'Alive', 'demo__age_at_index': 69, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 2009}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'not reported', 'demo__ethnicity': 'not reported', 'demo__vital_status': 'Alive', 'demo__age_at_index': 76, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 2009}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'white', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Dead', 'demo__age_at_index': 90, 'diag__primary_diagnosis': 'Intraductal papillary adenocarcinoma with invasion', 'diag__year_of_diagnosis': 1992}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_2017_12
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: HTSeq__FPKM Type: FLOAT Description: FPKM is implemented at the GDC on gene-level read counts that are produced by HTSeq1 and generated using custom. scripts https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: HTSeq__Counts Type: NUMBER Description: Number of mapped reads to each gene as calculated by the Python package HTSeq. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-Counts/
+Column name: HTSeq__FPKM_UQ Type: FLOAT Description: Fragments Per Kilobase of transcript per Million mapped reads (FPKM) is a simple expression level normalization method. The FPKM normalizes read count based on gene length and the total number of mapped reads. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: gene_name Type: TEXT Description: Gene name e.g. TTN, DDR1, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'gene_name': 'ATP1B3', 'HTSeq__Counts': 4987, 'HTSeq__FPKM': 31.9434322222, 'HTSeq__FPKM_UQ': 703207.710101}, {'project_short_name': 'TCGA-OV', 'gene_name': 'TSSK1A', 'HTSeq__Counts': 4, 'HTSeq__FPKM': 0.086205205265, 'HTSeq__FPKM_UQ': 1897.73486367}, {'project_short_name': 'TCGA-OV', 'gene_name': 'OR2K2', 'HTSeq__Counts': 1, 'HTSeq__FPKM': 0.0159454714941, 'HTSeq__FPKM_UQ': 351.02610195}, {'project_short_name': 'TCGA-OV', 'gene_name': 'RP11-598D12.2', 'HTSeq__Counts': 4, 'HTSeq__FPKM': 0.343593847127, 'HTSeq__FPKM_UQ': 8469.31883386}, {'project_short_name': 'TCGA-OV', 'gene_name': 'KCMF1', 'HTSeq__Counts': 2571, 'HTSeq__FPKM': 8.06549687062, 'HTSeq__FPKM_UQ': 198808.171689}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R40
+Column name: data_category Type: TEXT Description: Category description of the underlying data, e.g. Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc.
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation, eg. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Submitter identifier, e.g. HCC1954, TCGA-ZX-AA5X, etc.
+Column name: sample_barcode Type: TEXT Description: Original/submitter sample ID
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file (corresponds to the file_barcode)--this can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba4
+Column name: data_format Type: TEXT Description: File format of the underlying data, e.g. BCR XML, BAM
+Column name: data_type Type: TEXT Description: Experimental source of the data type, e.g. Tissue slide image, RNA-Seq
+Column name: platform Type: TEXT Description: Platform used to generate this data, e.g. Illumina, Affymetrix SNP 6.10
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Sample rows:
+[{'file_gdc_id': '783a695c-0b90-4176-ad4f-3ad396b2dd42', 'case_barcode': 'TCGA-B5-A0K7', 'sample_barcode': 'TCGA-B5-A0K7-10A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'file_gdc_id': 'f41662e1-93f7-40c0-bcd0-0005792b696e', 'case_barcode': 'TCGA-AX-A0J0', 'sample_barcode': 'TCGA-AX-A0J0-10A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'file_gdc_id': '43cea8f8-00e2-4806-a41b-2578351473aa', 'case_barcode': 'TCGA-B5-A11R', 'sample_barcode': 'TCGA-B5-A11R-10A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'data_format': 'TSV', 'platform': 'Affymetrix SNP 6.0'}, {'file_gdc_id': '80adb76a-f15e-4559-9d5f-baa03f677cab', 'case_barcode': 'TCGA-D1-A16E', 'sample_barcode': 'TCGA-D1-A16E-01A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'file_gdc_id': '2c9e36b4-7a3c-4e39-99ae-bd80a54e0c6b', 'case_barcode': 'TCGA-B5-A1MZ', 'sample_barcode': 'TCGA-B5-A1MZ-01A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'data_format': 'TSV', 'platform': 'Affymetrix SNP 6.0'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R40
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: fpkm_unstranded Type: FLOAT Description: Fragments per kilobase of transcript per million mapped reads (FPKM) calculation, intended to control for transcript length and overall sequencing quantity
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: Ensembl_gene_id Type: TEXT Description: The Ensembl gene ID from the underlying file, but stripped of the version suffix -- eg. ENSG00000185028
+Column name: tpm_unstranded Type: FLOAT Description: Transcripts per million with transcripts normalized for length, as calculated by a custom GDC pipeline
+Column name: unstranded Type: NUMBER Description: Number of mapped reads mapping to both strands of the genomic region of each gene as calculated by STAR
+Column name: fpkm_uq_unstranded Type: FLOAT Description: Upper quartile FPKM (FPKM-UQ), a modified FPKM calculation in which the protein coding gene in the 75th percentile position is substituted for the sequencing quantity. This is thought to provide a more stable value than including the noisier genes at the extremes
+Column name: sample_barcode Type: TEXT Description: sample barcode, eg. TCGA-12-1089-01A. One sample may have multiple sets of expression values corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: gene_name Type: TEXT Description: Gene name eg. TTN, DDR1
+Sample rows:
+[{'project_short_name': 'TCGA-BRCA', 'primary_site': 'Breast', 'case_barcode': 'TCGA-BH-A18K', 'sample_barcode': 'TCGA-BH-A18K-11A', 'gene_name': None, 'Ensembl_gene_id': 'N_ambiguous', 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'primary_site': 'Breast', 'case_barcode': 'TCGA-BH-A18K', 'sample_barcode': 'TCGA-BH-A18K-11A', 'gene_name': None, 'Ensembl_gene_id': 'N_multimapping', 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'primary_site': 'Breast', 'case_barcode': 'TCGA-BH-A18K', 'sample_barcode': 'TCGA-BH-A18K-11A', 'gene_name': None, 'Ensembl_gene_id': 'N_noFeature', 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'primary_site': 'Breast', 'case_barcode': 'TCGA-BH-A18L', 'sample_barcode': 'TCGA-BH-A18L-01A', 'gene_name': None, 'Ensembl_gene_id': 'N_unmapped', 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'primary_site': 'Breast', 'case_barcode': 'TCGA-BH-A18L', 'sample_barcode': 'TCGA-BH-A18L-01A', 'gene_name': None, 'Ensembl_gene_id': 'N_noFeature', 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R27
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: diag__progression_or_recurrence Type: TEXT Description: Yes/No/Unknown indicator to identify whether a patient has had a new tumor event after initial treatment.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: diag__prior_malignancy Type: TEXT Description: The yes/no/unknown indicator used to describe the patient's history of prior cancer diagnosis.
+Column name: submitter_id Type: TEXT Description: The submitter_id of a case entity corresponds to the submitted_subject_id of the study participant in dbGaP records for the project.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: demo__days_to_death Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: demo__days_to_birth Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of birth represented as a calculated negative number of days.
+Column name: diag__tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: diag__age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth.
+Column name: diag__tumor_grade Type: TEXT Description: Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Sample rows:
+[{'submitter_id': 'TCGA-BH-A0B2', 'case_id': '57a1604c-60b7-4b30-a75e-f70939532c5c', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None, 'diag__prior_malignancy': None}, {'submitter_id': 'TCGA-ZK-AAYZ', 'case_id': '91544f6b-90b6-45df-a501-3097fe0c74be', 'primary_site': 'Liver and intrahepatic bile ducts', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-CHOL', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None, 'diag__prior_malignancy': None}, {'submitter_id': 'TCGA-5M-AAT5', 'case_id': '515a062e-f68e-4100-a923-bd2ce0bbe071', 'primary_site': 'Colon', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-COAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None, 'diag__prior_malignancy': None}, {'submitter_id': 'TCGA-GS-6634', 'case_id': '1ec1e2c4-ba2c-40fc-b5e1-e8f6e38caec6', 'primary_site': 'Hematopoietic and reticuloendothelial systems', 'disease_type': 'Not Reported', 'proj__project_id': 'TCGA-DLBC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None, 'diag__prior_malignancy': None}, {'submitter_id': 'TCGA-GS-6632', 'case_id': '24506980-2857-4069-9af3-79ce4527eb00', 'primary_site': 'Hematopoietic and reticuloendothelial systems', 'disease_type': 'Not Reported', 'proj__project_id': 'TCGA-DLBC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None, 'diag__prior_malignancy': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R24
+Column name: demo__year_of_birth Type: NUMBER Description: Numeric value to represent the calendar year in which an individual was born.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__ajcc_clinical_t Type: TEXT Description: Extent of the primary cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata.
+Column name: diag__ajcc_pathologic_m Type: TEXT Description: Code to represent the defined absence or presence of distant spread or metastases (M) to locations via vascular channels or lymphatics beyond the regional lymph nodes, using criteria established by the American Joint Committee on Cancer (AJCC).
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: submitter_id Type: TEXT Description: The submitter_id of a case entity corresponds to the submitted_subject_id of the study participant in dbGaP records for the project.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: proj__name Type: TEXT Description: Display name for the project to which a case belongs.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__ajcc_clinical_m Type: TEXT Description: Extent of the distant metastasis for the cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.
+Column name: diag__tumor_grade Type: TEXT Description: Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.
+Column name: diag__ajcc_pathologic_n Type: TEXT Description: The codes that represent the stage of cancer based on the nodes present (N stage) according to criteria based on multiple editions of the AJCC's Cancer Staging Manual.
+Column name: demo__days_to_birth Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of birth represented as a calculated negative number of days.
+Column name: demo__year_of_death Type: NUMBER Description: Numeric value to represent the year of the death of an individual.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: diag__classification_of_tumor Type: TEXT Description: Text that describes the kind of disease present in the tumor specimen as related to a specific timepoint.
+Column name: diag__site_of_resection_or_biopsy Type: TEXT Description: The text term used to describe the anatomic site of origin, of the patient's malignant disease, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: diag__tissue_or_organ_of_origin Type: TEXT Description: The text term used to describe the anatomic site of origin, of the patient's malignant disease, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: diag__ajcc_clinical_n Type: TEXT Description: Extent of the regional lymph node involvement for the cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.
+Column name: diag__ajcc_pathologic_t Type: TEXT Description: Code of pathological T (primary tumor) to define the size or contiguous extension of the primary tumor (T), using staging criteria from the American Joint Committee on Cancer (AJCC).
+Column name: demo__days_to_death Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Sample rows:
+[{'submitter_id': 'TCGA-3C-AAAU', 'case_id': '6e7d5ec6-a469-467c-b748-237353c23416', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'white', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Alive', 'demo__days_to_birth': -20211.0, 'demo__year_of_birth': 1949, 'demo__age_at_index': 55, 'demo__year_of_death': nan, 'demo__days_to_death': nan, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': 'Lobular carcinoma, NOS', 'diag__year_of_diagnosis': 2004, 'diag__ajcc_pathologic_m': 'MX', 'diag__site_of_resection_or_biopsy': 'Breast, NOS', 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': 'TX', 'diag__classification_of_tumor': 'not reported', 'diag__tumor_stage': 'stage x', 'diag__ajcc_pathologic_n': 'NX', 'diag__tissue_or_organ_of_origin': 'Breast, NOS'}, {'submitter_id': 'TCGA-A8-A099', 'case_id': 'e98b69bc-766a-485f-b5e8-9166b8d457b3', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'not reported', 'demo__ethnicity': 'not reported', 'demo__vital_status': 'Alive', 'demo__days_to_birth': -28063.0, 'demo__year_of_birth': 1933, 'demo__age_at_index': 76, 'demo__year_of_death': nan, 'demo__days_to_death': nan, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 2009, 'diag__ajcc_pathologic_m': 'MX', 'diag__site_of_resection_or_biopsy': 'Breast, NOS', 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': 'T4b', 'diag__classification_of_tumor': 'not reported', 'diag__tumor_stage': 'stage x', 'diag__ajcc_pathologic_n': 'N3a', 'diag__tissue_or_organ_of_origin': 'Breast, NOS'}, {'submitter_id': 'TCGA-B6-A0IC', 'case_id': 'b804f7ae-da8f-4414-be11-f880f1859160', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'white', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Dead', 'demo__days_to_birth': -32872.0, 'demo__year_of_birth': 1902, 'demo__age_at_index': 90, 'demo__year_of_death': 1996.0, 'demo__days_to_death': nan, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': 'Intraductal papillary adenocarcinoma with invasion', 'diag__year_of_diagnosis': 1992, 'diag__ajcc_pathologic_m': 'MX', 'diag__site_of_resection_or_biopsy': 'Breast, NOS', 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': 'T2', 'diag__classification_of_tumor': 'not reported', 'diag__tumor_stage': 'stage x', 'diag__ajcc_pathologic_n': 'NX', 'diag__tissue_or_organ_of_origin': 'Breast, NOS'}, {'submitter_id': 'TCGA-B6-A0WS', 'case_id': '197741de-a098-4f04-bb37-8ea8b3bb39bc', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'black or african american', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Dead', 'demo__days_to_birth': -21230.0, 'demo__year_of_birth': 1938, 'demo__age_at_index': 58, 'demo__year_of_death': 2004.0, 'demo__days_to_death': 2965.0, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 1996, 'diag__ajcc_pathologic_m': 'MX', 'diag__site_of_resection_or_biopsy': 'Breast, NOS', 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': 'T1c', 'diag__classification_of_tumor': 'not reported', 'diag__tumor_stage': 'stage x', 'diag__ajcc_pathologic_n': 'NX', 'diag__tissue_or_organ_of_origin': 'Breast, NOS'}, {'submitter_id': 'TCGA-B6-A0WW', 'case_id': 'f02931f8-d72a-481d-b532-8b141dab115f', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'black or african american', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Dead', 'demo__days_to_birth': -21479.0, 'demo__year_of_birth': 1939, 'demo__age_at_index': 58, 'demo__year_of_death': 1998.0, 'demo__days_to_death': 558.0, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 1997, 'diag__ajcc_pathologic_m': 'MX', 'diag__site_of_resection_or_biopsy': 'Breast, NOS', 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': 'T2', 'diag__classification_of_tumor': 'not reported', 'diag__tumor_stage': 'stage x', 'diag__ajcc_pathologic_n': 'N1b', 'diag__tissue_or_organ_of_origin': 'Breast, NOS'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R31
+Column name: diag__ajcc_clinical_n Type: TEXT Description: Extent of the regional lymph node involvement for the cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.
+Column name: proj__name Type: TEXT Description: Display name for the project to which a case belongs.
+Column name: diag__ajcc_pathologic_m Type: TEXT Description: Code to represent the defined absence or presence of distant spread or metastases (M) to locations via vascular channels or lymphatics beyond the regional lymph nodes, using criteria established by the American Joint Committee on Cancer (AJCC).
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: diag__tumor_grade Type: TEXT Description: Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: diag__ajcc_clinical_m Type: TEXT Description: Extent of the distant metastasis for the cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: diag__ajcc_clinical_t Type: TEXT Description: Extent of the primary cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: demo__year_of_birth Type: NUMBER Description: Numeric value to represent the calendar year in which an individual was born.
+Column name: demo__year_of_death Type: NUMBER Description: Numeric value to represent the year of the death of an individual.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__progression_or_recurrence Type: TEXT Description: Yes/No/Unknown indicator to identify whether a patient has had a new tumor event after initial treatment.
+Column name: diag__ajcc_pathologic_n Type: TEXT Description: The codes that represent the stage of cancer based on the nodes present (N stage) according to criteria based on multiple editions of the AJCC's Cancer Staging Manual.
+Column name: diag__last_known_disease_status Type: TEXT Description: Text term that describes the last known state or condition of an individual's neoplasm.
+Column name: diag__prior_treatment Type: TEXT Description: A yes/no/unknown/not applicable indicator related to the administration of therapeutic agents received before the body specimen was collected.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: diag__ajcc_pathologic_t Type: TEXT Description: Code of pathological T (primary tumor) to define the size or contiguous extension of the primary tumor (T), using staging criteria from the American Joint Committee on Cancer (AJCC).
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__prior_malignancy Type: TEXT Description: The yes/no/unknown indicator used to describe the patient's history of prior cancer diagnosis.
+Sample rows:
+[{'primary_site': 'Brain', 'disease_type': 'Not Reported', 'proj__name': 'Glioblastoma Multiforme', 'proj__project_id': 'TCGA-GBM', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_m': None, 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': None, 'diag__prior_treatment': None, 'diag__ajcc_pathologic_n': None, 'diag__prior_malignancy': None}, {'primary_site': 'Ovary', 'disease_type': 'Cystic, Mucinous and Serous Neoplasms', 'proj__name': 'Ovarian Serous Cystadenocarcinoma', 'proj__project_id': 'TCGA-OV', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_m': None, 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': None, 'diag__prior_treatment': None, 'diag__ajcc_pathologic_n': None, 'diag__prior_malignancy': None}, {'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__name': 'Lung Adenocarcinoma', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_m': None, 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': None, 'diag__prior_treatment': None, 'diag__ajcc_pathologic_n': None, 'diag__prior_malignancy': None}, {'primary_site': 'Ovary', 'disease_type': 'Not Reported', 'proj__name': 'Ovarian Serous Cystadenocarcinoma', 'proj__project_id': 'TCGA-OV', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_m': None, 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': None, 'diag__prior_treatment': None, 'diag__ajcc_pathologic_n': None, 'diag__prior_malignancy': None}, {'primary_site': 'Uterus, NOS', 'disease_type': 'Not Reported', 'proj__name': 'Uterine Corpus Endometrial Carcinoma', 'proj__project_id': 'TCGA-UCEC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'diag__ajcc_clinical_n': None, 'diag__ajcc_clinical_m': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_m': None, 'diag__ajcc_clinical_t': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__ajcc_pathologic_t': None, 'diag__prior_treatment': None, 'diag__ajcc_pathologic_n': None, 'diag__prior_malignancy': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R29
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: demo__year_of_death Type: NUMBER Description: Numeric value to represent the year of the death of an individual.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: demo__year_of_birth Type: NUMBER Description: Numeric value to represent the calendar year in which an individual was born.
+Column name: diag__tumor_grade Type: TEXT Description: Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.
+Column name: diag__tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Sample rows:
+[{'case_id': '47c49c54-95f8-42c8-94e4-411280452512', 'primary_site': 'Uterus, NOS', 'disease_type': 'Not Reported', 'proj__project_id': 'TCGA-UCEC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None}, {'case_id': '5fc37519-1408-4abd-a5bc-c85a68d451b2', 'primary_site': 'Brain', 'disease_type': 'Gliomas', 'proj__project_id': 'TCGA-GBM', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None}, {'case_id': '61224b62-8dbd-48aa-bf15-6b04a05d12a5', 'primary_site': 'Ovary', 'disease_type': 'Not Reported', 'proj__project_id': 'TCGA-OV', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None}, {'case_id': '94ee639e-3cb4-4943-b5f1-a89eb902153c', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None}, {'case_id': '53d7b0c2-b8ed-43c8-9ffd-a586e0a68086', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__tumor_grade': None, 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R29
+Column name: sample_type_name Type: TEXT Description: Sample type, eg Primary Tumor, Solid Tissue Normal
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Sample rows:
+[{'case_barcode': 'TCGA-JY-A93F', 'sample_barcode': 'TCGA-JY-A93F-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-ESCA', 'data_type': 'Copy number segmentation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-L5-A43M', 'sample_barcode': 'TCGA-L5-A43M-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-ESCA', 'data_type': 'Copy number segmentation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-LN-A49K', 'sample_barcode': 'TCGA-LN-A49K-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-ESCA', 'data_type': 'Copy number segmentation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-LN-A49W', 'sample_barcode': 'TCGA-LN-A49W-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-ESCA', 'data_type': 'Copy number segmentation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-LN-A5U5', 'sample_barcode': 'TCGA-LN-A5U5-10A', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-ESCA', 'data_type': 'Copy number segmentation', 'experimental_strategy': 'Genotyping array'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG19_GDC_2017_02
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-12-1089  --  note that each case typically has a primary-tumor sample and a matched-normal (blood or adjacent tissue) sample; please refer to the TCGA Biospecimen table for more details
+Column name: HGNC_gene_symbol Type: TEXT Description: HUGO Gene Nomenclature Committee gene symbol, based on gene_id in original data file, eg AMY1A. Null if no gene symbol could be found (see documentation for additional details regarding ETL) http://isb-cancer-genomics-cloud.readthedocs.io/en/latest/sections/data/data2/ETL_mRNAexpression.html
+Column name: normalized_count Type: FLOAT Description: Normalized gene expression from original rsem.genes.normalized_results file
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'C1orf189', 'normalized_count': 0.0}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'NEURL2', 'normalized_count': 124.6706}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'WRNIP1', 'normalized_count': 2187.1471}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'JSRP1', 'normalized_count': 53.2401}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'ZNF569', 'normalized_count': 269.5778}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_2019_06
+Column name: clinical_stage Type: TEXT Description: The stage of the cancer, based on results of tests done before surgery, such as physical exams and imaging scans; e.g. Stage I, Stage II, Stage III, Stage IV
+Column name: days_to_last_followup Type: NUMBER Description: If vital_status indicates 'alive', then this is the number of days from the date of diagnosis to the last followup (communication contact).
+Column name: case_gdc_id Type: TEXT Description: GDC unique identifer for this case; e.g. 7b4ce492-ff40-4bf1-b3e8-75ff83e8746d. This identifier can be used to find more information at the GDC Data Portal ( https://portal.gdc.cancer.gov/cases/7b4ce492-ff40-4bf1-b3e8-75ff83e8746d )
+Column name: vital_status Type: TEXT Description: Survival state of the participant; e.g. dead, alive
+Column name: disease_code Type: TEXT Description: A code representing the type of cancer. Values can be found at https://gdc.cancer.gov/resources-TCGA-users/TCGA-code-tables/TCGA-study-abbreviations; e.g. OV, GBM, LUAD
+Column name: ethnicity Type: TEXT Description: The ethnic origination of a participant, independent from race; eg. Not Hispanic or Latino, Hispanic or Latino
+Column name: days_to_death Type: NUMBER Description: If vital_status indicates 'dead', then this is the number of days to death (a positive value) relative to the date of diagnosis.
+Column name: race Type: TEXT Description: The race of a participant, independent from ethnicity; e.g. White, Black or African American, Asian, Native Hawaiian or other Pacific Islander, American Indian or Alaska Native
+Column name: pathologic_stage Type: TEXT Description: The stage of the cancer, based on surgery or biopsy; e.g. Stage I, Stage II, Stage III, Stage IV
+Column name: tumor_tissue_site Type: TEXT Description: The location on the body where the tumor exists; e.g. Brain, Ovary, Lung, etc.
+Column name: case_barcode Type: TEXT Description: TCGA patient/case barcode; e.g. TCGA-06-0119
+Column name: age_at_diagnosis Type: NUMBER Description: Age, in years, at which a condition or disease was first diagnosed
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; e.g. TCGA-OV, etc.
+Column name: gender Type: TEXT Description: Participant gender; e.g. Male, Female
+Sample rows:
+[{'case_gdc_id': '61224b62-8dbd-48aa-bf15-6b04a05d12a5', 'case_barcode': 'TCGA-01-0639', 'disease_code': 'OV', 'project_short_name': 'TCGA-OV', 'age_at_diagnosis': None, 'clinical_stage': None, 'days_to_death': None, 'days_to_last_followup': None, 'ethnicity': None, 'gender': None, 'pathologic_stage': None, 'race': None, 'tumor_tissue_site': None, 'vital_status': None}, {'case_gdc_id': 'd020e685-0435-4b0a-b03f-45853e1c6eed', 'case_barcode': 'TCGA-17-Z032', 'disease_code': 'LUAD', 'project_short_name': 'TCGA-LUAD', 'age_at_diagnosis': None, 'clinical_stage': None, 'days_to_death': None, 'days_to_last_followup': None, 'ethnicity': None, 'gender': None, 'pathologic_stage': None, 'race': None, 'tumor_tissue_site': None, 'vital_status': None}, {'case_gdc_id': '07bec7d7-0aab-4b09-a796-bf1602bf682c', 'case_barcode': 'TCGA-2G-AALS', 'disease_code': 'TGCT', 'project_short_name': 'TCGA-TGCT', 'age_at_diagnosis': None, 'clinical_stage': None, 'days_to_death': None, 'days_to_last_followup': None, 'ethnicity': None, 'gender': None, 'pathologic_stage': None, 'race': None, 'tumor_tissue_site': None, 'vital_status': None}, {'case_gdc_id': '494d50b6-578e-441b-8195-4b4d26c0d810', 'case_barcode': 'TCGA-17-Z016', 'disease_code': 'LUAD', 'project_short_name': 'TCGA-LUAD', 'age_at_diagnosis': None, 'clinical_stage': None, 'days_to_death': None, 'days_to_last_followup': None, 'ethnicity': None, 'gender': None, 'pathologic_stage': None, 'race': None, 'tumor_tissue_site': None, 'vital_status': None}, {'case_gdc_id': None, 'case_barcode': 'TCGA-PN-A8M9', 'disease_code': 'CESC', 'project_short_name': 'TCGA-CESC', 'age_at_diagnosis': None, 'clinical_stage': None, 'days_to_death': None, 'days_to_last_followup': None, 'ethnicity': None, 'gender': None, 'pathologic_stage': None, 'race': None, 'tumor_tissue_site': None, 'vital_status': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R35
+Column name: sample_barcode Type: TEXT Description: sample barcode, eg. TCGA-12-1089-01A. One sample may have multiple sets of expression values corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; eg. Primary Tumor, Recurrent Tumor, etc
+Column name: fpkm_unstranded Type: FLOAT Description: Fragments per kilobase of transcript per million mapped reads (FPKM) calculation, intended to control for transcript length and overall sequencing quantity
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: unstranded Type: NUMBER Description: Number of mapped reads mapping to both strands of the genomic region of each gene as calculated by STAR
+Column name: fpkm_uq_unstranded Type: FLOAT Description: Upper quartile FPKM (FPKM-UQ), a modified FPKM calculation in which the protein coding gene in the 75th percentile position is substituted for the sequencing quantity. This is thought to provide a more stable value than including the noisier genes at the extremes
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: tpm_unstranded Type: FLOAT Description: Transcripts per million with transcripts normalized for length, as calculated by a custom GDC pipeline
+Column name: gene_name Type: TEXT Description: Gene name eg. TTN, DDR1
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Sample rows:
+[{'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'case_barcode': 'TCGA-50-5946', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'RNU6-125P', 'tpm_unstranded': 1.417, 'fpkm_unstranded': 0.4847, 'fpkm_uq_unstranded': 0.4966, 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'case_barcode': 'TCGA-50-5946', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'AL157904.1', 'tpm_unstranded': 0.3959, 'fpkm_unstranded': 0.1354, 'fpkm_uq_unstranded': 0.1387, 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'case_barcode': 'TCGA-50-5946', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'RPL36AP55', 'tpm_unstranded': 0.4971, 'fpkm_unstranded': 0.17, 'fpkm_uq_unstranded': 0.1742, 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'case_barcode': 'TCGA-50-5946', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'AP001429.1', 'tpm_unstranded': 0.2861, 'fpkm_unstranded': 0.0979, 'fpkm_uq_unstranded': 0.1002, 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'case_barcode': 'TCGA-50-5946', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'AL035404.1', 'tpm_unstranded': 0.2669, 'fpkm_unstranded': 0.0913, 'fpkm_uq_unstranded': 0.0935, 'sample_type_name': 'Recurrent Tumor'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V1_17
+Column name: days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: primary_site Type: TEXT Description: The text term used to describe the general location of the malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: project_submitter_id Type: TEXT Description: Project Submitter ID (e.g. PJ25730263, Georgetown Lung Cancer Proteomics Study)
+Column name: ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino, based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau
+Column name: age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Column name: days_to_last_follow_up Type: NUMBER Description: Time interval from the date of last follow up to the date of initial pathologic diagnosis, represented as a calculated number of days
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Column name: ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria
+Column name: race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species; the provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau
+Column name: tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata
+Sample rows:
+[{'case_submitter_id': 'OVARIAN-CONTROL', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': None, 'disease_type': 'Other', 'race': None, 'ethnicity': None, 'gender': None, 'days_to_death': nan, 'vital_status': None, 'age_at_diagnosis': nan, 'days_to_last_follow_up': nan, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_submitter_id': 'Internal Reference', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': None, 'disease_type': 'Other', 'race': None, 'ethnicity': None, 'gender': None, 'days_to_death': nan, 'vital_status': None, 'age_at_diagnosis': nan, 'days_to_last_follow_up': nan, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_submitter_id': 'TCGA-61-1995', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': 'White', 'ethnicity': 'Not Hispanic or Latino', 'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive', 'age_at_diagnosis': 16016.0, 'days_to_last_follow_up': 61.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_submitter_id': 'TCGA-13-1410', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': 'White', 'ethnicity': 'Not Hispanic or Latino', 'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive', 'age_at_diagnosis': 20950.0, 'days_to_last_follow_up': 2464.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}, {'case_submitter_id': 'TCGA-24-2290', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'race': 'White', 'ethnicity': None, 'gender': 'Female', 'days_to_death': 1102.0, 'vital_status': 'Dead', 'age_at_diagnosis': 20530.0, 'days_to_last_follow_up': 1102.0, 'ajcc_pathologic_stage': None, 'tumor_stage': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V1_21
+Column name: race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species; the provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau
+Column name: ajcc_pathologic_t Type: TEXT Description: Code of pathological T (primary tumor) to define the size or contiguous extension of the primary tumor (T), using staging criteria from the American Joint Committee on Cancer (AJCC)
+Column name: primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: days_to_new_event Type: TEXT Description: Time interval from the date of new tumor event including progression, recurrence and new primary malignancies to the date of initial pathologic diagnosis, represented as a calculated number of days
+Column name: demographic_submitter_id Type: TEXT Description: Unique identifier deriving from data submitter that is attributed to data for the characterization of the patient by means of segmenting the population (e.g., characterization by age, sex, or race) (e.g. P001-DM)
+Column name: ajcc_pathologic_n Type: TEXT Description: The codes that represent the stage of cancer based on the nodes present (N stage) according to criteria based on multiple editions of the AJCC's Cancer Staging Manual
+Column name: age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: days_to_last_follow_up Type: NUMBER Description: Time interval from the date of last follow up to the date of initial pathologic diagnosis, represented as a calculated number of days
+Column name: diagnosis_id Type: TEXT Description: Unique identifier for data from the investigation, analysis and recognition of the presence and nature of disease, condition, or injury from expressed signs and symptoms; also, the scientific determination of any kind; the concise results of such an investigation (e.g. e8dd475b-693a-11ea-b1fd-0aad30af8a83)
+Column name: days_to_last_known_disease_status Type: NUMBER Description: Time interval from the date of last follow up to the date of initial pathologic diagnosis, represented as a calculated number of days
+Column name: ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria
+Column name: demographic_id Type: TEXT Description: Unique identifier attributed to data for the characterization of the patient by means of segmenting the population--for instance, characterization by age, sex, or race (e.g. 848b480c-0f56-11e9-a064-0a9c39d33490)
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Column name: ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino, based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau
+Column name: case_id Type: TEXT Description: Unique identifier associated with a specific patient (e.g. 24cb0fcb-63d6-11e8-bcf1-0a2705229b82)
+Column name: primary_site Type: TEXT Description: The text term used to describe the general location of the malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata
+Column name: diagnosis_submitter_id Type: TEXT Description: Unique identifier deriving from data submitter attributed to data from the investigation, analysis and recognition of the presence and nature of disease, condition, or injury from expressed signs and symptoms; also, the scientific determination of any kind; the concise results of such an investigation (e.g. 33-DX)
+Column name: site_of_resection_or_biopsy Type: TEXT Description: The text term used to describe the anatomic site of origin, of the patient's malignant disease, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: ajcc_pathologic_m Type: TEXT Description: Code to represent the defined absence or presence of distant spread or metastases (M) to locations via vascular channels or lymphatics beyond the regional lymph nodes, using criteria established by the American Joint Committee on Cancer (AJCC)
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Sample rows:
+[{'case_id': '6a47870c-ec51-11e9-81b4-2a2ae2dbcce4', 'case_submitter_id': 'OVARIAN-CONTROL', 'primary_site': None, 'disease_type': 'Other', 'demographic_id': '1f061f27-f645-11e9-9a07-0a80fada099c', 'demographic_submitter_id': 'OVARIAN-CONTROL-DM', 'race': None, 'ethnicity': None, 'gender': None, 'vital_status': None, 'diagnosis_id': '87232c66-f649-11e9-9a07-0a80fada099c', 'diagnosis_submitter_id': 'OVARIAN-CONTROL-DX', 'primary_diagnosis': None, 'age_at_diagnosis': nan, 'days_to_last_follow_up': nan, 'days_to_last_known_disease_status': None, 'days_to_new_event': None, 'ajcc_pathologic_m': None, 'ajcc_pathologic_n': None, 'ajcc_pathologic_stage': None, 'ajcc_pathologic_t': None, 'site_of_resection_or_biopsy': None, 'tumor_stage': None}, {'case_id': '64a2daab-63d8-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-AA-A00N', 'primary_site': 'Colon', 'disease_type': 'Colon Adenocarcinoma', 'demographic_id': 'f69cd4b0-7588-11e8-bcf1-0a2705229b82', 'demographic_submitter_id': 'TCGA-AA-A00N-DM', 'race': None, 'ethnicity': None, 'gender': 'Male', 'vital_status': 'Dead', 'diagnosis_id': 'ff2c0aba-70ca-11e8-bcf1-0a2705229b82', 'diagnosis_submitter_id': 'TCGA-AA-A00N-DX', 'primary_diagnosis': 'Mucinous adenocarcinoma', 'age_at_diagnosis': 27667.0, 'days_to_last_follow_up': nan, 'days_to_last_known_disease_status': None, 'days_to_new_event': '--', 'ajcc_pathologic_m': 'M0', 'ajcc_pathologic_n': 'N0', 'ajcc_pathologic_stage': 'Stage IIB', 'ajcc_pathologic_t': 'T4', 'site_of_resection_or_biopsy': 'Cecum', 'tumor_stage': 'Stage IIB'}, {'case_id': '8498bc72-63d8-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-AA-A02R', 'primary_site': 'Colon', 'disease_type': 'Colon Adenocarcinoma', 'demographic_id': 'f69ceac9-7588-11e8-bcf1-0a2705229b82', 'demographic_submitter_id': 'TCGA-AA-A02R-DM', 'race': None, 'ethnicity': None, 'gender': 'Female', 'vital_status': 'Dead', 'diagnosis_id': 'ff2c3345-70ca-11e8-bcf1-0a2705229b82', 'diagnosis_submitter_id': 'TCGA-AA-A02R-DX', 'primary_diagnosis': 'Adenocarcinoma, NOS', 'age_at_diagnosis': 30834.0, 'days_to_last_follow_up': nan, 'days_to_last_known_disease_status': None, 'days_to_new_event': '--', 'ajcc_pathologic_m': 'M0', 'ajcc_pathologic_n': 'N0', 'ajcc_pathologic_stage': 'Stage IIA', 'ajcc_pathologic_t': 'T3', 'site_of_resection_or_biopsy': 'Cecum', 'tumor_stage': 'Stage IIA'}, {'case_id': 'bf27811f-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-29-1710', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'demographic_id': 'f699b8ba-7588-11e8-bcf1-0a2705229b82', 'demographic_submitter_id': 'TCGA-29-1710-DM', 'race': 'White', 'ethnicity': None, 'gender': 'Female', 'vital_status': 'Dead', 'diagnosis_id': 'ff2c7e90-70ca-11e8-bcf1-0a2705229b82', 'diagnosis_submitter_id': 'TCGA-29-1710-DX', 'primary_diagnosis': 'Serous cystadenocarcinoma, NOS', 'age_at_diagnosis': 19969.0, 'days_to_last_follow_up': 889.0, 'days_to_last_known_disease_status': None, 'days_to_new_event': '--', 'ajcc_pathologic_m': None, 'ajcc_pathologic_n': None, 'ajcc_pathologic_stage': None, 'ajcc_pathologic_t': None, 'site_of_resection_or_biopsy': 'Ovary', 'tumor_stage': None}, {'case_id': 'f158835b-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-42-2588', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'demographic_id': 'f699bba1-7588-11e8-bcf1-0a2705229b82', 'demographic_submitter_id': 'TCGA-42-2588-DM', 'race': 'White', 'ethnicity': 'Not Hispanic or Latino', 'gender': 'Female', 'vital_status': 'Dead', 'diagnosis_id': 'ff2c8592-70ca-11e8-bcf1-0a2705229b82', 'diagnosis_submitter_id': 'TCGA-42-2588-DX', 'primary_diagnosis': 'Serous cystadenocarcinoma, NOS', 'age_at_diagnosis': 22377.0, 'days_to_last_follow_up': 287.0, 'days_to_last_known_disease_status': None, 'days_to_new_event': '--', 'ajcc_pathologic_m': None, 'ajcc_pathologic_n': None, 'ajcc_pathologic_stage': None, 'ajcc_pathologic_t': None, 'site_of_resection_or_biopsy': 'Ovary', 'tumor_stage': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R26
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: proj__name Type: TEXT Description: Display name for the project to which a case belongs.
+Column name: diag__tumor_grade Type: TEXT Description: Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.
+Column name: diag__tumor_stage Type: TEXT Description: The extent of a cancer in the body. Staging is usually based on the size of the tumor, whether lymph nodes contain cancer, and whether the cancer has spread from the original site to other parts of the body. The accepted values for tumor_stage depend on the tumor site, type, and accepted staging system. These items should accompany the tumor_stage value as associated metadata.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__last_known_disease_status Type: TEXT Description: Text term that describes the last known state or condition of an individual's neoplasm.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Sample rows:
+[{'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'white', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Alive', 'demo__age_at_index': 55, 'diag__primary_diagnosis': 'Lobular carcinoma, NOS', 'diag__year_of_diagnosis': 2004, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__last_known_disease_status': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': 'stage x'}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'not reported', 'demo__ethnicity': 'not reported', 'demo__vital_status': 'Alive', 'demo__age_at_index': 40, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 2009, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__last_known_disease_status': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': 'stage x'}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'black or african american', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Dead', 'demo__age_at_index': 58, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 1997, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__last_known_disease_status': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': 'stage x'}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'black or african american', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Alive', 'demo__age_at_index': 61, 'diag__primary_diagnosis': 'Infiltrating duct carcinoma, NOS', 'diag__year_of_diagnosis': 1989, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__last_known_disease_status': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': 'stage x'}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__name': 'Breast Invasive Carcinoma', 'proj__project_id': 'TCGA-BRCA', 'demo__gender': 'female', 'demo__race': 'white', 'demo__ethnicity': 'not hispanic or latino', 'demo__vital_status': 'Dead', 'demo__age_at_index': 90, 'diag__primary_diagnosis': 'Intraductal papillary adenocarcinoma with invasion', 'diag__year_of_diagnosis': 1992, 'diag__ajcc_pathologic_stage': 'Stage X', 'diag__tumor_grade': 'not reported', 'diag__last_known_disease_status': 'not reported', 'diag__ajcc_clinical_stage': None, 'diag__tumor_stage': 'stage x'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R39
+Column name: submitter_id Type: TEXT Description: The submitter_id of a case entity corresponds to the submitted_subject_id of the study participant in dbGaP records for the project.
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: demo__days_to_birth Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of birth represented as a calculated negative number of days.
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__year_of_death Type: NUMBER Description: Numeric value to represent the year of the death of an individual.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: proj__name Type: TEXT Description: Display name for the project to which a case belongs.
+Column name: diag__age_at_diagnosis Type: NUMBER Description: Age at the time of diagnosis expressed in number of days since birth.
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Column name: demo__year_of_birth Type: NUMBER Description: Numeric value to represent the calendar year in which an individual was born.
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Sample rows:
+[{'submitter_id': 'TCGA-17-Z008', 'case_id': '631dbd88-fc3e-4ed8-b4a7-2da137a49a11', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__name': 'Lung Adenocarcinoma', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'submitter_id': 'TCGA-17-Z005', 'case_id': '4b5ff30e-65fc-4434-b174-9d699594c658', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__name': 'Lung Adenocarcinoma', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'submitter_id': 'TCGA-17-Z012', 'case_id': 'edd05f61-35f8-4133-a579-f9f32dff3bb8', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__name': 'Lung Adenocarcinoma', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'submitter_id': 'TCGA-17-Z011', 'case_id': 'dcf8e752-e95c-4087-a0f5-c041787c8569', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__name': 'Lung Adenocarcinoma', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}, {'submitter_id': 'TCGA-17-Z006', 'case_id': '53d7b0c2-b8ed-43c8-9ffd-a586e0a68086', 'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__name': 'Lung Adenocarcinoma', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__year_of_birth': None, 'demo__age_at_index': None, 'demo__year_of_death': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__age_at_diagnosis': None, 'diag__ajcc_pathologic_stage': None, 'diag__ajcc_clinical_stage': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R39
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: sample_barcode Type: TEXT Description: sample barcode, eg. TCGA-12-1089-01A. One sample may have multiple sets of expression values corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Column name: fpkm_unstranded Type: FLOAT Description: Fragments per kilobase of transcript per million mapped reads (FPKM) calculation, intended to control for transcript length and overall sequencing quantity
+Column name: gene_name Type: TEXT Description: Gene name eg. TTN, DDR1
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: unstranded Type: NUMBER Description: Number of mapped reads mapping to both strands of the genomic region of each gene as calculated by STAR
+Column name: tpm_unstranded Type: FLOAT Description: Transcripts per million with transcripts normalized for length, as calculated by a custom GDC pipeline
+Column name: fpkm_uq_unstranded Type: FLOAT Description: Upper quartile FPKM (FPKM-UQ), a modified FPKM calculation in which the protein coding gene in the 75th percentile position is substituted for the sequencing quantity. This is thought to provide a more stable value than including the noisier genes at the extremes
+Sample rows:
+[{'project_short_name': 'TCGA-STAD', 'primary_site': 'Stomach', 'case_barcode': 'TCGA-HU-A4GN', 'sample_barcode': 'TCGA-HU-A4GN-11A', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'primary_site': 'Stomach', 'case_barcode': 'TCGA-HU-A4GN', 'sample_barcode': 'TCGA-HU-A4GN-11A', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'primary_site': 'Stomach', 'case_barcode': 'TCGA-HU-A4GQ', 'sample_barcode': 'TCGA-HU-A4GQ-01A', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'primary_site': 'Stomach', 'case_barcode': 'TCGA-HU-A4GQ', 'sample_barcode': 'TCGA-HU-A4GQ-01A', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'primary_site': 'Stomach', 'case_barcode': 'TCGA-HU-A4GQ', 'sample_barcode': 'TCGA-HU-A4GQ-01A', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R37
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: diag__ajcc_pathologic_stage Type: TEXT Description: The extent of a cancer, especially whether the disease has spread from the original site to other parts of the body based on AJCC staging criteria.
+Column name: demo__days_to_birth Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of birth represented as a calculated negative number of days.
+Column name: diag__year_of_diagnosis Type: NUMBER Description: Numeric value to represent the year of an individual's initial pathologic diagnosis of cancer.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: diag__primary_diagnosis Type: TEXT Description: Text term used to describe the patient's histologic diagnosis, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__ethnicity Type: TEXT Description: An individual's self-described social and cultural grouping, specifically whether an individual describes themselves as Hispanic or Latino. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__tissue_or_organ_of_origin Type: TEXT Description: The text term used to describe the anatomic site of origin, of the patient's malignant disease, as described by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: diag__last_known_disease_status Type: TEXT Description: Text term that describes the last known state or condition of an individual's neoplasm.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__age_at_index Type: NUMBER Description: The patient's age (in years) on the reference or anchor date date used during date obfuscation.
+Column name: diag__progression_or_recurrence Type: TEXT Description: Yes/No/Unknown indicator to identify whether a patient has had a new tumor event after initial treatment.
+Column name: demo__race Type: TEXT Description: An arbitrary classification of a taxonomic group that is a division of a species. It usually arises as a consequence of geographical isolation within a species and is characterized by shared heredity, physical attributes and behavior, and in the case of humans, by common history, nationality, or geographic distribution. The provided values are based on the categories defined by the U.S. Office of Management and Business and used by the U.S. Census Bureau.
+Column name: diag__ajcc_clinical_stage Type: TEXT Description: Stage group determined from clinical information on the tumor (T), regional node (N) and metastases (M) and by grouping cases with similar prognosis for cancer.
+Sample rows:
+[{'primary_site': 'Hematopoietic and reticuloendothelial systems', 'disease_type': 'Not Reported', 'proj__project_id': 'TCGA-DLBC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_stage': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__tissue_or_organ_of_origin': None}, {'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_stage': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__tissue_or_organ_of_origin': None}, {'primary_site': 'Testis', 'disease_type': 'Germ Cell Neoplasms', 'proj__project_id': 'TCGA-TGCT', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_stage': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__tissue_or_organ_of_origin': None}, {'primary_site': 'Bronchus and lung', 'disease_type': 'Adenomas and Adenocarcinomas', 'proj__project_id': 'TCGA-LUAD', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_stage': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__tissue_or_organ_of_origin': None}, {'primary_site': 'Uterus, NOS', 'disease_type': 'Not Reported', 'proj__project_id': 'TCGA-UCEC', 'demo__gender': None, 'demo__race': None, 'demo__ethnicity': None, 'demo__vital_status': None, 'demo__days_to_birth': None, 'demo__age_at_index': None, 'demo__days_to_death': None, 'diag__primary_diagnosis': None, 'diag__year_of_diagnosis': None, 'diag__progression_or_recurrence': None, 'diag__ajcc_pathologic_stage': None, 'diag__last_known_disease_status': None, 'diag__ajcc_clinical_stage': None, 'diag__tissue_or_organ_of_origin': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R27
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'case_barcode': 'TCGA-13-0727', 'sample_barcode': 'TCGA-13-0727-01A', 'project_short_name': 'TCGA-OV', 'data_type': 'Slide Image', 'data_category': 'Biospecimen', 'experimental_strategy': 'Tissue Slide'}, {'case_barcode': 'TCGA-24-1416', 'sample_barcode': 'TCGA-24-1416-01A', 'project_short_name': 'TCGA-OV', 'data_type': 'Slide Image', 'data_category': 'Biospecimen', 'experimental_strategy': 'Tissue Slide'}, {'case_barcode': 'TCGA-36-1574', 'sample_barcode': 'TCGA-36-1574-01A', 'project_short_name': 'TCGA-OV', 'data_type': 'Slide Image', 'data_category': 'Biospecimen', 'experimental_strategy': 'Tissue Slide'}, {'case_barcode': 'TCGA-13-0891', 'sample_barcode': 'TCGA-13-0891-01A', 'project_short_name': 'TCGA-OV', 'data_type': 'Slide Image', 'data_category': 'Biospecimen', 'experimental_strategy': 'Tissue Slide'}, {'case_barcode': 'TCGA-24-1413', 'sample_barcode': 'TCGA-24-1413-01A', 'project_short_name': 'TCGA-OV', 'data_type': 'Slide Image', 'data_category': 'Biospecimen', 'experimental_strategy': 'Tissue Slide'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA': {'TCGA_VERSIONED': ['CLINICAL_CPTAC_TCGA_PDC_V2_10', 'CLINICAL_GDC_2018_06', 'CLINICAL_GDC_R38', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R25', 'RNASEQ_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'SOMATIC_MUTATION_HG19_MC3_2017_02', 'CLINICAL_CPTAC_TCGA_PDC_V1_9', 'CLINICAL_DIAGNOSES_TREATMENTS_GDC_R29', 'CLINICAL_GDC_R25', 'RNASEQ_HG38_GDC_2017_12', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40', 'RNASEQ_HG38_GDC_R40', 'CLINICAL_GDC_R27', 'CLINICAL_GDC_R24', 'CLINICAL_GDC_R31', 'CLINICAL_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R29', 'RNASEQ_HG19_GDC_2017_02', 'CLINICAL_GDC_2019_06', 'RNASEQ_HG38_GDC_R35', 'CLINICAL_CPTAC_TCGA_PDC_V1_17', 'CLINICAL_CPTAC_TCGA_PDC_V1_21', 'CLINICAL_GDC_R26', 'CLINICAL_GDC_R39', 'RNASEQ_HG38_GDC_R39', 'CLINICAL_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R27']}}
+
+Some few-shot examples after column exploration may be helpful:
+Query:
+--Description: 1) Check which projects are present in the RNA-Seq Release 39 table
+SELECT DISTINCT "project_short_name"
+FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39";
+Answer:
+project_short_name
+TCGA-STAD
+Query:
+--Description: 3) List bladder-cancer (TCGA-BLCA) cases with CDKN2A somatic mutations
+SELECT DISTINCT "case_barcode"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+Answer:
+case_barcode
+TCGA-DK-A3X1
+TCGA-ZF-A9RD
+TCGA-FD-A6TI
+Query:
+--Description: 4) Count of TCGA-BLCA cases that harbor CDKN2A mutations
+SELECT COUNT(DISTINCT "case_barcode") AS "cdkn2a_mutated_case_count"
+FROM TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+WHERE "project_short_name" = 'TCGA-BLCA'
+  AND "Hugo_Symbol" = 'CDKN2A';
+Answer:
+cdkn2a_mutated_case_count
+3
+Task: What are the RNA expression levels of the genes MDM2, TP53, CDKN1A, and CCNE1, along with associated clinical information, in bladder cancer patients with CDKN2A mutations in the 'TCGA-BLCA' project?  Use clinical data from the Genomic Data Commons Release 39, data about somatic mutations derived from the hg19 human genome reference in Feb 2017.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA': {'TCGA_VERSIONED': ['CLINICAL_CPTAC_TCGA_PDC_V2_10', 'CLINICAL_GDC_2018_06', 'CLINICAL_GDC_R38', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R25', 'RNASEQ_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'SOMATIC_MUTATION_HG19_MC3_2017_02', 'CLINICAL_CPTAC_TCGA_PDC_V1_9', 'CLINICAL_DIAGNOSES_TREATMENTS_GDC_R29', 'CLINICAL_GDC_R25', 'RNASEQ_HG38_GDC_2017_12', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40', 'RNASEQ_HG38_GDC_R40', 'CLINICAL_GDC_R27', 'CLINICAL_GDC_R24', 'CLINICAL_GDC_R31', 'CLINICAL_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R29', 'RNASEQ_HG19_GDC_2017_02', 'CLINICAL_GDC_2019_06', 'RNASEQ_HG38_GDC_R35', 'CLINICAL_CPTAC_TCGA_PDC_V1_17', 'CLINICAL_CPTAC_TCGA_PDC_V1_21', 'CLINICAL_GDC_R26', 'CLINICAL_GDC_R39', 'RNASEQ_HG38_GDC_R39', 'CLINICAL_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R27']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 08:18:40 - MainThread - INFO - [Try to run SQL in self-refine]
+```sql
+--  Bladder-cancer (TCGA-BLCA) cases that harbor CDKN2A mutations:
+--  For those cases, report RNA-Seq expression (Release 39) of the genes
+--  MDM2, TP53, CDKN1A, and CCNE1 together with selected clinical fields
+--  from GDC Clinical Release 39.
+
+WITH mutated_cases AS (
+  SELECT DISTINCT
+         "case_barcode"
+  FROM   TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+  WHERE  "project_short_name" = 'TCGA-BLCA'
+    AND  "Hugo_Symbol"        = 'CDKN2A'
+),
+
+expr AS (
+  SELECT
+        e."case_barcode",
+        e."sample_barcode",
+        e."gene_name",
+        e."fpkm_unstranded",
+        e."tpm_unstranded",
+        e."fpkm_uq_unstranded"
+  FROM  TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R39"  AS e
+  JOIN  mutated_cases                               AS mc
+        ON e."case_barcode" = mc."case_barcode"
+  WHERE e."project_short_name" = 'TCGA-BLCA'
+    AND e."gene_name" IN ('MDM2','TP53','CDKN1A','CCNE1')
+)
+
+SELECT
+       ex."case_barcode",
+       ex."sample_barcode",
+       ex."gene_name",
+       ex."fpkm_unstranded",
+       ex."tpm_unstranded",
+       ex."fpkm_uq_unstranded",
+       cl."demo__gender"                AS "gender",
+       cl."demo__race"                  AS "race",
+       cl."demo__ethnicity"             AS "ethnicity",
+       cl."demo__vital_status"          AS "vital_status",
+       cl."diag__year_of_diagnosis"     AS "year_of_diagnosis",
+       cl."diag__age_at_diagnosis"      AS "age_at_diagnosis_days",
+       cl."diag__ajcc_pathologic_stage" AS "ajcc_pathologic_stage",
+       cl."diag__ajcc_clinical_stage"   AS "ajcc_clinical_stage"
+FROM   expr  AS ex
+LEFT JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" AS cl
+       ON ex."case_barcode" = cl."submitter_id"
+ORDER BY
+       ex."case_barcode",
+       ex."gene_name";
+```
+[Try to run SQL in self-refine]
+2025-11-15 08:18:40 - MainThread - INFO - itercount: 1
+2025-11-15 08:18:40 - MainThread - INFO - [Self-refine]
+The error information is:
+No data found for the specified query.
+
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 08:19:05 - MainThread - INFO - [Try to run SQL in self-refine]
+```sql
+/*  ---------------------------------------------------------------------------
+    RNA-Seq expression (FPKM / TPM / FPKM-UQ) of MDM2, TP53, CDKN1A, CCNE1
+    for TCGA-BLCA cases that carry a CDKN2A somatic mutation (MC3, Feb-2017),
+    together with selected clinical attributes from GDC Clinical Release 39.
+    Only primary-tumor RNA-Seq samples are reported.
+    ------------------------------------------------------------------------ */
+
+WITH cdkn2a_mutated_cases AS (          -- BLCA cases with CDKN2A mutation
+    SELECT DISTINCT
+           "case_barcode"
+    FROM   TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+    WHERE  "project_short_name" = 'TCGA-BLCA'
+      AND  "Hugo_Symbol"        = 'CDKN2A'
+),
+
+rna_expr AS (                           -- RNA-Seq expression for genes of interest
+    SELECT
+          r."case_barcode",
+          r."sample_barcode",
+          r."gene_name",
+          r."fpkm_unstranded",
+          r."tpm_unstranded",
+          r."fpkm_uq_unstranded"
+    FROM  TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35"  AS r
+    JOIN  cdkn2a_mutated_cases                        AS m
+          ON r."case_barcode" = m."case_barcode"
+    WHERE r."project_short_name" = 'TCGA-BLCA'
+      AND r."sample_type_name"   = 'Primary Tumor'
+      AND r."gene_name" IN ('MDM2','TP53','CDKN1A','CCNE1')
+)
+
+SELECT
+       e."case_barcode",
+       e."sample_barcode",
+       e."gene_name",
+       e."fpkm_unstranded",
+       e."tpm_unstranded",
+       e."fpkm_uq_unstranded",
+       c."demo__gender"                AS "gender",
+       c."demo__race"                  AS "race",
+       c."demo__ethnicity"             AS "ethnicity",
+       c."demo__vital_status"          AS "vital_status",
+       c."diag__year_of_diagnosis"     AS "year_of_diagnosis",
+       c."diag__age_at_diagnosis"      AS "age_at_diagnosis_days",
+       c."diag__ajcc_pathologic_stage" AS "ajcc_pathologic_stage",
+       c."diag__ajcc_clinical_stage"   AS "ajcc_clinical_stage"
+FROM   rna_expr  AS e
+LEFT JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" AS c
+       ON e."case_barcode" = c."submitter_id"
+ORDER BY
+       e."case_barcode",
+       e."gene_name";
+```
+[Try to run SQL in self-refine]
+2025-11-15 08:19:05 - MainThread - INFO - itercount: 2
+2025-11-15 08:19:05 - MainThread - INFO - [Self-refine]
+The error information is:
+No data found for the specified query.
+
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 08:19:22 - MainThread - INFO - [Try to run SQL in self-refine]
+```sql
+/* ---------------------------------------------------------------------------
+   RNA-Seq expression of MDM2, TP53, CDKN1A, and CCNE1 for TCGA-BLCA cases
+   that harbor CDKN2A somatic mutations (MC3, Feb-2017) together with
+   selected clinical attributes from GDC Clinical Release 39.
+--------------------------------------------------------------------------- */
+
+WITH cdkn2a_mut_cases AS (          -- BLCA cases with a CDKN2A mutation
+    SELECT DISTINCT
+           "case_barcode"
+    FROM   TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+    WHERE  "project_short_name" = 'TCGA-BLCA'
+      AND  "Hugo_Symbol"        = 'CDKN2A'
+),
+
+expr AS (                            -- RNA-Seq expression for genes of interest
+    SELECT
+           r."case_barcode",
+           r."sample_barcode",
+           r."gene_name",
+           r."fpkm_unstranded",
+           r."tpm_unstranded",
+           r."fpkm_uq_unstranded"
+    FROM   TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R40" AS r
+    JOIN   cdkn2a_mut_cases                           AS m
+           ON r."case_barcode" = m."case_barcode"
+    WHERE  r."project_short_name" = 'TCGA-BLCA'
+      AND  r."gene_name" IN ('MDM2', 'TP53', 'CDKN1A', 'CCNE1')
+      -- keep primary-tumor samples (sample type code “01” at positions 14-15)
+      AND  SUBSTR(r."sample_barcode", 14, 2) = '01'
+)
+
+SELECT
+       e."case_barcode",
+       e."sample_barcode",
+       e."gene_name",
+       e."fpkm_unstranded",
+       e."tpm_unstranded",
+       e."fpkm_uq_unstranded",
+       c."demo__gender"                AS "gender",
+       c."demo__race"                  AS "race",
+       c."demo__ethnicity"             AS "ethnicity",
+       c."demo__vital_status"          AS "vital_status",
+       c."diag__year_of_diagnosis"     AS "year_of_diagnosis",
+       c."diag__age_at_diagnosis"      AS "age_at_diagnosis_days",
+       c."diag__ajcc_pathologic_stage" AS "ajcc_pathologic_stage",
+       c."diag__ajcc_clinical_stage"   AS "ajcc_clinical_stage"
+FROM   expr  AS e
+LEFT JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" AS c
+       ON e."case_barcode" = c."submitter_id"
+ORDER BY
+       e."case_barcode",
+       e."gene_name";
+```
+[Try to run SQL in self-refine]
+2025-11-15 08:19:22 - MainThread - INFO - itercount: 3
+2025-11-15 08:19:22 - MainThread - INFO - [Self-refine]
+The error information is:
+No data found for the specified query.
+
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 08:19:45 - MainThread - INFO - [Try to run SQL in self-refine]
+```sql
+/*  ---------------------------------------------------------------------------
+    RNA-Seq expression (FPKM, FPKM-UQ, raw counts) of MDM2, TP53, CDKN1A,
+    and CCNE1 in TCGA-BLCA cases that carry a CDKN2A mutation (MC3, Feb-2017),
+    together with selected clinical data from GDC Clinical Release 39.
+    ------------------------------------------------------------------------ */
+
+WITH cdkn2a_mutated_cases AS (        -- 1. BLCA cases with CDKN2A mutation
+    SELECT DISTINCT
+           "case_barcode"
+    FROM   TCGA.TCGA_VERSIONED."SOMATIC_MUTATION_HG19_MC3_2017_02"
+    WHERE  "project_short_name" = 'TCGA-BLCA'
+      AND  "Hugo_Symbol"        = 'CDKN2A'
+),
+
+rna_expression AS (                  -- 2. RNA-Seq expression of genes of interest
+    SELECT
+           r."case_barcode",
+           r."sample_barcode",
+           r."gene_name",
+           r."HTSeq__FPKM"      AS "fpkm",
+           r."HTSeq__FPKM_UQ"   AS "fpkm_uq",
+           r."HTSeq__Counts"    AS "raw_counts"
+    FROM   TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_2017_12" AS r
+    JOIN   cdkn2a_mutated_cases                           AS m
+           ON r."case_barcode" = m."case_barcode"
+    WHERE  r."project_short_name" = 'TCGA-BLCA'
+      AND  r."gene_name" IN ('MDM2','TP53','CDKN1A','CCNE1')
+)
+
+SELECT
+       e."case_barcode",
+       e."sample_barcode",
+       e."gene_name",
+       e."fpkm",
+       e."fpkm_uq",
+       e."raw_counts",
+       c."demo__gender"                AS "gender",
+       c."demo__race"                  AS "race",
+       c."demo__ethnicity"             AS "ethnicity",
+       c."demo__vital_status"          AS "vital_status",
+       c."diag__year_of_diagnosis"     AS "year_of_diagnosis",
+       c."diag__age_at_diagnosis"      AS "age_at_diagnosis_days",
+       c."diag__ajcc_pathologic_stage" AS "ajcc_pathologic_stage",
+       c."diag__ajcc_clinical_stage"   AS "ajcc_clinical_stage"
+FROM   rna_expression  AS e
+LEFT  JOIN TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39" AS c
+       ON e."case_barcode" = c."submitter_id"
+ORDER BY
+       e."case_barcode",
+       e."gene_name";
+```
+[Try to run SQL in self-refine]
+2025-11-15 08:19:46 - MainThread - INFO - No data found for the specified query, remove file.
+2025-11-15 08:19:46 - MainThread - INFO - Total iteration counts: 3

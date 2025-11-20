@@ -1,0 +1,331 @@
+2025-11-14 23:48:59 - Thread-2950 (execute) - INFO - itercount: 0
+2025-11-14 23:48:59 - Thread-2950 (execute) - INFO - [Self-refine]
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.COPY_NUMBER_SEGMENT_MASKED_HG19_GDC_2017_02
+Column name: end_pos Type: NUMBER Description: 1-based end chromosome position of CN segment end- position
+Column name: segment_mean Type: FLOAT Description: Mean CN value for this segment -- the value is base2 log(CN/2), centered at 0
+Column name: start_pos Type: NUMBER Description: 1-based start chromosome position of CN segment start-position
+Column name: chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-12-1089  --  note that each case typically has a primary-tumor sample and a matched-normal (blood or adjacent tissue) sample; please refer to the TCGA Biospecimen table for more details
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '6', 'start_pos': 147484238, 'end_pos': 155912754, 'segment_mean': 0.0018}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '10', 'start_pos': 24602382, 'end_pos': 24604992, 'segment_mean': -0.6218}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '15', 'start_pos': 24288234, 'end_pos': 24288324, 'segment_mean': -1.3104}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '21', 'start_pos': 22982574, 'end_pos': 47678774, 'segment_mean': 0.0002}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '11', 'start_pos': 56497378, 'end_pos': 56498947, 'segment_mean': -1.2838}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R32
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file. This can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba44
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Sample rows:
+[{'file_gdc_id': 'b4dfdcd5-e28f-4d23-999c-0bef059519fe', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/b4dfdcd5-e28f-4d23-999c-0bef059519fe/TCGA-TGCT.eda339e2-6c8e-49fe-872a-472de3330363.ascat2.allelic_specific.seg.txt'}, {'file_gdc_id': 'e74343e0-f2ae-4241-a503-fd04a037729c', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/e74343e0-f2ae-4241-a503-fd04a037729c/TCGA-TGCT.935f7b67-629d-4210-a2b6-cd98772b0668.ascat2.allelic_specific.seg.txt'}, {'file_gdc_id': 'a4ba07b6-cf45-4280-a25c-75e6643612c7', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/a4ba07b6-cf45-4280-a25c-75e6643612c7/TCGA-TGCT.9d680abb-db4c-4b73-942f-58b9fd1856b0.ascat2.allelic_specific.seg.txt'}, {'file_gdc_id': '2ed43941-682b-4655-b975-74fc6c91278e', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/2ed43941-682b-4655-b975-74fc6c91278e/TCGA-TGCT.8c8fbd4a-8a34-4a30-9328-9320b2ffe339.ascat2.allelic_specific.seg.txt'}, {'file_gdc_id': '22d9b3ae-fdf4-4301-a440-09a30fd99add', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/22d9b3ae-fdf4-4301-a440-09a30fd99add/TCGA-TGCT.f48b91dd-870e-46bb-aa4c-fd131a29e6e3.ascat2.allelic_specific.seg.txt'}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.COPY_NUMBER_GENE_LEVEL_HG38_GDC_R36
+Column name: copy_number Type: NUMBER Description: The weighted median of the strand copy numbers. Gene-level copy number data is generated by intersection of copy number segment and gene ranges. It is possible for one gene to overlap with multiple segments, and in this case, copy_number, min_copy_number and max_copy_number could take different values. In particular, the copy_number value is calculated as the median, weighted on length of overlapped bases, of segment copy numbers from all overlapped segments.
+Column name: end_pos Type: NUMBER Description: 1-based end chromosome position of isoform
+Column name: start_pos Type: NUMBER Description: 1-based start chromosome position of isoform
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: min_copy_number Type: NUMBER Description: The lowest copy number for overlapped segment (copy number variant only).
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: max_copy_number Type: NUMBER Description: The highest copy number for overlapped segment (copy number variant only).
+Sample rows:
+[{'project_short_name': 'TCGA-KICH', 'case_barcode': 'TCGA-KM-8440', 'chromosome': 'chr1', 'start_pos': 153031203, 'end_pos': 153032900, 'copy_number': 1, 'min_copy_number': 1, 'max_copy_number': 1}, {'project_short_name': 'TCGA-KICH', 'case_barcode': 'TCGA-KM-8440', 'chromosome': 'chr1', 'start_pos': 20633679, 'end_pos': 20633788, 'copy_number': 1, 'min_copy_number': 1, 'max_copy_number': 1}, {'project_short_name': 'TCGA-KICH', 'case_barcode': 'TCGA-KM-8440', 'chromosome': 'chr1', 'start_pos': 150492345, 'end_pos': 150492410, 'copy_number': 1, 'min_copy_number': 1, 'max_copy_number': 1}, {'project_short_name': 'TCGA-KICH', 'case_barcode': 'TCGA-KM-8440', 'chromosome': 'chr1', 'start_pos': 68381441, 'end_pos': 68381657, 'copy_number': 1, 'min_copy_number': 1, 'max_copy_number': 1}, {'project_short_name': 'TCGA-KICH', 'case_barcode': 'TCGA-KM-8440', 'chromosome': 'chr1', 'start_pos': 148330271, 'end_pos': 148330394, 'copy_number': 1, 'min_copy_number': 1, 'max_copy_number': 1}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R34
+Column name: case_gdc_id Type: TEXT Description: Unique GDC identifier for this case (corresponds to the case_barcode).  Can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/cases/c21b332c-06c6-4403-9032-f91c8f407ba37
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: file_size Type: NUMBER Description: The size of a file measured in bytes
+Column name: platform Type: TEXT Description: Platform used to generate data (null, Illumina)
+Column name: file_type Type: TEXT Description: Description of the data, eg. clinical_supplement, aligned_reads
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: data_format Type: TEXT Description: File format of the underlying data, eg BCR XML, BAM
+Column name: sample_gdc_id Type: TEXT Description: Unique GDC identifier for sample, eg a1ec9279-c1a6-4e58-97ed-9ec1f36187c5, associated with data file. May be null
+Sample rows:
+[{'case_gdc_id': 'bac49a26-1556-45b8-8729-a05df52623d8', 'case_barcode': 'TCGA-2G-AAHL', 'sample_gdc_id': '285e393d-32da-4302-9735-559572a9922d', 'sample_barcode': 'TCGA-2G-AAHL-01A', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_segment', 'file_size': 7889, 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'case_gdc_id': '8062ca27-542f-4a00-a047-c88b9b26f34f', 'case_barcode': 'TCGA-2G-AAGI', 'sample_gdc_id': '330c11b2-93da-4d26-8096-cebc1053d634', 'sample_barcode': 'TCGA-2G-AAGI-10A', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_segment', 'file_size': 8765, 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'case_gdc_id': 'dd6e87af-ea8f-41e9-bf7d-0222d88b7873', 'case_barcode': 'TCGA-2G-AALW', 'sample_gdc_id': '1aa9d8c4-9ada-4912-80df-60c6ddecd944', 'sample_barcode': 'TCGA-2G-AALW-01A', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_segment', 'file_size': 6023, 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'case_gdc_id': '07bec7d7-0aab-4b09-a796-bf1602bf682c', 'case_barcode': 'TCGA-2G-AALS', 'sample_gdc_id': '9e196938-c057-4879-b234-a8c02224112a', 'sample_barcode': 'TCGA-2G-AALS-10A', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_segment', 'file_size': 6680, 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'case_gdc_id': 'e08bddcd-8ea5-4994-af6a-9fe9b7c93da4', 'case_barcode': 'TCGA-4K-AA1I', 'sample_gdc_id': '1e5846ea-4179-4e14-8967-71fe8648c903', 'sample_barcode': 'TCGA-4K-AA1I-01A', 'project_short_name': 'TCGA-TGCT', 'data_type': 'Allele-specific Copy Number Segment', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_segment', 'file_size': 10584, 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R31
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file. This can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba44
+Sample rows:
+[{'file_gdc_id': '7b0fa67b-55a3-486f-91ef-b35fa2b0eeee', 'case_barcode': 'TCGA-MP-A4TI', 'sample_barcode': 'TCGA-MP-A4TI-01A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/7b0fa67b-55a3-486f-91ef-b35fa2b0eeee/TCGA-LUAD.147ff92e-a68a-4453-a1cb-132ac06ff511.gene_level_copy_number.tsv'}, {'file_gdc_id': '1060bb4a-e12e-4cfe-9464-847dbf387d25', 'case_barcode': 'TCGA-78-7150', 'sample_barcode': 'TCGA-78-7150-01A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/1060bb4a-e12e-4cfe-9464-847dbf387d25/TCGA-LUAD.81e5055c-615b-4633-a373-c12173a75440.gene_level_copy_number.tsv'}, {'file_gdc_id': 'fd989d31-29d5-4e3d-97d6-4fdd55a685a6', 'case_barcode': 'TCGA-78-7535', 'sample_barcode': 'TCGA-78-7535-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/fd989d31-29d5-4e3d-97d6-4fdd55a685a6/TCGA-LUAD.cf13271f-b2ac-4fbf-b9f9-31e67580dac4.gene_level_copy_number.tsv'}, {'file_gdc_id': '1961eed9-c70a-4ba1-bce6-5b9b4c84f25c', 'case_barcode': 'TCGA-44-2656', 'sample_barcode': 'TCGA-44-2656-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/1961eed9-c70a-4ba1-bce6-5b9b4c84f25c/TCGA-LUAD.7bbc5291-ea7a-4ce9-baa4-7a30a079eace.gene_level_copy_number.tsv'}, {'file_gdc_id': 'e3cb0d07-2187-4edb-8eb2-e455d0b45b4d', 'case_barcode': 'TCGA-64-1677', 'sample_barcode': 'TCGA-64-1677-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/e3cb0d07-2187-4edb-8eb2-e455d0b45b4d/TCGA-LUAD.837c4145-4dda-4a7c-b01b-0be687d13b3c.gene_level_copy_number.tsv'}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.COPY_NUMBER_SEGMENT_ALLELIC_HG38_GDC_R23
+Column name: start_pos Type: NUMBER Description: 1-based start chromosome position of isoform
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-DX-A8BN
+Column name: copy_number Type: NUMBER Description: The sum of the Major and Minor Copy Numbers
+Column name: major_copy_number Type: NUMBER Description: The Copy Number of the more prevalent allele set in the dataset for the genomic region
+Column name: minor_copy_number Type: NUMBER Description: The Copy Number of the less prevalent allele set in the dataset for the genomic region
+Column name: end_pos Type: NUMBER Description: 1-based end chromosome position of isoform
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; e.g. TCGA-OV, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'chromosome': 'chr3', 'start_pos': 7848592, 'end_pos': 60391703, 'copy_number': 4, 'major_copy_number': 2, 'minor_copy_number': 2}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'chromosome': 'chr7', 'start_pos': 50479066, 'end_pos': 70619708, 'copy_number': 4, 'major_copy_number': 2, 'minor_copy_number': 2}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'primary_site': 'Gum', 'chromosome': 'chr3', 'start_pos': 60511373, 'end_pos': 60605486, 'copy_number': 2, 'major_copy_number': 2, 'minor_copy_number': 0}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-CN-4741', 'primary_site': 'Gum', 'chromosome': 'chr22', 'start_pos': 17833854, 'end_pos': 25316206, 'copy_number': 2, 'major_copy_number': 1, 'minor_copy_number': 1}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-CN-4741', 'primary_site': 'Gum', 'chromosome': 'chr7', 'start_pos': 142867988, 'end_pos': 142882443, 'copy_number': 4, 'major_copy_number': 2, 'minor_copy_number': 2}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.COPY_NUMBER_SEGMENT_MASKED_HG38_GDC_2017_02
+Column name: segment_mean Type: FLOAT Description: Mean CN value for this segment -- the value is base2 log(CN/2), centered at 0.
+Column name: end_pos Type: NUMBER Description: 1-based end chromosome position of isoform
+Column name: chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; e.g. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-DX-A8BN
+Column name: start_pos Type: NUMBER Description: 1-based start chromosome position of CN segment start-position
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'chromosome': '1', 'start_pos': 192535402, 'end_pos': 204952681, 'segment_mean': 0.5423}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'chromosome': '8', 'start_pos': 6492582, 'end_pos': 11506441, 'segment_mean': 0.0251}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'chromosome': '4', 'start_pos': 58407021, 'end_pos': 69565787, 'segment_mean': -0.6356}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'chromosome': '8', 'start_pos': 64761936, 'end_pos': 69759565, 'segment_mean': 0.1803}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'chromosome': '17', 'start_pos': 12948118, 'end_pos': 12949075, 'segment_mean': -2.7905}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.COPY_NUMBER_SEGMENT_MASKED_HG38_GDC_R14
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-DX-A8BN
+Column name: chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: start_pos Type: NUMBER Description: 1-based start chromosome position of isoform
+Column name: segment_mean Type: FLOAT Description: Mean CN value for this segment -- the value is base2 log(CN/2), centered at 0.
+Column name: end_pos Type: NUMBER Description: 1-based end chromosome position of isoform
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; e.g. TCGA-OV, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '14', 'start_pos': 20033191, 'end_pos': 73765366, 'segment_mean': 0.0236}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '5', 'start_pos': 913983, 'end_pos': 29017353, 'segment_mean': 0.0222}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '2', 'start_pos': 480597, 'end_pos': 2792302, 'segment_mean': 0.0108}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '12', 'start_pos': 42365129, 'end_pos': 42366732, 'segment_mean': -1.4563}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-01-0628', 'chromosome': '15', 'start_pos': 23437561, 'end_pos': 24042945, 'segment_mean': 0.0471}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R28
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file. This can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba44
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Sample rows:
+[{'file_gdc_id': 'd316d380-036b-4a83-9502-a13b9b998939', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/d316d380-036b-4a83-9502-a13b9b998939/TCGA-LUAD.dbab9576-bfee-4005-99ea-d8ffd3dbb189.gene_level_copy_number.tsv'}, {'file_gdc_id': 'b4ad24d7-cc6f-4ad4-a4bc-cc9fcb3bab00', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/b4ad24d7-cc6f-4ad4-a4bc-cc9fcb3bab00/TCGA-LUAD.cb41686e-0e95-4106-9fec-44e30f52362e.gene_level_copy_number.tsv'}, {'file_gdc_id': '27a51332-2681-4705-a0b1-c0ae794f13a2', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/27a51332-2681-4705-a0b1-c0ae794f13a2/TCGA-LUAD.35862eb5-aaf2-4b03-9ebe-7f622260dab0.gene_level_copy_number.tsv'}, {'file_gdc_id': 'eb25b6fa-bada-4105-8102-963eb4079e97', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/eb25b6fa-bada-4105-8102-963eb4079e97/TCGA-LUAD.11b00e25-9dfc-42b1-97af-3bfa40147567.gene_level_copy_number.tsv'}, {'file_gdc_id': 'ba9fef39-66d5-45fb-906a-facb4e860d44', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_name_key': 'gs://gdc-tcga-phs000178-open/ba9fef39-66d5-45fb-906a-facb4e860d44/TCGA-LUAD.9c6174fc-37d2-4781-9ce7-10f1d45e82f2.gene_level_copy_number.tsv'}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R40
+Column name: data_category Type: TEXT Description: Category description of the underlying data, e.g. Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc.
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation, eg. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Submitter identifier, e.g. HCC1954, TCGA-ZX-AA5X, etc.
+Column name: sample_barcode Type: TEXT Description: Original/submitter sample ID
+Column name: data_format Type: TEXT Description: File format of the underlying data, e.g. BCR XML, BAM
+Column name: data_type Type: TEXT Description: Experimental source of the data type, e.g. Tissue slide image, RNA-Seq
+Column name: platform Type: TEXT Description: Platform used to generate this data, e.g. Illumina, Affymetrix SNP 6.10
+Column name: file_size Type: NUMBER Description: The size of the file measured in bytes
+Column name: file_type Type: TEXT Description: File type--e.g. aligned_reads, simple_somatic_mutation, gene_expression, etc.
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Sample rows:
+[{'case_barcode': 'TCGA-E6-A2P9', 'sample_barcode': 'TCGA-E6-A2P9-01A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_estimate', 'file_size': 3445505, 'data_format': 'TSV', 'platform': 'Affymetrix SNP 6.0'}, {'case_barcode': 'TCGA-B5-A11R', 'sample_barcode': 'TCGA-B5-A11R-10A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_estimate', 'file_size': 3453318, 'data_format': 'TSV', 'platform': 'Affymetrix SNP 6.0'}, {'case_barcode': 'TCGA-D1-A16E', 'sample_barcode': 'TCGA-D1-A16E-01A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_estimate', 'file_size': 3446870, 'data_format': 'TXT', 'platform': 'Affymetrix SNP 6.0'}, {'case_barcode': 'TCGA-AP-A05N', 'sample_barcode': 'TCGA-AP-A05N-10A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_estimate', 'file_size': 3445505, 'data_format': 'TSV', 'platform': 'Affymetrix SNP 6.0'}, {'case_barcode': 'TCGA-EY-A1GW', 'sample_barcode': 'TCGA-EY-A1GW-10A', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array', 'file_type': 'copy_number_estimate', 'file_size': 3446504, 'data_format': 'TSV', 'platform': 'Affymetrix SNP 6.0'}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.PROD.CYTOCONVERTED
+Column name: Type Type: TEXT
+Column name: End Type: NUMBER
+Column name: Chr Type: TEXT
+Column name: Start Type: NUMBER
+Sample rows:
+[{'Chr': 'chr14', 'Start': 0, 'End': 50400000, 'Type': 'Gain'}, {'Chr': 'chr14', 'Start': 0, 'End': 50400000, 'Type': 'Gain'}, {'Chr': 'chr14', 'Start': 0, 'End': 50400000, 'Type': 'Gain'}, {'Chr': 'chr14', 'Start': 0, 'End': 50400000, 'Type': 'Gain'}, {'Chr': 'chr14', 'Start': 0, 'End': 50400000, 'Type': 'Gain'}]
+--------------------------------------------------
+Table full name: TCGA_MITELMAN.PROD.CYTOBANDS_HG38
+Column name: cytoband_name Type: TEXT
+Column name: hg38_stop Type: NUMBER
+Column name: hg38_start Type: NUMBER
+Column name: chromosome Type: TEXT
+Sample rows:
+[{'chromosome': 'chr1', 'cytoband_name': '1p36', 'hg38_start': 0, 'hg38_stop': 27600000}, {'chromosome': 'chr1', 'cytoband_name': '1p34', 'hg38_start': 34300000, 'hg38_stop': 46300000}, {'chromosome': 'chr1', 'cytoband_name': '1p33', 'hg38_start': 46300000, 'hg38_stop': 50200000}, {'chromosome': 'chr1', 'cytoband_name': '1p31', 'hg38_start': 60800000, 'hg38_stop': 84400000}, {'chromosome': 'chr1', 'cytoband_name': '1p22', 'hg38_start': 84400000, 'hg38_stop': 94300000}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+# Copy Number Variations
+
+Copy number variation (abbreviated CNV) refers to a circumstance in which the number of copies of a specific segment of DNA varies among different individuals’ genomes. The individual variants may be short or include thousands of bases. These structural differences may have come about through duplications, deletions or other changes and can affect long stretches of DNA. Such regions may or may not contain a gene(s).
+
+
+## How Copy Number is Calculated
+
+- For each case, we only care about the maximum copy number for a specific chromosome region;
+- The overlap between a cytoband (a defined region on a chromosome) and a copy number segment is calculated using:
+$$\text{overlap}=\frac{|\text{hg38\_stop}−\text{hg38\_start}| + |\text{end\_pos}−\text{start\_pos}| − |\text{hg38\_stop}−\text{end\_pos}| − |\text{hg38\_start}−\text{start\_pos}|}{2}$$
+This measures how much of the copy number segment overlaps with the cytoband.
+- The weighted average copy number for each cytoband is calculated by
+$$\text{weighted copy number}=\frac{\sum (\text{overlap} \times \text{copy\_number})}{\sum \text{overlap}}$$
+- Usually, the weighted average is rounded to produce the final copy mumber for each cytoband.
+
+
+## Five Types of Genomic Alterations
+
+Here’s an explanation of the five types of genomic alterations as represented by copy number variations (CNVs):
+
+### Homozygous Deletions
+
+- Definition: A homozygous deletion (often called a complete deletion) occurs when both copies of a gene are lost, resulting in a copy number of 0.
+- Criteria: copy number = 0 identifies homozygous deletions.
+- Biological Significance: Homozygous deletions can lead to the loss of tumor suppressor genes (genes that normally prevent cancer growth). Without these protective genes, cells can more easily progress toward cancer.
+
+
+### Heterozygous Deletions
+
+- Definition: A heterozygous deletion involves the loss of one copy of a gene, while the other copy remains intact. The copy number is 1 in this case.
+- Criteria: copy number = 1 indicates a heterozygous deletion.
+- Biological Significance: While less severe than a homozygous deletion, heterozygous deletions can still disrupt cellular function, especially if the remaining copy of the gene is mutated or insufficient to maintain normal function.
+
+
+### Normal Diploid
+
+- Definition: A normal diploid region has the standard two copies of a gene, as is typical in most healthy human cells.
+- Criteria: copy number = 2 is used to identify regions with a normal diploid copy number.
+- Biological Significance: Diploid regions are expected in non-cancerous cells and represent the baseline state of the genome, where two functional copies of each gene are present.
+
+
+### Gains
+
+- Definition: A gain is an increase in the number of copies of a region of the genome, but it's less severe than amplification. Gains involve having up to two additional copies beyond the diploid state, resulting in a copy number of 3.
+- Criteria: One extra copy beyond the normal two.
+- Biological Significance: Gains can be associated with increased expression of genes that promote cancer, but the effects may be more moderate compared to amplifications.
+
+
+###  Amplifications
+
+- Definition: Amplifications refer to regions of the genome where the number of copies of a gene is much higher than usual. For a diploid cell (a normal cell with two copies of each chromosome), amplifications involve having more than four copies of a gene.
+- Criteria: There are at least 4 copies of a gene in the region.
+- Biological Significance: Amplifications are common in cancer, where extra copies of oncogenes (genes that can promote cancer growth) may drive uncontrolled cell proliferation.
+
+
+These categories help identify patterns in the genomic alterations present in cancer cells, providing insight into the molecular mechanisms driving cancer progression.
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA_MITELMAN': {'TCGA_VERSIONED': ['COPY_NUMBER_SEGMENT_MASKED_HG19_GDC_2017_02', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'COPY_NUMBER_GENE_LEVEL_HG38_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R31', 'COPY_NUMBER_SEGMENT_ALLELIC_HG38_GDC_R23', 'COPY_NUMBER_SEGMENT_MASKED_HG38_GDC_2017_02', 'COPY_NUMBER_SEGMENT_MASKED_HG38_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40'], 'PROD': ['CYTOCONVERTED', 'CYTOBANDS_HG38']}}
+
+Task: For breast cancer cases (TCGA-BRCA) from Release 23 of the active GDC archive, identify and categorize copy number variations (CNVs) across all cytobands on every chromosome. For each cytoband and each case, determine the overlap between the cytoband region and the case's copy number segments, and compute the overlap-weighted average copy number for that cytoband in the case, rounding to the nearest whole number. Classify the rounded copy number into CNV types as follows: homozygous deletions (0), heterozygous deletions (1), normal diploid state (2), gains (3), and amplifications (greater than 3). For each cytoband, provide its name and start/end positions, and calculate the frequency of each CNV type across all cases as a percentage of the total number of cases, rounded to two decimal places.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA_MITELMAN': {'TCGA_VERSIONED': ['COPY_NUMBER_SEGMENT_MASKED_HG19_GDC_2017_02', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'COPY_NUMBER_GENE_LEVEL_HG38_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R31', 'COPY_NUMBER_SEGMENT_ALLELIC_HG38_GDC_R23', 'COPY_NUMBER_SEGMENT_MASKED_HG38_GDC_2017_02', 'COPY_NUMBER_SEGMENT_MASKED_HG38_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40'], 'PROD': ['CYTOCONVERTED', 'CYTOBANDS_HG38']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:49:37 - Thread-2950 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* ----------------------------------------------------------------------
+   Copy-Number–Variation (CNV) frequencies per cytoband for TCGA-BRCA
+   (Release 23 allelic segments, hg38 coordinates)
+------------------------------------------------------------------------ */
+WITH
+/* 1.  All BRCA allelic copy-number segments (release 23) */
+"BRCA_SEGMENTS" AS (
+    SELECT
+        "case_barcode",
+        "chromosome",
+        "start_pos",
+        "end_pos",
+        "copy_number"
+    FROM TCGA_MITELMAN.TCGA_VERSIONED."COPY_NUMBER_SEGMENT_ALLELIC_HG38_GDC_R23"
+    WHERE "project_short_name" = 'TCGA-BRCA'
+),
+
+/* 2.  hg38 cytoband definitions                                      */
+"CYTOBANDS" AS (
+    SELECT
+        "chromosome",
+        "cytoband_name",
+        "hg38_start",
+        "hg38_stop"
+    FROM TCGA_MITELMAN.PROD."CYTOBANDS_HG38"
+),
+
+/* 3.  Total number of BRCA cases                                     */
+"TOTAL_CASES" AS (
+    SELECT COUNT(DISTINCT "case_barcode") AS "n_cases"
+    FROM "BRCA_SEGMENTS"
+),
+
+/* 4.  Overlap-weighted copy number for every (case, cytoband) pair   */
+"BAND_CASE_WEIGHTED" AS (
+    SELECT
+        b."cytoband_name",
+        b."hg38_start",
+        b."hg38_stop",
+        s."case_barcode",
+        /* overlap length                                              */
+        SUM(
+            (LEAST(s."end_pos", b."hg38_stop")
+           -  GREATEST(s."start_pos", b."hg38_start")
+            ) * s."copy_number"
+        ) /
+        SUM(
+            LEAST(s."end_pos", b."hg38_stop")
+          - GREATEST(s."start_pos", b."hg38_start")
+        )                                        AS "weighted_cn"
+    FROM "CYTOBANDS" b
+    JOIN "BRCA_SEGMENTS" s
+      ON b."chromosome" = s."chromosome"
+     AND LEAST(s."end_pos", b."hg38_stop")  > GREATEST(s."start_pos", b."hg38_start")   -- ensure overlap
+    GROUP BY
+        b."cytoband_name",
+        b."hg38_start",
+        b."hg38_stop",
+        s."case_barcode"
+),
+
+/* 5.  Rounded copy number & CNV classification                        */
+"BAND_CASE_CNV" AS (
+    SELECT
+        "cytoband_name",
+        "hg38_start",
+        "hg38_stop",
+        "case_barcode",
+        ROUND("weighted_cn")                            AS "rounded_cn",
+        CASE
+            WHEN ROUND("weighted_cn") = 0 THEN 'Homozygous Deletion'
+            WHEN ROUND("weighted_cn") = 1 THEN 'Heterozygous Deletion'
+            WHEN ROUND("weighted_cn") = 2 THEN 'Normal Diploid'
+            WHEN ROUND("weighted_cn") = 3 THEN 'Gain'
+            WHEN ROUND("weighted_cn")  > 3 THEN 'Amplification'
+            ELSE 'Unknown'
+        END                                             AS "cnv_type"
+    FROM "BAND_CASE_WEIGHTED"
+),
+
+/* 6.  Counts of each CNV class per cytoband                           */
+"BAND_CNV_COUNTS" AS (
+    SELECT
+        "cytoband_name",
+        "hg38_start",
+        "hg38_stop",
+        SUM(CASE WHEN "cnv_type" = 'Homozygous Deletion'   THEN 1 ELSE 0 END) AS "homo_del_cnt",
+        SUM(CASE WHEN "cnv_type" = 'Heterozygous Deletion' THEN 1 ELSE 0 END) AS "hetero_del_cnt",
+        SUM(CASE WHEN "cnv_type" = 'Normal Diploid'       THEN 1 ELSE 0 END) AS "diploid_cnt",
+        SUM(CASE WHEN "cnv_type" = 'Gain'                 THEN 1 ELSE 0 END) AS "gain_cnt",
+        SUM(CASE WHEN "cnv_type" = 'Amplification'        THEN 1 ELSE 0 END) AS "amp_cnt"
+    FROM "BAND_CASE_CNV"
+    GROUP BY
+        "cytoband_name",
+        "hg38_start",
+        "hg38_stop"
+)
+
+/* --------------------------------------------------------------------
+   7.  Final percentage table (frequencies rounded to two decimals)
+--------------------------------------------------------------------- */
+SELECT
+    b."cytoband_name",
+    b."hg38_start",
+    b."hg38_stop",
+    ROUND(100.0 * COALESCE(c."homo_del_cnt",  0) / t."n_cases", 2) AS "homozygous_deletion_pct",
+    ROUND(100.0 * COALESCE(c."hetero_del_cnt",0) / t."n_cases", 2) AS "heterozygous_deletion_pct",
+    ROUND(100.0 * COALESCE(c."diploid_cnt",   0) / t."n_cases", 2) AS "normal_diploid_pct",
+    ROUND(100.0 * COALESCE(c."gain_cnt",      0) / t."n_cases", 2) AS "gain_pct",
+    ROUND(100.0 * COALESCE(c."amp_cnt",       0) / t."n_cases", 2) AS "amplification_pct"
+FROM "CYTOBANDS" b
+LEFT JOIN "BAND_CNV_COUNTS" c
+       ON b."cytoband_name" = c."cytoband_name"
+      AND b."hg38_start"    = c."hg38_start"
+      AND b."hg38_stop"     = c."hg38_stop"
+CROSS JOIN "TOTAL_CASES" t
+ORDER BY
+    b."chromosome",
+    b."hg38_start";
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:52:26 - Thread-2950 (execute) - INFO - Total iteration counts: 0

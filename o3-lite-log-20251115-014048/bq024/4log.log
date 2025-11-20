@@ -1,0 +1,227 @@
+2025-11-15 07:22:38 - MainThread - INFO - [Exploration]
+```sql
+-- 1. List all evaluation groups whose identifier ends with `2012`
+SELECT DISTINCT
+  `evaluation_group`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_group`
+WHERE CAST(`evaluation_group` AS STRING) LIKE '%2012'
+ORDER BY `evaluation_group`;
+```
+
+```sql
+-- 2. Show descriptions and states for the 2012 evaluation groups
+SELECT
+  `evaluation_group`,
+  `evaluation_group_description`,
+  `state_code`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_group`
+WHERE CAST(`evaluation_group` AS STRING) LIKE '%2012'
+ORDER BY `state_code`, `evaluation_group`;
+```
+
+```sql
+-- 3. Find the evaluations (population_evaluation) tied to 2012 groups
+SELECT DISTINCT
+  `evaluation_sequence_number`,
+  `evaluation_group_sequence_number`,
+  `evaluation_identifier`,
+  `evaluation_description`,
+  `start_inventory_year`,
+  `end_inventory_year`
+FROM `bigquery-public-data.usfs_fia.population_evaluation`
+WHERE `end_inventory_year` = '2012'
+LIMIT 100;
+```
+
+```sql
+-- 4. Lookup evaluation *types* attached to 2012 evaluations
+SELECT DISTINCT
+  pet.`evaluation_sequence_number`,
+  pet.`evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_type` AS pet
+JOIN `bigquery-public-data.usfs_fia.population_evaluation` AS pe
+  ON pet.`evaluation_sequence_number` = pe.`evaluation_sequence_number`
+WHERE pe.`end_inventory_year` = '2012'
+ORDER BY pet.`evaluation_type`;
+```
+
+```sql
+-- 5. Peek at a few population records that belong to 2012 evaluations
+SELECT
+  `evaluation_group`,
+  `evaluation_type`,
+  `evaluation_description`,
+  `plot_sequence_number`,
+  `estimation_unit`,
+  `stratum_code`,
+  `expansion_factor`,
+  `adjustment_factor_for_the_subplot`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE CAST(`evaluation_group` AS STRING) LIKE '%2012'
+LIMIT 20;
+```
+
+```sql
+-- 6. Inspect one plot’s condition records (using a 2012 plot_sequence_number)
+SELECT
+  c.`plot_sequence_number`,
+  c.`condition_class_number`,
+  c.`condition_status_code`,
+  c.`subplot_proportion_unadjusted`,
+  c.`macroplot_proportion_unadjusted`
+FROM `bigquery-public-data.usfs_fia.condition` AS c
+WHERE c.`plot_sequence_number` = 465284177489998   -- replace with an ID from query 5
+LIMIT 20;
+```
+
+```sql
+-- 7. Join population (2012 groups) with condition to compute subplot & macroplot acres
+SELECT
+  p.`evaluation_group`,
+  p.`plot_sequence_number`,
+  c.`condition_class_number`,
+  c.`condition_status_code`,
+  p.`expansion_factor`,
+  c.`subplot_proportion_unadjusted`,
+  c.`macroplot_proportion_unadjusted`,
+  p.`expansion_factor` * c.`subplot_proportion_unadjusted` AS subplot_acres,
+  p.`expansion_factor` * c.`macroplot_proportion_unadjusted` AS macroplot_acres
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+WHERE CAST(p.`evaluation_group` AS STRING) LIKE '%2012'
+LIMIT 100;
+```
+
+```sql
+-- 8. For each evaluation group (2012), find the condition with the largest subplot acres
+SELECT
+  eval_group,
+  MAX(subplot_acres) AS max_subplot_acres
+FROM (
+  SELECT
+    p.`evaluation_group` AS eval_group,
+    p.`expansion_factor` * c.`subplot_proportion_unadjusted` AS subplot_acres
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+  WHERE CAST(p.`evaluation_group` AS STRING) LIKE '%2012'
+)
+GROUP BY eval_group
+ORDER BY max_subplot_acres DESC
+LIMIT 20;
+```
+
+```sql
+-- 9. Retrieve details of those top-subplot conditions for the 10 largest 2012 groups
+WITH top_groups AS (
+  SELECT
+    eval_group,
+    MAX(subplot_acres) AS top_subplot_acres
+  FROM (
+    SELECT
+      p.`evaluation_group` AS eval_group,
+      p.`plot_sequence_number`,
+      p.`expansion_factor` * c.`subplot_proportion_unadjusted` AS subplot_acres
+    FROM `bigquery-public-data.usfs_fia.population` AS p
+    JOIN `bigquery-public-data.usfs_fia.condition` AS c
+    ON p.`plot_sequence_number` = c.`plot_sequence_number`
+    WHERE CAST(p.`evaluation_group` AS STRING) LIKE '%2012'
+  )
+  GROUP BY eval_group
+  ORDER BY top_subplot_acres DESC
+  LIMIT 10
+)
+SELECT
+  tg.eval_group AS evaluation_group,
+  p.`evaluation_type`,
+  c.`condition_status_code`,
+  p.`evaluation_description`,
+  p.`state_code`,
+  p.`expansion_factor` * c.`macroplot_proportion_unadjusted` AS macroplot_acres,
+  p.`expansion_factor` * c.`subplot_proportion_unadjusted` AS subplot_acres
+FROM top_groups AS tg
+JOIN `bigquery-public-data.usfs_fia.population` AS p
+  ON p.`evaluation_group` = tg.eval_group
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+WHERE p.`expansion_factor` * c.`subplot_proportion_unadjusted` = tg.top_subplot_acres;
+```
+
+```sql
+-- 10. Final ordering check: list the results ordered by subplot acres descending
+SELECT
+  *
+FROM (
+  -- (reuse the CTE from query 9 or integrate)
+)
+ORDER BY `subplot_acres` DESC;
+```
+
+These exploratory queries help verify the relevant 2012 evaluation groups, inspect required fields, compute subplot & macroplot acres, and identify the top 10 groups based on the largest subplot acres, ready for final aggregation.
+[Exploration]
+2025-11-15 07:22:38 - MainThread - INFO - [Try to execute]
+-- 1. List all evaluation groups whose identifier ends with `2012`
+SELECT DISTINCT
+  `evaluation_group`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_group`
+WHERE CAST(`evaluation_group` AS STRING) LIKE '%2012'
+ORDER BY `evaluation_group`;
+[Try to execute]
+2025-11-15 07:22:39 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: ecfc13c6-e7b6-472a-a6f0-24bf40c9c7ee\n'}
+[Error occurred]
+2025-11-15 07:23:03 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- We need every distinct evaluation_group whose numeric value ends with 2012.
+-- Converting to text for a LIKE filter scans more data; instead, test the last
+-- four digits numerically with MOD(evaluation_group, 10000) = 2012 to minimize
+-- bytes read and stay within quota.
+SELECT DISTINCT
+  `evaluation_group`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_group`
+WHERE MOD(`evaluation_group`, 10000) = 2012
+ORDER BY `evaluation_group`;
+```
+[Corrected SQL]
+2025-11-15 07:23:04 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: dd0859f6-d979-4eb7-a3c4-e52fd4766ebf\n'}
+[Results for corrected sql]
+2025-11-15 07:23:25 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To minimize scanned bytes (and avoid quota errors) we refrain from
+--             casting the INT64 `evaluation_group` to STRING.  Instead, we apply an
+--             arithmetic filter that keeps only those numbers whose last four digits
+--             equal 2012: MOD(evaluation_group, 10000) = 2012.  This returns the
+--             distinct evaluation_group identifiers that end in “2012”.
+SELECT DISTINCT
+  `evaluation_group`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_group`
+WHERE MOD(`evaluation_group`, 10000) = 2012
+ORDER BY `evaluation_group`;
+```
+[Corrected SQL]
+2025-11-15 07:23:26 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: c89b57a9-7c20-42ed-bd14-33e851bfc159\n'}
+[Results for corrected sql]
+2025-11-15 07:23:44 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: We must find all evaluation_group numbers whose IDs end with 2012.
+-- The column `evaluation_group` is INT64. Casting to STRING and using LIKE '%2012'
+-- forces BigQuery to scan every byte as text, which exceeded the free-tier quota.
+-- An efficient alternative is to test the last four digits numerically:
+--   MOD(evaluation_group, 10000) returns the remainder after division by 10,000,
+--   which is exactly the last four digits of the number.
+-- Therefore, selecting rows where that remainder equals 2012 yields the desired set
+-- while scanning far fewer bytes.  We then return the distinct values and sort them.
+SELECT DISTINCT
+  `evaluation_group`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_group`
+WHERE MOD(`evaluation_group`, 10000) = 2012
+ORDER BY `evaluation_group`;
+```
+[Corrected SQL]
+2025-11-15 07:23:45 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: f5b14eac-9194-4793-a945-60121e8387dc\n'}
+[Results for corrected sql]

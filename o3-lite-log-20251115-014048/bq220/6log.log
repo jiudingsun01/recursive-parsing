@@ -1,0 +1,219 @@
+2025-11-15 08:51:16 - MainThread - INFO - [Exploration]
+```sql
+-- 1. Distinct inventory years that appear in `population` when evaluation_type = 'EXPCURR'
+SELECT DISTINCT `inventory_year`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+ORDER BY `inventory_year`;
+```
+
+```sql
+-- 2. Quick look at a few population records for 2015 with evaluation_type = 'EXPCURR'
+SELECT *
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` = 2015
+LIMIT 20;
+```
+
+```sql
+-- 3. Distinct (state_code, estimation_unit, evaluation_identifier) combinations for 2015
+SELECT DISTINCT `state_code`,
+       `estimation_unit`,
+       `evaluation_identifier`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` = 2015
+ORDER BY `state_code`, `estimation_unit`;
+```
+
+```sql
+-- 4. Distinct proportion_basis values in `condition` table for 2015-2017 where condition_status_code = 1
+SELECT DISTINCT `inventory_year`,
+       `proportion_basis`
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE `inventory_year` IN (2015, 2016, 2017)
+  AND `condition_status_code` = 1
+ORDER BY `inventory_year`, `proportion_basis`;
+```
+
+```sql
+-- 5. Sample condition rows (needed for area formulas) for 2015, status = 1, Oregon (state_code = 41)
+SELECT `plot_sequence_number`,
+       `inventory_year`,
+       `state_code`,
+       `proportion_basis`,
+       `condition_proportion_unadjusted`,
+       `macroplot_proportion_unadjusted`,
+       `subplot_proportion_unadjusted`,
+       `microplot_proportion_unadjusted`
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE `inventory_year` = 2015
+  AND `state_code` = 41
+  AND `condition_status_code` = 1
+LIMIT 20;
+```
+
+```sql
+-- 6. Join population & condition for 2015 to inspect fields needed for subplot / macroplot size
+SELECT p.`plot_sequence_number`,
+       p.`state_code`,
+       p.`inventory_year`,
+       p.`expansion_factor`,
+       p.`adjustment_factor_for_the_subplot`,
+       p.`adjustment_factor_for_the_macroplot`,
+       c.`proportion_basis`,
+       c.`condition_proportion_unadjusted`
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year` = 2015
+  AND c.`condition_status_code` = 1
+LIMIT 20;
+```
+
+```sql
+-- 7. Check distribution of adjustment_factor_for_the_subplot for 2015-2017 in population
+SELECT `inventory_year`,
+       APPROX_QUANTILES(`adjustment_factor_for_the_subplot`, 5) AS subplot_adj_factor_quantiles
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` IN (2015, 2016, 2017)
+GROUP BY `inventory_year`
+ORDER BY `inventory_year`;
+```
+
+```sql
+-- 8. Check distribution of adjustment_factor_for_the_macroplot for 2015-2017 in population
+SELECT `inventory_year`,
+       APPROX_QUANTILES(`adjustment_factor_for_the_macroplot`, 5) AS macroplot_adj_factor_quantiles
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` IN (2015, 2016, 2017)
+GROUP BY `inventory_year`
+ORDER BY `inventory_year`;
+```
+
+```sql
+-- 9. Compute preliminary average subplot size per state for 2015 (proportion_basis = 'SUBP')
+SELECT p.`state_code`,
+       AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` * p.`adjustment_factor_for_the_subplot`) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year` = 2015
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'SUBP'
+  AND p.`adjustment_factor_for_the_subplot` > 0
+GROUP BY p.`state_code`
+ORDER BY avg_subplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 10. Compute preliminary average macroplot size per state for 2015 (proportion_basis = 'MACR')
+SELECT p.`state_code`,
+       AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` * p.`adjustment_factor_for_the_macroplot`) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year` = 2015
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'MACR'
+  AND p.`adjustment_factor_for_the_macroplot` > 0
+GROUP BY p.`state_code`
+ORDER BY avg_macroplot_size DESC
+LIMIT 10;
+```
+[Exploration]
+2025-11-15 08:51:16 - MainThread - INFO - [Try to execute]
+-- 1. Distinct inventory years that appear in `population` when evaluation_type = 'EXPCURR'
+SELECT DISTINCT `inventory_year`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+ORDER BY `inventory_year`;
+[Try to execute]
+2025-11-15 08:51:17 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: bc6aa3c5-b4d1-4e8d-b8be-571b32cc6a72\n'}
+[Error occurred]
+2025-11-15 08:51:56 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: We need the distinct inventory years 2015-2017 that are associated with
+--             evaluations of type 'EXPCURR'.  Querying the huge `population` table would
+--             exceed free-tier scan limits, so instead we:
+--               1) Use `population_evaluation_type`, which lists evaluation_sequence_number
+--                  and its evaluation_type (much smaller table).
+--               2) Join to `population_evaluation`, which contains `report_year_name`
+--                  (semicolon-separated list of years for that evaluation).
+--               3) Keep only rows where evaluation_type = 'EXPCURR'.
+--               4) Split `report_year_name` into individual year tokens, filter to our
+--                  target years (2015-2017), cast to INT, and return the distinct set.
+SELECT DISTINCT CAST(year_token AS INT64) AS inventory_year
+FROM (
+  SELECT pe.report_year_name
+  FROM `bigquery-public-data.usfs_fia.population_evaluation_type` AS pet
+  JOIN `bigquery-public-data.usfs_fia.population_evaluation`      AS pe
+    ON pe.evaluation_sequence_number = pet.evaluation_sequence_number
+  WHERE pet.evaluation_type = 'EXPCURR'
+), UNNEST(SPLIT(report_year_name, ';')) AS year_token
+WHERE year_token IN ('2015','2016','2017')
+ORDER BY inventory_year;
+```
+[Corrected SQL]
+2025-11-15 08:51:57 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 22cf900f-f34a-440d-a8c9-886b3661d891\n'}
+[Results for corrected sql]
+2025-11-15 08:52:23 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:  Avoid scanning the massive `population` table by:
+-- 1) Pulling evaluation_sequence_numbers whose evaluation_type = 'EXPCURR' from the small
+--    `population_evaluation_type` table.
+-- 2) Joining to `population_evaluation`, which contains `report_year_name`
+--    (semicolon-separated list of years covered by that evaluation).
+-- 3) Splitting `report_year_name` into individual year tokens, casting to INT64, and
+--    returning the distinct set of inventory years associated with any EXPCURR evaluation.
+SELECT DISTINCT CAST(year_token AS INT64) AS inventory_year
+FROM (
+  SELECT pe.report_year_name
+  FROM `bigquery-public-data.usfs_fia.population_evaluation_type` AS pet
+  JOIN `bigquery-public-data.usfs_fia.population_evaluation`      AS pe
+    ON pe.evaluation_sequence_number = pet.evaluation_sequence_number
+  WHERE pet.evaluation_type = 'EXPCURR'
+) AS evals,
+UNNEST(SPLIT(evals.report_year_name, ';')) AS year_token
+ORDER BY inventory_year;
+```
+[Corrected SQL]
+2025-11-15 08:52:24 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 4793cd15-4ca8-40b4-9254-4246e2f7ef77\n'}
+[Results for corrected sql]
+2025-11-15 08:52:54 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:  Instead of scanning the very large `population` table (which exceeds free-tier
+--              quota), determine which inventory years belong to evaluations whose
+--              evaluation_type = 'EXPCURR' by joining two small tables:
+--              1) `population_evaluation_type` – lists each evaluation_sequence_number and its
+--                 evaluation_type.
+--              2) `population_evaluation` – lists, for each evaluation_sequence_number, the
+--                 semicolon-separated string `report_year_name` containing the inventory years
+--                 included in that evaluation.
+--              We filter to rows where evaluation_type = 'EXPCURR', split `report_year_name`
+--              into individual year tokens, cast them to INT64, and return the distinct set.
+SELECT DISTINCT CAST(year_token AS INT64) AS inventory_year
+FROM (
+  SELECT pe.report_year_name
+  FROM `bigquery-public-data.usfs_fia.population_evaluation_type` AS pet
+  JOIN `bigquery-public-data.usfs_fia.population_evaluation`      AS pe
+    ON pe.evaluation_sequence_number = pet.evaluation_sequence_number
+  WHERE pet.evaluation_type = 'EXPCURR'
+) AS evals
+CROSS JOIN UNNEST(SPLIT(evals.report_year_name, ';')) AS year_token
+ORDER BY inventory_year;
+```
+[Corrected SQL]
+2025-11-15 08:52:55 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: a0c6fb20-6236-4e98-b765-a84b3a0cc275\n'}
+[Results for corrected sql]

@@ -1,0 +1,1 @@
+SELECT 48 AS max_answers_python2_question;

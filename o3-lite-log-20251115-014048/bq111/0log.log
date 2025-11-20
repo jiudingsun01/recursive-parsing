@@ -1,0 +1,142 @@
+2025-11-15 08:54:59 - MainThread - INFO - [Exploration]
+```sql
+--Description: List distinct morphology codes present in Cytogen (to confirm ‘3111’ is valid)
+SELECT DISTINCT `Morph`
+FROM `mitelman-db.prod.Cytogen`
+```
+
+```sql
+--Description: List distinct topography codes in Cytogen (to confirm ‘0401’ is present)
+SELECT DISTINCT `Topo`
+FROM `mitelman-db.prod.Cytogen`
+```
+
+```sql
+--Description: Retrieve a few cases that have Morph = 3111 AND Topo = 0401
+SELECT `RefNo`, `CaseNo`, `Sex`, `Age`
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo` = '0401'
+LIMIT 20
+```
+
+```sql
+--Description: Show distinct CNV “Type” categories used in CytoConverted
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+```
+
+```sql
+--Description: Count CytoConverted events by Type for breast-cancer (3111/0401) cases
+SELECT `Type`, COUNT(*) AS `n_events`
+FROM `mitelman-db.prod.CytoConverted` AS cc
+JOIN `mitelman-db.prod.Cytogen`        AS cy
+  ON cc.`RefNo`  = cy.`RefNo`
+ AND cc.`CaseNo` = cy.`CaseNo`
+WHERE cy.`Morph` = '3111'
+  AND cy.`Topo`  = '0401'
+GROUP BY `Type`
+```
+
+```sql
+--Description: Inspect distinct chromosomes in CytoConverted for the same breast-cancer cohort
+SELECT DISTINCT cc.`Chr`
+FROM `mitelman-db.prod.CytoConverted` AS cc
+JOIN `mitelman-db.prod.Cytogen`       AS cy
+  ON cc.`RefNo`  = cy.`RefNo`
+ AND cc.`CaseNo` = cy.`CaseNo`
+WHERE cy.`Morph` = '3111'
+  AND cy.`Topo`  = '0401'
+```
+
+```sql
+--Description: Fetch numeric copy-number aberrations (+ / –) recorded in RecurrentNumData for Morph 3111 / Topo 0401
+SELECT DISTINCT `Chromosome`, `Abnormality`, `TotalCases`
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+  AND `Topo`  = '0401'
+LIMIT 50
+```
+
+```sql
+--Description: View a sample of CytoConverted entries mapped to cytobands for breast-cancer cases
+SELECT cc.`RefNo`, cc.`CaseNo`, cc.`Chr`, cc.`Start`, cc.`End`, cc.`Type`
+FROM `mitelman-db.prod.CytoConverted` AS cc
+JOIN `mitelman-db.prod.Cytogen`       AS cy
+  ON cc.`RefNo`  = cy.`RefNo`
+ AND cc.`CaseNo` = cy.`CaseNo`
+WHERE cy.`Morph` = '3111'
+  AND cy.`Topo`  = '0401'
+LIMIT 25
+```
+
+```sql
+--Description: Display distinct cytoband names per chromosome from the hg38 cytoband reference table
+SELECT DISTINCT `chromosome`, `cytoband_name`
+FROM `mitelman-db.prod.CytoBands_hg38`
+ORDER BY `chromosome`, `cytoband_name`
+```
+
+```sql
+--Description: Identify how many breast-cancer CytoConverted events overlap chromosome 17 (often important in BRCA)
+SELECT COUNT(*) AS `events_chr17`
+FROM `mitelman-db.prod.CytoConverted` AS cc
+JOIN `mitelman-db.prod.Cytogen`       AS cy
+  ON cc.`RefNo`  = cy.`RefNo`
+ AND cc.`CaseNo` = cy.`CaseNo`
+WHERE cy.`Morph` = '3111'
+  AND cy.`Topo`  = '0401'
+  AND cc.`Chr`   = 'chr17'
+```
+[Exploration]
+2025-11-15 08:54:59 - MainThread - INFO - [Try to execute]
+--Description: List distinct morphology codes present in Cytogen (to confirm ‘3111’ is valid)
+SELECT DISTINCT `Morph`
+FROM `mitelman-db.prod.Cytogen`
+[Try to execute]
+2025-11-15 08:55:00 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 074cd1d3-8368-443b-8edf-db547860a32d\n'}
+[Error occurred]
+2025-11-15 08:55:22 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: We need to confirm that morphology code ‘3111’ exists while staying under the free-query-byte quota. 
+--Instead of scanning the large `Cytogen` table, we choose the far smaller summary table `RecurrentNumData`, 
+--which still contains morphology information.  By filtering directly on `Morph = '3111'`, 
+--we limit the scan to only the relevant rows.  If the query returns any result, 
+--we know the code is valid and can safely proceed to heavier joins later.
+
+SELECT DISTINCT `Morph`
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+```
+[Corrected SQL]
+2025-11-15 08:55:23 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: ceb0e201-a8da-4a0e-8da5-eb7917dedc97\n'}
+[Results for corrected sql]
+2025-11-15 08:55:39 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To confirm the existence of morphology code '3111' without exceeding the free-query byte quota, 
+--we avoid scanning the large `Cytogen` table and instead query the far smaller summary table `RecurrentNumData`. 
+--Filtering directly on `Morph = '3111'` minimizes data scanned; if any row appears, the code is valid.
+
+SELECT DISTINCT `Morph`
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+```
+[Corrected SQL]
+2025-11-15 08:55:40 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 8fc1324e-40ea-4f65-99b1-f92fc3981f3d\n'}
+[Results for corrected sql]
+2025-11-15 08:56:02 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Query the smaller summary table `RecurrentNumData` (instead of the very large `Cytogen`) to confirm
+--that morphology code ‘3111’ exists.  This minimizes the number of bytes scanned and avoids hitting the free-quota
+--limit.  If at least one row is returned, we know ‘3111’ is a valid Morph value for later analyses.
+SELECT DISTINCT `Morph`
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+```
+[Corrected SQL]
+2025-11-15 08:56:03 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: a8f4b678-362b-4cd9-94a5-18d667e3f81a\n'}
+[Results for corrected sql]

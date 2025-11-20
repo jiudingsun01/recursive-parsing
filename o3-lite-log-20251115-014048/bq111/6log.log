@@ -1,0 +1,179 @@
+2025-11-15 09:06:14 - MainThread - INFO - [Exploration]
+```sql
+--1) Preview Cytogen cases that have breast-cancer morphology (3111) AND topology 0401
+SELECT *
+FROM `mitelman-db.prod.Cytogen`
+WHERE Morph = '3111'
+  AND Topo  = '0401'
+LIMIT 10;
+```
+
+```sql
+--2) List distinct (RefNo, CaseNo) that satisfy morph = 3111 AND topo = 0401
+SELECT DISTINCT RefNo, CaseNo
+FROM `mitelman-db.prod.Cytogen`
+WHERE Morph = '3111'
+  AND Topo  = '0401'
+LIMIT 10;
+```
+
+```sql
+--3) Count total number of distinct cases (RefNo+CaseNo) for morph = 3111 & topo = 0401
+SELECT COUNT(DISTINCT CONCAT(CAST(RefNo AS STRING), ':', CaseNo)) AS total_cases
+FROM `mitelman-db.prod.Cytogen`
+WHERE Morph = '3111'
+  AND Topo  = '0401';
+```
+
+```sql
+--4) Inspect the copy-number event types that appear in CytoConverted for those cases
+SELECT DISTINCT cc.Type
+FROM `mitelman-db.prod.CytoConverted`      AS cc
+JOIN  `mitelman-db.prod.Cytogen`           AS cy
+  ON  cc.RefNo  = cy.RefNo
+ AND cc.CaseNo = cy.CaseNo
+WHERE cy.Morph = '3111'
+  AND cy.Topo  = '0401'
+LIMIT 20;
+```
+
+```sql
+--5) Frequency of GAIN events in Mitelman cohort, summarized per chromosome
+SELECT cc.ChrOrd, cc.Chr, COUNT(DISTINCT CONCAT(cc.RefNo,'-',cc.CaseNo)) AS gain_cases
+FROM   `mitelman-db.prod.CytoConverted` AS cc
+JOIN   `mitelman-db.prod.Cytogen`       AS cy
+  ON   cc.RefNo = cy.RefNo
+ AND   cc.CaseNo = cy.CaseNo
+WHERE  cy.Morph = '3111'
+  AND  cy.Topo  = '0401'
+  AND  cc.Type  IN ('Gain','Amplification')
+GROUP  BY cc.ChrOrd, cc.Chr
+ORDER BY cc.ChrOrd
+LIMIT 30;
+```
+
+```sql
+--6) Frequency of LOSS / DELETION events in Mitelman cohort, summarized per chromosome
+SELECT cc.ChrOrd, cc.Chr, COUNT(DISTINCT CONCAT(cc.RefNo,'-',cc.CaseNo)) AS loss_cases
+FROM   `mitelman-db.prod.CytoConverted` AS cc
+JOIN   `mitelman-db.prod.Cytogen`       AS cy
+  ON   cc.RefNo = cy.RefNo
+ AND   cc.CaseNo = cy.CaseNo
+WHERE  cy.Morph = '3111'
+  AND  cy.Topo  = '0401'
+  AND  cc.Type  IN ('Loss','Deletion')
+GROUP  BY cc.ChrOrd, cc.Chr
+ORDER BY cc.ChrOrd
+LIMIT 30;
+```
+
+```sql
+--7) Inspect RecurrentNumData for breast-cancer (morph 3111, topo 0401) copy-number abnormalities
+SELECT DISTINCT Chromosome, Abnormality, TotalCases
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE Morph = '3111'
+  AND Topo = '0401'
+LIMIT 20;
+```
+
+```sql
+--8) Split RecurrentNumData abnormalities into gain vs loss categories (begins with '+' or '-')
+SELECT
+  Chromosome,
+  COUNTIF(STARTS_WITH(Abnormality,'+')) AS gain_abn,
+  COUNTIF(STARTS_WITH(Abnormality,'-')) AS loss_abn
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE Morph = '3111'
+  AND Topo = '0401'
+GROUP BY Chromosome
+ORDER BY CAST(Chromosome AS INT64)
+LIMIT 30;
+```
+
+```sql
+--9) Preview TCGA masked copy-number segments (hg38) for BRCA samples
+SELECT ParticipantBarcode, Chromosome, Start_Position, End_Position, Segment_Mean
+FROM `isb-cgc.TCGA_hg38_data_v0.Copy_Number_Segment_Masked`
+WHERE Project = 'TCGA-BRCA'
+LIMIT 10;
+```
+
+```sql
+--10) Cytoband definitions (hg38) to map genomic segments to cytobands
+SELECT chromosome, cytoband_name, hg38_start, hg38_stop
+FROM `mitelman-db.prod.CytoBands_hg38`
+WHERE chromosome IN ('chr1','chr2','chr17')
+ORDER BY chromosome, hg38_start
+LIMIT 20;
+```
+[Exploration]
+2025-11-15 09:06:14 - MainThread - INFO - [Try to execute]
+--1) Preview Cytogen cases that have breast-cancer morphology (3111) AND topology 0401
+SELECT *
+FROM `mitelman-db.prod.Cytogen`
+WHERE Morph = '3111'
+  AND Topo  = '0401'
+LIMIT 10;
+[Try to execute]
+2025-11-15 09:06:15 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: e26a6c39-6bd9-469b-a05f-e16ec302daba\n'}
+[Error occurred]
+2025-11-15 09:06:35 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Need a small, quota-friendly preview of breast-cancer cases (Morph = 3111, Topo = 0401)
+--             from Cytogen.  To reduce scanned bytes, select only two lightweight columns (RefNo, CaseNo)
+--             and cap the result at 10 rows.
+SELECT
+  RefNo,
+  CaseNo
+FROM
+  `mitelman-db.prod.Cytogen`
+WHERE
+  Morph = '3111'
+  AND Topo  = '0401'
+LIMIT 10;
+```
+[Corrected SQL]
+2025-11-15 09:06:36 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: da623f03-62c8-4c89-a679-f9154173c7e8\n'}
+[Results for corrected sql]
+2025-11-15 09:06:58 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To stay within the byte-scan quota, read only the two smallest columns (RefNo, CaseNo) 
+--             for breast-cancer cases (Morph = 3111 and Topo = 0401) and limit output to 10 rows.
+SELECT
+  RefNo,
+  CaseNo
+FROM
+  `mitelman-db.prod.Cytogen`
+WHERE
+  Morph = '3111'
+  AND Topo  = '0401'
+LIMIT 10;
+```
+[Corrected SQL]
+2025-11-15 09:06:59 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 52cce48a-d0f2-4452-8314-581754a63142\n'}
+[Results for corrected sql]
+2025-11-15 09:07:17 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Our earlier `SELECT *` query scanned too many bytes and hit the free-tier quota.
+--             To minimize data scanned:
+--               1) Restrict rows to breast-cancer cases (Morph = 3111, Topo = 0401).
+--               2) Project only the two smallest columns (`RefNo`, `CaseNo`) instead of all columns.
+--               3) Limit the result to 10 rows.
+--             This keeps the query footprint tiny while confirming that such cases exist.
+SELECT
+  RefNo,
+  CaseNo
+FROM
+  `mitelman-db.prod.Cytogen`
+WHERE
+  Morph = '3111'
+  AND Topo = '0401'
+LIMIT 10;
+```
+[Corrected SQL]
+2025-11-15 09:07:18 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 3f28cfbb-dc18-43bd-86b1-c79e1cf0bd3a\n'}
+[Results for corrected sql]

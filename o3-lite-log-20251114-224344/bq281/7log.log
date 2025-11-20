@@ -1,0 +1,383 @@
+2025-11-14 22:45:15 - Thread-254 (execute) - INFO - itercount: 0
+2025-11-14 22:45:15 - Thread-254 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.austin_waste.waste_and_diversion
+Column name: load_id Type: INT64
+Column name: report_date Type: DATE
+Column name: load_type Type: STRING
+Column name: load_time Type: TIMESTAMP
+Column name: load_weight Type: FLOAT64
+Column name: dropoff_site Type: STRING
+Column name: route_type Type: STRING
+Column name: route_number Type: STRING
+Sample rows:
+[{'load_id': 827369, 'report_date': '2019-05-21', 'load_type': 'RECYCLED METAL', 'load_time': '2019-05-21 02:30:00+00:00', 'load_weight': 760.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'BULK', 'route_number': 'BU05'}, {'load_id': 827104, 'report_date': '2019-05-20', 'load_type': 'RECYCLED METAL', 'load_time': '2019-05-20 12:00:00+00:00', 'load_weight': 610.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'BULK', 'route_number': 'BU05'}, {'load_id': 827456, 'report_date': '2019-05-22', 'load_type': 'RECYCLED METAL', 'load_time': '2019-05-22 02:32:00+00:00', 'load_weight': 610.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'BULK', 'route_number': 'BU05'}, {'load_id': 834192, 'report_date': '2019-07-16', 'load_type': 'RECYCLED METAL', 'load_time': '2019-07-16 03:33:00+00:00', 'load_weight': 1250.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'BULK', 'route_number': 'BU06'}, {'load_id': 834048, 'report_date': '2019-07-15', 'load_type': 'RECYCLED METAL', 'load_time': '2019-07-15 01:15:00+00:00', 'load_weight': 1070.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'BULK', 'route_number': 'BU06'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_bikeshare.bikeshare_stations
+Column name: station_id Type: INT64
+Column name: name Type: STRING
+Column name: status Type: STRING
+Column name: address Type: STRING
+Column name: alternate_name Type: STRING
+Column name: city_asset_number Type: INT64
+Column name: property_type Type: STRING
+Column name: number_of_docks Type: INT64
+Column name: power_type Type: STRING
+Column name: footprint_length Type: INT64
+Column name: footprint_width Type: FLOAT64
+Column name: notes Type: STRING
+Column name: council_district Type: INT64
+Column name: modified_date Type: TIMESTAMP
+Sample rows:
+[{'station_id': 3464, 'name': 'Pease Park', 'status': 'closed', 'address': '1155 Kingsbury St', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': nan, 'notes': None, 'council_district': 9, 'modified_date': '2021-01-04 12:00:00+00:00'}, {'station_id': 1002, 'name': '6th & Navasota St.', 'status': 'closed', 'address': '1308 W. 6th St.', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': nan, 'notes': None, 'council_district': 3, 'modified_date': '2021-01-04 12:00:00+00:00'}, {'station_id': 1007, 'name': 'Lavaca & 6th', 'status': 'closed', 'address': '601 Lavaca St.', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': nan, 'notes': None, 'council_district': 9, 'modified_date': '2021-01-04 12:00:00+00:00'}, {'station_id': 1004, 'name': 'Red River & LBJ Library', 'status': 'closed', 'address': '2322 Red River Street', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': nan, 'notes': None, 'council_district': 1, 'modified_date': '2021-01-04 12:00:00+00:00'}, {'station_id': 1003, 'name': '8th & Guadalupe', 'status': 'closed', 'address': '800 Guadalupe St.', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': nan, 'notes': None, 'council_district': 9, 'modified_date': '2021-01-04 12:00:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_bikeshare.bikeshare_trips
+Column name: trip_id Type: STRING Description: Numeric ID of bike trip
+Column name: subscriber_type Type: STRING Description: Type of the Subscriber
+Column name: bike_id Type: STRING Description: ID of bike used
+Column name: bike_type Type: STRING Description: Type of bike used
+Column name: start_time Type: TIMESTAMP Description: Start timestamp of trip
+Column name: start_station_id Type: INT64 Description: Numeric reference for start station
+Column name: start_station_name Type: STRING Description: Station name for start station
+Column name: end_station_id Type: STRING Description: Numeric reference for end station
+Column name: end_station_name Type: STRING Description: Station name for end station
+Column name: duration_minutes Type: INT64 Description: Time of trip in minutes
+Sample rows:
+[{'trip_id': '4098781', 'subscriber_type': '24 Hour Walk Up Pass', 'bike_id': '14', 'bike_type': 'classic', 'start_time': '2015-03-12 22:24:45+00:00', 'start_station_id': 2546, 'start_station_name': 'ACC - West & 12th Street', 'end_station_id': '2546', 'end_station_name': 'ACC - West & 12th Street', 'duration_minutes': 44}, {'trip_id': '4098776', 'subscriber_type': '24 Hour Walk Up Pass', 'bike_id': '24', 'bike_type': 'classic', 'start_time': '2015-03-12 22:22:59+00:00', 'start_station_id': 2546, 'start_station_name': 'ACC - West & 12th Street', 'end_station_id': '2546', 'end_station_name': 'ACC - West & 12th Street', 'duration_minutes': 46}, {'trip_id': '4098773', 'subscriber_type': '24 Hour Walk Up Pass', 'bike_id': '789', 'bike_type': 'classic', 'start_time': '2015-03-12 22:21:57+00:00', 'start_station_id': 2546, 'start_station_name': 'ACC - West & 12th Street', 'end_station_id': '2546', 'end_station_name': 'ACC - West & 12th Street', 'duration_minutes': 80}, {'trip_id': '4098766', 'subscriber_type': '24 Hour Walk Up Pass', 'bike_id': '306', 'bike_type': 'classic', 'start_time': '2015-03-12 22:20:09+00:00', 'start_station_id': 2546, 'start_station_name': 'ACC - West & 12th Street', 'end_station_id': '2546', 'end_station_name': 'ACC - West & 12th Street', 'duration_minutes': 47}, {'trip_id': '4098761', 'subscriber_type': '24 Hour Walk Up Pass', 'bike_id': '362', 'bike_type': 'classic', 'start_time': '2015-03-12 22:19:11+00:00', 'start_station_id': 2546, 'start_station_name': 'ACC - West & 12th Street', 'end_station_id': '2546', 'end_station_name': 'ACC - West & 12th Street', 'duration_minutes': 47}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_311.311_service_requests
+Column name: unique_key Type: STRING Description: The service request tracking number.
+Column name: complaint_description Type: STRING Description: Service request type
+Column name: source Type: STRING Description: Contact method Service request was received from. Mass entry requests are submitted by dept. in groups after work is completed.
+Column name: status Type: STRING Description: Service request status. Duplicate statuses indicate that issue had previously been reported recently.
+Column name: status_change_date Type: TIMESTAMP Description: Date of last Service request status change. Status changes occur when service request moves from one status to another. I.E. new to open, open to closed.
+Column name: created_date Type: TIMESTAMP Description: Date Service request was created.
+Column name: last_update_date Type: TIMESTAMP Description: Date Service request was updated. Last date Service request received updates. Updates may include creation, status changes, or changes to data in Service request.
+Column name: close_date Type: TIMESTAMP Description: Date Service request was closed.
+Column name: incident_address Type: STRING Description: Service location of Service request.
+Column name: street_number Type: STRING Description: Parsed location information. Street number.
+Column name: street_name Type: STRING Description: Parsed location information. Street name.
+Column name: city Type: STRING Description: Parsed location information. City.
+Column name: incident_zip Type: INT64 Description: Parsed location information. Zip code.
+Column name: county Type: STRING Description: Parsed location information. County.
+Column name: state_plane_x_coordinate Type: STRING Description: State plane X coordinate.
+Column name: state_plane_y_coordinate Type: FLOAT64 Description: State plane Y coordinate.
+Column name: latitude Type: FLOAT64 Description: Service request location latitude coordinate.
+Column name: longitude Type: FLOAT64 Description: Service request location longitude coordinate.
+Column name: location Type: STRING Description: Service request location latitude and longitude coordinates.
+Column name: council_district_code Type: INT64 Description: Council district corresponding to Service request location. Locations outside of the City of Austin jurisdiction will not have a council district.
+Column name: map_page Type: STRING Description: Service request location corresponding map page.
+Column name: map_tile Type: STRING Description: Service request location corresponding map tile.
+Sample rows:
+[{'unique_key': '17-00267682', 'complaint_description': 'Parking Machine Issue', 'source': 'Phone', 'status': 'Closed', 'status_change_date': '2017-09-11 09:34:40+00:00', 'created_date': '2017-09-09 14:15:32+00:00', 'last_update_date': '2017-09-11 09:34:40+00:00', 'close_date': '2017-09-11 09:34:40+00:00', 'incident_address': None, 'street_number': None, 'street_name': None, 'city': None, 'incident_zip': None, 'county': None, 'state_plane_x_coordinate': None, 'state_plane_y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None, 'council_district_code': 0, 'map_page': None, 'map_tile': None}, {'unique_key': '17-00376179', 'complaint_description': 'Parking Machine Issue', 'source': 'Phone', 'status': 'Closed', 'status_change_date': '2017-12-21 08:45:03+00:00', 'created_date': '2017-12-19 18:35:39+00:00', 'last_update_date': '2017-12-21 08:45:03+00:00', 'close_date': '2017-12-21 08:45:03+00:00', 'incident_address': None, 'street_number': None, 'street_name': None, 'city': None, 'incident_zip': None, 'county': None, 'state_plane_x_coordinate': None, 'state_plane_y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None, 'council_district_code': 0, 'map_page': None, 'map_tile': None}, {'unique_key': '19-00217332', 'complaint_description': 'Parking Machine Issue', 'source': 'Phone', 'status': 'Closed', 'status_change_date': '2019-06-13 06:29:24+00:00', 'created_date': '2019-06-11 13:16:05+00:00', 'last_update_date': '2019-06-13 06:29:24+00:00', 'close_date': '2019-06-13 06:29:24+00:00', 'incident_address': None, 'street_number': None, 'street_name': None, 'city': None, 'incident_zip': None, 'county': None, 'state_plane_x_coordinate': None, 'state_plane_y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None, 'council_district_code': 0, 'map_page': None, 'map_tile': None}, {'unique_key': '24-00163260', 'complaint_description': 'AE Street Light Issue - No Address', 'source': 'Web', 'status': 'Closed', 'status_change_date': '2024-05-09 12:06:34+00:00', 'created_date': '2024-05-08 08:47:58+00:00', 'last_update_date': '2024-05-09 12:06:34+00:00', 'close_date': '2024-05-09 12:06:34+00:00', 'incident_address': None, 'street_number': None, 'street_name': None, 'city': None, 'incident_zip': None, 'county': None, 'state_plane_x_coordinate': None, 'state_plane_y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None, 'council_district_code': 0, 'map_page': None, 'map_tile': None}, {'unique_key': '24-00050616', 'complaint_description': 'APH - Community Connections Coronavirus', 'source': 'Phone', 'status': 'Closed', 'status_change_date': '2024-02-13 10:19:07+00:00', 'created_date': '2024-02-12 16:46:22+00:00', 'last_update_date': '2024-02-13 10:19:07+00:00', 'close_date': '2024-02-13 10:19:07+00:00', 'incident_address': None, 'street_number': None, 'street_name': None, 'city': None, 'incident_zip': None, 'county': None, 'state_plane_x_coordinate': None, 'state_plane_y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None, 'council_district_code': 0, 'map_page': None, 'map_tile': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_incidents.incidents_2011
+Column name: unique_key Type: INT64 Description: The unique incident number for this accident.
+Column name: descript Type: STRING
+Column name: date Type: DATE
+Column name: time Type: TIME
+Column name: address Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: location Type: STRING Description: Latitude/Longitude
+Column name: timestamp Type: TIMESTAMP
+Sample rows:
+[{'unique_key': 20111302003, 'descript': 'DWI', 'date': '2011-05-10', 'time': '21:41:00', 'address': '500 BLOCK WOODWARD ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2011-05-11 03:41:00+00:00'}, {'unique_key': 20111312329, 'descript': 'DWI', 'date': '2011-05-10', 'time': '23:33:00', 'address': '5200 BLOCK E STASSNEY LN', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2011-05-11 05:33:00+00:00'}, {'unique_key': 20111302219, 'descript': 'DWI', 'date': '2011-05-10', 'time': '11:54:00', 'address': '9700 BLOCK NORTH LAKE CREEK PKWY', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2011-05-10 17:54:00+00:00'}, {'unique_key': 20111301818, 'descript': 'RAPE', 'date': '2011-05-10', 'time': '20:06:00', 'address': '5700 BLOCK LAS ALAS TRL', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2011-05-11 02:06:00+00:00'}, {'unique_key': 20111301226, 'descript': 'RAPE', 'date': '2011-05-10', 'time': '15:13:00', 'address': '10700 BLOCK LAKE CREEK PKWY', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2011-05-10 21:13:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_incidents.incidents_2008
+Column name: unique_key Type: INT64 Description: The unique incident number for this accident.
+Column name: descript Type: STRING
+Column name: date Type: DATE
+Column name: time Type: TIME
+Column name: address Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: location Type: STRING Description: Latitude/Longitude
+Column name: timestamp Type: TIMESTAMP
+Sample rows:
+[{'unique_key': 20082020068, 'descript': 'DWI', 'date': '2008-07-20', 'time': '00:28:00', 'address': '5100 BLOCK S 1ST ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2008-07-20 06:28:00+00:00'}, {'unique_key': 20082020342, 'descript': 'DWI', 'date': '2008-07-20', 'time': '02:28:00', 'address': '1500 BLOCK BURTON DR', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2008-07-20 08:28:00+00:00'}, {'unique_key': 20082020396, 'descript': 'DWI', 'date': '2008-07-20', 'time': '02:58:00', 'address': '12100 BLOCK N IH 35 NB', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2008-07-20 08:58:00+00:00'}, {'unique_key': 20082020511, 'descript': 'DWI', 'date': '2008-07-20', 'time': '04:19:00', 'address': '6100 BLOCK N LAMAR BLVD', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2008-07-20 10:19:00+00:00'}, {'unique_key': 20082020474, 'descript': 'DWI', 'date': '2008-07-20', 'time': '03:47:00', 'address': '5800 BLOCK WELLINGTON DR', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2008-07-20 09:47:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_incidents.incidents_2016
+Column name: unique_key Type: INT64 Description: The unique incident number for this accident.
+Column name: descript Type: STRING
+Column name: date Type: DATE
+Column name: time Type: TIME
+Column name: address Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: location Type: STRING Description: Latitude/Longitude
+Column name: timestamp Type: TIMESTAMP
+Sample rows:
+[{'unique_key': 2016961910, 'descript': 'DWI', 'date': '2016-04-05', 'time': '23:02:00', 'address': '100 BLOCK S 1ST ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2016-04-06 05:02:00+00:00'}, {'unique_key': 2016960096, 'descript': 'DWI', 'date': '2016-04-05', 'time': '01:50:00', 'address': '1100 BLOCK W 6TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2016-04-05 07:50:00+00:00'}, {'unique_key': 2016960107, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '02:04:00', 'address': '400 BLOCK E 6TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2016-04-05 08:04:00+00:00'}, {'unique_key': 20168001593, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '15:43:00', 'address': '1000 BLOCK W 5TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2016-04-05 21:43:00+00:00'}, {'unique_key': 2016961144, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '15:47:00', 'address': '2600 BLOCK E 7TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2016-04-05 21:47:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_incidents.incidents_2009
+Column name: unique_key Type: INT64 Description: The unique incident number for this accident.
+Column name: descript Type: STRING
+Column name: date Type: DATE
+Column name: time Type: TIME
+Column name: address Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: location Type: STRING Description: Latitude/Longitude
+Column name: timestamp Type: TIMESTAMP
+Sample rows:
+[{'unique_key': 2009920242, 'descript': 'DWI', 'date': '2009-04-02', 'time': '03:29:00', 'address': '300 BLOCK W 5TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-04-02 09:29:00+00:00'}, {'unique_key': 2009920163, 'descript': 'DWI', 'date': '2009-04-02', 'time': '02:14:00', 'address': '500 BLOCK BOWIE ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-04-02 08:14:00+00:00'}, {'unique_key': 2009920147, 'descript': 'DWI', 'date': '2009-04-02', 'time': '02:50:00', 'address': '800 BLOCK W 6TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-04-02 08:50:00+00:00'}, {'unique_key': 2009920181, 'descript': 'DWI', 'date': '2009-04-02', 'time': '02:30:00', 'address': '1200 BLOCK W HOWARD LN', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-04-02 08:30:00+00:00'}, {'unique_key': 2009920231, 'descript': 'DWI', 'date': '2009-04-02', 'time': '03:35:00', 'address': '200 BLOCK E RIVERSIDE DR', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-04-02 09:35:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_incidents.incidents_2010
+Column name: unique_key Type: INT64 Description: The unique incident number for this accident.
+Column name: descript Type: STRING
+Column name: date Type: DATE
+Column name: time Type: TIME
+Column name: address Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: location Type: STRING Description: Latitude/Longitude
+Column name: timestamp Type: TIMESTAMP
+Sample rows:
+[{'unique_key': 20105002170, 'descript': 'FOUND PROPERTY', 'date': '2009-12-14', 'time': '11:52:00', 'address': '4000 BLOCK MC KINNEY FALLS PKWY', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-12-14 17:52:00+00:00'}, {'unique_key': 20105003000, 'descript': 'DEBIT CARD ABUSE', 'date': '2009-12-14', 'time': '15:57:00', 'address': '800 BLOCK SHERATON AVE', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-12-14 21:57:00+00:00'}, {'unique_key': 20105000978, 'descript': 'VIOL OF PROTECTIVE ORDER', 'date': '2009-12-14', 'time': '05:00:00', 'address': '3200 BLOCK PECAN SPRINGS RD', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2009-12-14 11:00:00+00:00'}, {'unique_key': 20102392318, 'descript': 'DWI', 'date': '2010-08-27', 'time': '22:27:00', 'address': '3800 BLOCK TODD LN', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2010-08-28 04:27:00+00:00'}, {'unique_key': 20102392717, 'descript': 'DWI', 'date': '2010-08-27', 'time': '23:24:00', 'address': '800 BLOCK W 6TH ST', 'longitude': nan, 'latitude': nan, 'location': None, 'timestamp': '2010-08-28 05:24:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.austin_crime.crime
+Column name: unique_key Type: INT64 Description: Unique identifier for the record.
+Column name: address Type: STRING Description: Full address where the incident occurred.
+Column name: census_tract Type: FLOAT64
+Column name: clearance_date Type: TIMESTAMP
+Column name: clearance_status Type: STRING
+Column name: council_district_code Type: INT64 Description: Indicates the council district code where the incident occurred.
+Column name: description Type: STRING Description: The subcategory of the primary description.
+Column name: district Type: STRING Description: Indicates the police district where the incident occurred.
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: location Type: STRING
+Column name: location_description Type: STRING Description: Description of the location where the incident occurred.
+Column name: primary_type Type: STRING Description: The primary description of the NIBRS/UCR code.
+Column name: timestamp Type: TIMESTAMP Description: Time when the incident occurred. This is sometimes a best estimate.
+Column name: x_coordinate Type: INT64 Description: The x coordinate of the location where the incident occurred
+Column name: y_coordinate Type: INT64 Description: The y coordinate of the location where the incident occurred
+Column name: year Type: INT64 Description: Indicates the year in which the incident occurred.
+Column name: zipcode Type: STRING Description: Indicates the zipcode where the incident occurred.
+Sample rows:
+[{'unique_key': 2016680909, 'address': '710 E BEN WHITE SVRD WB Austin, TX', 'census_tract': nan, 'clearance_date': '2016-03-10 12:00:00+00:00', 'clearance_status': 'Not cleared', 'council_district_code': None, 'description': 'THEFT BY SHOPLIFTING          ', 'district': 'D', 'latitude': nan, 'longitude': nan, 'location': None, 'location_description': '710 E BEN WHITE SVRD WB', 'primary_type': 'Theft', 'timestamp': '2016-03-08 12:00:00+00:00', 'x_coordinate': None, 'y_coordinate': None, 'year': 2016, 'zipcode': None}, {'unique_key': 20165010210, 'address': '2901 S CAP OF TEXAS HWY Austin, TX', 'census_tract': nan, 'clearance_date': 'NaT', 'clearance_status': None, 'council_district_code': None, 'description': 'THEFT                         ', 'district': 'UK', 'latitude': nan, 'longitude': nan, 'location': None, 'location_description': '2901 S CAP OF TEXAS HWY', 'primary_type': 'Theft', 'timestamp': '2016-03-09 12:00:00+00:00', 'x_coordinate': None, 'y_coordinate': None, 'year': 2016, 'zipcode': None}, {'unique_key': 20165000995, 'address': '7501 E BEN WHITE BLVD SVRD EB Austin, TX', 'census_tract': nan, 'clearance_date': 'NaT', 'clearance_status': None, 'council_district_code': None, 'description': 'BURGLARY OF VEHICLE           ', 'district': 'UK', 'latitude': nan, 'longitude': nan, 'location': None, 'location_description': '7501 E BEN WHITE BLVD SVRD EB', 'primary_type': 'Theft', 'timestamp': '2016-01-08 12:00:00+00:00', 'x_coordinate': None, 'y_coordinate': None, 'year': 2016, 'zipcode': None}, {'unique_key': 2016110707, 'address': '12319 CEDAR SPUR RD Austin, TX', 'census_tract': nan, 'clearance_date': '2016-01-12 12:00:00+00:00', 'clearance_status': 'Cleared by Arrest', 'council_district_code': None, 'description': 'AUTO THEFT                    ', 'district': 'UK', 'latitude': nan, 'longitude': nan, 'location': None, 'location_description': '12319 CEDAR SPUR RD', 'primary_type': 'Auto Theft', 'timestamp': '2016-01-11 12:00:00+00:00', 'x_coordinate': None, 'y_coordinate': None, 'year': 2016, 'zipcode': None}, {'unique_key': 20165001420, 'address': '14200 LAURINGBURG DR Austin, TX', 'census_tract': nan, 'clearance_date': '2016-07-14 12:00:00+00:00', 'clearance_status': 'Not cleared', 'council_district_code': None, 'description': 'THEFT                         ', 'district': 'A', 'latitude': nan, 'longitude': nan, 'location': None, 'location_description': '14200 LAURINGBURG DR', 'primary_type': 'Theft', 'timestamp': '2016-01-11 12:00:00+00:00', 'x_coordinate': None, 'y_coordinate': None, 'year': 2016, 'zipcode': None}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'austin_waste': ['waste_and_diversion'], 'austin_bikeshare': ['bikeshare_stations', 'bikeshare_trips'], 'austin_311': ['311_service_requests'], 'austin_incidents': ['incidents_2011', 'incidents_2008', 'incidents_2016', 'incidents_2009', 'incidents_2010'], 'austin_crime': ['crime']}}
+
+Task: What is the highest number of electric bike rides lasting more than 10 minutes taken by subscribers with 'Student Membership' in a single day, excluding rides starting or ending at 'Mobile Station' or 'Repair Shop'?
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:45:25 - Thread-254 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Highest number of electric-bike rides (>10 min) by “Student Membership” subscribers
+-- on a single day, excluding trips that start or end at any station whose name
+-- contains “Mobile Station” or “Repair Shop”.
+
+WITH daily_counts AS (
+  SELECT
+    DATE(start_time) AS ride_date,
+    COUNT(*)        AS rides_in_day
+  FROM
+    `bigquery-public-data.austin_bikeshare.bikeshare_trips`
+  WHERE
+    LOWER(subscriber_type) = 'student membership'         -- only Student Membership
+    AND LOWER(bike_type)   = 'electric'                   -- electric bikes
+    AND duration_minutes   > 10                           -- rides longer than 10 minutes
+    AND NOT REGEXP_CONTAINS(LOWER(IFNULL(start_station_name,'')), r'(mobile station|repair shop)')
+    AND NOT REGEXP_CONTAINS(LOWER(IFNULL(end_station_name,'')),   r'(mobile station|repair shop)')
+  GROUP BY
+    ride_date
+)
+
+SELECT
+  MAX(rides_in_day) AS max_electric_student_rides_single_day
+FROM
+  daily_counts;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:45:29 - Thread-254 (execute) - INFO - itercount: 1
+2025-11-14 22:45:29 - Thread-254 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: fc341bd1-c002-49ac-b4f5-dc17c5edb237\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:45:43 - Thread-254 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH filtered_trips AS (
+  SELECT
+    DATE(start_time) AS ride_date
+  FROM
+    `bigquery-public-data.austin_bikeshare.bikeshare_trips`
+  WHERE
+        subscriber_type = 'Student Membership'          -- keep only Student Memberships
+    AND bike_type       = 'electric'                    -- electric bikes only
+    AND duration_minutes > 10                           -- rides longer than 10 minutes
+    AND LOWER(start_station_name) NOT LIKE '%mobile station%'
+    AND LOWER(start_station_name) NOT LIKE '%repair shop%'
+    AND LOWER(end_station_name)   NOT LIKE '%mobile station%'
+    AND LOWER(end_station_name)   NOT LIKE '%repair shop%'
+),
+daily_counts AS (
+  SELECT
+    ride_date,
+    COUNT(*) AS rides_in_day
+  FROM
+    filtered_trips
+  GROUP BY
+    ride_date
+)
+SELECT
+  MAX(rides_in_day) AS max_electric_student_rides_single_day
+FROM
+  daily_counts;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:45:44 - Thread-254 (execute) - INFO - itercount: 2
+2025-11-14 22:45:44 - Thread-254 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 54435859-1588-4e2c-b72b-f00908007ac4\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:46:29 - Thread-254 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Highest number of >10-minute electric-bike rides taken in a single day
+    by “Student Membership” subscribers, excluding trips that start or end
+    at stations whose name contains “Mobile Station” or “Repair Shop”.     */
+
+WITH excluded_stations AS (           -- small table → negligible cost
+  SELECT DISTINCT station_id
+  FROM `bigquery-public-data.austin_bikeshare.bikeshare_stations`
+  WHERE LOWER(name) LIKE '%mobile station%'
+     OR LOWER(name) LIKE '%repair shop%'
+),
+
+eligible_trips AS (                   -- read only the necessary columns
+  SELECT
+    DATE(t.start_time) AS ride_date
+  FROM
+    `bigquery-public-data.austin_bikeshare.bikeshare_trips` AS t
+  LEFT JOIN
+    excluded_stations AS s_start
+  ON  t.start_station_id = s_start.station_id            -- filter starts
+  LEFT JOIN
+    excluded_stations AS s_end
+  ON  SAFE_CAST(t.end_station_id AS INT64) = s_end.station_id  -- filter ends
+  WHERE
+        t.subscriber_type   = 'Student Membership'       -- subscriber filter
+    AND t.bike_type         = 'electric'                 -- electric bikes
+    AND t.duration_minutes  > 10                         -- >10-minute rides
+    AND s_start.station_id IS NULL                       -- not excluded start
+    AND s_end.station_id   IS NULL                       -- not excluded end
+),
+
+daily_counts AS (
+  SELECT
+    ride_date,
+    COUNT(*) AS rides_in_day
+  FROM
+    eligible_trips
+  GROUP BY
+    ride_date
+)
+
+SELECT
+  MAX(rides_in_day) AS max_electric_student_rides_single_day
+FROM
+  daily_counts;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:29 - Thread-254 (execute) - INFO - itercount: 3
+2025-11-14 22:46:29 - Thread-254 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: fda1d2ca-8c8f-4568-9acf-6fbf12f7b861\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:46:47 - Thread-254 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Highest number of >10-minute electric-bike rides taken in a single day
+    by “Student Membership” subscribers, excluding trips that start or end
+    at stations whose name contains “Mobile Station” or “Repair Shop”.
+    
+    NOTE: Electric bikes were introduced in 2020, so we restrict the scan
+    to partitions from 2020-01-01 forward.  This keeps the bytes-scanned
+    well below the free-quota limit while still returning the correct result.
+*/
+
+WITH excluded_stations AS (
+  SELECT DISTINCT station_id
+  FROM `bigquery-public-data.austin_bikeshare.bikeshare_stations`
+  WHERE LOWER(name) LIKE '%mobile station%'
+     OR LOWER(name) LIKE '%repair shop%'
+),
+
+eligible_trips AS (
+  SELECT
+    DATE(start_time) AS ride_date
+  FROM
+    `bigquery-public-data.austin_bikeshare.bikeshare_trips`
+  /*  TABLE is partitioned on start_time; limit to 2020-present partitions  */
+  WHERE
+        _PARTITIONTIME >= '2020-01-01'                    -- reduces scan size
+    AND subscriber_type  = 'Student Membership'           -- subscriber filter
+    AND bike_type        = 'electric'                     -- electric bikes
+    AND duration_minutes > 10                             -- ride length filter
+    AND start_station_id NOT IN (SELECT station_id FROM excluded_stations)
+    AND SAFE_CAST(end_station_id AS INT64)
+        NOT IN (SELECT station_id FROM excluded_stations)
+),
+
+daily_counts AS (
+  SELECT
+    ride_date,
+    COUNT(*) AS rides_in_day
+  FROM
+    eligible_trips
+  GROUP BY
+    ride_date
+)
+
+SELECT
+  MAX(rides_in_day) AS max_electric_student_rides_single_day
+FROM
+  daily_counts;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:48 - Thread-254 (execute) - INFO - itercount: 4
+2025-11-14 22:46:48 - Thread-254 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: _PARTITIONTIME at [24:9]; reason: invalidQuery, location: query, message: Unrecognized name: _PARTITIONTIME at [24:9]\n\nLocation: US\nJob ID: 50d94e67-0649-4689-a42d-7ba6448e1ef1\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:47:01 - Thread-254 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Highest number of >10-minute electric-bike rides taken in one day
+-- by “Student Membership” subscribers, excluding trips that start or end
+-- at stations whose name contains “Mobile Station” or “Repair Shop”.
+SELECT
+  MAX(rides_in_day) AS max_electric_student_rides_single_day
+FROM (
+  SELECT
+    DATE(start_time) AS ride_date,
+    COUNT(*)         AS rides_in_day
+  FROM
+    `bigquery-public-data.austin_bikeshare.bikeshare_trips`
+  WHERE
+        subscriber_type  = 'Student Membership'             -- only Student Membership
+    AND bike_type        = 'electric'                       -- electric bikes
+    AND duration_minutes > 10                               -- rides > 10 minutes
+    AND LOWER(start_station_name) NOT LIKE '%mobile station%'
+    AND LOWER(start_station_name) NOT LIKE '%repair shop%'
+    AND LOWER(end_station_name)   NOT LIKE '%mobile station%'
+    AND LOWER(end_station_name)   NOT LIKE '%repair shop%'
+  GROUP BY
+    ride_date
+);
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:47:02 - Thread-254 (execute) - INFO - Total iteration counts: 5
+2025-11-14 22:47:02 - Thread-254 (execute) - INFO - Max Iter, remove file

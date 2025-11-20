@@ -1,0 +1,545 @@
+2025-11-14 22:44:06 - Thread-117 (execute) - INFO - itercount: 0
+2025-11-14 22:44:06 - Thread-117 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.san_francisco_film_locations.film_locations
+Column name: title Type: STRING
+Column name: release_year Type: INT64
+Column name: locations Type: STRING
+Column name: fun_facts Type: STRING
+Column name: production_company Type: STRING
+Column name: distributor Type: STRING
+Column name: director Type: STRING
+Column name: writer Type: STRING
+Column name: actor_1 Type: STRING
+Column name: actor_2 Type: STRING
+Column name: actor_3 Type: STRING
+Sample rows:
+[{'title': 'A Jitney Elopement', 'release_year': 1915, 'locations': '20th and Folsom Streets', 'fun_facts': None, 'production_company': 'The Essanay Film Manufacturing Company', 'distributor': 'General Film Company', 'director': 'Charles Chaplin', 'writer': 'Charles Chaplin', 'actor_1': 'Charles Chaplin', 'actor_2': 'Edna Purviance', 'actor_3': None}, {'title': 'A Jitney Elopement', 'release_year': 1915, 'locations': 'Golden Gate Park', 'fun_facts': 'During San Francisco\'s Gold Rush era, the Park was part of an area designated as the "Great Sand Waste".', 'production_company': 'The Essanay Film Manufacturing Company', 'distributor': 'General Film Company', 'director': 'Charles Chaplin', 'writer': 'Charles Chaplin', 'actor_1': 'Charles Chaplin', 'actor_2': 'Edna Purviance', 'actor_3': None}, {'title': 'Greed', 'release_year': 1924, 'locations': 'Bush and Sutter Streets', 'fun_facts': None, 'production_company': 'Metro-Goldwyn-Mayer (MGM)', 'distributor': 'Metro-Goldwyn-Mayer (MGM)', 'director': 'Eric von Stroheim', 'writer': 'Eric von Stroheim', 'actor_1': 'Zasu Pitts', 'actor_2': 'Gibson Gowland', 'actor_3': 'Jean Hersholt'}, {'title': 'Greed', 'release_year': 1924, 'locations': 'Cliff House (1090 Point Lobos Avenue)', 'fun_facts': 'In 1887, the Cliff House was severely damaged when the schooner Parallel, abandoned and loaded with dynamite, ran aground on the rocks below.', 'production_company': 'Metro-Goldwyn-Mayer (MGM)', 'distributor': 'Metro-Goldwyn-Mayer (MGM)', 'director': 'Eric von Stroheim', 'writer': 'Eric von Stroheim', 'actor_1': 'Zasu Pitts', 'actor_2': 'Gibson Gowland', 'actor_3': 'Jean Hersholt'}, {'title': 'Greed', 'release_year': 1924, 'locations': 'Hayes Street at Laguna', 'fun_facts': None, 'production_company': 'Metro-Goldwyn-Mayer (MGM)', 'distributor': 'Metro-Goldwyn-Mayer (MGM)', 'director': 'Eric von Stroheim', 'writer': 'Eric von Stroheim', 'actor_1': 'Zasu Pitts', 'actor_2': 'Gibson Gowland', 'actor_3': 'Jean Hersholt'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_sfpd_incidents.sfpd_incidents
+Column name: unique_key Type: INT64 Description: The unique incident number for this accident
+Column name: category Type: STRING
+Column name: descript Type: STRING
+Column name: dayofweek Type: STRING
+Column name: pddistrict Type: STRING Description: Police Department district
+Column name: resolution Type: STRING Description: Whether there was an arrest, citation, booking, etc.
+Column name: address Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: location Type: STRING Description: Latitude/Longitude
+Column name: pdid Type: INT64 Description: Unique Identifier for use in update and insert operations
+Column name: timestamp Type: DATETIME
+Sample rows:
+[{'unique_key': 160076284, 'category': 'OTHER OFFENSES', 'descript': 'POSSESSION OF BURGLARY TOOLS', 'dayofweek': 'Wednesday', 'pddistrict': 'BAYVIEW', 'resolution': 'ARREST, BOOKED', 'address': '100 Block of DONAHUE ST', 'longitude': -122.37019395493532, 'latitude': 37.72865365980295, 'location': 'POINT (-122.37019395493533 37.72865365980295)', 'pdid': 16007628427130, 'timestamp': '2016-01-27 03:27:00'}, {'unique_key': 151069161, 'category': 'DRIVING UNDER THE INFLUENCE', 'descript': 'DRIVING WHILE UNDER THE INFLUENCE OF ALCOHOL', 'dayofweek': 'Thursday', 'pddistrict': 'BAYVIEW', 'resolution': 'ARREST, BOOKED', 'address': 'DONAHUE ST / KIRKWOOD AV', 'longitude': -122.371274317443, 'latitude': 37.7275640720341, 'location': 'POINT (-122.371274317443 37.7275640720341)', 'pdid': 15106916165050, 'timestamp': '2015-12-10 17:47:00'}, {'unique_key': 130996452, 'category': 'OTHER OFFENSES', 'descript': 'VIOLATION OF MUNICIPAL CODE', 'dayofweek': 'Sunday', 'pddistrict': 'BAYVIEW', 'resolution': 'NONE', 'address': 'DONAHUE ST / KIRKWOOD AV', 'longitude': -122.371274317443, 'latitude': 37.7275640720341, 'location': 'POINT (-122.371274317443 37.7275640720341)', 'pdid': 13099645230200, 'timestamp': '2013-11-24 12:51:00'}, {'unique_key': 100104964, 'category': 'BURGLARY', 'descript': 'BURGLARY OF APARTMENT HOUSE, FORCIBLE ENTRY', 'dayofweek': 'Monday', 'pddistrict': 'BAYVIEW', 'resolution': 'NONE', 'address': '100 Block of DOLPHIN CT', 'longitude': -122.371476348765, 'latitude': 37.7278989368917, 'location': 'POINT (-122.371476348765 37.727898936891705)', 'pdid': 10010496405011, 'timestamp': '2010-02-01 12:20:00'}, {'unique_key': 146204980, 'category': 'LARCENY/THEFT', 'descript': 'GRAND THEFT FROM UNLOCKED AUTO', 'dayofweek': 'Friday', 'pddistrict': 'BAYVIEW', 'resolution': 'NONE', 'address': '100 Block of DOLPHIN CT', 'longitude': -122.371476348765, 'latitude': 37.7278989368917, 'location': 'POINT (-122.371476348765 37.727898936891705)', 'pdid': 14620498006224, 'timestamp': '2014-10-03 00:20:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_trees.street_trees
+Column name: tree_id Type: INT64 Description: Unique ID for Tree
+Column name: legal_status Type: STRING Description: Legal staus: Permitted or DPW maintained
+Column name: species Type: STRING Description: Species of tree
+Column name: address Type: STRING Description: Address of Tree
+Column name: site_order Type: INT64 Description: Order of tree at address where multiple trees are at same address. Trees are ordered in ascending address order
+Column name: site_info Type: STRING Description: Description of location of tree
+Column name: plant_type Type: STRING Description: Landscaping or Tree
+Column name: care_taker Type: STRING Description: Agency or person that is primary caregiver to tree. Owner of Tree
+Column name: care_assistant Type: STRING Description: Agency or person that is secondary caregiver to tree
+Column name: plant_date Type: TIMESTAMP Description: Date tree was planted
+Column name: dbh Type: STRING Description: depth height
+Column name: plot_size Type: STRING Description: dimension of tree plot
+Column name: permit_notes Type: STRING Description: Tree permit number reference
+Column name: x_coordinate Type: FLOAT64 Description: CA State Plane III
+Column name: y_coordinate Type: FLOAT64 Description: CA State Plane III
+Column name: latitude Type: FLOAT64 Description: WGS84
+Column name: longitude Type: FLOAT64 Description: WGS84
+Column name: location Type: STRING Description: Location formatted for mapping
+Sample rows:
+[{'tree_id': 30483, 'legal_status': 'Permitted Site', 'species': 'Tree(s) ::', 'address': None, 'site_order': 4, 'site_info': 'Sidewalk: Curb side : Cutout', 'plant_type': 'Tree', 'care_taker': 'Private', 'care_assistant': None, 'plant_date': '1956-09-05 12:00:00+00:00', 'dbh': None, 'plot_size': None, 'permit_notes': 'Permit Number 147', 'x_coordinate': nan, 'y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None}, {'tree_id': 45997, 'legal_status': 'Permitted Site', 'species': 'Tree(s) ::', 'address': None, 'site_order': 115, 'site_info': 'Sidewalk: Curb side : Cutout', 'plant_type': 'Tree', 'care_taker': 'Private', 'care_assistant': None, 'plant_date': '2001-12-06 12:00:00+00:00', 'dbh': None, 'plot_size': None, 'permit_notes': 'Permit Number 44451', 'x_coordinate': nan, 'y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None}, {'tree_id': 48142, 'legal_status': 'Permitted Site', 'species': 'Tree(s) ::', 'address': None, 'site_order': 252, 'site_info': 'Sidewalk: Curb side : Cutout', 'plant_type': 'Tree', 'care_taker': 'Private', 'care_assistant': None, 'plant_date': '2002-07-17 12:00:00+00:00', 'dbh': None, 'plot_size': None, 'permit_notes': 'Permit Number 45761', 'x_coordinate': nan, 'y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None}, {'tree_id': 48199, 'legal_status': 'Permitted Site', 'species': 'Tree(s) ::', 'address': None, 'site_order': 58, 'site_info': 'Sidewalk: Curb side : Cutout', 'plant_type': 'Tree', 'care_taker': 'Private', 'care_assistant': None, 'plant_date': '2002-07-17 12:00:00+00:00', 'dbh': None, 'plot_size': None, 'permit_notes': 'Permit Number 45761', 'x_coordinate': nan, 'y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None}, {'tree_id': 48308, 'legal_status': 'Permitted Site', 'species': 'Tree(s) ::', 'address': None, 'site_order': 174, 'site_info': 'Sidewalk: Curb side : Cutout', 'plant_type': 'Tree', 'care_taker': 'Private', 'care_assistant': None, 'plant_date': '2002-07-17 12:00:00+00:00', 'dbh': None, 'plot_size': None, 'permit_notes': 'Permit Number 45761', 'x_coordinate': nan, 'y_coordinate': nan, 'latitude': nan, 'longitude': nan, 'location': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.calendar
+Column name: service_id Type: STRING Description: Unique identifier for a set of dates when service is available for one or more routes
+Column name: service_desc Type: STRING Description: Text description of service category
+Column name: sunday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: monday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: tuesday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: wednesday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: thursday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: friday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: saturday Type: BOOL Description: Indicates whether the service is valid for all Sundays operating on the agency is using normal schedules and fare categories
+Column name: exceptions Type: DATE Description: Specifies a particular date when this service is not available. This is typically during holidays, special events, etc. If applicable, the operating service for the day is indicated in replacement_service. Format for the date is YYYY-MM-DD
+Column name: exception_type Type: BOOL Description: Indicates whether service is available on the date specified in the exceptions field. The following are valid values for this field:  - TRUE: Service will be operating during the date listed in the column exceptions -  FALSE: Service will not be operating during the date listed in the column exceptions
+Sample rows:
+[{'service_id': '73692', 'service_desc': 'Weekday', 'sunday': True, 'monday': True, 'tuesday': True, 'wednesday': True, 'thursday': True, 'friday': False, 'saturday': False, 'exceptions': '2019-12-25', 'exception_type': False}, {'service_id': '73692', 'service_desc': 'Weekday', 'sunday': True, 'monday': True, 'tuesday': True, 'wednesday': True, 'thursday': True, 'friday': False, 'saturday': False, 'exceptions': '2020-01-01', 'exception_type': False}, {'service_id': '73692', 'service_desc': 'Weekday', 'sunday': True, 'monday': True, 'tuesday': True, 'wednesday': True, 'thursday': True, 'friday': False, 'saturday': False, 'exceptions': '2020-01-20', 'exception_type': False}, {'service_id': '73692', 'service_desc': 'Weekday', 'sunday': True, 'monday': True, 'tuesday': True, 'wednesday': True, 'thursday': True, 'friday': False, 'saturday': False, 'exceptions': '2020-02-17', 'exception_type': False}, {'service_id': '73693', 'service_desc': 'Saturday', 'sunday': False, 'monday': False, 'tuesday': False, 'wednesday': False, 'thursday': False, 'friday': True, 'saturday': False, 'exceptions': '2020-01-20', 'exception_type': True}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.stop_monitoring
+Column name: time_recorded Type: TIMESTAMP Description: The timestamp of the real-time update from the particular vehicle.
+Column name: stop_id Type: STRING Description: Unique reference for the stop being monitored. Maps to stop_id in the stops table
+Column name: stop_name Type: STRING Description: Full text name of the stop being monitored. Maps to stop_name in the stops table
+Column name: route_id Type: STRING Description: Unique reference for the route on which the vehicle is traveling. Maps to route_id in the routes table
+Column name: direction Type: STRING Description: Indicates the direction of travel for a trip. The following values are valid: - O: Outbound travel - I: Inbound travel  This field is not used in routing, but instead provides a way to separate trips by direction
+Column name: trip_date Type: DATE Description: The service date for the trip the vehicle is serving.
+Column name: trip_id Type: STRING Description: Unique reference for the trip that the vehicle is traveling. Maps to trip_id in the trips table
+Column name: route_long_name Type: STRING Description: Contains the full name of a route. This name is generally more descriptive than the name from route_short_name and often includes the route's destination or stop. Maps to route_long_name in routes table
+Column name: vehicle_location_lat Type: FLOAT64 Description: The latitude of the vehicle's location at the time when time_recorded indicates
+Column name: vehicle_location_lon Type: FLOAT64 Description: The longitude of the vehicle's location at the time when time_recorded indicates
+Column name: vehicle_location Type: GEOGRAPHY Description: The geographic representation of the vehicle's location at the time indicated in the time_recorded column
+Column name: vehicle_id Type: STRING Description: The unique identifier of the vehicle to be monitored.
+Column name: vehicle_at_stop Type: BOOL Description: Determines if the vehicle is at the monitored stop during the time_recorded. TRUE if vehicle is at the stop
+Column name: aimed_arrival_time Type: TIMESTAMP Description: Vehicle's expected arrival time
+Column name: aimed_departure_time Type: TIMESTAMP Description: Vehicle's expected departure time
+Sample rows:
+[{'time_recorded': '2021-09-15 14:28:08+00:00', 'stop_id': '10390', 'stop_name': '19th Avenue & Holloway St', 'route_id': '28', 'direction': 'IB', 'trip_date': '2021-09-15', 'trip_id': '10276997', 'route_long_name': '19TH AVENUE', 'vehicle_location_lat': 37.716011, 'vehicle_location_lon': -122.472198, 'vehicle_location': 'POINT(-122.472198 37.716011)', 'vehicle_id': '8746', 'vehicle_at_stop': None, 'aimed_arrival_time': '2021-09-15 14:26:00+00:00', 'aimed_departure_time': '2021-09-15 14:26:00+00:00'}, {'time_recorded': '2021-09-15 14:47:59+00:00', 'stop_id': '10390', 'stop_name': '19th Avenue & Holloway St', 'route_id': '28', 'direction': 'IB', 'trip_date': '2021-09-15', 'trip_id': '10276999', 'route_long_name': '19TH AVENUE', 'vehicle_location_lat': 37.7156334, 'vehicle_location_lon': -122.471992, 'vehicle_location': 'POINT(-122.471992 37.7156334)', 'vehicle_id': '8753', 'vehicle_at_stop': None, 'aimed_arrival_time': '2021-09-15 14:50:00+00:00', 'aimed_departure_time': '2021-09-15 14:50:00+00:00'}, {'time_recorded': '2021-09-15 15:00:55+00:00', 'stop_id': '10390', 'stop_name': '19th Avenue & Holloway St', 'route_id': '28', 'direction': 'IB', 'trip_date': '2021-09-15', 'trip_id': '10277000', 'route_long_name': '19TH AVENUE', 'vehicle_location_lat': 37.7160988, 'vehicle_location_lon': -122.472221, 'vehicle_location': 'POINT(-122.472221 37.7160988)', 'vehicle_id': '8772', 'vehicle_at_stop': None, 'aimed_arrival_time': '2021-09-15 15:03:00+00:00', 'aimed_departure_time': '2021-09-15 15:03:00+00:00'}, {'time_recorded': '2021-09-15 14:35:57+00:00', 'stop_id': '10390', 'stop_name': '19th Avenue & Holloway St', 'route_id': '28', 'direction': 'IB', 'trip_date': '2021-09-15', 'trip_id': '10276998', 'route_long_name': '19TH AVENUE', 'vehicle_location_lat': 37.7137833, 'vehicle_location_lon': -122.471703, 'vehicle_location': 'POINT(-122.471703 37.7137833)', 'vehicle_id': '8778', 'vehicle_at_stop': None, 'aimed_arrival_time': '2021-09-15 14:38:00+00:00', 'aimed_departure_time': '2021-09-15 14:38:00+00:00'}, {'time_recorded': '2021-09-15 19:20:00+00:00', 'stop_id': '10390', 'stop_name': '19th Avenue & Holloway St', 'route_id': '28', 'direction': 'IB', 'trip_date': '2021-09-15', 'trip_id': '10277295', 'route_long_name': '19TH AVENUE', 'vehicle_location_lat': 37.7145004, 'vehicle_location_lon': -122.47155, 'vehicle_location': 'POINT(-122.47155 37.7145004)', 'vehicle_id': '8778', 'vehicle_at_stop': None, 'aimed_arrival_time': '2021-09-15 19:22:00+00:00', 'aimed_departure_time': '2021-09-15 19:22:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.shapes
+Column name: shape_id Type: STRING Description: Uniquely identifies each shape
+Column name: shape_point_sequence Type: INT64 Description: Associates the latitude and longitude of a shape point with its sequence order along the shape. The values for shape_pt_sequence must increase throughout the trip but don't need to be consecutive.
+Column name: shape_point_lat Type: FLOAT64 Description: Associates a shape point's latitude with a shape ID.
+Column name: shape_point_lon Type: FLOAT64 Description: Associates a shape point's longitude with a shape ID.
+Column name: shape_point_geom Type: GEOGRAPHY Description: Geographic representation of the points latitude and longitude
+Column name: shape_distance_traveled Type: FLOAT64 Description: Provides the actual distance traveled along the shape from the first shape point to the point specified in this record. This information allows the trip planner to determine how much of the shape to draw when they show part of a trip on the map. The values used for shape_dist_traveled must increase along with shape_pt_sequence: they can't be used to show reverse travel along a route.
+Sample rows:
+[{'shape_id': '173975', 'shape_point_sequence': 197, 'shape_point_lat': 37.715079, 'shape_point_lon': -122.424956, 'shape_point_geom': 'POINT(-122.424956 37.715079)', 'shape_distance_traveled': 14437.0}, {'shape_id': '173976', 'shape_point_sequence': 195, 'shape_point_lat': 37.715079, 'shape_point_lon': -122.424956, 'shape_point_geom': 'POINT(-122.424956 37.715079)', 'shape_distance_traveled': 14391.0}, {'shape_id': '174183', 'shape_point_sequence': 283, 'shape_point_lat': 37.832971, 'shape_point_lon': -122.538276, 'shape_point_geom': 'POINT(-122.538276 37.832971)', 'shape_distance_traveled': 21512.0}, {'shape_id': '174271', 'shape_point_sequence': 92, 'shape_point_lat': 37.760837, 'shape_point_lon': -122.440596, 'shape_point_geom': 'POINT(-122.440596 37.760837)', 'shape_distance_traveled': 5348.0}, {'shape_id': '174272', 'shape_point_sequence': 185, 'shape_point_lat': 37.760837, 'shape_point_lon': -122.440596, 'shape_point_geom': 'POINT(-122.440596 37.760837)', 'shape_distance_traveled': 6161.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.stops
+Column name: stop_id Type: STRING Description: Unique identifier for each stop
+Column name: stop_name Type: STRING Description: Full text name of the  transit stop
+Column name: stop_lat Type: FLOAT64 Description: Latitude of the stop
+Column name: stop_lon Type: FLOAT64 Description: Longitude of the stop
+Column name: stop_geom Type: GEOGRAPHY Description: Geographic representation of the stop's position
+Sample rows:
+[{'stop_id': '15829', 'stop_name': "100 O'Shaughnessy Blvd", 'stop_lat': 37.744481, 'stop_lon': -122.450678, 'stop_geom': 'POINT(-122.450678 37.744481)'}, {'stop_id': '14343', 'stop_name': '101 Dakota St', 'stop_lat': 37.75374, 'stop_lon': -122.39565, 'stop_geom': 'POINT(-122.39565 37.75374)'}, {'stop_id': '14122', 'stop_name': '1095 CONNECTICUT ST', 'stop_lat': 37.753902, 'stop_lon': -122.397341, 'stop_geom': 'POINT(-122.397341 37.753902)'}, {'stop_id': '13230', 'stop_name': '10th Ave & Ortega St', 'stop_lat': 37.752724, 'stop_lon': -122.466502, 'stop_geom': 'POINT(-122.466502 37.752724)'}, {'stop_id': '13231', 'stop_name': '10th Ave & Pacheco St', 'stop_lat': 37.75086, 'stop_lon': -122.466376, 'stop_geom': 'POINT(-122.466376 37.75086)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.trips
+Column name: trip_id Type: STRING Description: Unique identifier for each trip
+Column name: route_id Type: STRING Description: Unique identifier for each route. A single route will have multiple trips
+Column name: direction Type: STRING Description: "Indicates the direction of travel for a trip. The following values are valid:   -  O: Outbound travel -  I: Inbound travel  This field is not used in routing, but instead provides a way to separate trips by direction"
+Column name: block_id Type: STRING Description: Identifies the block to which the trip belongs. A block consists of a single trip or many sequential trips made with the same vehicle. The trips are grouped into a block by the use of a shared service day andblock_id. A block_id can include trips with different service days, which then makes distinct blocks. For more details, see: https://developers.google.com/transit/gtfs/reference/#example-showing-blocks-and-service-day
+Column name: service_category Type: STRING Description: Indicates the type of service for this trip
+Column name: trip_headsign Type: STRING Description: Contains the text that appears on signage that identifies the trip's destination to riders. Use this field to distinguish between different patterns of service on the same route.
+Column name: shape_id Type: STRING Description: Unique identifier for the geospatial shape that describes the vehicle travel for a trip along individual points. Use to JOIN with the shapes available in the shapes table
+Column name: trip_shape Type: GEOGRAPHY Description: Geographical representation of the trip's entire route.
+Sample rows:
+[{'trip_id': '8999876', 'route_id': '83X', 'direction': 'O', 'block_id': '8301', 'service_category': None, 'trip_headsign': 'Caltrain Depot', 'shape_id': '174188', 'trip_shape': None}, {'trip_id': '8999873', 'route_id': '83X', 'direction': 'O', 'block_id': '8302', 'service_category': None, 'trip_headsign': 'Caltrain Depot', 'shape_id': '174188', 'trip_shape': None}, {'trip_id': '8999875', 'route_id': '83X', 'direction': 'O', 'block_id': '8301', 'service_category': None, 'trip_headsign': 'Caltrain Depot', 'shape_id': '174188', 'trip_shape': None}, {'trip_id': '8999872', 'route_id': '83X', 'direction': 'O', 'block_id': '8302', 'service_category': None, 'trip_headsign': 'Caltrain Depot', 'shape_id': '174188', 'trip_shape': None}, {'trip_id': '8999892', 'route_id': '83X', 'direction': 'O', 'block_id': '8301', 'service_category': None, 'trip_headsign': 'Caltrain Depot', 'shape_id': '174188', 'trip_shape': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.vehicle_monitoring
+Column name: time_recorded Type: TIMESTAMP Description: The timestamp of the last real-time update from the particular vehicle.
+Column name: route_id Type: STRING Description: Unique reference for the route on which the vehicle is traveling. Maps to route_id in the routes table
+Column name: direction Type: STRING Description: Indicates the direction of travel for a trip. The following values are valid:   -  O: Outbound travel -  I: Inbound travel  This field is not used in routing, but instead provides a way to separate trips by direction
+Column name: trip_date Type: DATE Description: The service date for the trip the vehicle is serving.
+Column name: trip_id Type: STRING Description: Unique reference for the trip that the vehicle is traveling. Maps to trip_id in the trips table
+Column name: route_long_name Type: STRING Description: Contains the full name of a route. This name is generally more descriptive than the name from route_short_name and often includes the route's destination or stop. Maps to route_long_name in routes table
+Column name: vehicle_location_lat Type: FLOAT64 Description: The latitude of the vehicle's location at the time when time_recorded indicates
+Column name: vehicle_location_lon Type: FLOAT64 Description: The longitude of the vehicle's location at the time when time_recorded indicates
+Column name: vehicle_location Type: GEOGRAPHY Description: The geographic representation of the vehicle's location at the time indicated in the time_recorded column
+Column name: vehicle_id Type: STRING Description: The unique identifier of the vehicle to be monitored.
+Column name: next_stop_id Type: STRING Description: Unique reference for the stop being monitored. Maps to stop_id in the stops table
+Column name: next_stop_name Type: STRING Description: Full text name of the stop being monitored. Maps to stop_name in the stops table
+Column name: next_stop_expected_arrival_time Type: TIMESTAMP Description: Estimated arrival time at the next stop
+Column name: next_stop_aimed_arrival_time Type: TIMESTAMP Description: Aimed arrival time at the next stop
+Column name: next_stop_expected_departure_time Type: TIMESTAMP Description: Estimated departure time from the next stop
+Column name: next_stop_aimed_departure_time Type: TIMESTAMP Description: Aimed departure time from the next stop
+Column name: onward_stop_id_1 Type: STRING Description: Unique reference for onward stop 1. Maps to stop_id in the stops table
+Column name: onward_stop_name_1 Type: STRING Description: Full text name of onward stop 1. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_1 Type: TIMESTAMP Description: Estimated arrival time at onward stop 1
+Column name: onward_stop_aimed_arrival_time_1 Type: TIMESTAMP Description: Estimated arrival time at onward stop 1
+Column name: onward_stop_aimed_departure_time_1 Type: TIMESTAMP Description: Aimed departure time from onward stop 1
+Column name: onward_stop_id_2 Type: STRING Description: Unique reference for onward stop 2. Maps to stop_id in the stops table
+Column name: onward_stop_name_2 Type: STRING Description: Full text name of onward stop 2. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_2 Type: TIMESTAMP Description: Estimated arrival time at onward stop 2
+Column name: onward_stop_aimed_arrival_time_2 Type: TIMESTAMP Description: Estimated arrival time at onward stop 2
+Column name: onward_stop_aimed_departure_time_2 Type: TIMESTAMP Description: Aimed departure time from onward stop 2
+Column name: onward_stop_id_3 Type: STRING Description: Unique reference for onward stop 3. Maps to stop_id in the stops table
+Column name: onward_stop_name_3 Type: STRING Description: Full text name of onward stop 3. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_3 Type: TIMESTAMP Description: Estimated arrival time at onward stop 3
+Column name: onward_stop_aimed_arrival_time_3 Type: TIMESTAMP Description: Estimated arrival time at onward stop 3
+Column name: onward_stop_aimed_departure_time_3 Type: TIMESTAMP Description: Aimed departure time from onward stop 3
+Column name: onward_stop_id_4 Type: STRING Description: Unique reference for onward stop 4. Maps to stop_id in the stops table
+Column name: onward_stop_name_4 Type: STRING Description: Full text name of onward stop 4. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_4 Type: TIMESTAMP Description: Estimated arrival time at onward stop 4
+Column name: onward_stop_aimed_arrival_time_4 Type: TIMESTAMP Description: Estimated arrival time at onward stop 4
+Column name: onward_stop_aimed_departure_time_4 Type: TIMESTAMP Description: Aimed departure time from onward stop 4
+Column name: onward_stop_id_5 Type: STRING Description: Unique reference for onward stop 5. Maps to stop_id in the stops table
+Column name: onward_stop_name_5 Type: STRING Description: Full text name of onward stop 5. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_5 Type: TIMESTAMP Description: Estimated arrival time at onward stop 5
+Column name: onward_stop_aimed_arrival_time_5 Type: TIMESTAMP Description: Estimated arrival time at onward stop 5
+Column name: onward_stop_aimed_departure_time_5 Type: TIMESTAMP Description: Aimed departure time from onward stop 5
+Column name: onward_stop_id_6 Type: STRING Description: Unique reference for onward stop 6. Maps to stop_id in the stops table
+Column name: onward_stop_name_6 Type: STRING Description: Full text name of onward stop 6. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_6 Type: TIMESTAMP Description: Estimated arrival time at onward stop 6
+Column name: onward_stop_aimed_arrival_time_6 Type: TIMESTAMP Description: Estimated arrival time at onward stop 6
+Column name: onward_stop_aimed_departure_time_6 Type: TIMESTAMP Description: Aimed departure time from onward stop 6
+Column name: onward_stop_id_7 Type: STRING Description: Unique reference for onward stop 7. Maps to stop_id in the stops table
+Column name: onward_stop_name_7 Type: STRING Description: Full text name of onward stop 7. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_7 Type: TIMESTAMP Description: Estimated arrival time at onward stop 7
+Column name: onward_stop_aimed_arrival_time_7 Type: TIMESTAMP Description: Estimated arrival time at onward stop 7
+Column name: onward_stop_aimed_departure_time_7 Type: TIMESTAMP Description: Aimed departure time from onward stop 7
+Column name: onward_stop_id_8 Type: STRING Description: Unique reference for onward stop 8. Maps to stop_id in the stops table
+Column name: onward_stop_name_8 Type: STRING Description: Full text name of onward stop 8. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_8 Type: TIMESTAMP Description: Estimated arrival time at onward stop 8
+Column name: onward_stop_aimed_arrival_time_8 Type: TIMESTAMP Description: Estimated arrival time at onward stop 8
+Column name: onward_stop_aimed_departure_time_8 Type: TIMESTAMP Description: Aimed departure time from onward stop 8
+Column name: onward_stop_id_9 Type: STRING Description: Unique reference for onward stop 9. Maps to stop_id in the stops table
+Column name: onward_stop_name_9 Type: STRING Description: Full text name of onward stop 9. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_9 Type: TIMESTAMP Description: Estimated arrival time at onward stop 9
+Column name: onward_stop_aimed_arrival_time_9 Type: TIMESTAMP Description: Estimated arrival time at onward stop 9
+Column name: onward_stop_aimed_departure_time_9 Type: TIMESTAMP Description: Aimed departure time from onward stop 9
+Column name: onward_stop_id_10 Type: STRING Description: Unique reference for onward stop 10. Maps to stop_id in the stops table
+Column name: onward_stop_name_10 Type: STRING Description: Full text name of onward stop 10. Maps to stop_name in the stops table
+Column name: onward_stop_expected_arrival_time_10 Type: TIMESTAMP Description: Estimated arrival time at onward stop 10
+Column name: onward_stop_aimed_arrival_time_10 Type: TIMESTAMP Description: Estimated arrival time at onward stop 10
+Column name: onward_stop_aimed_departure_time_10 Type: TIMESTAMP Description: Aimed departure time from onward stop 10
+Sample rows:
+[{'time_recorded': '2021-12-12 07:57:44+00:00', 'route_id': 'J', 'direction': 'IB', 'trip_date': '2021-12-11', 'trip_id': '10419857', 'route_long_name': 'CHURCH', 'vehicle_location_lat': 37.755066, 'vehicle_location_lon': -122.42756, 'vehicle_location': 'POINT(-122.427559 37.7550659)', 'vehicle_id': '1431', 'next_stop_id': '13994', 'next_stop_name': 'Church St & 22nd St', 'next_stop_expected_arrival_time': '2021-12-12 07:57:13+00:00', 'next_stop_aimed_arrival_time': '2021-12-12 07:55:41+00:00', 'next_stop_expected_departure_time': 'NaT', 'next_stop_aimed_departure_time': '2021-12-12 07:55:41+00:00', 'onward_stop_id_1': 'Right Of Way/21st St', 'onward_stop_name_1': '16217', 'onward_stop_expected_arrival_time_1': '2021-12-12 07:58:03+00:00', 'onward_stop_aimed_arrival_time_1': '2021-12-12 07:56:42+00:00', 'onward_stop_aimed_departure_time_1': '2021-12-12 07:56:42+00:00', 'onward_stop_id_2': 'Right Of Way/Liberty St', 'onward_stop_name_2': '16222', 'onward_stop_expected_arrival_time_2': '2021-12-12 07:58:26+00:00', 'onward_stop_aimed_arrival_time_2': '2021-12-12 07:57:08+00:00', 'onward_stop_aimed_departure_time_2': '2021-12-12 07:57:08+00:00', 'onward_stop_id_3': 'Right Of Way/20th St', 'onward_stop_name_3': '16215', 'onward_stop_expected_arrival_time_3': '2021-12-12 07:59:20+00:00', 'onward_stop_aimed_arrival_time_3': '2021-12-12 07:57:54+00:00', 'onward_stop_aimed_departure_time_3': '2021-12-12 07:57:54+00:00', 'onward_stop_id_4': 'Right Of Way/18th St', 'onward_stop_name_4': '16213', 'onward_stop_expected_arrival_time_4': '2021-12-12 08:01:01+00:00', 'onward_stop_aimed_arrival_time_4': '2021-12-12 07:59:29+00:00', 'onward_stop_aimed_departure_time_4': '2021-12-12 07:59:29+00:00', 'onward_stop_id_5': 'Church St & 16th St', 'onward_stop_name_5': '13985', 'onward_stop_expected_arrival_time_5': '2021-12-12 08:02:30+00:00', 'onward_stop_aimed_arrival_time_5': '2021-12-12 08:01:13+00:00', 'onward_stop_aimed_departure_time_5': '2021-12-12 08:01:13+00:00', 'onward_stop_id_6': 'Church St & Market St', 'onward_stop_name_6': '17073', 'onward_stop_expected_arrival_time_6': '2021-12-12 08:04:28+00:00', 'onward_stop_aimed_arrival_time_6': '2021-12-12 08:02:53+00:00', 'onward_stop_aimed_departure_time_6': '2021-12-12 08:02:53+00:00', 'onward_stop_id_7': None, 'onward_stop_name_7': None, 'onward_stop_expected_arrival_time_7': 'NaT', 'onward_stop_aimed_arrival_time_7': 'NaT', 'onward_stop_aimed_departure_time_7': 'NaT', 'onward_stop_id_8': None, 'onward_stop_name_8': None, 'onward_stop_expected_arrival_time_8': 'NaT', 'onward_stop_aimed_arrival_time_8': 'NaT', 'onward_stop_aimed_departure_time_8': 'NaT', 'onward_stop_id_9': None, 'onward_stop_name_9': None, 'onward_stop_expected_arrival_time_9': 'NaT', 'onward_stop_aimed_arrival_time_9': 'NaT', 'onward_stop_aimed_departure_time_9': 'NaT', 'onward_stop_id_10': None, 'onward_stop_name_10': None, 'onward_stop_expected_arrival_time_10': 'NaT', 'onward_stop_aimed_arrival_time_10': 'NaT', 'onward_stop_aimed_departure_time_10': 'NaT'}, {'time_recorded': '2021-12-12 07:57:44+00:00', 'route_id': 'N', 'direction': 'IB', 'trip_date': '2021-12-11', 'trip_id': '10420258', 'route_long_name': 'JUDAH', 'vehicle_location_lat': 37.79409, 'vehicle_location_lon': -122.39519, 'vehicle_location': 'POINT(-122.395187 37.7940903)', 'vehicle_id': '1442', 'next_stop_id': '14509', 'next_stop_name': 'The Embarcadero & Folsom St', 'next_stop_expected_arrival_time': '2021-12-12 07:59:07+00:00', 'next_stop_aimed_arrival_time': '2021-12-12 07:58:00+00:00', 'next_stop_expected_departure_time': 'NaT', 'next_stop_aimed_departure_time': '2021-12-12 07:58:00+00:00', 'onward_stop_id_1': 'The Embarcadero & Brannan St', 'onward_stop_name_1': '14506', 'onward_stop_expected_arrival_time_1': '2021-12-12 08:00:35+00:00', 'onward_stop_aimed_arrival_time_1': '2021-12-12 08:01:38+00:00', 'onward_stop_aimed_departure_time_1': '2021-12-12 08:01:38+00:00', 'onward_stop_id_2': 'King St & 2nd St', 'onward_stop_name_2': '15234', 'onward_stop_expected_arrival_time_2': '2021-12-12 08:02:28+00:00', 'onward_stop_aimed_arrival_time_2': '2021-12-12 08:04:25+00:00', 'onward_stop_aimed_departure_time_2': '2021-12-12 08:04:25+00:00', 'onward_stop_id_3': 'King St & 4th St', 'onward_stop_name_3': '15239', 'onward_stop_expected_arrival_time_3': '2021-12-12 08:06:21+00:00', 'onward_stop_aimed_arrival_time_3': '2021-12-12 08:07:00+00:00', 'onward_stop_aimed_departure_time_3': '2021-12-12 08:07:00+00:00', 'onward_stop_id_4': None, 'onward_stop_name_4': None, 'onward_stop_expected_arrival_time_4': 'NaT', 'onward_stop_aimed_arrival_time_4': 'NaT', 'onward_stop_aimed_departure_time_4': 'NaT', 'onward_stop_id_5': None, 'onward_stop_name_5': None, 'onward_stop_expected_arrival_time_5': 'NaT', 'onward_stop_aimed_arrival_time_5': 'NaT', 'onward_stop_aimed_departure_time_5': 'NaT', 'onward_stop_id_6': None, 'onward_stop_name_6': None, 'onward_stop_expected_arrival_time_6': 'NaT', 'onward_stop_aimed_arrival_time_6': 'NaT', 'onward_stop_aimed_departure_time_6': 'NaT', 'onward_stop_id_7': None, 'onward_stop_name_7': None, 'onward_stop_expected_arrival_time_7': 'NaT', 'onward_stop_aimed_arrival_time_7': 'NaT', 'onward_stop_aimed_departure_time_7': 'NaT', 'onward_stop_id_8': None, 'onward_stop_name_8': None, 'onward_stop_expected_arrival_time_8': 'NaT', 'onward_stop_aimed_arrival_time_8': 'NaT', 'onward_stop_aimed_departure_time_8': 'NaT', 'onward_stop_id_9': None, 'onward_stop_name_9': None, 'onward_stop_expected_arrival_time_9': 'NaT', 'onward_stop_aimed_arrival_time_9': 'NaT', 'onward_stop_aimed_departure_time_9': 'NaT', 'onward_stop_id_10': None, 'onward_stop_name_10': None, 'onward_stop_expected_arrival_time_10': 'NaT', 'onward_stop_aimed_arrival_time_10': 'NaT', 'onward_stop_aimed_departure_time_10': 'NaT'}, {'time_recorded': '2021-12-12 07:57:44+00:00', 'route_id': 'M', 'direction': 'IB', 'trip_date': '2021-12-11', 'trip_id': '10421885', 'route_long_name': 'OCEAN VIEW', 'vehicle_location_lat': 37.78916, 'vehicle_location_lon': -122.40135, 'vehicle_location': 'POINT(-122.401352 37.7891617)', 'vehicle_id': '1464', 'next_stop_id': '15731', 'next_stop_name': 'Metro Montgomery Station/Downtown', 'next_stop_expected_arrival_time': '2021-12-12 07:58:08+00:00', 'next_stop_aimed_arrival_time': '2021-12-12 07:56:54+00:00', 'next_stop_expected_departure_time': 'NaT', 'next_stop_aimed_departure_time': '2021-12-12 07:56:54+00:00', 'onward_stop_id_1': 'Metro Embarcadero Station', 'onward_stop_name_1': '16992', 'onward_stop_expected_arrival_time_1': '2021-12-12 08:00:00+00:00', 'onward_stop_aimed_arrival_time_1': '2021-12-12 07:58:00+00:00', 'onward_stop_aimed_departure_time_1': '2021-12-12 07:58:00+00:00', 'onward_stop_id_2': 'The Embarcadero & Folsom St', 'onward_stop_name_2': '14509', 'onward_stop_expected_arrival_time_2': '2021-12-12 08:02:10+00:00', 'onward_stop_aimed_arrival_time_2': '2021-12-12 08:01:00+00:00', 'onward_stop_aimed_departure_time_2': '2021-12-12 08:01:00+00:00', 'onward_stop_id_3': None, 'onward_stop_name_3': None, 'onward_stop_expected_arrival_time_3': 'NaT', 'onward_stop_aimed_arrival_time_3': 'NaT', 'onward_stop_aimed_departure_time_3': 'NaT', 'onward_stop_id_4': None, 'onward_stop_name_4': None, 'onward_stop_expected_arrival_time_4': 'NaT', 'onward_stop_aimed_arrival_time_4': 'NaT', 'onward_stop_aimed_departure_time_4': 'NaT', 'onward_stop_id_5': None, 'onward_stop_name_5': None, 'onward_stop_expected_arrival_time_5': 'NaT', 'onward_stop_aimed_arrival_time_5': 'NaT', 'onward_stop_aimed_departure_time_5': 'NaT', 'onward_stop_id_6': None, 'onward_stop_name_6': None, 'onward_stop_expected_arrival_time_6': 'NaT', 'onward_stop_aimed_arrival_time_6': 'NaT', 'onward_stop_aimed_departure_time_6': 'NaT', 'onward_stop_id_7': None, 'onward_stop_name_7': None, 'onward_stop_expected_arrival_time_7': 'NaT', 'onward_stop_aimed_arrival_time_7': 'NaT', 'onward_stop_aimed_departure_time_7': 'NaT', 'onward_stop_id_8': None, 'onward_stop_name_8': None, 'onward_stop_expected_arrival_time_8': 'NaT', 'onward_stop_aimed_arrival_time_8': 'NaT', 'onward_stop_aimed_departure_time_8': 'NaT', 'onward_stop_id_9': None, 'onward_stop_name_9': None, 'onward_stop_expected_arrival_time_9': 'NaT', 'onward_stop_aimed_arrival_time_9': 'NaT', 'onward_stop_aimed_departure_time_9': 'NaT', 'onward_stop_id_10': None, 'onward_stop_name_10': None, 'onward_stop_expected_arrival_time_10': 'NaT', 'onward_stop_aimed_arrival_time_10': 'NaT', 'onward_stop_aimed_departure_time_10': 'NaT'}, {'time_recorded': '2021-12-12 07:57:44+00:00', 'route_id': 'M', 'direction': 'OB', 'trip_date': '2021-12-11', 'trip_id': '10421801', 'route_long_name': 'OCEAN VIEW', 'vehicle_location_lat': 37.71404, 'vehicle_location_lon': -122.46267, 'vehicle_location': 'POINT(-122.462669 37.7140388)', 'vehicle_id': '1488', 'next_stop_id': '15825', 'next_stop_name': 'Orizaba Ave & Broad St', 'next_stop_expected_arrival_time': '2021-12-12 07:57:54+00:00', 'next_stop_aimed_arrival_time': '2021-12-12 07:54:55+00:00', 'next_stop_expected_departure_time': 'NaT', 'next_stop_aimed_departure_time': '2021-12-12 07:54:55+00:00', 'onward_stop_id_1': 'Broad St & Capitol Ave', 'onward_stop_name_1': '13716', 'onward_stop_expected_arrival_time_1': '2021-12-12 07:58:54+00:00', 'onward_stop_aimed_arrival_time_1': '2021-12-12 07:56:02+00:00', 'onward_stop_aimed_departure_time_1': '2021-12-12 07:56:02+00:00', 'onward_stop_id_2': 'Broad St & Plymouth Ave', 'onward_stop_name_2': '13719', 'onward_stop_expected_arrival_time_2': '2021-12-12 07:59:40+00:00', 'onward_stop_aimed_arrival_time_2': '2021-12-12 07:57:00+00:00', 'onward_stop_aimed_departure_time_2': '2021-12-12 07:57:00+00:00', 'onward_stop_id_3': 'San Jose Ave & Farallones St', 'onward_stop_name_3': '16259', 'onward_stop_expected_arrival_time_3': '2021-12-12 08:01:15+00:00', 'onward_stop_aimed_arrival_time_3': '2021-12-12 07:58:45+00:00', 'onward_stop_aimed_departure_time_3': '2021-12-12 07:58:45+00:00', 'onward_stop_id_4': 'San Jose Ave & Lakeview Ave', 'onward_stop_name_4': '1626
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.fares
+Column name: fare_id Type: STRING Description: Unique identifier a fare class.
+Column name: rider_id Type: STRING Description: Unique identifier a rider category. Rider categories are used to assign different pricing to different groups of individuals
+Column name: rider_desc Type: STRING Description: Text description of the rider category
+Column name: price Type: NUMERIC Description: Contains the fare price, in USD
+Column name: payment_method Type: STRING Description: Indicates when the fare must be paid. The following are valid values for this field: -  during: Indicates the fare is paid when riders board -  before: Indicates fare must be paid before riders board
+Column name: transfers_permitted Type: STRING Description: Specifies the number of transfers permitted on this fare.  -  0: No transfers are permitted on this fare. -  1: One transfer is permitted on this fare. -  2: Two transfers are permitted on this fare. -  NULL: Unlimited transfers are permitted on this fare.
+Column name: transfer_duration Type: INT64 Description: Specifies the length of time, in seconds, before a transfer expires. When used with a transfers_permitted value of 0, the transfer_duration field indicates how long a ticket is valid for a fare where no transfers are allowed.
+Sample rows:
+[{'fare_id': '5398', 'rider_id': '6', 'rider_desc': 'Disabled', 'price': '3.000000000', 'payment_method': '0', 'transfers_permitted': None, 'transfer_duration': 5400}, {'fare_id': '5398', 'rider_id': '5', 'rider_desc': 'Youth', 'price': '3.000000000', 'payment_method': '0', 'transfers_permitted': None, 'transfer_duration': 5400}, {'fare_id': '5398', 'rider_id': '3', 'rider_desc': 'Child', 'price': '3.000000000', 'payment_method': '0', 'transfers_permitted': None, 'transfer_duration': 5400}, {'fare_id': '5398', 'rider_id': '2', 'rider_desc': 'Senior', 'price': '3.000000000', 'payment_method': '0', 'transfers_permitted': None, 'transfer_duration': 5400}, {'fare_id': '5399', 'rider_id': '6', 'rider_desc': 'Disabled', 'price': '7.000000000', 'payment_method': '0', 'transfers_permitted': '0.0', 'transfer_duration': 0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.stop_times
+Column name: stop_id Type: INT64 Description: Identifies the serviced stop. Multiple routes can use the same stop.
+Column name: trip_id Type: INT64 Description: Identifies a trip. Multiple trips can have the same stop
+Column name: stop_sequence Type: INT64 Description: Identifies the order of the stops for a particular trip. The values for stop_sequence must increase throughout the trip but do not need to be consecutive.
+Column name: arrival_time Type: TIME Description: Specifies the scheduled arrival time at a specific stop for a specific trip on a route.
+Column name: arrives_next_day Type: BOOL Description: Several routes begin before midnight, with service continuing throughout the night. This variable specifies whether arrival_time occurs after midnight the day after the scheduled day.  This is useful for identifying routes that begin one day and end the next day
+Column name: departure_time Type: TIME Description: Specifies the scheduled departure time at a specific stop for a specific trip on a route.
+Column name: departs_next_day Type: BOOL Description: Several routes begin before midnight, with service continuing throughout the night. This variable specifies whether departure_time occurs after midnight the day after the scheduled day.  This is useful for identifying routes that begin one day and end the next day
+Column name: dropoff_type Type: STRING Description: "Indicates whether riders are dropped off at a stop as part of the normal schedule or whether a drop off at the stop isn't available. Available options:  -  regular -  none -  phone (indicates must phone agency to arrange drop off) -  driver (indicates must coordinate with driver to arrange drop off)"
+Column name: exact_timepoint Type: BOOL Description: Indicates if the specified arrival and departure times for a stop are strictly adhered to by the transit vehicle, or if they're instead approximate or interpolated times.
+Sample rows:
+[{'stop_id': 15759, 'trip_id': 8951406, 'stop_sequence': 51, 'arrival_time': '06:54:55', 'arrives_next_day': False, 'departure_time': '06:54:55', 'departs_next_day': False, 'dropoff_type': 'regular', 'exact_timepoint': False}, {'stop_id': 15761, 'trip_id': 8951406, 'stop_sequence': 52, 'arrival_time': '06:55:33', 'arrives_next_day': False, 'departure_time': '06:55:33', 'departs_next_day': False, 'dropoff_type': 'regular', 'exact_timepoint': False}, {'stop_id': 15763, 'trip_id': 8951406, 'stop_sequence': 53, 'arrival_time': '06:56:04', 'arrives_next_day': False, 'departure_time': '06:56:04', 'departs_next_day': False, 'dropoff_type': 'regular', 'exact_timepoint': False}, {'stop_id': 15828, 'trip_id': 8951406, 'stop_sequence': 54, 'arrival_time': '06:57:00', 'arrives_next_day': False, 'departure_time': '06:57:00', 'departs_next_day': False, 'dropoff_type': 'regular', 'exact_timepoint': True}, {'stop_id': 15759, 'trip_id': 8951253, 'stop_sequence': 51, 'arrival_time': '06:54:55', 'arrives_next_day': False, 'departure_time': '06:54:55', 'departs_next_day': False, 'dropoff_type': 'regular', 'exact_timepoint': False}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_transit_muni.routes
+Column name: route_id Type: STRING Description: Unique identifier for each route. A single route will have multiple trips
+Column name: route_short_name Type: STRING Description: Contains the short name of a route. This is a short, abstract identifier like 32, 100X, or Green that riders use to identify a route, but which doesn't give any indication of what places the route serves.
+Column name: route_long_name Type: STRING Description: Contains the full name of a route. This name is generally more descriptive than the name from route_short_name and often includes the route's destination or stop.
+Column name: route_type Type: STRING Description: "Describes the type of transportation used on a route. The following are valid values for this field:  -  light_rail: Streetcar or light rail. Used for any light rail or street-level system within a metropolitan area. -  subway: Subway or metro. Used for any underground rail system within a metropolitan area. -  rail: Used for intercity or long-distance travel. -  bus: Used for short- and long-distance bus routes. -  ferry: Used for short- and long-distance boat service. -  cable_car: Used for street-level cable cars where the cable runs beneath the car. -  tram: Gondola or suspended cable car. Typically used for aerial cable cars where the car is suspended from the cable. -  funicular: Used for any rail system that moves on steep inclines with a cable traction system."
+Sample rows:
+[{'route_id': '83X', 'route_short_name': '83X', 'route_long_name': 'MID-MARKET EXPRESS', 'route_type': '3'}, {'route_id': '82X', 'route_short_name': '82X', 'route_long_name': 'LEVI PLAZA EXPRESS', 'route_type': '3'}, {'route_id': 'E', 'route_short_name': 'E', 'route_long_name': 'EMBARCADERO', 'route_type': '0'}, {'route_id': 'KT', 'route_short_name': 'KT', 'route_long_name': 'INGLESIDE-THIRD', 'route_type': '0'}, {'route_id': '3', 'route_short_name': '3', 'route_long_name': 'JACKSON', 'route_type': '3'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_311.311_service_requests
+Column name: unique_key Type: INT64
+Column name: created_date Type: TIMESTAMP
+Column name: closed_date Type: TIMESTAMP
+Column name: resolution_action_updated_date Type: TIMESTAMP
+Column name: status Type: STRING
+Column name: status_notes Type: STRING
+Column name: agency_name Type: STRING
+Column name: category Type: STRING
+Column name: complaint_type Type: STRING
+Column name: descriptor Type: STRING
+Column name: incident_address Type: STRING
+Column name: supervisor_district Type: INT64
+Column name: neighborhood Type: STRING
+Column name: location Type: STRING
+Column name: source Type: STRING
+Column name: media_url Type: STRING
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: police_district Type: STRING
+Sample rows:
+[{'unique_key': 1367139, 'created_date': '2012-09-01 11:43:37+00:00', 'closed_date': '2012-09-04 03:31:52+00:00', 'resolution_action_updated_date': '2012-09-04 03:31:52+00:00', 'status': 'Closed', 'status_notes': 'DPT Abandoned Vehicles - Gone on Arrival - 9-4-12 @  no  dumpster @ that location', 'agency_name': 'DPT Abandoned Vehicles Work Queue', 'category': 'Abandoned Vehicle', 'complaint_type': 'Abandoned Vehicle - Other', 'descriptor': None, 'incident_address': 'Not associated with a specific address', 'supervisor_district': None, 'neighborhood': None, 'location': '(0.0, 0.0)', 'source': 'Web', 'media_url': None, 'latitude': 0.0, 'longitude': 0.0, 'police_district': None}, {'unique_key': 1685526, 'created_date': '2012-11-15 07:44:09+00:00', 'closed_date': '2012-11-20 10:19:08+00:00', 'resolution_action_updated_date': '2012-11-20 10:19:08+00:00', 'status': 'Closed', 'status_notes': 'Case Transferred - transfer psr 422268', 'agency_name': 'SSP - MTA Feedback Queue', 'category': 'MUNI Feedback', 'complaint_type': 'MUNI  -', 'descriptor': None, 'incident_address': 'Not associated with a specific address', 'supervisor_district': None, 'neighborhood': None, 'location': '(0.0, 0.0)', 'source': 'Web', 'media_url': None, 'latitude': 0.0, 'longitude': 0.0, 'police_district': None}, {'unique_key': 1760243, 'created_date': '2012-12-05 12:28:58+00:00', 'closed_date': '2012-12-07 08:39:31+00:00', 'resolution_action_updated_date': '2012-12-07 08:39:31+00:00', 'status': 'Closed', 'status_notes': 'Case Transferred - psr 423280', 'agency_name': 'SSP - MTA Feedback Queue', 'category': 'MUNI Feedback', 'complaint_type': 'MUNI  -', 'descriptor': None, 'incident_address': 'Not associated with a specific address', 'supervisor_district': None, 'neighborhood': None, 'location': '(0.0, 0.0)', 'source': 'Web', 'media_url': None, 'latitude': 0.0, 'longitude': 0.0, 'police_district': None}, {'unique_key': 1905014, 'created_date': '2013-01-17 12:31:09+00:00', 'closed_date': '2013-01-18 10:43:39+00:00', 'resolution_action_updated_date': '2013-01-18 10:43:39+00:00', 'status': 'Closed', 'status_notes': 'Case Transferred - psr 425330', 'agency_name': 'SSP - MTA Feedback Queue', 'category': 'MUNI Feedback', 'complaint_type': 'MUNI  -', 'descriptor': None, 'incident_address': 'Not associated with a specific address', 'supervisor_district': None, 'neighborhood': None, 'location': '(0.0, 0.0)', 'source': 'Web', 'media_url': None, 'latitude': 0.0, 'longitude': 0.0, 'police_district': None}, {'unique_key': 1983977, 'created_date': '2013-02-06 11:27:32+00:00', 'closed_date': '2013-02-08 04:35:50+00:00', 'resolution_action_updated_date': '2013-02-08 04:35:50+00:00', 'status': 'Closed', 'status_notes': 'Case Transferred - to PSR #426544', 'agency_name': 'SSP - MTA Feedback Queue', 'category': 'MUNI Feedback', 'complaint_type': 'MUNI  -', 'descriptor': None, 'incident_address': 'Not associated with a specific address', 'supervisor_district': None, 'neighborhood': None, 'location': '(0.0, 0.0)', 'source': 'Web', 'media_url': None, 'latitude': 0.0, 'longitude': 0.0, 'police_district': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_bikeshare.bikeshare_regions
+Column name: region_id Type: INT64 Description: Unique identifier for the region
+Column name: name Type: STRING Description: Public name for this region
+Sample rows:
+[{'region_id': 3, 'name': 'San Francisco'}, {'region_id': 5, 'name': 'San Jose'}, {'region_id': 12, 'name': 'Oakland'}, {'region_id': 13, 'name': 'Emeryville'}, {'region_id': 14, 'name': 'Berkeley'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info
+Column name: station_id Type: STRING Description: Unique identifier of a station.
+Column name: name Type: STRING Description: Public name of the station
+Column name: short_name Type: STRING Description: Short name or other type of identifier, as used by the data publisher
+Column name: lat Type: FLOAT64 Description: The latitude of station. The field value must be a valid WGS 84 latitude in decimal degrees format. See: http://en.wikipedia.org/wiki/World_Geodetic_System, https://en.wikipedia.org/wiki/Decimal_degrees
+Column name: lon Type: FLOAT64 Description: The longitude of station. The field value must be a valid WGS 84 longitude in decimal degrees format. See: http://en.wikipedia.org/wiki/World_Geodetic_System, https://en.wikipedia.org/wiki/Decimal_degrees
+Column name: region_id Type: INT64 Description: ID of the region where station is located
+Column name: rental_methods Type: STRING Description: Array of enumerables containing the payment methods accepted at this station.  Current valid values (in CAPS) are: KEY (i.e. operator issued bike key / fob / card) CREDITCARD PAYPASS APPLEPAY ANDROIDPAY TRANSITCARD ACCOUNTNUMBER PHONE This list is intended to be as comprehensive at the time of publication as possible but is subject to change, as defined in File Requirements above
+Column name: capacity Type: INT64 Description: Number of total docking points installed at this station, both available and unavailable
+Column name: external_id Type: STRING
+Column name: eightd_has_key_dispenser Type: BOOL
+Column name: has_kiosk Type: BOOL
+Column name: station_geom Type: GEOGRAPHY
+Sample rows:
+[{'station_id': '523', 'name': 'Lafayette Park (Laguna St at Washington St)', 'short_name': 'SF-E21', 'lat': 37.791965999999995, 'lon': -122.429315, 'region_id': None, 'rental_methods': None, 'capacity': 0, 'external_id': None, 'eightd_has_key_dispenser': None, 'has_kiosk': False, 'station_geom': 'POINT(-122.429315 37.791966)'}, {'station_id': '501', 'name': 'Balboa Park (San Jose Ave at Sgt. John V. Young Ln', 'short_name': 'SF-Y16', 'lat': 37.72489268, 'lon': -122.4432385, 'region_id': None, 'rental_methods': None, 'capacity': 0, 'external_id': None, 'eightd_has_key_dispenser': None, 'has_kiosk': False, 'station_geom': 'POINT(-122.443238497 37.724892684)'}, {'station_id': '504', 'name': 'Onondaga Ave at Alemany Blvd', 'short_name': 'SF-AA17', 'lat': 37.72154367, 'lon': -122.43830323, 'region_id': None, 'rental_methods': None, 'capacity': 0, 'external_id': None, 'eightd_has_key_dispenser': None, 'has_kiosk': False, 'station_geom': 'POINT(-122.438303232 37.721543666)'}, {'station_id': '539', 'name': 'North Point St at Divisadero St', 'short_name': 'SF-A18', 'lat': 37.802949, 'lon': -122.442702, 'region_id': None, 'rental_methods': None, 'capacity': 0, 'external_id': None, 'eightd_has_key_dispenser': None, 'has_kiosk': False, 'station_geom': 'POINT(-122.442702 37.802949)'}, {'station_id': '535', 'name': 'Filbert St at Fillmore St', 'short_name': 'SF-C19', 'lat': 37.798013999999995, 'lon': -122.435562, 'region_id': None, 'rental_methods': None, 'capacity': 0, 'external_id': None, 'eightd_has_key_dispenser': None, 'has_kiosk': True, 'station_geom': 'POINT(-122.435562 37.798014)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_bikeshare.bikeshare_station_status
+Column name: station_id Type: STRING Description: Unique identifier of a station
+Column name: num_bikes_available Type: INT64 Description: Number of bikes available for rental
+Column name: num_bikes_disabled Type: INT64 Description: Number of disabled bikes at the station. Vendors who do not want to publicize the number of disabled bikes or docks in their system can opt to omit station capacity (in station_information), num_bikes_disabled and num_docks_disabled. If station capacity is published then broken docks/bikes can be inferred (though not specifically whether the decreased capacity is a broken bike or dock)
+Column name: num_docks_available Type: INT64 Description: Number of docks accepting bike returns
+Column name: num_docks_disabled Type: INT64 Description: Number of empty but disabled dock points at the station. This value remains as part of the spec as it is possibly useful during development
+Column name: is_installed Type: BOOL Description: 1/0 boolean - is the station currently on the street
+Column name: is_renting Type: BOOL Description: 1/0 boolean - is the station currently renting bikes (even if the station is empty, if it is set to allow rentals this value should be 1)
+Column name: is_returning Type: BOOL Description: 1/0 boolean - is the station accepting bike returns (if a station is full but would allow a return if it was not full then this value should be 1)
+Column name: last_reported Type: INT64 Description: Integer POSIX timestamp indicating the last time this station reported its status to the backend
+Column name: num_ebikes_available Type: INT64
+Column name: eightd_has_available_keys Type: BOOL
+Sample rows:
+[{'station_id': '154e0ab8-c249-42a9-aa0f-ed766aa7bfb5', 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'last_reported': 1724285144, 'num_ebikes_available': 0, 'eightd_has_available_keys': False}, {'station_id': '50518b51-6910-4f71-bb20-7b0d0fc4f4b7', 'num_bikes_available': 15, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': True, 'is_renting': True, 'is_returning': True, 'last_reported': 1724285071, 'num_ebikes_available': 2, 'eightd_has_available_keys': False}, {'station_id': 'e01b3ae0-0543-484f-9085-bff4af3c174c', 'num_bikes_available': 16, 'num_bikes_disabled': 3, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': True, 'is_renting': True, 'is_returning': True, 'last_reported': 1724285077, 'num_ebikes_available': 3, 'eightd_has_available_keys': False}, {'station_id': '92045ce2-112c-4cd9-ae42-39aac4f43e86', 'num_bikes_available': 19, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': True, 'is_renting': True, 'is_returning': True, 'last_reported': 1724285138, 'num_ebikes_available': 9, 'eightd_has_available_keys': False}, {'station_id': 'aa6d4372-55f7-451a-a9ab-a546001fd8f7', 'num_bikes_available': 19, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': True, 'is_renting': True, 'is_returning': True, 'last_reported': 1724285139, 'num_ebikes_available': 4, 'eightd_has_available_keys': False}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_bikeshare.bikeshare_trips
+Column name: trip_id Type: STRING Description: Numeric ID of bike trip
+Column name: duration_sec Type: INT64 Description: Time of trip in seconds
+Column name: start_date Type: TIMESTAMP Description: Start date of trip with date and time, in PST
+Column name: start_station_name Type: STRING Description: Station name of start station
+Column name: start_station_id Type: INT64 Description: Numeric reference for start station
+Column name: end_date Type: TIMESTAMP Description: End date of trip with date and time, in PST
+Column name: end_station_name Type: STRING Description: Station name for end station
+Column name: end_station_id Type: INT64 Description: Numeric reference for end station
+Column name: bike_number Type: INT64 Description: ID of bike used
+Column name: zip_code Type: STRING Description: Home zip code of subscriber (customers can choose to manually enter zip at kiosk however data is unreliable)
+Column name: subscriber_type Type: STRING Description: Subscriber = annual or 30-day member; Customer = 24-hour or 3-day member
+Column name: c_subscription_type Type: STRING
+Column name: start_station_latitude Type: FLOAT64
+Column name: start_station_longitude Type: FLOAT64
+Column name: end_station_latitude Type: FLOAT64
+Column name: end_station_longitude Type: FLOAT64
+Column name: member_birth_year Type: INT64
+Column name: member_gender Type: STRING
+Column name: bike_share_for_all_trip Type: STRING
+Column name: start_station_geom Type: GEOGRAPHY
+Column name: end_station_geom Type: GEOGRAPHY
+Sample rows:
+[{'trip_id': '201712271027562591', 'duration_sec': 623, 'start_date': '2017-12-27 10:27:56+00:00', 'start_station_name': '10th Ave at E 15th St', 'start_station_id': 222, 'end_date': '2017-12-27 10:38:20+00:00', 'end_station_name': '10th Ave at E 15th St', 'end_station_id': 222, 'bike_number': 2591, 'zip_code': None, 'subscriber_type': 'Subscriber', 'c_subscription_type': None, 'start_station_latitude': 37.7927143, 'start_station_longitude': -122.2487796, 'end_station_latitude': 37.7927143, 'end_station_longitude': -122.2487796, 'member_birth_year': 1984, 'member_gender': 'Male', 'bike_share_for_all_trip': None, 'start_station_geom': 'POINT(-122.2487796 37.7927143)', 'end_station_geom': 'POINT(-122.2487796 37.7927143)'}, {'trip_id': '20180404084625300', 'duration_sec': 1039, 'start_date': '2018-04-04 08:46:25+00:00', 'start_station_name': '10th Ave at E 15th St', 'start_station_id': 222, 'end_date': '2018-04-04 09:03:45+00:00', 'end_station_name': '10th Ave at E 15th St', 'end_station_id': 222, 'bike_number': 300, 'zip_code': None, 'subscriber_type': 'Subscriber', 'c_subscription_type': None, 'start_station_latitude': 37.7927143, 'start_station_longitude': -122.2487796, 'end_station_latitude': 37.7927143, 'end_station_longitude': -122.2487796, 'member_birth_year': 1981, 'member_gender': 'Male', 'bike_share_for_all_trip': 'Yes', 'start_station_geom': 'POINT(-122.2487796 37.7927143)', 'end_station_geom': 'POINT(-122.2487796 37.7927143)'}, {'trip_id': '201712011430173183', 'duration_sec': 591, 'start_date': '2017-12-01 14:30:17+00:00', 'start_station_name': '10th St at Fallon St', 'start_station_id': 201, 'end_date': '2017-12-01 14:40:08+00:00', 'end_station_name': '10th Ave at E 15th St', 'end_station_id': 222, 'bike_number': 3183, 'zip_code': None, 'subscriber_type': 'Subscriber', 'c_subscription_type': None, 'start_station_latitude': 37.7976728, 'start_station_longitude': -122.2629973, 'end_station_latitude': 37.7927143, 'end_station_longitude': -122.2487796, 'member_birth_year': 1981, 'member_gender': 'Male', 'bike_share_for_all_trip': None, 'start_station_geom': 'POINT(-122.2629973 37.7976728)', 'end_station_geom': 'POINT(-122.2487796 37.7927143)'}, {'trip_id': '201804271636401508', 'duration_sec': 659, 'start_date': '2018-04-27 16:36:40+00:00', 'start_station_name': '10th St at Fallon St', 'start_station_id': 201, 'end_date': '2018-04-27 16:47:39+00:00', 'end_station_name': '10th Ave at E 15th St', 'end_station_id': 222, 'bike_number': 1508, 'zip_code': None, 'subscriber_type': 'Subscriber', 'c_subscription_type': None, 'start_station_latitude': 37.7976728, 'start_station_longitude': -122.2629973, 'end_station_latitude': 37.7927143, 'end_station_longitude': -122.2487796, 'member_birth_year': 1984, 'member_gender': 'Male', 'bike_share_for_all_trip': 'Yes', 'start_station_geom': 'POINT(-122.2629973 37.7976728)', 'end_station_geom': 'POINT(-122.2487796 37.7927143)'}, {'trip_id': '20170818144000571', 'duration_sec': 535, 'start_date': '2017-08-18 14:40:00+00:00', 'start_station_name': '10th St at Fallon St', 'start_station_id': 201, 'end_date': '2017-08-18 14:48:56+00:00', 'end_station_name': '10th Ave at E 15th St', 'end_station_id': 222, 'bike_number': 571, 'zip_code': None, 'subscriber_type': 'Subscriber', 'c_subscription_type': None, 'start_station_latitude': 37.7976728, 'start_station_longitude': -122.2629973, 'end_station_latitude': 37.7927143, 'end_station_longitude': -122.2487796, 'member_birth_year': 1981, 'member_gender': 'Female', 'bike_share_for_all_trip': None, 'start_station_geom': 'POINT(-122.2629973 37.7976728)', 'end_station_geom': 'POINT(-122.2487796 37.7927143)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_neighborhoods.boundaries
+Column name: neighborhood Type: STRING
+Column name: internal_point_latitude Type: FLOAT64
+Column name: internal_point_longitude Type: FLOAT64
+Column name: internal_point_geom Type: GEOGRAPHY
+Column name: neighborhood_geom Type: GEOGRAPHY
+Sample rows:
+[{'neighborhood': 'McLaren Park', 'internal_point_latitude': 37.71823274485201, 'internal_point_longitude': -122.41877795383616, 'internal_point_geom': 'POINT(-122.418777953836 37.718232744852)', 'neighborhood_geom': 'POLYGON((-122.423979063 37.710685325, -122.423373743 37.710707272, -122.423218102 37.7107218950001, -122.423128701 37.7107625410001, -122.423036417 37.710831285, -122.422970376 37.7109144280001, -122.422636209 37.7108257800001, -122.42256984 37.710905956, -122.42319379 37.7111223580001, -122.422641947 37.712266189, -122.424266149 37.7127363220001, -122.423684036 37.7141644750001, -122.422013603 37.7136929950001, -122.421771431 37.7142038210001, -122.415843778 37.7125244310001, -122.415312743 37.7137445850001, -122.415672573 37.7138424170001, -122.415440054 37.714358067, -122.415466543 37.714365269, -122.415475675 37.715596824, -122.414335278 37.7152874480001, -122.414044699 37.7159619120001, -122.414050615 37.7161916100001, -122.413664258 37.716304312, -122.413179125 37.7163121930001, -122.413182801 37.7164550250001, -122.412466222 37.7166775680001, -122.41219154 37.71679666, -122.410551851 37.716352046, -122.410482001 37.7165141550001, -122.41031502 37.7164683940001, -122.41017608 37.716793468, -122.408541956 37.7163456280001, -122.408458588 37.7165406700001, -122.408131765 37.7164511000001, -122.408020606 37.7167111560001, -122.408837668 37.7169350830001, -122.408304102 37.7181833570001, -122.408989134 37.7183710950001, -122.408752537 37.718884975, -122.408841423 37.7189070580001, -122.40899285 37.7192763720001, -122.410969935 37.718761515, -122.411086985 37.7190454000001, -122.410989852 37.7190742490001, -122.412468269 37.722658455, -122.41296908 37.7238582140001, -122.415923342 37.7230847550001, -122.41555773 37.722226213, -122.416552984 37.7219701860001, -122.41691725 37.7228248470001, -122.41778103 37.722597164, -122.417914356 37.7226268730001, -122.418391622 37.7237679090001, -122.419375171 37.723498469, -122.419875242 37.724709584, -122.424183051 37.723593699, -122.42433339 37.723508156, -122.424363024 37.7235222840001, -122.424854124 37.722872941, -122.424794832 37.7228446750001, -122.425195439 37.7223149750001, -122.424358598 37.721916031, -122.425533084 37.720361955, -122.425349158 37.720292666, -122.425335987 37.7203278860001, -122.424931507 37.720187174, -122.424607995 37.720121163, -122.42419199 37.7200459780001, -122.423927923 37.719998251, -122.423746175 37.7199645030001, -122.423583146 37.7199040840001, -122.423463272 37.7198212750001, -122.423379283 37.719724161, -122.423314478 37.719555664, -122.423361324 37.719287266, -122.423382686 37.7190692, -122.423343065 37.7188821320001, -122.423250503 37.7187055380001, -122.422896523 37.7182460320001, -122.425071355 37.716871627, -122.425419446 37.7175156340001, -122.425563828 37.7177827530001, -122.425717845 37.7179721540001, -122.42591755 37.7181043310001, -122.426216776 37.718253737, -122.426642432 37.7171429950001, -122.426555632 37.7170887790001, -122.427106165 37.7156345650001, -122.427021337 37.7156161, -122.427252615 37.7148920180001, -122.425304982 37.714390601, -122.426587354 37.711588336, -122.426169195 37.711422858, -122.42564032 37.7112422810001, -122.42514303 37.7110378570001, -122.42469235 37.7108085690001, -122.424404859 37.7106258000001, -122.424447221 37.710538467, -122.423960131 37.7103506220001, -122.423979063 37.710685325))'}, {'neighborhood': 'Bret Harte', 'internal_point_latitude': 37.720159165800204, 'internal_point_longitude': -122.39265922332002, 'internal_point_geom': 'POINT(-122.39265922332 37.7201591658002)', 'neighborhood_geom': 'POLYGON((-122.395815866 37.722433283, -122.396626201 37.7226262140001, -122.397668135 37.7228742760001, -122.398348115 37.7230361580001, -122.399214407 37.7232423890001, -122.400073002 37.7234467800001, -122.400784747 37.7236162080001, -122.400382132 37.722633284, -122.399925017 37.721517271, -122.399830553 37.7214270790001, -122.3996003 37.7209203630001, -122.399436663 37.7205693440001, -122.399309038 37.7202783330001, -122.399239987 37.7200816650001, -122.39920834 37.7199915290001, -122.399145558 37.7197933570001, -122.399099517 37.719615143, -122.398995511 37.7191551500001, -122.398836018 37.7184406980001, -122.398787867 37.7182244090001, -122.398728793 37.7178501180001, -122.398716062 37.71776945, -122.398698776 37.717672039, -122.398651977 37.7174083020001, -122.398593149 37.717076766, -122.398529152 37.7167139800001, -122.398499278 37.716543656, -122.398516423 37.716422923, -122.398536925 37.7162785470001, -122.3985507 37.716181538, -122.398559489 37.7161499050001, -122.398499578 37.7160251050001, -122.39848622 37.716061266, -122.398402743 37.7160601260001, -122.398382824 37.7160984830001, -122.398179734 37.716076322, -122.398051904 37.716062373, -122.398009685 37.7160631830001, -122.397967277 37.7160777490001, -122.397934346 37.716105687, -122.397917753 37.7161498550001, -122.397932333 37.7162025860001, -122.397940091 37.7162443070001, -122.3979342 37.7162967620001, -122.39790573 37.716360701, -122.397788455 37.716596457, -122.397636844 37.7166774740001, -122.397508584 37.7164632910001, -122.397126509 37.7163987630001, -122.396739753 37.7164942, -122.396813872 37.716629454, -122.396784027 37.716706301, -122.396357042 37.716798876, -122.395965725 37.7166954770001, -122.395290475 37.71744311, -122.395552323 37.7175803530001, -122.395392609 37.717759646, -122.395023165 37.7175696850001, -122.394963402 37.717603995, -122.394922478 37.717645411, -122.394830171 37.717683949, -122.394728257 37.7177115260001, -122.394658697 37.7177274650001, -122.394626342 37.7177391020001, -122.394603785 37.717769107, -122.394572185 37.7178103730001, -122.3945501 37.7178588980001, -122.394546948 37.717918233, -122.394562257 37.7179698610001, -122.394601068 37.7180285210001, -122.394673337 37.7180614070001, -122.394762247 37.7181106230001, -122.394422789 37.718487796, -122.393930497 37.718208399, -122.393729421 37.7184318100001, -122.393544809 37.7184873620001, -122.392613258 37.7179586540001, -122.392389136 37.717885959, -122.39159941 37.717526158, -122.391088333 37.7172564830001, -122.390723105 37.716921905, -122.39000172 37.7161562740001, -122.389437676 37.7155576200001, -122.3887592 37.714663719, -122.388597372 37.7147291210001, -122.388271897 37.715103776, -122.388395907 37.7151810010001, -122.388586666 37.7154807030001, -122.388517354 37.7155604870001, -122.38853654 37.7156748230001, -122.388525756 37.7157540050001, -122.388431817 37.7159592550001, -122.388401905 37.7160246120001, -122.38832156 37.7161170970001, -122.388487365 37.7163855860001, -122.388571764 37.7164334930001, -122.388518084 37.716522211, -122.388130509 37.7162982150001, -122.387911767 37.716327874, -122.386849666 37.7175090010001, -122.386265014 37.717178947, -122.385157061 37.718407363, -122.384156395 37.719520963, -122.38408587 37.719667249, -122.384216605 37.719808302, -122.385869068 37.7207463120001, -122.387746247 37.7218132580001, -122.389619541 37.722851441, -122.391491914 37.7239141040001, -122.393358761 37.7249735710001, -122.394243493 37.7254756490001, -122.39562276 37.7224316030001, -122.395815866 37.722433283))'}, {'neighborhood': 'Mint Hill', 'internal_point_latitude': 37.77114074465384, 'internal_point_longitude': -122.42591890135178, 'internal_point_geom': 'POINT(-122.425918901352 37.7711407446538)', 'neighborhood_geom': 'POLYGON((-122.428219914 37.7694408290001, -122.426683978 37.769533626, -122.426309439 37.7696025970001, -122.426200329 37.7696186750001, -122.425829138 37.7696597790001, -122.424581089 37.7697346960001, -122.423145965 37.7698208240001, -122.42330123 37.771441527, -122.423334896 37.7714779710001, -122.423238361 37.7715523780001, -122.423305476 37.7716404640001, -122.423341878 37.771697041, -122.423396761 37.7718856440001, -122.423542415 37.772001119, -122.423586958 37.7720811330001, -122.423647739 37.772216771, -122.42371166 37.7724424290001, -122.423797021 37.772856801, -122.423758379 37.7729573920001, -122.428802102 37.7723158460001, -122.428219914 37.7694408290001))'}, {'neighborhood': 'India Basin', 'internal_point_latitude': 37.738098970000216, 'internal_point_longitude': -122.37837240119072, 'internal_point_geom': 'POINT(-122.378372401191 37.7380989700002)', 'neighborhood_geom': 'POLYGON((-122.369752067 37.732367448, -122.369631197 37.7325013540001, -122.370077727 37.7327881180001, -122.37051209 37.7330061250001, -122.371068653 37.7335442660001, -122.371590468 37.734007072, -122.37191202 37.734208669, -122.372182789 37.7342203010001, -122.372515465 37.7339985560001, -122.372848051 37.7336141680001, -122.373184749 37.7333132080001, -122.373492454 37.7331027270001, -122.373517312 37.732949293, -122.373743319 37.7328781780001, -122.373883628 37.7327733150001, -122.374114165 37.732657368, -122.374310276 37.7325478050001, -122.374675741 37.732639163, -122.374812553 37.7325399900001, -122.37490488 37.732604957, -122.374563725 37.7328156870001, -122.37460919 37.7328802330001, -122.374833348 37.7327856750001, -122.375197427 37.7329591160001, -122.375573482 37.73271621, -122.375617694 37.7327549930001, -122.375550384 37.7328288570001, -122.375669474 37.7328872890001, -122.375507227 37.7331059520001, -122.375509609 37.7332003390001, -122.375382714 37.7333115480001, -122.375361354 37.733424512, -122.375159045 37.7337541400001, -122.37498329 37.7338621370001, -122.374891977 37.7341307720001, -122.374893061 37.734398533, -122.3751462 37.7345613800001, -122.374988965 37.7347039740001, -122.374871744 37.7349245620001, -122.374885993 37.7349994780001, -122.37507902 37.735257016, -122.375360338 37.7354167340001, -122.375925721 37.7350920100001, -122.376000721 37.7351860890001, -122.375828603 37.735492707, -122.375880455 37.7356285400001, -122.375948139 37.7358434380001, -122.375736776 37.7358286050001, -122.375236617 37.736225597, -122.375163874 37.736426935, -122.375132326 37.7366159440001, -122.375028305 37.7367429270001, -122.375049772 37.7368397580001, -122.374921803 37.7370457520001, -122.374882822 
+--------------------------------------------------
+Table full name: bigquery-public-data.san_francisco_sffd_service_calls.sffd_service_calls
+Column name: call_number Type: INT64 Description: A unique 9-digit number assigned by the 911 Dispatch Center (DEM) to this call. These number are used for both Police and Fire calls
+Column name: unit_id Type: STRING Description: Unit Identifier. For example E01 for Engine 1 or T01 for Truck 1.
+Column name: incident_number Type: INT64 Description: A unique 8-digit number assigned by DEM to this Fire incident.
+Column name: call_type Type: STRING Description: Type of call the incident falls into. See the list below.
+Column name: call_date Type: DATE Description: Date the call is received at the 911 Dispatch Center. Used for reporting purposes.
+Column name: watch_date Type: DATE Description: Watch date when the call is received. Watch date starts at 0800 each morning and ends at 0800 the next day.
+Column name: received_timestamp Type: DATETIME Description: Date and time of call is received at the 911 Dispatch Center.
+Column name: entry_timestamp Type: DATETIME Description: Date and time the 911 operator submits the entry of the initical call information into the CAD system
+Column name: dispatch_timestamp Type: DATETIME Description: Date and time the 911 operator dispatches this unit to the call.
+Column name: response_timestamp Type: DATETIME Description: Date and time this unit acknowledges the dispatch and records that the unit is en route to the location of the call.
+Column name: on_scene_timestamp Type: DATETIME Description: Date and time the unit records arriving to the location of the incident
+Column name: transport_timestamp Type: DATETIME Description: If this unit is an ambulance, date and time the unit begins the transport unit arrives to hospital
+Column name: hospital_timestamp Type: DATETIME Description: If this unit is an ambulance, date and time the unit arrives to the hospital.
+Column name: call_final_disposition Type: STRING Description: Disposition of the call (Code). For example TH2: Transport to Hospital - Code 2, FIR: Resolved by Fire Department
+Column name: available_timestamp Type: DATETIME Description: Date and time this unit is not longer assigned to this call and it is available for another dispatch.
+Column name: address Type: STRING Description: Address of midblock point associated with incident (obfuscated address to protect caller privacy)
+Column name: city Type: STRING Description: City of incident
+Column name: zipcode_of_incident Type: STRING Description: Zipcode of incident
+Column name: battalion Type: STRING Description: Emergency Response District (There are 9 Fire Emergency Response Districts)
+Column name: station_area Type: STRING Description: Fire Station First Response Area associated with the address of the incident
+Column name: box Type: STRING Description: Fire box associated with the address of the incident. A box is the smallest area used to divide the City. Each box is associated with a unique unit dispatch order. The City is divided into more than 2,400 boxes.
+Column name: original_priority Type: STRING Description: Initial call priority (Code 2: Non-Emergency or Code 3:Emergency).
+Column name: priority Type: STRING Description: Call priority (Code 2: Non-Emergency or Code 3:Emergency).
+Column name: final_priority Type: INT64 Description: Final call priority (Code 2: Non-Emergency or Code 3:Emergency).
+Column name: als_unit Type: BOOL Description: Does this unit includes ALS (Advance Life Support) resources? Is there a paramedic in this unit?
+Column name: call_type_group Type: STRING Description: Call types are divided into four main groups: Fire, Alarm, Potential Life Threatening and Non Life Threatening.
+Column name: number_of_alarms Type: INT64 Description: Number of alarms associated with the incident. This is a number between 1 and 5.
+Column name: unit_type Type: STRING Description: Unit type
+Column name: unit_sequence_in_call_dispatch Type: INT64 Description: A number that indicates the order this unit was assigned to this call
+Column name: fire_prevention_district Type: STRING Description: Bureau of Fire Prevention District associated with this address
+Column name: supervisor_district Type: STRING Description: Supervisor District associated with this address
+Column name: row_id Type: STRING Description: Unique identifier used for managing data updates. It is the concatenation of Call Number and Unit ID separated by a dash
+Column name: latitude Type: FLOAT64 Description: Latitude of the address
+Column name: longitude Type: FLOAT64 Description: Longitude of the address
+Column name: neighborhood_name Type: STRING Description: Text name of the neighborhood in which the incident occurred
+Column name: location_geom Type: GEOGRAPHY Description: Latitude and longitude of address obfuscated either to the midblock, intersection or call box
+Sample rows:
+[{'call_number': 162081989, 'unit_id': 'EMS10', 'incident_number': 16082091, 'call_type': 'Medical Incident', 'call_date': '2016-07-26', 'watch_date': '2016-07-26', 'received_timestamp': '2016-07-26 01:59:44', 'entry_timestamp': '2016-07-26 01:59:44', 'dispatch_timestamp': '2016-07-26 01:59:44', 'response_timestamp': '2016-07-26 01:59:44', 'on_scene_timestamp': '2016-07-26 01:59:44', 'transport_timestamp': 'NaT', 'hospital_timestamp': 'NaT', 'call_final_disposition': 'Patient Declined Transport', 'available_timestamp': '2016-07-26 01:59:44', 'address': None, 'city': None, 'zipcode_of_incident': None, 'battalion': 'B99', 'station_area': None, 'box': None, 'original_priority': '2', 'priority': '2', 'final_priority': 2, 'als_unit': False, 'call_type_group': 'Non Life-threatening', 'number_of_alarms': 1, 'unit_type': 'CHIEF', 'unit_sequence_in_call_dispatch': 1, 'fire_prevention_district': None, 'supervisor_district': None, 'row_id': '162081989-EMS10', 'latitude': nan, 'longitude': nan, 'neighborhood_name': None, 'location_geom': None}, {'call_number': 210280880, 'unit_id': 'BLS841', 'incident_number': 21012400, 'call_type': 'Medical Incident', 'call_date': '2021-01-28', 'watch_date': '2021-01-28', 'received_timestamp': '2021-01-28 09:31:12', 'entry_timestamp': '2021-01-28 09:31:12', 'dispatch_timestamp': '2021-01-28 09:31:12', 'response_timestamp': '2021-01-28 09:31:12', 'on_scene_timestamp': '2021-01-28 09:46:19', 'transport_timestamp': 'NaT', 'hospital_timestamp': 'NaT', 'call_final_disposition': 'Other', 'available_timestamp': '2021-01-28 09:59:00', 'address': None, 'city': None, 'zipcode_of_incident': None, 'battalion': 'B12', 'station_area': None, 'box': None, 'original_priority': '2', 'priority': '2', 'final_priority': 2, 'als_unit': False, 'call_type_group': None, 'number_of_alarms': 1, 'unit_type': 'CHIEF', 'unit_sequence_in_call_dispatch': 1, 'fire_prevention_district': None, 'supervisor_district': None, 'row_id': '210280880-BLS841', 'latitude': nan, 'longitude': nan, 'neighborhood_name': None, 'location_geom': None}, {'call_number': 53550353, 'unit_id': 'E17', 'incident_number': 5096637, 'call_type': 'Traffic Collision', 'call_date': '2005-12-21', 'watch_date': '2005-12-21', 'received_timestamp': '2005-12-21 07:11:16', 'entry_timestamp': '2005-12-21 07:14:41', 'dispatch_timestamp': '2005-12-21 07:17:51', 'response_timestamp': '2005-12-21 07:18:52', 'on_scene_timestamp': '2005-12-21 07:23:32', 'transport_timestamp': 'NaT', 'hospital_timestamp': 'NaT', 'call_final_disposition': 'Duplicate', 'available_timestamp': '2005-12-21 07:27:44', 'address': None, 'city': 'SF', 'zipcode_of_incident': None, 'battalion': 'B07', 'station_area': '44', 'box': None, 'original_priority': '2', 'priority': '2', 'final_priority': 2, 'als_unit': True, 'call_type_group': None, 'number_of_alarms': 1, 'unit_type': 'ENGINE', 'unit_sequence_in_call_dispatch': 1, 'fire_prevention_district': None, 'supervisor_district': None, 'row_id': '053550353-E17', 'latitude': nan, 'longitude': nan, 'neighborhood_name': None, 'location_geom': None}, {'call_number': 202091240, 'unit_id': 'BLS841', 'incident_number': 20085838, 'call_type': 'Medical Incident', 'call_date': '2020-07-27', 'watch_date': '2020-07-27', 'received_timestamp': '2020-07-27 11:51:41', 'entry_timestamp': '2020-07-27 11:51:41', 'dispatch_timestamp': '2020-07-27 11:51:41', 'response_timestamp': '2020-07-27 11:51:41', 'on_scene_timestamp': '2020-07-27 12:00:50', 'transport_timestamp': 'NaT', 'hospital_timestamp': 'NaT', 'call_final_disposition': 'Other', 'available_timestamp': '2020-07-27 12:11:32', 'address': None, 'city': None, 'zipcode_of_incident': None, 'battalion': 'B09', 'station_area': None, 'box': None, 'original_priority': '2', 'priority': '2', 'final_priority': 2, 'als_unit': False, 'call_type_group': None, 'number_of_alarms': 1, 'unit_type': 'CHIEF', 'unit_sequence_in_call_dispatch': 1, 'fire_prevention_district': None, 'supervisor_district': None, 'row_id': '202091240-BLS841', 'latitude': nan, 'longitude': nan, 'neighborhood_name': None, 'location_geom': None}, {'call_number': 202270778, 'unit_id': 'BLS840', 'incident_number': 20093146, 'call_type': 'Medical Incident', 'call_date': '2020-08-14', 'watch_date': '2020-08-14', 'received_timestamp': '2020-08-14 08:53:29', 'entry_timestamp': '2020-08-14 08:53:29', 'dispatch_timestamp': '2020-08-14 08:53:29', 'response_timestamp': '2020-08-14 08:53:29', 'on_scene_timestamp': '2020-08-14 09:23:54', 'transport_timestamp': 'NaT', 'hospital_timestamp': 'NaT', 'call_final_disposition': 'Other', 'available_timestamp': '2020-08-14 09:50:33', 'address': None, 'city': None, 'zipcode_of_incident': None, 'battalion': 'B12', 'station_area': None, 'box': None, 'original_priority': '2', 'priority': '2', 'final_priority': 2, 'als_unit': False, 'call_type_group': None, 'number_of_alarms': 1, 'unit_type': 'CHIEF', 'unit_sequence_in_call_dispatch': 1, 'fire_prevention_district': None, 'supervisor_district': None, 'row_id': '202270778-BLS840', 'latitude': nan, 'longitude': nan, 'neighborhood_name': None, 'location_geom': None}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'san_francisco_film_locations': ['film_locations'], 'san_francisco_sfpd_incidents': ['sfpd_incidents'], 'san_francisco_trees': ['street_trees'], 'san_francisco_transit_muni': ['calendar', 'stop_monitoring', 'shapes', 'stops', 'trips', 'vehicle_monitoring', 'fares', 'stop_times', 'routes'], 'san_francisco_311': ['311_service_requests'], 'san_francisco_bikeshare': ['bikeshare_regions', 'bikeshare_station_info', 'bikeshare_station_status', 'bikeshare_trips'], 'san_francisco_neighborhoods': ['boundaries'], 'san_francisco_sffd_service_calls': ['sffd_service_calls']}}
+
+Task: What is the highest average speed (rounded to 1 decimal, in metric m/s) for bike trips in Berkeley with trip distance greater than 1000 meters?
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:44:22 - Thread-117 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH berkeley_start_stations AS (
+  SELECT CAST(station_id AS INT64) AS station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14   -- 14 = Berkeley
+),
+berkeley_trips AS (
+  SELECT
+    t.trip_id,
+    t.duration_sec,
+    ST_DISTANCE(t.start_station_geom, t.end_station_geom) AS distance_m,
+    ST_DISTANCE(t.start_station_geom, t.end_station_geom) / t.duration_sec AS speed_m_s
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` t
+  JOIN berkeley_start_stations b
+    ON t.start_station_id = b.station_id
+  WHERE t.duration_sec > 0
+    AND t.start_station_geom IS NOT NULL
+    AND t.end_station_geom IS NOT NULL
+)
+SELECT
+  ROUND(MAX(speed_m_s), 1) AS highest_avg_speed_m_s
+FROM berkeley_trips
+WHERE distance_m > 1000;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:44:23 - Thread-117 (execute) - INFO - itercount: 1
+2025-11-14 22:44:23 - Thread-117 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 88835898-5ad4-4dc4-a67e-dee58f7f6206\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:44:48 - Thread-117 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH berkeley_station_ids AS (
+  -- All Berkeley station numeric IDs (region_id = 14)
+  SELECT DISTINCT CAST(station_id AS INT64) AS station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14
+),
+berkeley_trips AS (
+  -- Trips that start in Berkeley; compute distance (m) using lat/lon to avoid large GEOGRAPHY fields
+  SELECT
+    t.duration_sec,
+    ST_DISTANCE(
+      ST_GEOGPOINT(t.start_station_longitude, t.start_station_latitude),
+      ST_GEOGPOINT(t.end_station_longitude, t.end_station_latitude)
+    ) AS distance_m
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+  JOIN berkeley_station_ids AS b
+    ON t.start_station_id = b.station_id
+  WHERE t.duration_sec > 0
+    AND t.start_station_longitude IS NOT NULL
+    AND t.end_station_longitude IS NOT NULL
+)
+-- Highest average speed (distance / duration) for trips longer than 1 000 m
+SELECT
+  ROUND(MAX(distance_m / duration_sec), 1) AS highest_avg_speed_m_s
+FROM berkeley_trips
+WHERE distance_m > 1000;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:44:50 - Thread-117 (execute) - INFO - itercount: 2
+2025-11-14 22:44:50 - Thread-117 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: fde24708-0bcf-4c61-93c5-fdec4200b6c9\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:45:19 - Thread-117 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH berkeley_station_ids AS (
+  -- Numeric IDs of all Berkeley stations (region_id = 14)
+  SELECT DISTINCT CAST(station_id AS INT64) AS station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14
+),
+berkeley_trips AS (
+  -- Trips that begin at a Berkeley station, with valid coordinates and duration
+  SELECT
+    t.duration_sec,
+    ST_DISTANCE(
+      ST_GEOGPOINT(t.start_station_longitude, t.start_station_latitude),
+      ST_GEOGPOINT(t.end_station_longitude, t.end_station_latitude)
+    ) AS distance_m
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+  WHERE t.duration_sec > 0
+    AND t.start_station_id IN (SELECT station_id FROM berkeley_station_ids)
+    AND t.start_station_longitude IS NOT NULL
+    AND t.end_station_longitude IS NOT NULL
+)
+SELECT
+  ROUND(MAX(distance_m / duration_sec), 1) AS highest_avg_speed_m_s
+FROM berkeley_trips
+WHERE distance_m > 1000;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:45:20 - Thread-117 (execute) - INFO - itercount: 3
+2025-11-14 22:45:20 - Thread-117 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 7a12e1e0-54f5-46a7-98dd-8752e8c3e050\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:45:47 - Thread-117 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH berkeley_station_ids AS (
+  -- Numeric IDs for all Berkeley bike-share stations (region_id = 14)
+  SELECT DISTINCT CAST(station_id AS INT64) AS station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14
+),
+berkeley_trips AS (
+  -- Trips that start in Berkeley; compute trip distance (metres) & speed (m/s)
+  SELECT
+    ST_DISTANCE(
+      ST_GEOGPOINT(t.start_station_longitude, t.start_station_latitude),
+      ST_GEOGPOINT(t.end_station_longitude, t.end_station_latitude)
+    )          AS distance_m,
+    t.duration_sec,
+    ST_DISTANCE(
+      ST_GEOGPOINT(t.start_station_longitude, t.start_station_latitude),
+      ST_GEOGPOINT(t.end_station_longitude, t.end_station_latitude)
+    ) / t.duration_sec AS speed_m_s
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+  WHERE t.duration_sec > 0
+    AND t.start_station_longitude IS NOT NULL
+    AND t.end_station_longitude IS NOT NULL
+    AND t.start_station_id IN (SELECT station_id FROM berkeley_station_ids)
+)
+SELECT
+  ROUND(MAX(speed_m_s), 1) AS highest_avg_speed_m_s
+FROM berkeley_trips
+WHERE distance_m > 1000;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:45:48 - Thread-117 (execute) - INFO - itercount: 4
+2025-11-14 22:45:48 - Thread-117 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: ffaaefb9-cdd4-4df5-a008-00851eea4de4\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:46:15 - Thread-117 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH berkeley_station_ids AS (
+  -- Numeric IDs for all Berkeley bike-share stations
+  SELECT DISTINCT CAST(station_id AS INT64) AS station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14          -- 14 => Berkeley
+),
+berkeley_trips AS (
+  -- Trips that start in Berkeley; calculate trip distance (metres) and speed (m/s)
+  SELECT
+    ST_DISTANCE(                -- great-circle distance in metres
+      ST_GEOGPOINT(start_station_longitude, start_station_latitude),
+      ST_GEOGPOINT(end_station_longitude,   end_station_latitude)
+    )                 AS distance_m,
+    duration_sec,
+    ST_DISTANCE(
+      ST_GEOGPOINT(start_station_longitude, start_station_latitude),
+      ST_GEOGPOINT(end_station_longitude,   end_station_latitude)
+    ) / duration_sec  AS speed_m_s
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`
+  WHERE duration_sec > 0
+    AND start_station_longitude IS NOT NULL
+    AND end_station_longitude   IS NOT NULL
+    AND start_station_id IN (SELECT station_id FROM berkeley_station_ids)
+)
+SELECT
+  ROUND(MAX(speed_m_s), 1) AS highest_avg_speed_m_s   -- highest average speed (m/s)
+FROM berkeley_trips
+WHERE distance_m > 1000;       -- only trips longer than 1 km
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:16 - Thread-117 (execute) - INFO - Total iteration counts: 5
+2025-11-14 22:46:16 - Thread-117 (execute) - INFO - Max Iter, remove file

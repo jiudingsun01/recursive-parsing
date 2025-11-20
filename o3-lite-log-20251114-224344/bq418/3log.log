@@ -1,0 +1,943 @@
+2025-11-14 23:56:14 - Thread-3234 (execute) - INFO - itercount: 0
+2025-11-14 23:56:14 - Thread-3234 (execute) - INFO - [Self-refine]
+Table full name: isb-cgc-bq.targetome_versioned.target_synonyms_v1
+Column name: targetID Type: INT64 Description: ID for Targetome target
+Column name: synonym Type: STRING Description: Synonym or alias for Targetome target
+Sample rows:
+[{'targetID': 256, 'synonym': 'Tyrosine-protein kinase HCK'}, {'targetID': 512, 'synonym': 'nuclear receptor coactivator 3 isoform a'}, {'targetID': 768, 'synonym': 'Serine/threonine-protein kinase Nek3'}, {'targetID': 1, 'synonym': 'HTR3A'}, {'targetID': 1, 'synonym': '5-hydroxytryptamine receptor 3A'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.targetome_versioned.sources_v1
+Column name: sourceID Type: INT64 Description: ID for source supporting Targetome interaction
+Column name: PubMedID Type: STRING Description: PubMedID identifying literature
+Column name: databaseName Type: STRING Description: Name of database from which supporting evidence and literature are obtained
+Column name: db_version Type: STRING Description: Database version
+Column name: db_downloadURL Type: STRING Description: URL from which database was downloaded
+Column name: db_downloadDate Type: STRING Description: Date on which database was downloaded
+Sample rows:
+[{'sourceID': 1, 'PubMedID': '7565620', 'databaseName': 'IUPHAR', 'db_version': None, 'db_downloadURL': None, 'db_downloadDate': '06.15.2016'}, {'sourceID': 2, 'PubMedID': '11489465', 'databaseName': 'IUPHAR', 'db_version': None, 'db_downloadURL': None, 'db_downloadDate': '06.15.2016'}, {'sourceID': 3, 'PubMedID': '8818349', 'databaseName': 'IUPHAR', 'db_version': None, 'db_downloadURL': None, 'db_downloadDate': '06.15.2016'}, {'sourceID': 4, 'PubMedID': '20724042', 'databaseName': 'IUPHAR', 'db_version': None, 'db_downloadURL': None, 'db_downloadDate': '06.15.2016'}, {'sourceID': 5, 'PubMedID': '12543790', 'databaseName': 'IUPHAR', 'db_version': None, 'db_downloadURL': None, 'db_downloadDate': '06.15.2016'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.targetome_versioned.interactions_v1
+Column name: interactionID Type: INT64 Description: ID for Targetome drug to target interaction
+Column name: drugID Type: INT64 Description: ID of drug involved in interaction
+Column name: targetID Type: INT64 Description: ID of target (e.g., protein, DNA, RNA) involved in interaction
+Column name: interactionType Type: STRING Description: Type of Targetome interaction, e.g., Antagonist, Inhibition, etc.
+Column name: drugName Type: STRING Description: Name of the Targetome drug
+Column name: drug_approvalDate Type: STRING Description: Date drug was approved for use
+Column name: drug_atcClassID Type: STRING Description: Anatomical Therapeutic Chemical (ATC) drug classification ID
+Column name: drug_atcClassName Type: STRING Description: Anatomical Therapeutic Chemical (ATC) drug classification name
+Column name: drug_atcClassStatus Type: STRING Description: Anatomical Therapeutic Chemical (ATC) approval status
+Column name: drug_epcClassID Type: STRING Description: FDA Established Pharmacologic Class (EPC) drug classification ID
+Column name: drug_epcClassName Type: STRING Description: FDA Established Pharmacologic Class (EPC) drug classification name
+Column name: targetName Type: STRING Description: Name of Targetome target
+Column name: targetType Type: STRING Description: Type of Targetome target (e.g., protein, DNA, or RNA)
+Column name: target_uniprotID Type: STRING Description: Uniprot ID of Targetome target
+Column name: targetSpecies Type: STRING Description: Species of Targetome target
+Column name: sourceID Type: INT64 Description: ID for source supporting Targetome interaction
+Column name: expID Type: INT64 Description: ID for experimental evidence supporting Targetome interaction
+Sample rows:
+[{'interactionID': 77, 'drugID': 119, 'targetID': 40, 'interactionType': 'Inhibition', 'drugName': 'Pamidronate Disodium', 'drug_approvalDate': '1991-10-31', 'drug_atcClassID': None, 'drug_atcClassName': None, 'drug_atcClassStatus': None, 'drug_epcClassID': 'N0000175579', 'drug_epcClassName': 'Bisphosphonate', 'targetName': 'FDPS', 'targetType': 'Protein', 'target_uniprotID': 'P14324', 'targetSpecies': 'Homo sapiens', 'sourceID': 139, 'expID': 68}, {'interactionID': 77, 'drugID': 119, 'targetID': 40, 'interactionType': 'Inhibition', 'drugName': 'Pamidronate Disodium', 'drug_approvalDate': '1991-10-31', 'drug_atcClassID': None, 'drug_atcClassName': None, 'drug_atcClassStatus': None, 'drug_epcClassID': 'N0000175579', 'drug_epcClassName': 'Bisphosphonate', 'targetName': 'FDPS', 'targetType': 'Protein', 'target_uniprotID': 'P14324', 'targetSpecies': 'Homo sapiens', 'sourceID': 277, 'expID': 68}, {'interactionID': 77, 'drugID': 119, 'targetID': 40, 'interactionType': 'Inhibition', 'drugName': 'Pamidronate Disodium', 'drug_approvalDate': '1991-10-31', 'drug_atcClassID': None, 'drug_atcClassName': None, 'drug_atcClassStatus': None, 'drug_epcClassID': 'N0000175579', 'drug_epcClassName': 'Bisphosphonate', 'targetName': 'FDPS', 'targetType': 'Protein', 'target_uniprotID': 'P14324', 'targetSpecies': 'Homo sapiens', 'sourceID': 278, 'expID': 68}, {'interactionID': 77, 'drugID': 119, 'targetID': 40, 'interactionType': 'Inhibition', 'drugName': 'Pamidronate Disodium', 'drug_approvalDate': '1991-10-31', 'drug_atcClassID': None, 'drug_atcClassName': None, 'drug_atcClassStatus': None, 'drug_epcClassID': 'N0000175579', 'drug_epcClassName': 'Bisphosphonate', 'targetName': 'FDPS', 'targetType': 'Protein', 'target_uniprotID': 'P14324', 'targetSpecies': 'Homo sapiens', 'sourceID': 279, 'expID': 68}, {'interactionID': 77, 'drugID': 119, 'targetID': 40, 'interactionType': 'Inhibition', 'drugName': 'Pamidronate Disodium', 'drug_approvalDate': '1991-10-31', 'drug_atcClassID': None, 'drug_atcClassName': None, 'drug_atcClassStatus': None, 'drug_epcClassID': 'N0000175579', 'drug_epcClassName': 'Bisphosphonate', 'targetName': 'FDPS', 'targetType': 'Protein', 'target_uniprotID': 'P14324', 'targetSpecies': 'Homo sapiens', 'sourceID': 280, 'expID': 68}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.targetome_versioned.experiments_v1
+Column name: expID Type: INT64 Description: ID for experimental evidence supporting Targetome interactions
+Column name: exp_assayType Type: STRING Description: Assay type used for experimental evidence
+Column name: exp_assayValueLow Type: FLOAT64 Description: Low value for experimental assay
+Column name: exp_assayValueMedian Type: FLOAT64 Description: Median value for experimental assay
+Column name: exp_assayValueHigh Type: FLOAT64 Description: High value for experimental assay
+Column name: exp_assayUnits Type: STRING Description: Units of measurement for experimental assay
+Column name: exp_assayRelation Type: STRING Description: Relation of values for experimental assay
+Column name: exp_assayDescription Type: STRING Description: Experimental assay description
+Column name: exp_assaySpecies Type: STRING Description: Species used in experimental assay
+Column name: exp_parentSource Type: STRING Description: Source from which experimental assay was obtained
+Column name: sourceID Type: INT64 Description: ID for source of supporting Targetome evidence
+Column name: PubMedID Type: STRING Description: PubMedID identifying literature
+Column name: databaseName Type: STRING Description: Name of database from which supporting evidence and literature are obtained
+Column name: db_version Type: STRING Description: Database version
+Column name: db_downloadURL Type: STRING Description: URL from which database was downloaded
+Column name: db_downloadDate Type: STRING Description: Date on which database was downloaded
+Sample rows:
+[{'expID': 342, 'exp_assayType': None, 'exp_assayValueLow': nan, 'exp_assayValueMedian': nan, 'exp_assayValueHigh': nan, 'exp_assayUnits': 'nM', 'exp_assayRelation': '=', 'exp_assayDescription': None, 'exp_assaySpecies': None, 'exp_parentSource': 'Curated from the literature by BindingDB', 'sourceID': 1027, 'PubMedID': '18370373', 'databaseName': 'BindingDB', 'db_version': '2016_m6', 'db_downloadURL': 'https://www.bindingdb.org/bind/chemsearch/marvin/SDFdownload.jsp?all_download=yes', 'db_downloadDate': '07.03.2016'}, {'expID': 348, 'exp_assayType': None, 'exp_assayValueLow': nan, 'exp_assayValueMedian': nan, 'exp_assayValueHigh': nan, 'exp_assayUnits': 'nM', 'exp_assayRelation': '=', 'exp_assayDescription': None, 'exp_assaySpecies': None, 'exp_parentSource': 'Curated from the literature by BindingDB', 'sourceID': 1028, 'PubMedID': '18308563', 'databaseName': 'BindingDB', 'db_version': '2016_m6', 'db_downloadURL': 'https://www.bindingdb.org/bind/chemsearch/marvin/SDFdownload.jsp?all_download=yes', 'db_downloadDate': '07.03.2016'}, {'expID': 349, 'exp_assayType': None, 'exp_assayValueLow': nan, 'exp_assayValueMedian': nan, 'exp_assayValueHigh': nan, 'exp_assayUnits': 'nM', 'exp_assayRelation': '=', 'exp_assayDescription': None, 'exp_assaySpecies': None, 'exp_parentSource': 'Curated from the literature by BindingDB', 'sourceID': 1028, 'PubMedID': '18308563', 'databaseName': 'BindingDB', 'db_version': '2016_m6', 'db_downloadURL': 'https://www.bindingdb.org/bind/chemsearch/marvin/SDFdownload.jsp?all_download=yes', 'db_downloadDate': '07.03.2016'}, {'expID': 3873, 'exp_assayType': 'KD', 'exp_assayValueLow': nan, 'exp_assayValueMedian': 1.0, 'exp_assayValueHigh': nan, 'exp_assayUnits': 'nM', 'exp_assayRelation': '<', 'exp_assayDescription': None, 'exp_assaySpecies': None, 'exp_parentSource': 'ChEMBL', 'sourceID': 1346, 'PubMedID': '15081026', 'databaseName': 'BindingDB', 'db_version': '2016_m6', 'db_downloadURL': 'https://www.bindingdb.org/bind/chemsearch/marvin/SDFdownload.jsp?all_download=yes', 'db_downloadDate': '07.03.2016'}, {'expID': 358, 'exp_assayType': 'KD', 'exp_assayValueLow': nan, 'exp_assayValueMedian': 53.5, 'exp_assayValueHigh': nan, 'exp_assayUnits': 'nM', 'exp_assayRelation': '=', 'exp_assayDescription': None, 'exp_assaySpecies': None, 'exp_parentSource': 'Curated from the literature by BindingDB', 'sourceID': 1032, 'PubMedID': '17349580', 'databaseName': 'BindingDB', 'db_version': '2016_m6', 'db_downloadURL': 'https://www.bindingdb.org/bind/chemsearch/marvin/SDFdownload.jsp?all_download=yes', 'db_downloadDate': '07.03.2016'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.targetome_versioned.drug_synonyms_v1
+Column name: drugID Type: INT64 Description: Unique ID of the Targetome drug
+Column name: synonym Type: STRING Description: Synonym or alias for the Targetome drug
+Sample rows:
+[{'drugID': 1, 'synonym': 'Vemurafenib'}, {'drugID': 1, 'synonym': 'BRAF(V600E) Kinase Inhibitor RO5185426'}, {'drugID': 1, 'synonym': 'RO 5185426'}, {'drugID': 1, 'synonym': 'PLX4032'}, {'drugID': 1, 'synonym': 'PLX-4032'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.reactome_versioned.pathway_hierarchy_v77
+Column name: parent_id Type: STRING Description: Reactome pathway stable identifier associated with 'child' pathways
+Column name: child_id Type: STRING Description: Reactome pathway stable identifier associated with 'parent' pathways
+Sample rows:
+[{'parent_id': 'R-HSA-15869', 'child_id': 'R-HSA-8956319'}, {'parent_id': 'R-HSA-15869', 'child_id': 'R-HSA-499943'}, {'parent_id': 'R-HSA-15869', 'child_id': 'R-HSA-8956320'}, {'parent_id': 'R-HSA-15869', 'child_id': 'R-HSA-8956321'}, {'parent_id': 'R-HSA-68867', 'child_id': 'R-HSA-68616'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.reactome_versioned.pe_to_pathway_v77
+Column name: pe_stable_id Type: STRING Description: Reactome physical entity stable identifier
+Column name: pathway_stable_id Type: STRING Description: Reactome pathway stable identifier
+Column name: evidence_code Type: STRING Description: Code that indicates the type of evidence supporting physical entity relation to pathway
+Sample rows:
+[{'pe_stable_id': 'R-HSA-904852', 'pathway_stable_id': 'R-HSA-15869', 'evidence_code': 'IEA'}, {'pe_stable_id': 'R-HSA-6786263', 'pathway_stable_id': 'R-HSA-15869', 'evidence_code': 'IEA'}, {'pe_stable_id': 'R-HSA-2311338', 'pathway_stable_id': 'R-HSA-68875', 'evidence_code': 'IEA'}, {'pe_stable_id': 'R-HSA-165978', 'pathway_stable_id': 'R-HSA-68875', 'evidence_code': 'IEA'}, {'pe_stable_id': 'R-HSA-2168081', 'pathway_stable_id': 'R-HSA-68875', 'evidence_code': 'IEA'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.reactome_versioned.physical_entity_v77
+Column name: ensembl_id Type: STRING Description: Ensembl database identifier
+Column name: uniprot_id Type: STRING Description: UniProt database identifier
+Column name: stable_id Type: STRING Description: Reactome physical entity stable identifier
+Column name: name Type: STRING Description: Reactome physical entity name
+Column name: location Type: STRING Description: Reactome physical entity location
+Sample rows:
+[{'ensembl_id': 'ENSP00000494175', 'uniprot_id': 'P68871', 'stable_id': 'R-HSA-1008196', 'name': 'HBB', 'location': 'cytosol'}, {'ensembl_id': 'ENST00000647020', 'uniprot_id': 'P68871', 'stable_id': 'R-HSA-1008196', 'name': 'HBB', 'location': 'cytosol'}, {'ensembl_id': 'ENSP00000333994', 'uniprot_id': 'P68871', 'stable_id': 'R-HSA-1008196', 'name': 'HBB', 'location': 'cytosol'}, {'ensembl_id': 'ENSG00000244734', 'uniprot_id': 'P68871', 'stable_id': 'R-HSA-1008196', 'name': 'HBB', 'location': 'cytosol'}, {'ensembl_id': 'ENST00000335295', 'uniprot_id': 'P68871', 'stable_id': 'R-HSA-1008196', 'name': 'HBB', 'location': 'cytosol'}]
+--------------------------------------------------
+Table full name: isb-cgc-bq.reactome_versioned.pathway_v77
+Column name: stable_id Type: STRING Description: Reactome pathway stable identifier
+Column name: url Type: STRING Description: URL to pathway on the Reactome website
+Column name: name Type: STRING Description: Reactome pathway name
+Column name: species Type: STRING Description: Reactome pathway species
+Column name: lowest_level Type: BOOL Description: Indicates if pathway is at the lowest level in the hierarchy, i.e., not a parent
+Sample rows:
+[{'stable_id': 'R-HSA-8956319', 'url': 'https://reactome.org/PathwayBrowser/#/R-HSA-8956319', 'name': 'Nucleobase catabolism', 'species': 'Homo sapiens', 'lowest_level': False}, {'stable_id': 'R-HSA-5654743', 'url': 'https://reactome.org/PathwayBrowser/#/R-HSA-5654743', 'name': 'Signaling by FGFR4', 'species': 'Homo sapiens', 'lowest_level': False}, {'stable_id': 'R-HSA-3296482', 'url': 'https://reactome.org/PathwayBrowser/#/R-HSA-3296482', 'name': 'Defects in vitamin and cofactor metabolism', 'species': 'Homo sapiens', 'lowest_level': False}, {'stable_id': 'R-HSA-5684996', 'url': 'https://reactome.org/PathwayBrowser/#/R-HSA-5684996', 'name': 'MAPK1/MAPK3 signaling', 'species': 'Homo sapiens', 'lowest_level': False}, {'stable_id': 'R-HSA-5654732', 'url': 'https://reactome.org/PathwayBrowser/#/R-HSA-5654732', 'name': 'Negative regulation of FGFR3 signaling', 'species': 'Homo sapiens', 'lowest_level': False}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'isb-cgc-bq': {'targetome_versioned': ['target_synonyms_v1', 'sources_v1', 'interactions_v1', 'experiments_v1', 'drug_synonyms_v1'], 'reactome_versioned': ['pathway_hierarchy_v77', 'pe_to_pathway_v77', 'physical_entity_v77', 'pathway_v77']}}
+
+Task: Determine which three lowest-level Reactome pathways (with TAS evidence) have the highest chi-squared statistics, considering only Homo sapiens targets associated with sorafenib under the conditions that the median assay value is ≤ 100 and both low and high assay values are ≤ 100 or null. For each of these three pathways, how many of these targets and non-targets lie within the pathway and outside it?
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:56:58 - Thread-3234 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Find the three lowest-level Reactome pathways (TAS evidence) whose
+-- contingency tables (sorafenib targets vs. non-targets, inside vs. outside
+-- the pathway) give the highest Chi-squared values.  Also report the
+-- 2×2-table cell counts for each of these pathways.
+
+WITH
+/* --------------------------------------------------------------------------
+1.  Sorafenib drug IDs (exact match in either drugName or synonym)
+--------------------------------------------------------------------------- */
+sorafenib_drugs           AS (
+  SELECT DISTINCT drugID
+  FROM   `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE  LOWER(drugName) = 'sorafenib'
+  UNION DISTINCT
+  SELECT DISTINCT drugID
+  FROM   `isb-cgc-bq.targetome_versioned.drug_synonyms_v1`
+  WHERE  LOWER(synonym)  = 'sorafenib'
+),
+
+/* --------------------------------------------------------------------------
+2.  Sorafenib targets that satisfy the assay constraints
+--------------------------------------------------------------------------- */
+sorafenib_targets         AS (
+  SELECT DISTINCT i.targetID, i.target_uniprotID
+  FROM   `isb-cgc-bq.targetome_versioned.interactions_v1` i
+  JOIN   sorafenib_drugs            sd  ON sd.drugID = i.drugID
+  JOIN   `isb-cgc-bq.targetome_versioned.experiments_v1` e  ON e.expID = i.expID
+  WHERE  i.targetSpecies = 'Homo sapiens'
+         AND e.exp_assayValueMedian     IS NOT NULL
+         AND e.exp_assayValueMedian   <= 100
+         AND (e.exp_assayValueLow   IS NULL OR e.exp_assayValueLow  <= 100)
+         AND (e.exp_assayValueHigh  IS NULL OR e.exp_assayValueHigh <= 100)
+),
+
+/* --------------------------------------------------------------------------
+3.  All Homo sapiens Targetome protein targets having a UniProt ID
+--------------------------------------------------------------------------- */
+all_targets               AS (
+  SELECT DISTINCT targetID, target_uniprotID
+  FROM   `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE  targetSpecies = 'Homo sapiens'
+         AND target_uniprotID IS NOT NULL
+),
+
+/* --------------------------------------------------------------------------
+4.  Reactome physical-entity → pathway mappings (TAS evidence only)
+--------------------------------------------------------------------------- */
+tas_pe_to_pathway         AS (
+  SELECT DISTINCT pe_stable_id, pathway_stable_id
+  FROM   `isb-cgc-bq.reactome_versioned.pe_to_pathway_v77`
+  WHERE  evidence_code = 'TAS'
+),
+
+/* --------------------------------------------------------------------------
+5.  Map UniProt IDs to TAS pathways
+--------------------------------------------------------------------------- */
+uniprot_pathway           AS (
+  SELECT DISTINCT pe.uniprot_id, tp.pathway_stable_id
+  FROM   `isb-cgc-bq.reactome_versioned.physical_entity_v77`  pe
+  JOIN   tas_pe_to_pathway                                  tp
+         ON tp.pe_stable_id = pe.stable_id
+  WHERE  pe.uniprot_id IS NOT NULL
+),
+
+/* --------------------------------------------------------------------------
+6.  Lowest-level Homo sapiens pathways
+--------------------------------------------------------------------------- */
+lowest_level_pathways     AS (
+  SELECT stable_id, name
+  FROM   `isb-cgc-bq.reactome_versioned.pathway_v77`
+  WHERE  lowest_level = TRUE
+         AND species = 'Homo sapiens'
+),
+
+/* --------------------------------------------------------------------------
+7.  Target (Targetome) ↔ pathway mapping through UniProt IDs
+--------------------------------------------------------------------------- */
+path_target_mapping       AS (
+  SELECT DISTINCT at.targetID,
+         up.pathway_stable_id
+  FROM   all_targets          at
+  JOIN   uniprot_pathway      up
+         ON up.uniprot_id = at.target_uniprotID
+  WHERE  up.pathway_stable_id IN (SELECT stable_id FROM lowest_level_pathways)
+),
+
+/* --------------------------------------------------------------------------
+8.  Pre-compute total numbers of query and non-query targets
+--------------------------------------------------------------------------- */
+totals                    AS (
+  SELECT
+      (SELECT COUNT(DISTINCT targetID) FROM sorafenib_targets)              AS total_query,
+      (SELECT COUNT(DISTINCT targetID)
+         FROM all_targets
+        WHERE targetID NOT IN (SELECT targetID FROM sorafenib_targets))     AS total_nonquery
+),
+
+/* --------------------------------------------------------------------------
+9.  Counts per pathway
+--------------------------------------------------------------------------- */
+path_counts               AS (
+  SELECT
+      ptm.pathway_stable_id                                        AS pathway_id,
+      COUNT(DISTINCT CASE WHEN st.targetID IS NOT NULL
+                          THEN ptm.targetID END)                   AS A_in_query,
+      COUNT(DISTINCT CASE WHEN st.targetID IS NULL
+                          THEN ptm.targetID END)                   AS B_in_nonquery
+  FROM   path_target_mapping   ptm
+  LEFT JOIN sorafenib_targets  st
+         ON st.targetID = ptm.targetID
+  GROUP BY ptm.pathway_stable_id
+),
+
+/* --------------------------------------------------------------------------
+10.  Assemble 2×2 contingency table and compute Chi-squared
+--------------------------------------------------------------------------- */
+chi_sq                    AS (
+  SELECT
+      pc.pathway_id,
+      lp.name                                                  AS pathway_name,
+      pc.A_in_query                                            AS targets_in_path,
+      pc.B_in_nonquery                                         AS nontargets_in_path,
+      (t.total_query    - pc.A_in_query)                       AS targets_outside_path,
+      (t.total_nonquery - pc.B_in_nonquery)                    AS nontargets_outside_path,
+      -- Chi-squared statistic
+      (
+        (t.total_query + t.total_nonquery) *
+        POW( (pc.A_in_query * (t.total_nonquery - pc.B_in_nonquery)) -
+             (pc.B_in_nonquery * (t.total_query - pc.A_in_query)), 2 )
+      ) /
+      NULLIF( (pc.A_in_query + pc.B_in_nonquery) *
+              (t.total_query - pc.A_in_query + t.total_nonquery - pc.B_in_nonquery) *
+              (pc.A_in_query + t.total_query - pc.A_in_query) *
+              (pc.B_in_nonquery + t.total_nonquery - pc.B_in_nonquery), 0
+            )                                                 AS chi_squared
+  FROM   path_counts            pc
+  JOIN   totals                 t   ON TRUE
+  JOIN   lowest_level_pathways  lp  ON lp.stable_id = pc.pathway_id
+  WHERE  (pc.A_in_query + pc.B_in_nonquery) > 0                     -- pathway contains at least one target
+         AND (t.total_query + t.total_nonquery -
+              pc.A_in_query - pc.B_in_nonquery) > 0                 -- something outside the pathway
+)
+
+/* --------------------------------------------------------------------------
+11.  Return the 3 pathways with highest Chi-squared
+--------------------------------------------------------------------------- */
+SELECT
+    pathway_id,
+    pathway_name,
+    targets_in_path,
+    nontargets_in_path,
+    targets_outside_path,
+    nontargets_outside_path,
+    ROUND(chi_squared, 4) AS chi_squared
+FROM   chi_sq
+ORDER BY chi_squared DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:56:59 - Thread-3234 (execute) - INFO - itercount: 1
+2025-11-14 23:56:59 - Thread-3234 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Syntax error: Unexpected keyword AT at [79:19]; reason: invalidQuery, location: query, message: Syntax error: Unexpected keyword AT at [79:19]\n\nLocation: US\nJob ID: af6e3244-5e04-44f3-82f5-f387603fb8e6\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:57:45 - Thread-3234 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Three lowest-level (leaf) Reactome pathways whose TAS-supported
+    Homo sapiens proteins are most enriched for sorafenib targets that
+    meet the specified assay constraints (median ≤100 nM and low/high
+    ≤100 nM or NULL).  For each pathway we return the 2×2 contingency
+    table (targets / non-targets × inside / outside pathway) together
+    with the chi-squared statistic, ordering by the latter and keeping
+    the top three pathways.                                                    */
+
+WITH
+/* ------------------------------------------------------------------
+ 1. sorafenib drug IDs (exact match in drug name or any synonym)
+------------------------------------------------------------------- */
+sorafenib_drugs AS (
+  SELECT DISTINCT drugID
+  FROM `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE LOWER(drugName) = 'sorafenib'
+
+  UNION DISTINCT
+
+  SELECT DISTINCT drugID
+  FROM `isb-cgc-bq.targetome_versioned.drug_synonyms_v1`
+  WHERE LOWER(synonym) = 'sorafenib'
+),
+
+/* ------------------------------------------------------------------
+ 2. experiments that satisfy the potency restrictions
+------------------------------------------------------------------- */
+valid_experiments AS (
+  SELECT expID
+  FROM `isb-cgc-bq.targetome_versioned.experiments_v1`
+  WHERE exp_assayValueMedian IS NOT NULL
+        AND exp_assayValueMedian <= 100
+        AND (exp_assayValueLow  IS NULL OR exp_assayValueLow  <= 100)
+        AND (exp_assayValueHigh IS NULL OR exp_assayValueHigh <= 100)
+),
+
+/* ------------------------------------------------------------------
+ 3. sorafenib targets (Homo sapiens, potency filter satisfied)
+------------------------------------------------------------------- */
+sorafenib_targets AS (
+  SELECT DISTINCT i.targetID, i.target_uniprotID
+  FROM `isb-cgc-bq.targetome_versioned.interactions_v1` i
+  JOIN sorafenib_drugs sd
+    ON sd.drugID = i.drugID
+  JOIN valid_experiments ve
+    ON ve.expID = i.expID
+  WHERE i.targetSpecies = 'Homo sapiens'
+),
+
+/* ------------------------------------------------------------------
+ 4. all Homo sapiens protein targets that have a UniProt ID
+------------------------------------------------------------------- */
+all_targets AS (
+  SELECT DISTINCT targetID, target_uniprotID
+  FROM `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE targetSpecies = 'Homo sapiens'
+        AND target_uniprotID IS NOT NULL
+),
+
+/* ------------------------------------------------------------------
+ 5. Reactome physical-entity → pathway links with TAS evidence
+------------------------------------------------------------------- */
+tas_pe_to_pathway AS (
+  SELECT DISTINCT pe_stable_id, pathway_stable_id
+  FROM `isb-cgc-bq.reactome_versioned.pe_to_pathway_v77`
+  WHERE evidence_code = 'TAS'
+),
+
+/* ------------------------------------------------------------------
+ 6. Map UniProt IDs to TAS pathways
+------------------------------------------------------------------- */
+uniprot_to_pathway AS (
+  SELECT DISTINCT pe.uniprot_id, tpp.pathway_stable_id
+  FROM `isb-cgc-bq.reactome_versioned.physical_entity_v77` pe
+  JOIN tas_pe_to_pathway tpp
+    ON tpp.pe_stable_id = pe.stable_id
+  WHERE pe.uniprot_id IS NOT NULL
+),
+
+/* ------------------------------------------------------------------
+ 7. Lowest-level Homo sapiens Reactome pathways
+------------------------------------------------------------------- */
+leaf_pathways AS (
+  SELECT stable_id, name
+  FROM `isb-cgc-bq.reactome_versioned.pathway_v77`
+  WHERE lowest_level IS TRUE
+        AND species = 'Homo sapiens'
+),
+
+/* ------------------------------------------------------------------
+ 8. Map Targetome targets to leaf TAS pathways through UniProt IDs
+------------------------------------------------------------------- */
+pathway_target_map AS (
+  SELECT DISTINCT t.targetID,
+         utp.pathway_stable_id AS pathway_id
+  FROM all_targets AS t
+  JOIN uniprot_to_pathway utp
+    ON utp.uniprot_id = t.target_uniprotID
+  WHERE utp.pathway_stable_id IN (SELECT stable_id FROM leaf_pathways)
+),
+
+/* ------------------------------------------------------------------
+ 9. Pre-compute numbers of query (sorafenib) vs. non-query targets
+------------------------------------------------------------------- */
+totals AS (
+  SELECT
+    COUNT(DISTINCT st.targetID)                                              AS n_query,
+    COUNT(DISTINCT t.targetID) - COUNT(DISTINCT st.targetID)                 AS n_nonquery
+  FROM all_targets t
+  LEFT JOIN sorafenib_targets st
+    ON st.targetID = t.targetID
+),
+
+/* ------------------------------------------------------------------
+10. For every pathway, build 2×2 contingency counts
+------------------------------------------------------------------- */
+pathway_counts AS (
+  SELECT
+      ptm.pathway_id,
+      COUNT(DISTINCT IF(st.targetID IS NOT NULL, ptm.targetID, NULL)) AS a_query_in_path,      -- A
+      COUNT(DISTINCT IF(st.targetID IS NULL,  ptm.targetID, NULL))    AS c_nonquery_in_path    -- C
+  FROM pathway_target_map ptm
+  LEFT JOIN sorafenib_targets st
+    ON st.targetID = ptm.targetID
+  GROUP BY pathway_id
+),
+
+/* ------------------------------------------------------------------
+11. Combine counts, derive remaining cells, compute chi-squared
+------------------------------------------------------------------- */
+chi2 AS (
+  SELECT
+    pc.pathway_id,
+    lp.name                                           AS pathway_name,
+    pc.a_query_in_path                                AS targets_in_path,        -- A
+    pc.c_nonquery_in_path                             AS nontargets_in_path,     -- C
+    (tot.n_query    - pc.a_query_in_path)             AS targets_outside_path,   -- B
+    (tot.n_nonquery - pc.c_nonquery_in_path)          AS nontargets_outside_path,-- D
+    -- Chi-squared statistic:  (N*(AD-BC)^2) / ((A+B)*(C+D)*(A+C)*(B+D))
+    SAFE_DIVIDE(
+        (tot.n_query + tot.n_nonquery)
+        * POW( (pc.a_query_in_path * (tot.n_nonquery - pc.c_nonquery_in_path))
+             - ( (tot.n_query - pc.a_query_in_path) * pc.c_nonquery_in_path ), 2 ),
+        (pc.a_query_in_path + (tot.n_query - pc.a_query_in_path))
+        * (pc.c_nonquery_in_path + (tot.n_nonquery - pc.c_nonquery_in_path))
+        * (pc.a_query_in_path + pc.c_nonquery_in_path)
+        * ((tot.n_query - pc.a_query_in_path) + (tot.n_nonquery - pc.c_nonquery_in_path))
+    )                                                 AS chi_sq
+  FROM pathway_counts pc
+  CROSS JOIN totals tot
+  JOIN leaf_pathways lp
+    ON lp.stable_id = pc.pathway_id
+)
+
+/* ------------------------------------------------------------------
+12. Return the top 3 pathways by chi-squared
+------------------------------------------------------------------- */
+SELECT
+  pathway_id,
+  pathway_name,
+  targets_in_path,
+  nontargets_in_path,
+  targets_outside_path,
+  nontargets_outside_path,
+  ROUND(chi_sq, 4) AS chi_squared
+FROM chi2
+WHERE chi_sq IS NOT NULL
+ORDER BY chi_sq DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:57:46 - Thread-3234 (execute) - INFO - itercount: 2
+2025-11-14 23:57:46 - Thread-3234 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: ce19ce5e-880d-441d-afb5-cd6568a0533f\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:58:18 - Thread-3234 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Identify the three lowest-level (leaf) Reactome pathways whose TAS-
+    supported Homo sapiens proteins are most strongly enriched for
+    sorafenib targets that meet the potency filter
+    (median ≤100 nM and low/high ≤100 nM or NULL).                     */
+
+WITH
+/* ------------------------------------------------------------------ */
+/* 0)  Narrowed view of Targetome interactions – only columns needed,
+       only Homo sapiens entries                                      */
+interactions_human AS (
+  SELECT DISTINCT
+         interactionID, drugID, targetID, target_uniprotID, expID
+  FROM   `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE  targetSpecies = 'Homo sapiens'
+        AND target_uniprotID IS NOT NULL
+),
+
+/* ------------------------------------------------------------------ */
+/* 1)  Sorafenib drug IDs (taken only from the synonym table – small)  */
+sorafenib_drugs AS (
+  SELECT DISTINCT drugID
+  FROM `isb-cgc-bq.targetome_versioned.drug_synonyms_v1`
+  WHERE LOWER(synonym) = 'sorafenib'
+),
+
+/* ------------------------------------------------------------------ */
+/* 2)  Experiments that fulfil the potency constraints                */
+valid_experiments AS (
+  SELECT expID
+  FROM `isb-cgc-bq.targetome_versioned.experiments_v1`
+  WHERE exp_assayValueMedian IS NOT NULL
+        AND exp_assayValueMedian <= 100
+        AND (exp_assayValueLow  IS NULL OR exp_assayValueLow  <= 100)
+        AND (exp_assayValueHigh IS NULL OR exp_assayValueHigh <= 100)
+),
+
+/* ------------------------------------------------------------------ */
+/* 3)  Sorafenib targets (Homo sapiens, potency filter passed)        */
+sorafenib_targets AS (
+  SELECT DISTINCT ih.targetID
+  FROM   interactions_human ih
+  JOIN   sorafenib_drugs  sd   ON sd.drugID = ih.drugID
+  JOIN   valid_experiments ve  ON ve.expID  = ih.expID
+),
+
+/* ------------------------------------------------------------------ */
+/* 4)  All Homo sapiens protein targets observed in Targetome         */
+all_targets AS (
+  SELECT DISTINCT targetID, target_uniprotID
+  FROM   interactions_human
+),
+
+/* ------------------------------------------------------------------ */
+/* 5)  Reactome physical-entity → pathway links with TAS evidence     */
+tas_pe_to_pathway AS (
+  SELECT pe_stable_id, pathway_stable_id
+  FROM   `isb-cgc-bq.reactome_versioned.pe_to_pathway_v77`
+  WHERE  evidence_code = 'TAS'
+),
+
+/* ------------------------------------------------------------------ */
+/* 6)  Map UniProt IDs to TAS pathways                                */
+uniprot_to_pathway AS (
+  SELECT DISTINCT pe.uniprot_id, tpp.pathway_stable_id
+  FROM   `isb-cgc-bq.reactome_versioned.physical_entity_v77` pe
+  JOIN   tas_pe_to_pathway tpp
+         ON tpp.pe_stable_id = pe.stable_id
+  WHERE  pe.uniprot_id IS NOT NULL
+),
+
+/* ------------------------------------------------------------------ */
+/* 7)  Lowest-level Homo sapiens Reactome pathways                    */
+leaf_pathways AS (
+  SELECT stable_id, name
+  FROM   `isb-cgc-bq.reactome_versioned.pathway_v77`
+  WHERE  lowest_level = TRUE
+        AND species = 'Homo sapiens'
+),
+
+/* ------------------------------------------------------------------ */
+/* 8)  Map Targetome targets to leaf TAS pathways via UniProt ID      */
+pathway_target_map AS (
+  SELECT DISTINCT
+         at.targetID,
+         utp.pathway_stable_id AS pathway_id
+  FROM   all_targets at
+  JOIN   uniprot_to_pathway utp
+         ON utp.uniprot_id = at.target_uniprotID
+  JOIN   leaf_pathways lp
+         ON lp.stable_id = utp.pathway_stable_id          -- retain only leaves
+),
+
+/* ------------------------------------------------------------------ */
+/* 9)  Totals of query (sorafenib) vs. non-query targets              */
+totals AS (
+  SELECT
+    COUNT(DISTINCT st.targetID)                               AS n_query,
+    COUNT(DISTINCT at.targetID) -
+    COUNT(DISTINCT st.targetID)                               AS n_nonquery
+  FROM all_targets at
+  LEFT JOIN sorafenib_targets st
+         ON st.targetID = at.targetID
+),
+
+/* ------------------------------------------------------------------ */
+/* 10) Build 2×2 contingency table counts per pathway                 */
+pathway_counts AS (
+  SELECT
+      ptm.pathway_id,
+      COUNT(DISTINCT IF(st.targetID IS NOT NULL, ptm.targetID, NULL)) AS a_in_path,
+      COUNT(DISTINCT IF(st.targetID IS NULL,  ptm.targetID, NULL))    AS c_in_path
+  FROM pathway_target_map ptm
+  LEFT JOIN sorafenib_targets st
+         ON st.targetID = ptm.targetID
+  GROUP BY pathway_id
+),
+
+/* ------------------------------------------------------------------ */
+/* 11) Compute chi-squared statistic for each pathway                 */
+chi2 AS (
+  SELECT
+      pc.pathway_id,
+      lp.name                                            AS pathway_name,
+      pc.a_in_path                                       AS targets_in_path,          -- A
+      pc.c_in_path                                       AS nontargets_in_path,       -- C
+      (tot.n_query    - pc.a_in_path)                    AS targets_outside_path,     -- B
+      (tot.n_nonquery - pc.c_in_path)                    AS nontargets_outside_path,  -- D
+      SAFE_DIVIDE(
+        (tot.n_query + tot.n_nonquery)
+        * POW( pc.a_in_path      * (tot.n_nonquery - pc.c_in_path)
+             - (tot.n_query - pc.a_in_path) * pc.c_in_path , 2 ),
+        (pc.a_in_path + (tot.n_query - pc.a_in_path))        -- A+B
+        * (pc.c_in_path + (tot.n_nonquery - pc.c_in_path))   -- C+D
+        * (pc.a_in_path + pc.c_in_path)                      -- A+C
+        * ((tot.n_query - pc.a_in_path)
+           + (tot.n_nonquery - pc.c_in_path))                -- B+D
+      ) AS chi_squared
+  FROM pathway_counts pc
+  CROSS JOIN totals tot
+  JOIN leaf_pathways lp
+       ON lp.stable_id = pc.pathway_id
+)
+
+/* ------------------------------------------------------------------ */
+/* 12)  Return the three pathways with the highest chi-squared        */
+SELECT
+    pathway_id,
+    pathway_name,
+    targets_in_path,
+    nontargets_in_path,
+    targets_outside_path,
+    nontargets_outside_path,
+    ROUND(chi_squared, 4) AS chi_squared
+FROM chi2
+WHERE chi_squared IS NOT NULL
+ORDER BY chi_squared DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:58:18 - Thread-3234 (execute) - INFO - itercount: 3
+2025-11-14 23:58:18 - Thread-3234 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Syntax error: Unexpected keyword AT at [84:10]; reason: invalidQuery, location: query, message: Syntax error: Unexpected keyword AT at [84:10]\n\nLocation: US\nJob ID: 0eeef948-7889-40ed-87ec-cf0f37e4d727\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:58:38 - Thread-3234 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Three lowest-level Reactome pathways (TAS evidence) that are most
+    enriched for sorafenib targets passing the potency filter
+    (median ≤100 nM and low/high ≤100 nM or NULL).  For each pathway
+    we return the 2×2 contingency-table cell counts and the
+    chi-squared statistic.                                                */
+
+WITH
+/* ------------------------------------------------------------------ */
+/* A)  Only necessary columns from interactions – restrict to Homo sapiens */
+interactions_human AS (
+  SELECT DISTINCT
+         interactionID,
+         drugID,
+         targetID,
+         target_uniprotID,
+         expID
+  FROM `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE targetSpecies = 'Homo sapiens'
+        AND target_uniprotID IS NOT NULL
+),
+
+/* ------------------------------------------------------------------ */
+/* B)  Sorafenib drugIDs (from synonyms table, which is small) */
+sorafenib_drugs AS (
+  SELECT DISTINCT drugID
+  FROM `isb-cgc-bq.targetome_versioned.drug_synonyms_v1`
+  WHERE LOWER(synonym) = 'sorafenib'
+),
+
+/* ------------------------------------------------------------------ */
+/* C)  Experiments that meet assay constraints */
+valid_experiments AS (
+  SELECT expID
+  FROM `isb-cgc-bq.targetome_versioned.experiments_v1`
+  WHERE exp_assayValueMedian IS NOT NULL
+        AND exp_assayValueMedian <= 100
+        AND (exp_assayValueLow  IS NULL OR exp_assayValueLow  <= 100)
+        AND (exp_assayValueHigh IS NULL OR exp_assayValueHigh <= 100)
+),
+
+/* ------------------------------------------------------------------ */
+/* D)  Sorafenib targets (meeting potency filter) */
+sorafenib_targets AS (
+  SELECT DISTINCT ih.targetID
+  FROM interactions_human      AS ih
+  JOIN sorafenib_drugs         AS sd  ON sd.drugID = ih.drugID
+  JOIN valid_experiments       AS ve  ON ve.expID  = ih.expID
+),
+
+/* ------------------------------------------------------------------ */
+/* E)  All Homo sapiens protein targets with UniProt IDs */
+all_targets AS (
+  SELECT DISTINCT targetID, target_uniprotID
+  FROM interactions_human
+),
+
+/* ------------------------------------------------------------------ */
+/* F)  Reactome physical-entity → pathway (TAS evidence only) */
+tas_pe_to_pathway AS (
+  SELECT pe_stable_id, pathway_stable_id
+  FROM `isb-cgc-bq.reactome_versioned.pe_to_pathway_v77`
+  WHERE evidence_code = 'TAS'
+),
+
+/* ------------------------------------------------------------------ */
+/* G)  Map UniProt IDs to TAS pathways */
+uniprot_to_pathway AS (
+  SELECT DISTINCT pe.uniprot_id, tp.pathway_stable_id
+  FROM `isb-cgc-bq.reactome_versioned.physical_entity_v77`  AS pe
+  JOIN tas_pe_to_pathway                                   AS tp
+    ON tp.pe_stable_id = pe.stable_id
+  WHERE pe.uniprot_id IS NOT NULL
+),
+
+/* ------------------------------------------------------------------ */
+/* H)  Lowest-level Homo sapiens pathways */
+leaf_pathways AS (
+  SELECT stable_id, name
+  FROM `isb-cgc-bq.reactome_versioned.pathway_v77`
+  WHERE lowest_level = TRUE
+        AND species = 'Homo sapiens'
+),
+
+/* ------------------------------------------------------------------ */
+/* I)  Map Targetome targets to leaf TAS pathways via UniProt */
+pathway_target_map AS (
+  SELECT DISTINCT
+         a.targetID,
+         utp.pathway_stable_id AS pathway_id
+  FROM all_targets            AS a
+  JOIN uniprot_to_pathway     AS utp ON utp.uniprot_id = a.target_uniprotID
+  JOIN leaf_pathways          AS lp  ON lp.stable_id   = utp.pathway_stable_id
+),
+
+/* ------------------------------------------------------------------ */
+/* J)  Totals of query (sorafenib) vs. non-query targets */
+totals AS (
+  SELECT
+    COUNT(DISTINCT st.targetID)                                  AS n_query,
+    COUNT(DISTINCT a.targetID) -
+    COUNT(DISTINCT st.targetID)                                  AS n_nonquery
+  FROM all_targets AS a
+  LEFT JOIN sorafenib_targets AS st
+         ON st.targetID = a.targetID
+),
+
+/* ------------------------------------------------------------------ */
+/* K)  Contingency-table counts per pathway */
+pathway_counts AS (
+  SELECT
+      ptm.pathway_id,
+      COUNT(DISTINCT IF(st.targetID IS NOT NULL, ptm.targetID, NULL)) AS a_in_path, -- targets in path
+      COUNT(DISTINCT IF(st.targetID IS NULL,  ptm.targetID, NULL))    AS c_in_path  -- non-targets in path
+  FROM pathway_target_map AS ptm
+  LEFT JOIN sorafenib_targets AS st
+         ON st.targetID = ptm.targetID
+  GROUP BY pathway_id
+),
+
+/* ------------------------------------------------------------------ */
+/* L)  Chi-squared statistic per pathway */
+chi2 AS (
+  SELECT
+      pc.pathway_id,
+      lp.name                                   AS pathway_name,
+      pc.a_in_path                              AS targets_in_path,          -- A
+      pc.c_in_path                              AS nontargets_in_path,       -- C
+      (tot.n_query    - pc.a_in_path)           AS targets_outside_path,     -- B
+      (tot.n_nonquery - pc.c_in_path)           AS nontargets_outside_path,  -- D
+      SAFE_DIVIDE(
+        (tot.n_query + tot.n_nonquery)
+        * POW( pc.a_in_path * (tot.n_nonquery - pc.c_in_path)
+             - (tot.n_query - pc.a_in_path) * pc.c_in_path , 2 ),
+        (pc.a_in_path + (tot.n_query - pc.a_in_path))            -- A+B
+        * (pc.c_in_path + (tot.n_nonquery - pc.c_in_path))       -- C+D
+        * (pc.a_in_path + pc.c_in_path)                          -- A+C
+        * ((tot.n_query - pc.a_in_path)
+           + (tot.n_nonquery - pc.c_in_path))                    -- B+D
+      ) AS chi_squared
+  FROM pathway_counts pc
+  CROSS JOIN totals tot
+  JOIN leaf_pathways lp
+    ON lp.stable_id = pc.pathway_id
+)
+
+/* ------------------------------------------------------------------ */
+/* M)  Final output: top 3 pathways by chi-squared                    */
+SELECT
+  pathway_id,
+  pathway_name,
+  targets_in_path,
+  nontargets_in_path,
+  targets_outside_path,
+  nontargets_outside_path,
+  ROUND(chi_squared, 4) AS chi_squared
+FROM chi2
+WHERE chi_squared IS NOT NULL
+ORDER BY chi_squared DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:58:39 - Thread-3234 (execute) - INFO - itercount: 4
+2025-11-14 23:58:39 - Thread-3234 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 846014b9-9d66-4b00-ae9c-c72a94cfc397\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:59:18 - Thread-3234 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Three lowest-level Reactome pathways (TAS evidence) whose human
+    proteins are most enriched for sorafenib targets with
+    exp_assayValueMedian ≤ 100 nM and low/high ≤ 100 nM or NULL.        */
+
+WITH
+/* 1. Homo-sapiens interactions with only needed columns -------------*/
+interactions_human AS (
+  SELECT DISTINCT
+         interactionID,
+         drugID,
+         targetID,
+         target_uniprotID,
+         expID
+  FROM `isb-cgc-bq.targetome_versioned.interactions_v1`
+  WHERE targetSpecies = 'Homo sapiens'
+    AND target_uniprotID IS NOT NULL
+),
+
+/* 2. Sorafenib drugIDs (tiny table) ---------------------------------*/
+sorafenib_drugs AS (
+  SELECT DISTINCT drugID
+  FROM `isb-cgc-bq.targetome_versioned.drug_synonyms_v1`
+  WHERE LOWER(synonym) = 'sorafenib'
+),
+
+/* 3. Experiments passing potency filter -----------------------------*/
+valid_experiments AS (
+  SELECT expID
+  FROM `isb-cgc-bq.targetome_versioned.experiments_v1`
+  WHERE exp_assayValueMedian IS NOT NULL
+    AND exp_assayValueMedian <= 100
+    AND (exp_assayValueLow  IS NULL OR exp_assayValueLow  <= 100)
+    AND (exp_assayValueHigh IS NULL OR exp_assayValueHigh <= 100)
+),
+
+/* 4. Sorafenib targets (passing potency filter) ---------------------*/
+sorafenib_targets AS (
+  SELECT DISTINCT ih.targetID
+  FROM   interactions_human  AS ih
+  JOIN   sorafenib_drugs     AS sd ON sd.drugID = ih.drugID
+  JOIN   valid_experiments   AS ve ON ve.expID  = ih.expID
+),
+
+/* 5. All human protein targets (with UniProt) -----------------------*/
+all_targets AS (
+  SELECT DISTINCT targetID, target_uniprotID
+  FROM   interactions_human
+),
+
+/* 6. TAS physical-entity → pathway links ----------------------------*/
+tas_pe_to_pathway AS (
+  SELECT pe_stable_id, pathway_stable_id
+  FROM   `isb-cgc-bq.reactome_versioned.pe_to_pathway_v77`
+  WHERE  evidence_code = 'TAS'
+),
+
+/* 7. UniProt → pathway via TAS links --------------------------------*/
+uniprot_to_pathway AS (
+  SELECT DISTINCT pe.uniprot_id, tp.pathway_stable_id
+  FROM   `isb-cgc-bq.reactome_versioned.physical_entity_v77` AS pe
+  JOIN   tas_pe_to_pathway                                AS tp
+         ON tp.pe_stable_id = pe.stable_id
+  WHERE  pe.uniprot_id IS NOT NULL
+),
+
+/* 8. Lowest-level Homo sapiens pathways -----------------------------*/
+leaf_pathways AS (
+  SELECT stable_id, name
+  FROM   `isb-cgc-bq.reactome_versioned.pathway_v77`
+  WHERE  lowest_level = TRUE
+    AND  species = 'Homo sapiens'
+),
+
+/* 9. Map targets to leaf TAS pathways -------------------------------*/
+pathway_target_map AS (
+  SELECT DISTINCT
+         agt.targetID,
+         utp.pathway_stable_id AS pathway_id
+  FROM   all_targets        AS agt
+  JOIN   uniprot_to_pathway AS utp ON utp.uniprot_id = agt.target_uniprotID
+  JOIN   leaf_pathways      AS lp  ON lp.stable_id   = utp.pathway_stable_id
+),
+
+/*10. Totals of query vs. non-query targets --------------------------*/
+totals AS (
+  SELECT
+    COUNT(DISTINCT st.targetID)                        AS n_query,
+    COUNT(DISTINCT agt.targetID)
+      - COUNT(DISTINCT st.targetID)                    AS n_nonquery
+  FROM all_targets           AS agt
+  LEFT JOIN sorafenib_targets AS st
+         ON st.targetID = agt.targetID
+),
+
+/*11. Pathway contingency counts ------------------------------------*/
+pathway_counts AS (
+  SELECT
+      ptm.pathway_id,
+      COUNT(DISTINCT IF(st.targetID IS NOT NULL, ptm.targetID, NULL)) AS a_in_path, -- targets
+      COUNT(DISTINCT IF(st.targetID IS NULL,  ptm.targetID, NULL))    AS c_in_path  -- non-targets
+  FROM pathway_target_map ptm
+  LEFT JOIN sorafenib_targets st
+         ON st.targetID = ptm.targetID
+  GROUP BY pathway_id
+),
+
+/*12. Chi-squared per pathway ---------------------------------------*/
+chi2 AS (
+  SELECT
+      pc.pathway_id,
+      lp.name                               AS pathway_name,
+      pc.a_in_path                          AS targets_in_path,          -- A
+      pc.c_in_path                          AS nontargets_in_path,       -- C
+      (tot.n_query    - pc.a_in_path)       AS targets_outside_path,     -- B
+      (tot.n_nonquery - pc.c_in_path)       AS nontargets_outside_path,  -- D
+      SAFE_DIVIDE(
+        (tot.n_query + tot.n_nonquery)
+        * POW( pc.a_in_path * (tot.n_nonquery - pc.c_in_path)
+             - (tot.n_query - pc.a_in_path) * pc.c_in_path , 2 ),
+        (pc.a_in_path + (tot.n_query - pc.a_in_path))        -- A+B
+      * (pc.c_in_path + (tot.n_nonquery - pc.c_in_path))     -- C+D
+      * (pc.a_in_path + pc.c_in_path)                        -- A+C
+      * ((tot.n_query - pc.a_in_path)
+         + (tot.n_nonquery - pc.c_in_path))                  -- B+D
+      ) AS chi_squared
+  FROM pathway_counts pc
+  CROSS JOIN totals tot
+  JOIN leaf_pathways lp
+       ON lp.stable_id = pc.pathway_id
+)
+
+/*13. Final output --------------------------------------------------*/
+SELECT
+  pathway_id,
+  pathway_name,
+  targets_in_path,
+  nontargets_in_path,
+  targets_outside_path,
+  nontargets_outside_path,
+  ROUND(chi_squared, 4) AS chi_squared
+FROM chi2
+WHERE chi_squared IS NOT NULL
+ORDER BY chi_squared DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:59:19 - Thread-3234 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:59:19 - Thread-3234 (execute) - INFO - Max Iter, remove file

@@ -1,0 +1,1 @@
+SELECT 'E 40 St & Madison Ave' AS start_station_name;

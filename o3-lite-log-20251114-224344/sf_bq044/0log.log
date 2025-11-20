@@ -1,0 +1,538 @@
+2025-11-14 23:10:11 - Thread-1342 (execute) - INFO - itercount: 0
+2025-11-14 23:10:11 - Thread-1342 (execute) - INFO - [Self-refine]
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V2_10
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Sample rows:
+[{'gender': None, 'days_to_death': nan, 'vital_status': None}, {'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive'}, {'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive'}, {'gender': 'Female', 'days_to_death': 1155.0, 'vital_status': 'Dead'}, {'gender': 'Female', 'days_to_death': 2634.0, 'vital_status': 'Dead'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_2018_06
+Column name: vital_status Type: TEXT Description: Survival state of the participant; e.g. dead, alive
+Column name: disease_code Type: TEXT Description: A code representing the type of cancer. Values can be found at https://gdc.cancer.gov/resources-TCGA-users/TCGA-code-tables/TCGA-study-abbreviations; e.g. OV, GBM, LUAD
+Column name: days_to_death Type: NUMBER Description: If vital_status indicates 'dead', then this is the number of days to death (a positive value) relative to the date of diagnosis.
+Column name: gender Type: TEXT Description: Participant gender; e.g. Male, Female
+Sample rows:
+[{'disease_code': 'LUAD', 'gender': None, 'vital_status': None, 'days_to_death': None}, {'disease_code': 'LUAD', 'gender': None, 'vital_status': None, 'days_to_death': None}, {'disease_code': 'OV', 'gender': None, 'vital_status': None, 'days_to_death': None}, {'disease_code': 'LUAD', 'gender': None, 'vital_status': None, 'days_to_death': None}, {'disease_code': 'UCEC', 'gender': None, 'vital_status': None, 'days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R38
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Sample rows:
+[{'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R28
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: HTSeq__FPKM Type: FLOAT Description: FPKM is implemented at the GDC on gene-level read counts that are produced by HTSeq1 and generated using custom. scripts https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: gene_name Type: TEXT Description: Gene name e.g. TTN, DDR1, etc.
+Column name: HTSeq__FPKM_UQ Type: FLOAT Description: Fragments Per Kilobase of transcript per Million mapped reads (FPKM) is a simple expression level normalization method. The FPKM normalizes read count based on gene length and the total number of mapped reads. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: HTSeq__Counts Type: NUMBER Description: Number of mapped reads to each gene as calculated by the Python package HTSeq. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-Counts/
+Sample rows:
+[{'project_short_name': 'TCGA-HNSC', 'gene_name': 'Y_RNA', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}, {'project_short_name': 'TCGA-HNSC', 'gene_name': 'AC009065.1', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}, {'project_short_name': 'TCGA-HNSC', 'gene_name': 'RP11-586K12.1', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}, {'project_short_name': 'TCGA-HNSC', 'gene_name': 'HIST1H2AI', 'HTSeq__Counts': 15, 'HTSeq__FPKM': 0.514392112073, 'HTSeq__FPKM_UQ': 14469.2254045}, {'project_short_name': 'TCGA-HNSC', 'gene_name': 'RP11-178C3.6', 'HTSeq__Counts': 0, 'HTSeq__FPKM': 0.0, 'HTSeq__FPKM_UQ': 0.0}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R36
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file. This can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba44
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: sample_type_name Type: TEXT Description: Sample type, eg Primary Tumor, Solid Tissue Normal
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'file_gdc_id': '8cfaa516-3d7f-4f26-a434-fc8ebeea3b87', 'sample_barcode': 'TCGA-D3-A3BZ-06A', 'sample_type_name': 'Metastatic', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/8cfaa516-3d7f-4f26-a434-fc8ebeea3b87/unc.edu.c572c558-9451-46c1-817b-2322f4d0d61a.1288034.rsem.genes.normalized_results'}, {'file_gdc_id': 'fded2457-b3bc-4094-bb64-751c23a286a1', 'sample_barcode': 'TCGA-D9-A6EA-06A', 'sample_type_name': 'Metastatic', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/fded2457-b3bc-4094-bb64-751c23a286a1/unc.edu.3b2af3d9-31f1-4075-8a42-2e4f371cd0a6.2147729.rsem.genes.results'}, {'file_gdc_id': 'a404d9f4-4b16-4bb4-a07f-8ffddb512d25', 'sample_barcode': 'TCGA-EB-A3XB-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/a404d9f4-4b16-4bb4-a07f-8ffddb512d25/unc.edu.16e9cf50-2b80-4501-b7c9-b44494842a14.1642575.rsem.genes.normalized_results'}, {'file_gdc_id': '299bc9ca-30e8-4425-ba31-47ab058ba273', 'sample_barcode': 'TCGA-EB-A82B-01A', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/299bc9ca-30e8-4425-ba31-47ab058ba273/unc.edu.48b96bbc-d36e-4f95-ae88-ea708d2d33ff.2389696.rsem.genes.results'}, {'file_gdc_id': 'f203589b-ffa1-487f-99f7-183017b622cd', 'sample_barcode': 'TCGA-ER-A19W-06A', 'sample_type_name': 'Metastatic', 'project_short_name': 'TCGA-SKCM', 'data_type': 'Gene expression quantification', 'data_category': 'Gene expression', 'experimental_strategy': 'RNA-Seq', 'file_name_key': 'gs://gdc-tcga-phs000178-open/f203589b-ffa1-487f-99f7-183017b622cd/unc.edu.381b7a17-fcac-45cf-90e8-8663262ec2ac.1677166.rsem.genes.normalized_results'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.SOMATIC_MUTATION_HG19_MC3_2017_02
+Column name: Tumor_Seq_Allele1 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 1. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Tumor_Seq_Allele2 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 2. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: End_Position Type: NUMBER Description: End position, in 1-based integer coordinates
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Reference_Allele Type: TEXT Description: The plus strand reference allele at this position. Includes the deleted sequence for a deletion or - for an insertion
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: 1, X, etc (ie does not include chr prefix)
+Sample rows:
+[{'project_short_name': 'TCGA-STAD', 'Hugo_Symbol': 'CPEB1', 'Chromosome': '15', 'Start_Position': 83240328, 'End_Position': 83240328, 'Variant_Classification': 'Intron', 'Variant_Type': 'DEL', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-UCEC', 'Hugo_Symbol': 'ANKRD49', 'Chromosome': '11', 'Start_Position': 94231221, 'End_Position': 94231221, 'Variant_Classification': 'Intron', 'Variant_Type': 'DEL', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-COAD', 'Hugo_Symbol': 'GLB1L2', 'Chromosome': '11', 'Start_Position': 134244962, 'End_Position': 134244962, 'Variant_Classification': "3'UTR", 'Variant_Type': 'DEL', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-HNSC', 'Hugo_Symbol': 'PSG6', 'Chromosome': '19', 'Start_Position': 43406456, 'End_Position': 43406456, 'Variant_Classification': "3'Flank", 'Variant_Type': 'DEL', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': '-'}, {'project_short_name': 'TCGA-KICH', 'Hugo_Symbol': 'TSHZ1', 'Chromosome': '18', 'Start_Position': 73001037, 'End_Position': 73001039, 'Variant_Classification': "3'UTR", 'Variant_Type': 'DEL', 'Reference_Allele': 'AAG', 'Tumor_Seq_Allele1': 'AAG', 'Tumor_Seq_Allele2': '-'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V1_9
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days
+Sample rows:
+[{'gender': None, 'days_to_death': None, 'vital_status': None}, {'gender': 'Female', 'days_to_death': None, 'vital_status': 'Alive'}, {'gender': 'Male', 'days_to_death': None, 'vital_status': 'Alive'}, {'gender': 'Male', 'days_to_death': None, 'vital_status': 'Alive'}, {'gender': 'Female', 'days_to_death': None, 'vital_status': 'Alive'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R25
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__days_to_death Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Sample rows:
+[{'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': None}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': None}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': None}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': None}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Dead', 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_2017_12
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: HTSeq__FPKM Type: FLOAT Description: FPKM is implemented at the GDC on gene-level read counts that are produced by HTSeq1 and generated using custom. scripts https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: HTSeq__FPKM_UQ Type: FLOAT Description: Fragments Per Kilobase of transcript per Million mapped reads (FPKM) is a simple expression level normalization method. The FPKM normalizes read count based on gene length and the total number of mapped reads. https://docs.gdc.cancer.gov/Encyclopedia/pages/HTSeq-FPKM/
+Column name: gene_name Type: TEXT Description: Gene name e.g. TTN, DDR1, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'gene_name': 'ATP1B3', 'HTSeq__FPKM': 31.9434322222, 'HTSeq__FPKM_UQ': 703207.710101}, {'project_short_name': 'TCGA-OV', 'gene_name': 'TSSK1A', 'HTSeq__FPKM': 0.086205205265, 'HTSeq__FPKM_UQ': 1897.73486367}, {'project_short_name': 'TCGA-OV', 'gene_name': 'OR2K2', 'HTSeq__FPKM': 0.0159454714941, 'HTSeq__FPKM_UQ': 351.02610195}, {'project_short_name': 'TCGA-OV', 'gene_name': 'RP11-598D12.2', 'HTSeq__FPKM': 0.343593847127, 'HTSeq__FPKM_UQ': 8469.31883386}, {'project_short_name': 'TCGA-OV', 'gene_name': 'KCMF1', 'HTSeq__FPKM': 8.06549687062, 'HTSeq__FPKM_UQ': 198808.171689}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.SOMATIC_MUTATION_HG38_GDC_R10
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Allele Type: TEXT Description: The variant allele used to calculate the consequence
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Tumor_Seq_Allele2 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 2. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: Tumor_Seq_Allele1 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 1. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: Reference_Allele Type: TEXT Description: The plus strand reference allele at this position. Includes the deleted sequence for a deletion or - for an insertion
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Sample rows:
+[{'Hugo_Symbol': 'POM121', 'Chromosome': 'chr7', 'Start_Position': 72942166, 'End_Position': 72942166, 'Variant_Classification': 'Missense_Mutation', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': 'T', 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'SACS', 'Chromosome': 'chr13', 'Start_Position': 23333972, 'End_Position': 23333972, 'Variant_Classification': 'Missense_Mutation', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'T', 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'C12orf10', 'Chromosome': 'chr12', 'Start_Position': 53306998, 'End_Position': 53306998, 'Variant_Classification': 'Missense_Mutation', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'A', 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'SLC45A4', 'Chromosome': 'chr8', 'Start_Position': 141212282, 'End_Position': 141212282, 'Variant_Classification': 'Missense_Mutation', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': 'T', 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'TRIM37', 'Chromosome': 'chr17', 'Start_Position': 59070916, 'End_Position': 59070916, 'Variant_Classification': 'Missense_Mutation', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'C', 'Mutation_Status': 'Somatic'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R40
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: fpkm_unstranded Type: FLOAT Description: Fragments per kilobase of transcript per million mapped reads (FPKM) calculation, intended to control for transcript length and overall sequencing quantity
+Column name: tpm_unstranded Type: FLOAT Description: Transcripts per million with transcripts normalized for length, as calculated by a custom GDC pipeline
+Column name: unstranded Type: NUMBER Description: Number of mapped reads mapping to both strands of the genomic region of each gene as calculated by STAR
+Column name: fpkm_uq_unstranded Type: FLOAT Description: Upper quartile FPKM (FPKM-UQ), a modified FPKM calculation in which the protein coding gene in the 75th percentile position is substituted for the sequencing quantity. This is thought to provide a more stable value than including the noisier genes at the extremes
+Column name: gene_name Type: TEXT Description: Gene name eg. TTN, DDR1
+Sample rows:
+[{'project_short_name': 'TCGA-BRCA', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-BRCA', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R27
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: demo__days_to_death Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Sample rows:
+[{'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'primary_site': 'Liver and intrahepatic bile ducts', 'disease_type': 'Adenomas and Adenocarcinomas', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'primary_site': 'Colon', 'disease_type': 'Adenomas and Adenocarcinomas', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'primary_site': 'Hematopoietic and reticuloendothelial systems', 'disease_type': 'Not Reported', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'primary_site': 'Hematopoietic and reticuloendothelial systems', 'disease_type': 'Not Reported', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.SOMATIC_MUTATION_HG19_DCC_2017_02
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Genome_Change Type: TEXT Description: Location and Base Genome Change
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: Protein_Change Type: TEXT Description: Changes an amino acid to another amino acid e.g. p.G464V
+Column name: End_Position Type: NUMBER Description: End position, in 1-based integer coordinates
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Sample rows:
+[{'project_short_name': 'TCGA-BRCA', 'Variant_Classification': 'Intron', 'Variant_Type': 'DEL', 'Chromosome': '10', 'Start_Position': 83926551, 'End_Position': 83926551, 'Mutation_Status': 'Somatic', 'Genome_Change': 'g.chr10:83926551delG', 'Protein_Change': None, 'Hugo_Symbol': 'NRG3'}, {'project_short_name': 'TCGA-READ', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': '10', 'Start_Position': 84625189, 'End_Position': 84625189, 'Mutation_Status': 'Somatic', 'Genome_Change': 'g.chr10:84625189C>A', 'Protein_Change': 'p.F350L', 'Hugo_Symbol': 'NRG3'}, {'project_short_name': 'TCGA-READ', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': '10', 'Start_Position': 85984209, 'End_Position': 85984209, 'Mutation_Status': 'Somatic', 'Genome_Change': 'g.chr10:85984209G>A', 'Protein_Change': 'p.P258S', 'Hugo_Symbol': 'LRIT2'}, {'project_short_name': 'TCGA-SARC', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': '10', 'Start_Position': 85982349, 'End_Position': 85982349, 'Mutation_Status': 'Somatic', 'Genome_Change': 'g.chr10:85982349C>T', 'Protein_Change': 'p.C327Y', 'Hugo_Symbol': 'LRIT2'}, {'project_short_name': 'TCGA-SKCM', 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': '10', 'Start_Position': 85984123, 'End_Position': 85984123, 'Mutation_Status': 'Somatic', 'Genome_Change': 'g.chr10:85984123C>T', 'Protein_Change': 'p.W286*', 'Hugo_Symbol': 'LRIT2'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R24
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__days_to_death Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Sample rows:
+[{'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': nan}, {'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': nan}, {'demo__gender': 'female', 'demo__vital_status': 'Dead', 'demo__days_to_death': nan}, {'demo__gender': 'female', 'demo__vital_status': 'Dead', 'demo__days_to_death': 2965.0}, {'demo__gender': 'female', 'demo__vital_status': 'Dead', 'demo__days_to_death': 558.0}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R31
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Sample rows:
+[{'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R36
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Sample rows:
+[{'project_short_name': 'TCGA-GBM', 'case_barcode': 'TCGA-02-2485', 'Hugo_Symbol': 'NOD1', 'Chromosome': 'chr7', 'Start_Position': 30452742, 'End_Position': 30452742, 'Variant_Classification': 'Silent', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-GBM', 'case_barcode': 'TCGA-02-2486', 'Hugo_Symbol': 'KDM2B', 'Chromosome': 'chr12', 'Start_Position': 121442497, 'End_Position': 121442497, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1347', 'Hugo_Symbol': 'ZBTB43', 'Chromosome': 'chr9', 'Start_Position': 126833871, 'End_Position': 126833871, 'Variant_Classification': 'Silent', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1353', 'Hugo_Symbol': 'CALR', 'Chromosome': 'chr19', 'Start_Position': 12938713, 'End_Position': 12938713, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1371', 'Hugo_Symbol': 'C5AR2', 'Chromosome': 'chr19', 'Start_Position': 47341121, 'End_Position': 47341121, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R29
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: submitter_id Type: TEXT Description: The submitter_id of a case entity corresponds to the submitted_subject_id of the study participant in dbGaP records for the project.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Sample rows:
+[{'submitter_id': 'TCGA-FL-A1YH', 'case_id': '47c49c54-95f8-42c8-94e4-411280452512', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'submitter_id': 'TCGA-02-0329', 'case_id': '5fc37519-1408-4abd-a5bc-c85a68d451b2', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'submitter_id': 'TCGA-01-0639', 'case_id': '61224b62-8dbd-48aa-bf15-6b04a05d12a5', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'submitter_id': 'TCGA-17-Z041', 'case_id': '94ee639e-3cb4-4943-b5f1-a89eb902153c', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'submitter_id': 'TCGA-17-Z006', 'case_id': '53d7b0c2-b8ed-43c8-9ffd-a586e0a68086', 'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R39
+Column name: Allele Type: TEXT Description: The variant allele used to calculate the consequence
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Tumor_Seq_Allele2 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 2. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Tumor_Seq_Allele1 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 1. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Reference_Allele Type: TEXT Description: The plus strand reference allele at this position. Includes the deleted sequence for a deletion or - for an insertion
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Sample rows:
+[{'project_short_name': 'TCGA-GBM', 'Hugo_Symbol': 'EML1', 'Chromosome': 'chr14', 'Start_Position': 99897269, 'End_Position': 99897269, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'A'}, {'project_short_name': 'TCGA-GBM', 'Hugo_Symbol': 'SYNJ2', 'Chromosome': 'chr6', 'Start_Position': 158062164, 'End_Position': 158062164, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'A'}, {'project_short_name': 'TCGA-LUAD', 'Hugo_Symbol': 'ACAD11', 'Chromosome': 'chr3', 'Start_Position': 132642118, 'End_Position': 132642118, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': 'T'}, {'project_short_name': 'TCGA-LUAD', 'Hugo_Symbol': 'TOPBP1', 'Chromosome': 'chr3', 'Start_Position': 133644096, 'End_Position': 133644096, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'A'}, {'project_short_name': 'TCGA-LUAD', 'Hugo_Symbol': 'SCN10A', 'Chromosome': 'chr3', 'Start_Position': 38726955, 'End_Position': 38726955, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'T'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R24
+Column name: file_type Type: TEXT Description: Description of the data, eg. clinical_supplement, aligned_reads
+Column name: data_format Type: TEXT Description: File format of the underlying data, eg BCR XML, BAM
+Column name: sample_type_name Type: TEXT Description: Sample type, eg Primary Tumor, Solid Tissue Normal
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Sample rows:
+[{'sample_type_name': 'Recurrent Tumor', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_type': 'file', 'data_format': 'TXT'}, {'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_type': 'file', 'data_format': 'TXT'}, {'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_type': 'file', 'data_format': 'TXT'}, {'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_type': 'file', 'data_format': 'TXT'}, {'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array', 'file_type': 'file', 'data_format': 'TXT'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG19_GDC_2017_02
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-12-1089  --  note that each case typically has a primary-tumor sample and a matched-normal (blood or adjacent tissue) sample; please refer to the TCGA Biospecimen table for more details
+Column name: HGNC_gene_symbol Type: TEXT Description: HUGO Gene Nomenclature Committee gene symbol, based on gene_id in original data file, eg AMY1A. Null if no gene symbol could be found (see documentation for additional details regarding ETL) http://isb-cancer-genomics-cloud.readthedocs.io/en/latest/sections/data/data2/ETL_mRNAexpression.html
+Column name: normalized_count Type: FLOAT Description: Normalized gene expression from original rsem.genes.normalized_results file
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'C1orf189', 'normalized_count': 0.0}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'NEURL2', 'normalized_count': 124.6706}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'WRNIP1', 'normalized_count': 2187.1471}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'JSRP1', 'normalized_count': 53.2401}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1348', 'HGNC_gene_symbol': 'ZNF569', 'normalized_count': 269.5778}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_2019_06
+Column name: vital_status Type: TEXT Description: Survival state of the participant; e.g. dead, alive
+Column name: disease_code Type: TEXT Description: A code representing the type of cancer. Values can be found at https://gdc.cancer.gov/resources-TCGA-users/TCGA-code-tables/TCGA-study-abbreviations; e.g. OV, GBM, LUAD
+Column name: days_to_death Type: NUMBER Description: If vital_status indicates 'dead', then this is the number of days to death (a positive value) relative to the date of diagnosis.
+Column name: gender Type: TEXT Description: Participant gender; e.g. Male, Female
+Sample rows:
+[{'disease_code': 'OV', 'days_to_death': None, 'gender': None, 'vital_status': None}, {'disease_code': 'LUAD', 'days_to_death': None, 'gender': None, 'vital_status': None}, {'disease_code': 'TGCT', 'days_to_death': None, 'gender': None, 'vital_status': None}, {'disease_code': 'LUAD', 'days_to_death': None, 'gender': None, 'vital_status': None}, {'disease_code': 'CESC', 'days_to_death': None, 'gender': None, 'vital_status': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R37
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: sample_type_name Type: TEXT Description: Sample type, eg Primary Tumor, Solid Tissue Normal
+Column name: file_type Type: TEXT Description: Description of the data, eg. clinical_supplement, aligned_reads
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Sample rows:
+[{'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/e7a4fc2c-d039-4d99-b659-cd5f0f5154d0/b915541c-5b9a-44c4-9925-210b71bc25c9.wxs.MuSE.aliquot.maf.gz'}, {'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/0c4f2fa1-34a6-4bc0-9028-39505672d655/a675464b-d8f0-49f9-bc86-cf88560f847f.wxs.Pindel.aliquot.maf.gz'}, {'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/88b5434f-2765-4c4b-9e19-dff74d3f90af/TCGA_UCEC.ddaa6714-1ea3-4062-a6b2-3ae5958c6c3b.wxs.MuSE.somatic_annotation.vcf.gz'}, {'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/9cacfa37-14e8-4d30-9050-af07c1248093/6578ec8e-adfb-433d-bc6e-39c39719d345.wxs.Pindel.aliquot.maf.gz'}, {'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/e54b41a9-140d-4ee6-9091-7f257dfe6bda/TCGA_UCEC.0ab641f2-5086-4b40-9c13-d480e9c74493.wxs.VarScan2.somatic_annotation.vcf.gz'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R35
+Column name: sample_barcode Type: TEXT Description: sample barcode, eg. TCGA-12-1089-01A. One sample may have multiple sets of expression values corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: fpkm_unstranded Type: FLOAT Description: Fragments per kilobase of transcript per million mapped reads (FPKM) calculation, intended to control for transcript length and overall sequencing quantity
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: unstranded Type: NUMBER Description: Number of mapped reads mapping to both strands of the genomic region of each gene as calculated by STAR
+Column name: fpkm_uq_unstranded Type: FLOAT Description: Upper quartile FPKM (FPKM-UQ), a modified FPKM calculation in which the protein coding gene in the 75th percentile position is substituted for the sequencing quantity. This is thought to provide a more stable value than including the noisier genes at the extremes
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: tpm_unstranded Type: FLOAT Description: Transcripts per million with transcripts normalized for length, as calculated by a custom GDC pipeline
+Column name: gene_name Type: TEXT Description: Gene name eg. TTN, DDR1
+Sample rows:
+[{'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'RNU6-125P', 'tpm_unstranded': 1.417, 'fpkm_unstranded': 0.4847, 'fpkm_uq_unstranded': 0.4966}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'AL157904.1', 'tpm_unstranded': 0.3959, 'fpkm_unstranded': 0.1354, 'fpkm_uq_unstranded': 0.1387}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'RPL36AP55', 'tpm_unstranded': 0.4971, 'fpkm_unstranded': 0.17, 'fpkm_uq_unstranded': 0.1742}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'AP001429.1', 'tpm_unstranded': 0.2861, 'fpkm_unstranded': 0.0979, 'fpkm_uq_unstranded': 0.1002}, {'project_short_name': 'TCGA-LUAD', 'primary_site': 'Bronchus and lung', 'sample_barcode': 'TCGA-50-5946-02A', 'gene_name': 'AL035404.1', 'tpm_unstranded': 0.2669, 'fpkm_unstranded': 0.0913, 'fpkm_uq_unstranded': 0.0935}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V1_17
+Column name: days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: primary_site Type: TEXT Description: The text term used to describe the general location of the malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Sample rows:
+[{'primary_site': None, 'disease_type': 'Other', 'gender': None, 'days_to_death': nan, 'vital_status': None}, {'primary_site': None, 'disease_type': 'Other', 'gender': None, 'days_to_death': nan, 'vital_status': None}, {'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive'}, {'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'gender': 'Female', 'days_to_death': nan, 'vital_status': 'Alive'}, {'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'gender': 'Female', 'days_to_death': 1102.0, 'vital_status': 'Dead'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V1_21
+Column name: days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days
+Column name: vital_status Type: TEXT Description: The survival state of the person registered on the protocol
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: gender Type: TEXT Description: Text designations that identify gender; identification is self-reported and may come from a form, questionnaire, interview, etc.
+Sample rows:
+[{'disease_type': 'Other', 'gender': None, 'days_to_death': nan, 'vital_status': None}, {'disease_type': 'Colon Adenocarcinoma', 'gender': 'Male', 'days_to_death': 122.0, 'vital_status': 'Dead'}, {'disease_type': 'Colon Adenocarcinoma', 'gender': 'Female', 'days_to_death': 670.0, 'vital_status': 'Dead'}, {'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'gender': 'Female', 'days_to_death': 951.0, 'vital_status': 'Dead'}, {'disease_type': 'Ovarian Serous Cystadenocarcinoma', 'gender': 'Female', 'days_to_death': 880.0, 'vital_status': 'Dead'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R26
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__days_to_death Type: FLOAT Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Sample rows:
+[{'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': nan}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': nan}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Dead', 'demo__days_to_death': 558.0}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Alive', 'demo__days_to_death': nan}, {'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'demo__gender': 'female', 'demo__vital_status': 'Dead', 'demo__days_to_death': nan}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R39
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Sample rows:
+[{'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R34
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Sample rows:
+[{'project_short_name': 'TCGA-UCEC', 'Hugo_Symbol': 'PRMT9', 'Chromosome': 'chr4', 'Start_Position': 147670697, 'End_Position': 147670697, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'Hugo_Symbol': 'SIPA1L2', 'Chromosome': 'chr1', 'Start_Position': 232443623, 'End_Position': 232443623, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'Hugo_Symbol': 'SIDT1', 'Chromosome': 'chr3', 'Start_Position': 113623712, 'End_Position': 113623712, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'Hugo_Symbol': 'DLGAP5', 'Chromosome': 'chr14', 'Start_Position': 55151703, 'End_Position': 55151703, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'Hugo_Symbol': 'NAV2', 'Chromosome': 'chr11', 'Start_Position': 19933847, 'End_Position': 19933847, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R39
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: fpkm_unstranded Type: FLOAT Description: Fragments per kilobase of transcript per million mapped reads (FPKM) calculation, intended to control for transcript length and overall sequencing quantity
+Column name: gene_name Type: TEXT Description: Gene name eg. TTN, DDR1
+Column name: unstranded Type: NUMBER Description: Number of mapped reads mapping to both strands of the genomic region of each gene as calculated by STAR
+Column name: tpm_unstranded Type: FLOAT Description: Transcripts per million with transcripts normalized for length, as calculated by a custom GDC pipeline
+Column name: fpkm_uq_unstranded Type: FLOAT Description: Upper quartile FPKM (FPKM-UQ), a modified FPKM calculation in which the protein coding gene in the 75th percentile position is substituted for the sequencing quantity. This is thought to provide a more stable value than including the noisier genes at the extremes
+Sample rows:
+[{'project_short_name': 'TCGA-STAD', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}, {'project_short_name': 'TCGA-STAD', 'gene_name': None, 'tpm_unstranded': None, 'fpkm_unstranded': None, 'fpkm_uq_unstranded': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R37
+Column name: demo__gender Type: TEXT Description: Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. [Explanatory Comment 1: Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.]
+Column name: demo__days_to_death Type: NUMBER Description: Number of days between the date used for index and the date from a person's date of death represented as a calculated number of days.
+Column name: demo__vital_status Type: TEXT Description: The survival state of the person registered on the protocol.
+Sample rows:
+[{'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}, {'demo__gender': None, 'demo__vital_status': None, 'demo__days_to_death': None}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R28
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: case_barcode Type: TEXT Description: Original submitter case barcode, eg TCGA-DX-A8BN
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: sample_barcode Type: TEXT Description: Submitter sample barcode, eg TCGA-12-1089-01A
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Sample rows:
+[{'case_barcode': 'TCGA-55-7281', 'sample_barcode': 'TCGA-55-7281-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array'}, {'case_barcode': 'TCGA-64-5815', 'sample_barcode': 'TCGA-64-5815-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array'}, {'case_barcode': 'TCGA-44-2665', 'sample_barcode': 'TCGA-44-2665-01A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array'}, {'case_barcode': 'TCGA-62-A472', 'sample_barcode': 'TCGA-62-A472-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array'}, {'case_barcode': 'TCGA-05-4420', 'sample_barcode': 'TCGA-05-4420-10A', 'project_short_name': 'TCGA-LUAD', 'data_type': 'Gene Level Copy Number', 'data_category': 'Copy Number Variation', 'experimental_strategy': 'Genotyping Array'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R34
+Column name: file_name_key Type: TEXT Description: GDC path to original BAM or VCF file
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: file_type Type: TEXT Description: Description of the data, eg. clinical_supplement, aligned_reads
+Column name: data_type Type: TEXT Description: Experimental source of the data type, eg Tissue slide image, RNA-Seq
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc
+Sample rows:
+[{'project_short_name': 'TCGA-LUAD', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/063c491a-ee85-4919-97a0-a1e0f098ce11/TCGA_LUAD.43e0f393-90cb-4e06-84a0-95f684ce66ad.wxs.VarScan2.somatic_annotation.vcf.gz'}, {'project_short_name': 'TCGA-LUAD', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/91650bb8-0a8c-4544-9fe9-2bb7a7ade83f/47238058-33f3-4a67-a61c-25320c3c31f7.wxs.MuTect2.aliquot.maf.gz'}, {'project_short_name': 'TCGA-LUAD', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/a29fc8ad-0dfa-4ea0-b9d6-6e04b2bdfdd2/d778b4b1-8e78-4ea5-8e1c-498319b55fbf.wxs.MuSE.aliquot.maf.gz'}, {'project_short_name': 'TCGA-LUAD', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/4ef26031-3fee-4a3a-b562-d518bfef7fde/TCGA_LUAD.062c4050-0c20-4b3e-b67a-2d8d481d293c.wxs.SomaticSniper.somatic_annotation.vcf.gz'}, {'project_short_name': 'TCGA-LUAD', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation', 'file_name_key': 'gs://gdc-tcga-phs000178-controlled/77543b32-cb3e-4ca1-938c-d9ad0cbcbf13/TCGA_LUAD.416b9995-b534-4545-84d4-475bd0d85c08.wxs.Pindel.somatic_annotation.vcf.gz'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.SOMATIC_MUTATION_HG38_GDC_R7
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-DX-A8BN
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-LUSC', 'case_barcode': 'TCGA-58-A46L', 'Hugo_Symbol': 'SEMA3A', 'Chromosome': 'chr7', 'Start_Position': 83961418, 'End_Position': 83961418, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-59-2349', 'Hugo_Symbol': 'VPS13C', 'Chromosome': 'chr15', 'Start_Position': 61910215, 'End_Position': 61910215, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-59-2349', 'Hugo_Symbol': 'LAMC3', 'Chromosome': 'chr9', 'Start_Position': 131057057, 'End_Position': 131057057, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-59-2354', 'Hugo_Symbol': 'CFAP43', 'Chromosome': 'chr10', 'Start_Position': 104146337, 'End_Position': 104146337, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-CHOL', 'case_barcode': 'TCGA-5A-A8ZF', 'Hugo_Symbol': 'ANXA10', 'Chromosome': 'chr4', 'Start_Position': 168187410, 'End_Position': 168187410, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Mutation_Status': 'Somatic'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.SOMATIC_MUTATION_HG38_GDC_R6
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Sample rows:
+[{'Hugo_Symbol': 'SYT11', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': 'chr1', 'Start_Position': 155868556, 'End_Position': 155868556, 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'CHD4', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': 'chr12', 'Start_Position': 6602138, 'End_Position': 6602138, 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'WNK1', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': 'chr12', 'Start_Position': 881758, 'End_Position': 881758, 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'PCDH7', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': 'chr4', 'Start_Position': 30723907, 'End_Position': 30723907, 'Mutation_Status': 'Somatic'}, {'Hugo_Symbol': 'CLSTN3', 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Chromosome': 'chr12', 'Start_Position': 7149014, 'End_Position': 7149014, 'Mutation_Status': 'Somatic'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R35
+Column name: Tumor_Seq_Allele1 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 1. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: Variant_Type Type: TEXT Description: Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP (di-nucleotide polymorphism) but for three consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of four or more (SNP, DNP, TNP, ONP, INS, DEL, or Consolidated)
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: Tumor_Seq_Allele2 Type: TEXT Description: Primary data genotype for tumor sequencing (discovery) allele 2. A - symbol for a deletion represents a variant. A - symbol for an insertion represents wild-type allele. Novel inserted sequence for insertion does not include flanking reference bases
+Column name: Variant_Classification Type: TEXT Description: Translational effect of variant allele
+Column name: Start_Position Type: NUMBER Description: Lowest numeric position of the reported variant on the genomic reference sequence. Mutation start coordinate
+Column name: Mutation_Status Type: TEXT Description: An assessment of the mutation as somatic, germline, LOH, post transcriptional modification, unknown, or none. The values allowed in this field are constrained by the value in the Validation_Status field
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: End_Position Type: NUMBER Description: Highest numeric genomic position of the reported variant on the genomic reference sequence. Mutation end coordinate
+Column name: Reference_Allele Type: TEXT Description: The plus strand reference allele at this position. Includes the deleted sequence for a deletion or - for an insertion
+Column name: Chromosome Type: TEXT Description: Chromosome, possible values: chr1-22, and chrX
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: Allele Type: TEXT Description: The variant allele used to calculate the consequence
+Sample rows:
+[{'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'Hugo_Symbol': 'LYRM1', 'Chromosome': 'chr16', 'Start_Position': 20924097, 'End_Position': 20924097, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': 'A', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'Hugo_Symbol': 'SLC6A15', 'Chromosome': 'chr12', 'Start_Position': 84872610, 'End_Position': 84872610, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'G', 'Tumor_Seq_Allele1': 'G', 'Tumor_Seq_Allele2': 'T', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'Hugo_Symbol': 'ZBBX', 'Chromosome': 'chr3', 'Start_Position': 167305714, 'End_Position': 167305714, 'Variant_Classification': 'Nonsense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'C', 'Tumor_Seq_Allele1': 'C', 'Tumor_Seq_Allele2': 'A', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'Hugo_Symbol': 'SH3GL2', 'Chromosome': 'chr9', 'Start_Position': 17786521, 'End_Position': 17786521, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': 'G', 'Mutation_Status': 'Somatic'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'Hugo_Symbol': 'TBC1D8B', 'Chromosome': 'chrX', 'Start_Position': 106853586, 'End_Position': 106853586, 'Variant_Classification': 'Missense_Mutation', 'Variant_Type': 'SNP', 'Reference_Allele': 'T', 'Tumor_Seq_Allele1': 'T', 'Tumor_Seq_Allele2': 'C', 'Mutation_Status': 'Somatic'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R39_V2
+Column name: case_gdc_id Type: TEXT Description: GDC unique identifier
+Column name: sample_gdc_id Type: TEXT Description: Unique GDC identifier for this sample (corresponds to the sample_barcode), e.g. a1ec9279-c1a6-4e58-97ed-9ec1f36187c5--this can be used to access more information from the GDC data portal
+Column name: file_type Type: TEXT Description: File type--e.g. aligned_reads, simple_somatic_mutation, gene_expression, etc.
+Column name: data_type Type: TEXT Description: Experimental source of the data type, e.g. Tissue slide image, RNA-Seq
+Column name: data_category Type: TEXT Description: Category description of the underlying data, e.g. Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling, etc.
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation, eg. TCGA-OV, etc.
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: file_gdc_id Type: TEXT Description: Unique GDC identifier for this file (corresponds to the file_barcode)--this can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba4
+Sample rows:
+[{'file_gdc_id': '00e4ff7f-2921-4e15-8d7c-b36a71a0e7a9', 'case_gdc_id': '8f2d3495-8ce7-4f6e-a41d-8cfae5750937', 'sample_gdc_id': '745f2cc5-f0f1-49d1-899e-72b823802b08', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation'}, {'file_gdc_id': '838e51c3-93c5-42ca-8b0b-7f3b2bf2070b', 'case_gdc_id': 'c9ebaeff-6a27-4a6c-a34c-5337a3508a52', 'sample_gdc_id': '570bb596-bad8-4a83-a7d7-e9fa8c9e16aa', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation'}, {'file_gdc_id': '89227625-b0ce-4559-ab1e-bd56a3761e84', 'case_gdc_id': '43476c88-86bc-4a65-9327-f0d24a41c971', 'sample_gdc_id': 'cf58cf42-e8b3-4b56-acc2-ad465313b28e', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation'}, {'file_gdc_id': 'ce970b22-ea26-480b-9fb3-b6daf2b1b786', 'case_gdc_id': '8d9e4917-334b-4c76-aee1-1e22be772db0', 'sample_gdc_id': 'dc183cca-cf96-4df3-87db-bfcff58dc273', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation'}, {'file_gdc_id': '40304f68-0296-4530-a55b-aedcb2e0fe6e', 'case_gdc_id': 'd7258a64-3ea0-40fc-b3f4-b581a1725fff', 'sample_gdc_id': 'b79a1d9c-02ef-4192-beb3-bca8b362eb2e', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation', 'data_category': 'Simple Nucleotide Variation', 'experimental_strategy': 'WXS', 'file_type': 'annotated_somatic_mutation'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+# TCGA Code Tables
+
+This section contains tables of TCGA codes and abbreviations that are found throughout TCGA-related data and documentation. The tables are provided to assist users in understanding TCGA data. Users are advised that the GDC Data Dictionary contains the latest official set of GDC terms and definitions.
+
+
+## TCGA Study Abbreviations
+
+| Study Abbreviation | Study Name |
+| ---- | ---- |
+| LAML   | Acute Myeloid Leukemia                                           |
+| ACC    | Adrenocortical carcinoma                                         |
+| BLCA   | Bladder Urothelial Carcinoma                                     |
+| LGG    | Brain Lower Grade Glioma                                         |
+| BRCA   | Breast invasive carcinoma                                        |
+| CESC   | Cervical squamous cell carcinoma and endocervical adenocarcinoma |
+| CHOL   | Cholangiocarcinoma                                               |
+| LCML   | Chronic Myelogenous Leukemia                                     |
+| COAD   | Colon adenocarcinoma                                             |
+| CNTL   | Controls                                                         |
+| ESCA   | Esophageal carcinoma                                             |
+| FPPP   | FFPE Pilot Phase II                                              |
+| GBM    | Glioblastoma multiforme                                          |
+| HNSC   | Head and Neck squamous cell carcinoma                            |
+| KICH   | Kidney Chromophobe                                               |
+| KIRC   | Kidney renal clear cell carcinoma                                |
+| KIRP   | Kidney renal papillary cell carcinoma                            |
+| LIHC   | Liver hepatocellular carcinoma                                   |
+| LUAD   | Lung adenocarcinoma                                              |
+| LUSC   | Lung squamous cell carcinoma                                     |
+| DLBC   | Lymphoid Neoplasm Diffuse Large B-cell Lymphoma                  |
+| MESO   | Mesothelioma                                                     |
+| MISC   | Miscellaneous                                                    |
+| OV     | Ovarian serous cystadenocarcinoma                                |
+| PAAD   | Pancreatic adenocarcinoma                                        |
+| PCPG   | Pheochromocytoma and Paraganglioma                               |
+| PRAD   | Prostate adenocarcinoma                                          |
+| READ   | Rectum adenocarcinoma                                            |
+| SARC   | Sarcoma                                                          |
+| SKCM   | Skin Cutaneous Melanoma                                          |
+| STAD   | Stomach adenocarcinoma                                           |
+| TGCT   | Testicular Germ Cell Tumors                                      |
+| THYM   | Thymoma                                                          |
+| THCA   | Thyroid carcinoma                                                |
+| UCS    | Uterine Carcinosarcoma                                           |
+| UCEC   | Uterine Corpus Endometrial Carcinoma                             |
+| UVM    | Uveal Melanoma                                                   |
+
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA': {'TCGA_VERSIONED': ['CLINICAL_CPTAC_TCGA_PDC_V2_10', 'CLINICAL_GDC_2018_06', 'CLINICAL_GDC_R38', 'RNASEQ_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'SOMATIC_MUTATION_HG19_MC3_2017_02', 'CLINICAL_CPTAC_TCGA_PDC_V1_9', 'CLINICAL_GDC_R25', 'RNASEQ_HG38_GDC_2017_12', 'SOMATIC_MUTATION_HG38_GDC_R10', 'RNASEQ_HG38_GDC_R40', 'CLINICAL_GDC_R27', 'SOMATIC_MUTATION_HG19_DCC_2017_02', 'CLINICAL_GDC_R24', 'CLINICAL_GDC_R31', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R36', 'CLINICAL_GDC_R29', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R39', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R24', 'RNASEQ_HG19_GDC_2017_02', 'CLINICAL_GDC_2019_06', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R37', 'RNASEQ_HG38_GDC_R35', 'CLINICAL_CPTAC_TCGA_PDC_V1_17', 'CLINICAL_CPTAC_TCGA_PDC_V1_21', 'CLINICAL_GDC_R26', 'CLINICAL_GDC_R39', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R34', 'RNASEQ_HG38_GDC_R39', 'CLINICAL_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'SOMATIC_MUTATION_HG38_GDC_R7', 'SOMATIC_MUTATION_HG38_GDC_R6', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39_V2']}}
+
+Task: For bladder cancer patients who have mutations in the CDKN2A (cyclin-dependent kinase inhibitor 2A) gene, using clinical data from the Genomic Data Commons Release 39, what types of mutations are they, what is their gender, vital status, and days to death - and for four downstream genes (MDM2 (MDM2 proto-oncogene), TP53 (tumor protein p53), CDKN1A (cyclin-dependent kinase inhibitor 1A), and CCNE1 (Cyclin E1)), what are the gene expression levels for each patient?
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA': {'TCGA_VERSIONED': ['CLINICAL_CPTAC_TCGA_PDC_V2_10', 'CLINICAL_GDC_2018_06', 'CLINICAL_GDC_R38', 'RNASEQ_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'SOMATIC_MUTATION_HG19_MC3_2017_02', 'CLINICAL_CPTAC_TCGA_PDC_V1_9', 'CLINICAL_GDC_R25', 'RNASEQ_HG38_GDC_2017_12', 'SOMATIC_MUTATION_HG38_GDC_R10', 'RNASEQ_HG38_GDC_R40', 'CLINICAL_GDC_R27', 'SOMATIC_MUTATION_HG19_DCC_2017_02', 'CLINICAL_GDC_R24', 'CLINICAL_GDC_R31', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R36', 'CLINICAL_GDC_R29', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R39', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R24', 'RNASEQ_HG19_GDC_2017_02', 'CLINICAL_GDC_2019_06', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R37', 'RNASEQ_HG38_GDC_R35', 'CLINICAL_CPTAC_TCGA_PDC_V1_17', 'CLINICAL_CPTAC_TCGA_PDC_V1_21', 'CLINICAL_GDC_R26', 'CLINICAL_GDC_R39', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R34', 'RNASEQ_HG38_GDC_R39', 'CLINICAL_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'SOMATIC_MUTATION_HG38_GDC_R7', 'SOMATIC_MUTATION_HG38_GDC_R6', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39_V2']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:11:10 - Thread-1342 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  ----------------------------------------------------------------------------
+    For every bladder-cancer (TCGA-BLCA) patient who carries at least one
+    mutation in the CDKN2A gene, return:
+
+      – patient (case) barcode
+      – the distinct Variant_Classification value(s) observed in CDKN2A
+      – the distinct Variant_Type value(s) observed in CDKN2A
+      – clinical attributes (gender, vital-status, days-to-death)  
+        pulled from GDC Release 39 clinical table
+      – FPKM expression levels (mean per case) for four “down-stream”
+        genes:  MDM2, TP53, CDKN1A, and CCNE1  (RNA-seq Release 35)
+
+    The query proceeds in three steps
+      1.  Identify BLCA cases with CDKN2A mutations (R36 masked MAF,
+          because it contains case barcodes).
+      2.  Collect per-case gene-expression (FPKM-unstranded) for the
+          four genes of interest from RNA-seq R35, collapsing possible
+          multiple samples/aliquots to their average FPKM per case.
+      3.  Join the mutation set to clinical data from GDC R39 and to the
+          expression pivot table, reporting the requested fields.
+------------------------------------------------------------------------------- */
+
+WITH cdkn2a_mut AS (
+    SELECT
+        "case_barcode"                                                   AS "case_id",
+        LISTAGG(DISTINCT "Variant_Classification", ', ')
+            WITHIN GROUP (ORDER BY "Variant_Classification")             AS "mutation_classifications",
+        LISTAGG(DISTINCT "Variant_Type", ', ')
+            WITHIN GROUP (ORDER BY "Variant_Type")                       AS "mutation_types"
+    FROM
+        TCGA.TCGA_VERSIONED."MASKED_SOMATIC_MUTATION_HG38_GDC_R36"
+    WHERE
+        "project_short_name" = 'TCGA-BLCA'
+        AND "Hugo_Symbol"      = 'CDKN2A'
+    GROUP BY
+        "case_barcode"
+),
+
+expr_raw AS (
+    SELECT
+        SUBSTR("sample_barcode",1,12)                                    AS "case_id",
+        "gene_name",
+        AVG("fpkm_unstranded")                                           AS "fpkm"          -- average in case multiple samples
+    FROM
+        TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35"
+    WHERE
+        "project_short_name" = 'TCGA-BLCA'
+        AND "gene_name" IN ('MDM2','TP53','CDKN1A','CCNE1')
+    GROUP BY
+        SUBSTR("sample_barcode",1,12),
+        "gene_name"
+),
+
+expr_pivot AS (
+    SELECT
+        "case_id",
+        MAX(CASE WHEN "gene_name" = 'MDM2'   THEN "fpkm" END) AS "MDM2_fpkm",
+        MAX(CASE WHEN "gene_name" = 'TP53'   THEN "fpkm" END) AS "TP53_fpkm",
+        MAX(CASE WHEN "gene_name" = 'CDKN1A' THEN "fpkm" END) AS "CDKN1A_fpkm",
+        MAX(CASE WHEN "gene_name" = 'CCNE1'  THEN "fpkm" END) AS "CCNE1_fpkm"
+    FROM
+        expr_raw
+    GROUP BY
+        "case_id"
+),
+
+clin AS (
+    SELECT
+        /*  In Release 39 the submitter (case) barcode column is typically
+            named `submitter_id`; adjust to `case_barcode` if necessary. */
+        "submitter_id"                  AS "case_id",
+        "demo__gender"                  AS "gender",
+        "demo__vital_status"            AS "vital_status",
+        "demo__days_to_death"           AS "days_to_death"
+    FROM
+        TCGA.TCGA_VERSIONED."CLINICAL_GDC_R39"
+)
+
+SELECT
+    m."case_id",
+    m."mutation_classifications",
+    m."mutation_types",
+    c."gender",
+    c."vital_status",
+    c."days_to_death",
+    e."MDM2_fpkm",
+    e."TP53_fpkm",
+    e."CDKN1A_fpkm",
+    e."CCNE1_fpkm"
+FROM
+    cdkn2a_mut          AS m
+LEFT JOIN
+    clin                AS c   ON c."case_id" = m."case_id"
+LEFT JOIN
+    expr_pivot          AS e   ON e."case_id" = m."case_id"
+ORDER BY
+    m."case_id";
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:13:31 - Thread-1342 (execute) - INFO - Total iteration counts: 0

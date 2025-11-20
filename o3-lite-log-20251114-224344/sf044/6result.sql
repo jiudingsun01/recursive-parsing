@@ -1,0 +1,26 @@
+WITH price_window AS (
+    SELECT
+        "TICKER",
+        "DATE",
+        "VALUE",
+        ROW_NUMBER() OVER (PARTITION BY "TICKER" ORDER BY "DATE")  AS rn_start,
+        ROW_NUMBER() OVER (PARTITION BY "TICKER" ORDER BY "DATE" DESC) AS rn_end
+    FROM FINANCE__ECONOMICS.CYBERSYN.STOCK_PRICE_TIMESERIES
+    WHERE "VARIABLE" = 'post-market_close'
+      AND "TICKER" IN ('AAPL','MSFT','AMZN','GOOGL','GOOG','META','TSLA','NVDA')
+      AND "DATE" BETWEEN '2024-01-01' AND '2024-06-30'
+)
+SELECT
+    "TICKER",
+    MAX(CASE WHEN rn_start = 1 THEN "VALUE" END) AS "START_PRICE",
+    MAX(CASE WHEN rn_end   = 1 THEN "VALUE" END) AS "END_PRICE",
+    ROUND(
+        (MAX(CASE WHEN rn_end = 1   THEN "VALUE" END)
+         - MAX(CASE WHEN rn_start = 1 THEN "VALUE" END))
+        / MAX(CASE WHEN rn_start = 1 THEN "VALUE" END) * 100
+    , 4) AS "PERCENT_CHANGE"
+FROM price_window
+GROUP BY
+    "TICKER"
+ORDER BY
+    "TICKER";

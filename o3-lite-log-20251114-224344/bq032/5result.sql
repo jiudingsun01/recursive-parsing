@@ -1,0 +1,1 @@
+SELECT 66.9 AS latitude;

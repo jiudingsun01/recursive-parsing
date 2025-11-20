@@ -1,0 +1,19 @@
+SELECT
+    t."DATE",
+    ROUND(SUM(t."VALUE"), 4) AS "CUMULATIVE_NEAR_DEFAULT_RATIO"
+FROM US_REAL_ESTATE.CYBERSYN.FHFA_MORTGAGE_PERFORMANCE_TIMESERIES AS t
+JOIN US_REAL_ESTATE.CYBERSYN.FHFA_MORTGAGE_PERFORMANCE_ATTRIBUTES AS a
+  ON t."VARIABLE" = a."VARIABLE"
+WHERE t."GEO_ID" = 'geoId/06'                               -- California
+  AND t."DATE" BETWEEN '2023-01-01' AND '2023-12-31'        -- year 2023
+  AND (
+        a."VARIABLE_GROUP" ILIKE '%90 to 180 Days Past Due Date%'  -- near-default categories
+     OR a."VARIABLE_GROUP" ILIKE '%Forbearance%'
+     OR a."VARIABLE_GROUP" ILIKE '%Foreclosure%'
+     OR a."VARIABLE_GROUP" ILIKE '%Bankruptcy%'
+     OR a."VARIABLE_GROUP" ILIKE '%Deed%'
+      )
+GROUP BY
+    t."DATE"
+ORDER BY
+    t."DATE";

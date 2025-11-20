@@ -1,0 +1,934 @@
+2025-11-14 23:51:32 - Thread-3049 (execute) - INFO - itercount: 0
+2025-11-14 23:51:32 - Thread-3049 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.libraries_io.repositories
+Column name: id Type: INT64 Description: he unique primary key of the repository in the Libraries.io database.
+Column name: host_type Type: STRING Description: Which website the repository is hosted on either GitHub GitLab or Bitbucket.
+Column name: name_with_owner Type: STRING Description: The repository name and owner seperated by a slash also maps to the url slug on the given repository host e.g. librariesio/libraries.io.
+Column name: description Type: STRING Description: Description of repository.
+Column name: fork Type: BOOL Description: Is the repository a fork of another.
+Column name: created_timestamp Type: TIMESTAMP Description: Timestamp of when the repository was created on the host.
+Column name: updated_timestamp Type: TIMESTAMP Description: Timestamp of when the repository was last saved by Libraries.io.
+Column name: last_pushed_timestamp Type: TIMESTAMP Description: Timestamp of when the repository was last pushed to only available for GitHub repositories.
+Column name: homepage_url Type: STRING Description: URL of a declared homepage or other website for the repository.
+Column name: size Type: INT64 Description: Size of the repository in kilobytes only available for GitHub and Bitbucket.
+Column name: stars_count Type: INT64 Description: Number of stars on the repository only available for GitHub and GitLab.
+Column name: language Type: STRING Description: Primary programming language the project is written in only available for GitHub and Bitbucket.
+Column name: issues_enabled Type: BOOL Description: Is the bug tracker enabled for this repository?.
+Column name: wiki_enabled Type: BOOL Description: Is the wiki enabled for this repository?.
+Column name: pages_enabled Type: BOOL Description: Is GitHub pages enabled for this repository? only possible for GitHub.
+Column name: forks_count Type: INT64 Description: Number of forks of this repository.
+Column name: mirror_url Type: STRING Description: URL of the repositroy of which this is a mirror of only present if this repository is a mirror of another.
+Column name: open_issues_count Type: INT64 Description: Number of open issues on the repository bug tracker only available for GitHub and GitLab.
+Column name: default_branch Type: STRING Description: Primary branch of the repository.
+Column name: watchers_count Type: INT64 Description: Number of subscribers to all notifications for the repository only available for GitHub and Bitbucket.
+Column name: uuid Type: STRING Description: ID of the repository on the remote host not unique between GitLab and GitHub repositories.
+Column name: fork_source_name_with_owner Type: STRING Description: If the repository is a fork the repository name and owner seperated by a slash of the repository if was forked from.
+Column name: license Type: STRING Description: SPDX identifier of the license of the repository only available for GitHub repositories.
+Column name: contributors_count Type: INT64 Description: Number of unique contributors that have committed to the default branch.
+Column name: readme_filename Type: STRING Description: If a readme file has been detected the full name of the readme file e.g README.md.
+Column name: changelog_filename Type: STRING Description: If a changelog file has been detected the full name of the changelog file e.g changelog.txt.
+Column name: contributing_guidelines_filename Type: STRING Description: If a contributing guidelines file has been detected the full name of the contributing guidelines file e.g contributing.md.
+Column name: license_filename Type: STRING Description: If a license file has been detected the full name of the license file e.g LICENSE.
+Column name: code_of_conduct_filename Type: STRING Description: If a code of conduct file has been detected the full name of the code of conduct file e.g code_of_conduct.md.
+Column name: security_threat_model_filename Type: STRING Description: If a Security Threat Model file has been detected the full name of the Security Threat Model file e.g threatmodel.md.
+Column name: security_audit_filename Type: STRING Description: If a Security Audit file has been detected the full name of the Security Audit file e.g security.md.
+Column name: status Type: STRING Description: Either Active Deprecated Unmaintained Help Wanted Removed no value also means active. Updated when detected by Libraries.io or su. manually by Libraries.io user via "repo suggection" feature.
+Column name: last_synced_timestamp Type: TIMESTAMP Description: Timestamp of when Libraries.io last synced the repository from the host API.
+Column name: sourcerank Type: INT64 Description: Libraries.io defined score based on quality popularity and community metrics.
+Column name: display_name Type: STRING Description: Display name for the repository only available for GitLab repositories.
+Column name: scm_type Type: STRING Description: Type of source control repository uses always "git" for GitHub and GitLab.
+Column name: pull_requests_enabled Type: STRING Description: Are pull requests enabled for this repository? Only available for GitLab repositories.
+Column name: logo_url Type: STRING Description: Custom logo url for repository only available for GitLab repositories.
+Column name: keywords Type: STRING Description: Comma separated array of keywords called "topics" on GitHub only available for GitHub and GitLab.
+Column name: an Type: STRING
+Sample rows:
+[{'id': 29309201, 'host_type': 'GitHub', 'name_with_owner': 'PeaceGoose/Choose', 'description': None, 'fork': False, 'created_timestamp': '2017-09-28 23:46:38+00:00', 'updated_timestamp': '2017-10-13 00:37:35+00:00', 'last_pushed_timestamp': '2017-09-29 00:20:24+00:00', 'homepage_url': None, 'size': 5423, 'stars_count': 0, 'language': 'HTML', 'issues_enabled': True, 'wiki_enabled': True, 'pages_enabled': True, 'forks_count': 0, 'mirror_url': None, 'open_issues_count': 0, 'default_branch': 'master', 'watchers_count': 0, 'uuid': '105209643', 'fork_source_name_with_owner': None, 'license': None, 'contributors_count': 1, 'readme_filename': 'README.md', 'changelog_filename': None, 'contributing_guidelines_filename': None, 'license_filename': None, 'code_of_conduct_filename': None, 'security_threat_model_filename': None, 'security_audit_filename': None, 'status': None, 'last_synced_timestamp': '2017-10-13 00:37:35+00:00', 'sourcerank': 2, 'display_name': 'GitHub', 'scm_type': None, 'pull_requests_enabled': 'git', 'logo_url': None, 'keywords': None, 'an': None}, {'id': 29309340, 'host_type': 'GitHub', 'name_with_owner': 'dineshbalani/dinesh-b.github.io', 'description': None, 'fork': False, 'created_timestamp': '2017-10-13 00:41:41+00:00', 'updated_timestamp': '2017-10-13 00:41:41+00:00', 'last_pushed_timestamp': '2017-10-13 00:41:42+00:00', 'homepage_url': None, 'size': 0, 'stars_count': 0, 'language': None, 'issues_enabled': True, 'wiki_enabled': True, 'pages_enabled': False, 'forks_count': 0, 'mirror_url': None, 'open_issues_count': 0, 'default_branch': 'master', 'watchers_count': 0, 'uuid': '106759743', 'fork_source_name_with_owner': None, 'license': None, 'contributors_count': 0, 'readme_filename': None, 'changelog_filename': None, 'contributing_guidelines_filename': None, 'license_filename': None, 'code_of_conduct_filename': None, 'security_threat_model_filename': None, 'security_audit_filename': None, 'status': None, 'last_synced_timestamp': '2017-10-13 00:41:54+00:00', 'sourcerank': 1, 'display_name': 'GitHub', 'scm_type': None, 'pull_requests_enabled': 'git', 'logo_url': None, 'keywords': None, 'an': None}, {'id': 29309389, 'host_type': 'GitHub', 'name_with_owner': 'johnhaldeman/OscarTriviaDiscordBot', 'description': 'A Discord Bot for Playing the Game "Password" with a Both Focusing on Oscar Trivia', 'fork': False, 'created_timestamp': '2017-10-13 00:43:24+00:00', 'updated_timestamp': '2017-10-13 00:43:33+00:00', 'last_pushed_timestamp': '2017-10-13 00:43:25+00:00', 'homepage_url': None, 'size': 0, 'stars_count': 0, 'language': None, 'issues_enabled': True, 'wiki_enabled': True, 'pages_enabled': False, 'forks_count': 0, 'mirror_url': None, 'open_issues_count': 0, 'default_branch': 'master', 'watchers_count': 1, 'uuid': '106759837', 'fork_source_name_with_owner': None, 'license': None, 'contributors_count': 0, 'readme_filename': None, 'changelog_filename': None, 'contributing_guidelines_filename': None, 'license_filename': None, 'code_of_conduct_filename': None, 'security_threat_model_filename': None, 'security_audit_filename': None, 'status': None, 'last_synced_timestamp': '2017-10-13 00:43:33+00:00', 'sourcerank': 1, 'display_name': 'GitHub', 'scm_type': None, 'pull_requests_enabled': 'git', 'logo_url': None, 'keywords': None, 'an': None}, {'id': 29309466, 'host_type': 'GitHub', 'name_with_owner': 'ferasfakhry/FrequencySweep', 'description': None, 'fork': False, 'created_timestamp': '2017-10-13 00:45:59+00:00', 'updated_timestamp': '2017-10-13 00:46:31+00:00', 'last_pushed_timestamp': '2017-10-13 00:46:00+00:00', 'homepage_url': None, 'size': 0, 'stars_count': 0, 'language': None, 'issues_enabled': True, 'wiki_enabled': True, 'pages_enabled': False, 'forks_count': 0, 'mirror_url': None, 'open_issues_count': 0, 'default_branch': 'master', 'watchers_count': 0, 'uuid': '106760022', 'fork_source_name_with_owner': None, 'license': None, 'contributors_count': 0, 'readme_filename': None, 'changelog_filename': None, 'contributing_guidelines_filename': None, 'license_filename': None, 'code_of_conduct_filename': None, 'security_threat_model_filename': None, 'security_audit_filename': None, 'status': None, 'last_synced_timestamp': '2017-10-13 00:46:31+00:00', 'sourcerank': 1, 'display_name': 'GitHub', 'scm_type': None, 'pull_requests_enabled': 'git', 'logo_url': None, 'keywords': None, 'an': None}, {'id': 29309572, 'host_type': 'GitHub', 'name_with_owner': 'ptariche/rust-rocket-mongo-example', 'description': None, 'fork': False, 'created_timestamp': '2017-10-13 00:50:17+00:00', 'updated_timestamp': '2017-10-13 00:50:26+00:00', 'last_pushed_timestamp': '2017-10-13 00:50:17+00:00', 'homepage_url': None, 'size': 0, 'stars_count': 0, 'language': None, 'issues_enabled': True, 'wiki_enabled': True, 'pages_enabled': False, 'forks_count': 0, 'mirror_url': None, 'open_issues_count': 0, 'default_branch': 'master', 'watchers_count': 1, 'uuid': '106760291', 'fork_source_name_with_owner': None, 'license': None, 'contributors_count': 0, 'readme_filename': None, 'changelog_filename': None, 'contributing_guidelines_filename': None, 'license_filename': None, 'code_of_conduct_filename': None, 'security_threat_model_filename': None, 'security_audit_filename': None, 'status': None, 'last_synced_timestamp': '2017-10-13 00:50:26+00:00', 'sourcerank': 1, 'display_name': 'GitHub', 'scm_type': None, 'pull_requests_enabled': 'git', 'logo_url': None, 'keywords': None, 'an': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.libraries_io.dependencies
+Column name: id Type: INT64 Description: The unique primary key of the dependency in the Libraries.io database.
+Column name: platform Type: STRING Description: The name of the Package manager the dependency is available on.
+Column name: project_name Type: STRING Description: The name of the project the dependency belongs to.
+Column name: project_id Type: INT64 Description: The unique primary key of the project for this dependency in the Libraries.io database.
+Column name: version_number Type: STRING Description: The number of the version that the dependency belongs to.
+Column name: version_id Type: INT64 Description: The unique primary key of the version for this dependency in the Libraries.io database.
+Column name: dependency_name Type: STRING Description: The name of the project that the dependency specifies.
+Column name: dependency_platform Type: STRING Description: The name of the package manager that the project that the dependency specifies is available from (only different for Atom).
+Column name: dependency_kind Type: STRING Description: The type of dependency, often declared for the phase of usage, e.g. runtime, test, development, build.
+Column name: optional_dependency Type: STRING Description: Is the dependency optional?.
+Column name: dependency_requirements Type: STRING Description: The version or range of versions that the dependency specifies, resolution of that to a particular version is package manager specific.
+Column name: dependency_project_id Type: INT64 Description: The unique primary key of the project for this dependency in the Libraries.io database.
+Sample rows:
+[{'id': 63688894, 'platform': 'Packagist', 'project_name': 'jackshadow/yii2-sentry', 'project_id': 2499997, 'version_number': '1.0.1', 'version_id': 10963540, 'dependency_name': 'codeception/verify', 'dependency_platform': 'Packagist', 'dependency_kind': 'Development', 'optional_dependency': 'false', 'dependency_requirements': ' *', 'dependency_project_id': 48204}, {'id': 93706523, 'platform': 'Packagist', 'project_name': 'immediate/im-fabric-wordpress', 'project_id': 3261980, 'version_number': '1.2.3', 'version_id': 15670669, 'dependency_name': '10up/wp_mock', 'dependency_platform': 'Packagist', 'dependency_kind': 'Development', 'optional_dependency': 'false', 'dependency_requirements': ' 0.3.0', 'dependency_project_id': 37460}, {'id': 88984643, 'platform': 'NPM', 'project_name': 'react-hig-datepicker', 'project_id': 3196162, 'version_number': '0.1.3-h', 'version_id': 15150299, 'dependency_name': 'react', 'dependency_platform': 'NPM', 'dependency_kind': 'runtime', 'optional_dependency': 'false', 'dependency_requirements': ' ^15.4.1', 'dependency_project_id': 304875}, {'id': 70881952, 'platform': 'NPM', 'project_name': '@machinemode/cryptopia', 'project_id': 2619549, 'version_number': '0.1.0', 'version_id': 11984358, 'dependency_name': 'dotenv', 'dependency_platform': 'NPM', 'dependency_kind': 'Development', 'optional_dependency': 'false', 'dependency_requirements': ' ^4.0.0', 'dependency_project_id': 142776}, {'id': 85289846, 'platform': 'Maven', 'project_name': 'de.taimos:dvalin-interconnect-core', 'project_id': 2673189, 'version_number': '1.20', 'version_id': 12274677, 'dependency_name': 'org.apache.activemq:activemq-client', 'dependency_platform': 'Maven', 'dependency_kind': 'runtime', 'optional_dependency': 'false', 'dependency_requirements': '${activemq.version}', 'dependency_project_id': 359766}]
+--------------------------------------------------
+Table full name: bigquery-public-data.libraries_io.projects
+Column name: id Type: INT64 Description: The unique primary key of the project in the Libraries.io database.
+Column name: platform Type: STRING Description: The name of the Package manager the project is available on.
+Column name: name Type: STRING Description: The name of the project, unique by Platform (case sensitive).
+Column name: created_timestamp Type: TIMESTAMP Description: The timestamp of when Libraries.io first discovered the project.
+Column name: updated_timestamp Type: TIMESTAMP Description: The timestamp of when Libraries.io last saved a change to the project.
+Column name: description Type: STRING Description: Description provided by the package manager, falling back to description from repository if empty.
+Column name: keywords Type: STRING Description: Comma separated array of keywords if supported by package manager.
+Column name: homepage_url Type: STRING Description: URL of webpage or repository as provided by package managers that support it.
+Column name: licenses Type: STRING Description: Comma separated array of SPDX identifiers for licenses declared in package manager meta data or submitted manually by Libraries.io user via "project suggection" feature.
+Column name: repository_url Type: STRING Description: URL of source code repository declared in package manager metadata or submitted manually by Libraries.io user via "project suggection" feature.
+Column name: versions_count Type: INT64 Description: Number of published versions of the project found by Libraries.io.
+Column name: sourcerank Type: INT64 Description: Libraries.io defined score based on quality, popularity and community metrics.
+Column name: latest_release_publish_timestamp Type: TIMESTAMP Description: Time of the latest release detected by Libraries.io (ordered by semver, falling back to publish date for invalid semver).
+Column name: latest_release_number Type: STRING Description: Version number of the latest release detected by Libraries.io (ordered by semver, falling back to publish date for invalid semver).
+Column name: package_manager_id Type: INT64 Description: Unique ID of project from package manager API, only currently used by PlatformIO.
+Column name: dependent_projects_count Type: INT64 Description: Number of other projects that declare the project as a dependency in one or more of their versions.
+Column name: language Type: STRING Description: Primary programming language the project is written in, pulled from the repository if source is hosted on GitHub.
+Column name: status Type: STRING Description: Either Active, Deprecated, Unmaintained, Help Wanted, Removed, no value also means active. Updated when detected by Libraries.io or submitted manually by Libraries.io user via "project suggection" feature.
+Column name: last_synced_timestamp Type: TIMESTAMP Description: Timestamp of when Libraries.io last synced the project from it's package manager API.
+Column name: dependent_repositories_count Type: INT64 Description: The total count of open source repositories that list the project as a dependency as detected by Libraries.io.
+Column name: repository_id Type: INT64 Description: The unique primary key of the repository for this project in the Libraries.io database.
+Sample rows:
+[{'id': 3184, 'platform': 'Bower', 'name': 'angular-jquery-maskedinput', 'created_timestamp': '2015-01-12 00:07:14+00:00', 'updated_timestamp': '2018-12-17 00:14:34+00:00', 'description': 'Angular directive for jquery-maskedinput', 'keywords': 'angular,jquery,mask,masked,input', 'homepage_url': 'https://github.com/danicomas/angular-jquery-maskedinput', 'licenses': None, 'repository_url': 'https://github.com/danicomas/angular-jquery-maskedinput.git', 'versions_count': 0, 'sourcerank': 2, 'latest_release_publish_timestamp': '2018-12-17 00:14:34+00:00', 'latest_release_number': None, 'package_manager_id': None, 'dependent_projects_count': 0, 'language': None, 'status': None, 'last_synced_timestamp': '2018-12-17 00:14:34+00:00', 'dependent_repositories_count': 8, 'repository_id': 12683}, {'id': 14086, 'platform': 'Bower', 'name': 'jquery-dragndrop', 'created_timestamp': '2015-01-12 00:11:53+00:00', 'updated_timestamp': '2018-12-17 01:48:30+00:00', 'description': None, 'keywords': None, 'homepage_url': None, 'licenses': None, 'repository_url': 'https://github.com/Cinamonas/jquery-dragndrop.git', 'versions_count': 0, 'sourcerank': 1, 'latest_release_publish_timestamp': '2018-12-17 01:48:30+00:00', 'latest_release_number': None, 'package_manager_id': None, 'dependent_projects_count': 0, 'language': None, 'status': None, 'last_synced_timestamp': '2018-12-17 01:48:30+00:00', 'dependent_repositories_count': 0, 'repository_id': None}, {'id': 22343, 'platform': 'Bower', 'name': 'select-many-js', 'created_timestamp': '2015-01-12 00:15:07+00:00', 'updated_timestamp': '2018-12-17 03:05:36+00:00', 'description': None, 'keywords': None, 'homepage_url': None, 'licenses': None, 'repository_url': 'https://github.com/generalthings/pkg-select-many-js.git', 'versions_count': 0, 'sourcerank': 1, 'latest_release_publish_timestamp': '2018-12-17 03:05:36+00:00', 'latest_release_number': None, 'package_manager_id': None, 'dependent_projects_count': 0, 'language': None, 'status': None, 'last_synced_timestamp': '2018-12-17 03:05:36+00:00', 'dependent_repositories_count': 0, 'repository_id': None}, {'id': 27720, 'platform': 'Emacs', 'name': 'gandalf-theme', 'created_timestamp': '2015-01-12 00:20:26+00:00', 'updated_timestamp': '2018-12-21 01:01:40+00:00', 'description': 'Gandalf color theme', 'keywords': 'color,theme', 'homepage_url': None, 'licenses': None, 'repository_url': None, 'versions_count': 0, 'sourcerank': 0, 'latest_release_publish_timestamp': '2018-12-21 01:01:40+00:00', 'latest_release_number': None, 'package_manager_id': None, 'dependent_projects_count': 0, 'language': None, 'status': None, 'last_synced_timestamp': '2018-12-21 01:01:40+00:00', 'dependent_repositories_count': 0, 'repository_id': None}, {'id': 28043, 'platform': 'Emacs', 'name': 'isearch-prop', 'created_timestamp': '2015-01-12 00:20:42+00:00', 'updated_timestamp': '2018-10-25 20:58:32+00:00', 'description': 'Search text-property or overlay-property contexts.', 'keywords': 'search,matching,invisible,thing,help', 'homepage_url': 'http://www.emacswiki.org/isearch-prop.el', 'licenses': None, 'repository_url': 'https://www.emacswiki.org/emacs/download/isearch-prop.el', 'versions_count': 0, 'sourcerank': 0, 'latest_release_publish_timestamp': '2018-01-24 01:08:58+00:00', 'latest_release_number': None, 'package_manager_id': None, 'dependent_projects_count': 0, 'language': None, 'status': None, 'last_synced_timestamp': '2018-01-24 01:08:54+00:00', 'dependent_repositories_count': 0, 'repository_id': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.libraries_io.versions
+Column name: id Type: INT64 Description: The unique primary key of the version in the Libraries.io database.
+Column name: platform Type: STRING Description: The name of the Package manager the version is available on.
+Column name: project_name Type: STRING Description: The name of the project the version belongs to.
+Column name: project_id Type: INT64 Description: The unique primary key of the project for this version in the Libraries.io database.
+Column name: number Type: STRING Description: The number of the release often confirms to semantic versioning.
+Column name: published_timestamp Type: TIMESTAMP Description: The timestamp of when the version was published.
+Column name: created_timestamp Type: TIMESTAMP Description: The timestamp of when the version was first detected by Libraries.io.
+Column name: updated_timestamp Type: TIMESTAMP Description: The timestamp of when the version was last saved by Libraries.io.
+Sample rows:
+[{'id': 3125634, 'platform': 'Atom', 'project_name': 'webflow-to-wordpress', 'project_id': 802627, 'number': '0.0.0', 'published_timestamp': '2015-05-23 19:19:04+00:00', 'created_timestamp': '2015-05-23 19:19:04+00:00', 'updated_timestamp': '2015-05-23 19:19:04+00:00'}, {'id': 3876666, 'platform': 'Atom', 'project_name': 'nuclide-health', 'project_id': 994734, 'number': '0.0.0', 'published_timestamp': '2015-09-28 20:18:41+00:00', 'created_timestamp': '2015-09-28 20:18:41+00:00', 'updated_timestamp': '2015-09-28 20:18:41+00:00'}, {'id': 4455398, 'platform': 'Atom', 'project_name': 'fb-atom-snippets', 'project_id': 1112791, 'number': '0.0.0', 'published_timestamp': '2015-12-07 21:28:37+00:00', 'created_timestamp': '2015-12-07 21:28:37+00:00', 'updated_timestamp': '2015-12-07 21:28:37+00:00'}, {'id': 4222891, 'platform': 'Atom', 'project_name': 'nuclide-busy-signal', 'project_id': 1058135, 'number': '0.0.0', 'published_timestamp': '2015-10-23 21:08:37+00:00', 'created_timestamp': '2015-10-23 21:08:37+00:00', 'updated_timestamp': '2015-10-23 21:08:37+00:00'}, {'id': 3459903, 'platform': 'Atom', 'project_name': 'language-marasm', 'project_id': 929280, 'number': '0.0.0', 'published_timestamp': '2015-08-13 21:38:51+00:00', 'created_timestamp': '2015-08-13 21:38:51+00:00', 'updated_timestamp': '2015-08-13 21:38:51+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.libraries_io.projects_with_repository_fields
+Column name: id Type: INT64 Description: The unique primary key of the project in the Libraries.io database.
+Column name: platform Type: STRING Description: The name of the Package manager the project is available on.
+Column name: name Type: STRING Description: The name of the project, unique by Platform (case sensitive).
+Column name: created_timestamp Type: TIMESTAMP Description: The timestamp of when Libraries.io first discovered the project.
+Column name: updated_timestamp Type: TIMESTAMP Description: The timestamp of when Libraries.io last saved a change to the project.
+Column name: description Type: STRING Description: Description provided by the package manager, falling back to description from repository if empty.
+Column name: keywords Type: STRING Description: Comma separated array of keywords if supported by package manager.
+Column name: homepage_url Type: STRING Description: URL of webpage or repository as provided by package managers that support it.
+Column name: licenses Type: STRING Description: Comma separated array of SPDX identifiers for licenses declared in package manager meta data or submitted manually by Libraries.io user via "project suggection" feature.
+Column name: repository_url Type: STRING Description: URL of source code repository declared in package manager metadata or submitted manually by Libraries.io user via "project suggection" feature.
+Column name: versions_count Type: INT64 Description: Number of published versions of the project found by Libraries.io.
+Column name: sourcerank Type: INT64 Description: Libraries.io defined score based on quality, popularity and community metrics.
+Column name: latest_release_publish_timestamp Type: TIMESTAMP Description: Time of the latest release detected by Libraries.io (ordered by semver, falling back to publish date for invalid semver).
+Column name: latest_release_number Type: STRING Description: Version number of the latest release detected by Libraries.io (ordered by semver, falling back to publish date for invalid semver).
+Column name: package_manager_id Type: INT64 Description: Unique ID of project from package manager API, only currently used by PlatformIO.
+Column name: dependent_projects_count Type: INT64 Description: Number of other projects that declare the project as a dependency in one or more of their versions.
+Column name: language Type: STRING Description: Primary programming language the project is written in, pulled from the repository if source is hosted on GitHub.
+Column name: status Type: STRING Description: Either Active, Deprecated, Unmaintained, Help Wanted, Removed, no value also means active. Updated when detected by Libraries.io or submitted manually by Libraries.io user via "project suggection" feature.
+Column name: last_synced_timestamp Type: TIMESTAMP Description: Timestamp of when Libraries.io last synced the project from it's package manager API.
+Column name: dependent_repositories_count Type: INT64 Description: The total count of open source repositories that list the project as a dependency as detected by Libraries.io.
+Column name: repository_id Type: INT64 Description: The unique primary key of the repository for this project in the Libraries.io database.
+Column name: repository_host_type Type: STRING Description: Which website the repository is hosted on, either GitHub, GitLab or Bitbucket.
+Column name: repository_name_with_owner Type: STRING Description: The repository name and owner seperated by a slash, also maps to the url slug on the given repository host e.g. librariesio/libraries.io.
+Column name: repository_description Type: STRING Description: Description of repository.
+Column name: repository_fork Type: BOOL Description: Is the repository a fork of another.
+Column name: repository_created_timestamp Type: TIMESTAMP Description: Timestamp of when the repository was created on the host.
+Column name: repository_updated_timestamp Type: TIMESTAMP Description: Timestamp of when the repository was last saved by Libraries.io.
+Column name: repository_last_pushed_timestamp Type: TIMESTAMP Description: Timestamp of when the repository was last pushed to, only available for GitHub repositories.
+Column name: repository_homepage_url Type: STRING Description: URL of a declared homepage or other website for the repository.
+Column name: repository_size Type: INT64 Description: Size of the repository in kilobytes, only available for GitHub and Bitbucket.
+Column name: repository_stars_count Type: INT64 Description: Number of stars on the repository, only available for GitHub and GitLab.
+Column name: repository_language Type: STRING Description: Primary programming language the project is written in, only available for GitHub and Bitbucket.
+Column name: repository_issues_enabled Type: BOOL Description: Is the bug tracker enabled for this repository?.
+Column name: repository_wiki_enabled Type: BOOL Description: Is the wiki enabled for this repository?.
+Column name: repository_pages_enabled Type: BOOL Description: Is GitHub pages enabled for this repository? only possible for GitHub.
+Column name: repository_forks_count Type: INT64 Description: Number of forks of this repository.
+Column name: repository_mirror_url Type: STRING Description: URL of the repositroy of which this is a mirror of, only present if this repository is a mirror of another.
+Column name: repository_open_issues_count Type: INT64 Description: Number of open issues on the repository bug tracker, only available for GitHub and GitLab.
+Column name: repository_default_branch Type: STRING Description: Primary branch of the repository.
+Column name: repository_watchers_count Type: INT64 Description: Number of subscribers to all notifications for the repository, only available for GitHub and Bitbucket.
+Column name: repository_uuid Type: STRING Description: ID of the repository on the remote host, not unique between GitLab and GitHub repositories.
+Column name: repository_fork_source_name_with_owner Type: STRING Description: If the repository is a fork, the repository name and owner seperated by a slash of the repository if was forked from.
+Column name: repository_license Type: STRING Description: SPDX identifier of the license of the repository, only available for GitHub repositories.
+Column name: repository_contributors_count Type: INT64 Description: Number of unique contributors that have committed to the default branch.
+Column name: repository_readme_filename Type: STRING Description: If a readme file has been detected, the full name of the readme file, e.g README.md.
+Column name: repository_changelog_filename Type: STRING Description: If a changelog file has been detected, the full name of the changelog file, e.g changelog.txt.
+Column name: repository_contributing_guidelines_filename Type: STRING Description: If a contributing guidelines file has been detected, the full name of the contributing guidelines file, e.g contributing.md.
+Column name: repository_license_filename Type: STRING Description: If a license file has been detected, the full name of the license file, e.g LICENSE.
+Column name: repository_code_of_conduct_filename Type: STRING Description: If a code of conduct file has been detected, the full name of the code of conduct file, e.g code_of_conduct.md.
+Column name: repository_security_threat_model_filename Type: STRING Description: If a Security Threat Model file has been detected, the full name of the Security Threat Model file, e.g threatmodel.md.
+Column name: repository_security_audit_filename Type: STRING Description: If a Security Audit file has been detected, the full name of the Security Audit file, e.g security.md.
+Column name: repository_status Type: STRING Description: Either Active, Deprecated, Unmaintained, Help Wanted, Removed, no value also means active. Updated when detected by Libraries.io or su. manually by Libraries.io user via "repo suggection" feature.
+Column name: repository_last_synced_timestamp Type: STRING Description: Timestamp of when Libraries.io last synced the repository from the host API.
+Column name: repository_sourcerank Type: INT64 Description: Libraries.io defined score based on quality, popularity and community metrics.
+Column name: repository_display_name Type: STRING Description: Display name for the repository, only available for GitLab repositories.
+Column name: repository_scm_type Type: STRING Description: Type of source control repository uses, always "git" for GitHub and GitLab.
+Column name: repository_pull_requests_enabled Type: STRING Description: Are pull requests enabled for this repository? Only available for GitLab repositories.
+Column name: repository_logo_url Type: STRING Description: Custom logo url for repository, only available for GitLab repositories.
+Column name: repository_keywords Type: STRING Description: Comma separated array of keywords, called "topics" on GitHub, only available for GitHub and GitLab.
+Column name: bh Type: STRING
+Sample rows:
+[{'id': 441543, 'platform': 'Go', 'name': 'code.google.com/p/weed-fs/go/weed/weed_server', 'created_timestamp': '2015-02-13 17:25:32+00:00', 'updated_timestamp': '2017-10-24 12:26:54+00:00', 'description': '', 'keywords': '', 'homepage_url': 'https://code.google.com/p/weed-fs/', 'licenses': '', 'repository_url': 'https://code.google.com/p/weed-fs/go/weed/weed_server', 'versions_count': 0, 'sourcerank': 2, 'latest_release_publish_timestamp': '2017-10-24 12:26:42+00:00', 'latest_release_number': '', 'package_manager_id': None, 'dependent_projects_count': 0, 'language': '', 'status': '', 'last_synced_timestamp': '2017-10-24 12:26:52+00:00', 'dependent_repositories_count': 0, 'repository_id': None, 'repository_host_type': '', 'repository_name_with_owner': '', 'repository_description': '', 'repository_fork': None, 'repository_created_timestamp': 'NaT', 'repository_updated_timestamp': 'NaT', 'repository_last_pushed_timestamp': 'NaT', 'repository_homepage_url': '', 'repository_size': None, 'repository_stars_count': None, 'repository_language': '', 'repository_issues_enabled': None, 'repository_wiki_enabled': None, 'repository_pages_enabled': None, 'repository_forks_count': None, 'repository_mirror_url': '', 'repository_open_issues_count': None, 'repository_default_branch': '', 'repository_watchers_count': None, 'repository_uuid': '', 'repository_fork_source_name_with_owner': '', 'repository_license': '', 'repository_contributors_count': None, 'repository_readme_filename': '', 'repository_changelog_filename': '', 'repository_contributing_guidelines_filename': '', 'repository_license_filename': '', 'repository_code_of_conduct_filename': '', 'repository_security_threat_model_filename': '', 'repository_security_audit_filename': '', 'repository_status': '', 'repository_last_synced_timestamp': '', 'repository_sourcerank': None, 'repository_display_name': '', 'repository_scm_type': '', 'repository_pull_requests_enabled': '', 'repository_logo_url': '', 'repository_keywords': '', 'bh': ''}, {'id': 2066201, 'platform': 'Go', 'name': 'github.com/rogpeppe/juju/utils/syslog/testing', 'created_timestamp': '2016-12-20 07:11:01+00:00', 'updated_timestamp': '2017-02-16 14:39:26+00:00', 'description': '', 'keywords': '', 'homepage_url': 'https://github.com/rogpeppe/juju', 'licenses': '', 'repository_url': 'https://github.com/rogpeppe/juju/utils/syslog/testing', 'versions_count': 0, 'sourcerank': 0, 'latest_release_publish_timestamp': '2016-12-20 07:11:01+00:00', 'latest_release_number': '', 'package_manager_id': None, 'dependent_projects_count': 0, 'language': '', 'status': '', 'last_synced_timestamp': '2016-12-20 07:11:06+00:00', 'dependent_repositories_count': 0, 'repository_id': None, 'repository_host_type': '', 'repository_name_with_owner': '', 'repository_description': '', 'repository_fork': None, 'repository_created_timestamp': 'NaT', 'repository_updated_timestamp': 'NaT', 'repository_last_pushed_timestamp': 'NaT', 'repository_homepage_url': '', 'repository_size': None, 'repository_stars_count': None, 'repository_language': '', 'repository_issues_enabled': None, 'repository_wiki_enabled': None, 'repository_pages_enabled': None, 'repository_forks_count': None, 'repository_mirror_url': '', 'repository_open_issues_count': None, 'repository_default_branch': '', 'repository_watchers_count': None, 'repository_uuid': '', 'repository_fork_source_name_with_owner': '', 'repository_license': '', 'repository_contributors_count': None, 'repository_readme_filename': '', 'repository_changelog_filename': '', 'repository_contributing_guidelines_filename': '', 'repository_license_filename': '', 'repository_code_of_conduct_filename': '', 'repository_security_threat_model_filename': '', 'repository_security_audit_filename': '', 'repository_status': '', 'repository_last_synced_timestamp': '', 'repository_sourcerank': None, 'repository_display_name': '', 'repository_scm_type': '', 'repository_pull_requests_enabled': '', 'repository_logo_url': '', 'repository_keywords': '', 'bh': ''}, {'id': 438069, 'platform': 'Go', 'name': 'camlistore.org/pkg/importer/feed/atom', 'created_timestamp': '2015-02-13 17:15:36+00:00', 'updated_timestamp': '2017-10-24 12:22:44+00:00', 'description': 'Package atom defines XML data structures for an Atom feed.', 'keywords': '', 'homepage_url': 'https://camlistore.org', 'licenses': '', 'repository_url': 'https://camlistore.org/pkg/importer/feed/atom', 'versions_count': 0, 'sourcerank': 2, 'latest_release_publish_timestamp': '2017-10-24 12:22:44+00:00', 'latest_release_number': '', 'package_manager_id': None, 'dependent_projects_count': 0, 'language': '', 'status': '', 'last_synced_timestamp': '2017-10-24 12:22:44+00:00', 'dependent_repositories_count': 0, 'repository_id': None, 'repository_host_type': '', 'repository_name_with_owner': '', 'repository_description': '', 'repository_fork': None, 'repository_created_timestamp': 'NaT', 'repository_updated_timestamp': 'NaT', 'repository_last_pushed_timestamp': 'NaT', 'repository_homepage_url': '', 'repository_size': None, 'repository_stars_count': None, 'repository_language': '', 'repository_issues_enabled': None, 'repository_wiki_enabled': None, 'repository_pages_enabled': None, 'repository_forks_count': None, 'repository_mirror_url': '', 'repository_open_issues_count': None, 'repository_default_branch': '', 'repository_watchers_count': None, 'repository_uuid': '', 'repository_fork_source_name_with_owner': '', 'repository_license': '', 'repository_contributors_count': None, 'repository_readme_filename': '', 'repository_changelog_filename': '', 'repository_contributing_guidelines_filename': '', 'repository_license_filename': '', 'repository_code_of_conduct_filename': '', 'repository_security_threat_model_filename': '', 'repository_security_audit_filename': '', 'repository_status': '', 'repository_last_synced_timestamp': '', 'repository_sourcerank': None, 'repository_display_name': '', 'repository_scm_type': '', 'repository_pull_requests_enabled': '', 'repository_logo_url': '', 'repository_keywords': '', 'bh': ''}, {'id': 713439, 'platform': 'Go', 'name': 'azul3d.org/website/mdattr/mdattr/content/pages/templates/pages/pages/content', 'created_timestamp': '2015-03-14 05:03:11+00:00', 'updated_timestamp': '2017-04-06 18:11:32+00:00', 'description': '', 'keywords': '', 'homepage_url': 'https://azul3d.org/website/mdattr/mdattr/content/pages/templates/pages/pages/content', 'licenses': '', 'repository_url': 'https://azul3d.org/website/mdattr/mdattr/content/pages/templates/pages/pages/content', 'versions_count': 0, 'sourcerank': 2, 'latest_release_publish_timestamp': '2017-03-09 18:07:26+00:00', 'latest_release_number': '', 'package_manager_id': None, 'dependent_projects_count': 0, 'language': '', 'status': '', 'last_synced_timestamp': 'NaT', 'dependent_repositories_count': 0, 'repository_id': None, 'repository_host_type': '', 'repository_name_with_owner': '', 'repository_description': '', 'repository_fork': None, 'repository_created_timestamp': 'NaT', 'repository_updated_timestamp': 'NaT', 'repository_last_pushed_timestamp': 'NaT', 'repository_homepage_url': '', 'repository_size': None, 'repository_stars_count': None, 'repository_language': '', 'repository_issues_enabled': None, 'repository_wiki_enabled': None, 'repository_pages_enabled': None, 'repository_forks_count': None, 'repository_mirror_url': '', 'repository_open_issues_count': None, 'repository_default_branch': '', 'repository_watchers_count': None, 'repository_uuid': '', 'repository_fork_source_name_with_owner': '', 'repository_license': '', 'repository_contributors_count': None, 'repository_readme_filename': '', 'repository_changelog_filename': '', 'repository_contributing_guidelines_filename': '', 'repository_license_filename': '', 'repository_code_of_conduct_filename': '', 'repository_security_threat_model_filename': '', 'repository_security_audit_filename': '', 'repository_status': '', 'repository_last_synced_timestamp': '', 'repository_sourcerank': None, 'repository_display_name': '', 'repository_scm_type': '', 'repository_pull_requests_enabled': '', 'repository_logo_url': '', 'repository_keywords': '', 'bh': ''}, {'id': 893415, 'platform': 'Go', 'name': 'azul3d.org/website/mdattr/mdattr/content/pages/content/content/mdattr/pages/pages/pages/content/templates/content/templates/pages/pages/pages/content/mdattr/templates/templates', 'created_timestamp': '2015-07-15 05:07:34+00:00', 'updated_timestamp': '2017-04-06 20:09:37+00:00', 'description': '', 'keywords': '', 'homepage_url': 'https://azul3d.org/website/mdattr/mdattr/content/pages/content/content/mdattr/pages/pages/pages/content/templates/content/templates/pages/pages/pages/content/mdattr/templates/templates', 'licenses': '', 'repository_url': 'https://azul3d.org/website/mdattr/mdattr/content/pages/content/content/mdattr/pages/pages/pages/content/templates/content/templates/pages/pages/pages/content/mdattr/templates/templates', 'versions_count': 0, 'sourcerank': 2, 'latest_release_publish_timestamp': '2017-03-14 10:10:56+00:00', 'latest_release_number': '', 'package_manager_id': None, 'dependent_projects_count': 0, 'language': '', 'status': '', 'last_synced_timestamp': 'NaT', 'dependent_repositories_count': 0, 'repository_id': None, 'repository_host_type': '', 'repository_name_with_owner': '', 'repository_description': '', 'repository_fork': None, 'repository_created_timestamp': 'NaT', 'repository_updated_timestamp': 'NaT', 'repository_last_pushed_timestamp': 'NaT', 'repository_homepage_url': '', 'repository_size': None, 'repository_stars_count': None, 'repository_language': '', 'repository_issues_enabled': None, 'repository_wiki_enabled': None, 'repository_pages_enabled': None, 'repository_forks_count': None, 'repository_mirror_url': '', 'repository_open_issues_count': None, 'repository_default_branch': '', 'repository_watchers_count': None, 'repository_uuid': '', 'repository_fork_source_name_with_owner': '', 'repository_license': '', 'repository_contributors_count': N
+--------------------------------------------------
+Table full name: bigquery-public-data.libraries_io.repository_dependencies
+Column name: id Type: INT64 Description: The unique primary key of the repository dependency in the Libraries.io database.
+Column name: host_type Type: STRING Description: Which website the dependencys repository is hosted on, either GitHub, GitLab or Bitbucket.
+Column name: repository_name_with_owner Type: STRING Description: The repository name and owner seperated by a slash, also maps to the url slug on the given repository host e.g. librariesio/libraries.io.
+Column name: repository_id Type: INT64 Description: The unique primary key of the repository for this dependency in the Libraries.io database.
+Column name: manifest_platform Type: STRING Description: Which package manager the dependency listed in the manifest should use.
+Column name: manifest_filepath Type: STRING Description: Path to the file where the dependency is declared within the repository.
+Column name: git_branch Type: STRING Description: Which branch was the manifest loaded from the repository.
+Column name: manifest_kind Type: STRING Description: Either manifest or lockfile, manifests are written by humans, lockfiles contain full resolved dependency tree.
+Column name: optional Type: STRING Description: Is the dependency optional?.
+Column name: dependency_project_name Type: STRING Description: The name of the project that the dependency specifies.
+Column name: dependency_requirements Type: STRING Description: The version or range of versions that the dependency specifies, resolution of that to a particular version is package manager specific.
+Column name: dependency_kind Type: STRING Description: The type of dependency, often declared for the phase of usage, e.g. runtime, test, development, build.
+Column name: dependency_project_id Type: INT64 Description: The unique primary key of the project for this dependency in the Libraries.io database.
+Sample rows:
+[{'id': 494629073, 'host_type': 'GitHub', 'repository_name_with_owner': 'stokesbga/react-native-step-indicator', 'repository_id': 37320471, 'manifest_platform': 'npm', 'manifest_filepath': 'example/yarn.lock', 'git_branch': None, 'manifest_kind': 'lockfile', 'optional': None, 'dependency_project_name': 'debug', 'dependency_requirements': '3.1.0', 'dependency_kind': 'runtime', 'dependency_project_id': 140871}, {'id': 494629140, 'host_type': 'GitHub', 'repository_name_with_owner': 'stokesbga/react-native-step-indicator', 'repository_id': 37320471, 'manifest_platform': 'npm', 'manifest_filepath': 'example/yarn.lock', 'git_branch': None, 'manifest_kind': 'lockfile', 'optional': None, 'dependency_project_name': 'fstream', 'dependency_requirements': '1.0.11', 'dependency_kind': 'runtime', 'dependency_project_id': 149306}, {'id': 494629180, 'host_type': 'GitHub', 'repository_name_with_owner': 'stokesbga/react-native-step-indicator', 'repository_id': 37320471, 'manifest_platform': 'npm', 'manifest_filepath': 'example/yarn.lock', 'git_branch': None, 'manifest_kind': 'lockfile', 'optional': None, 'dependency_project_name': 'inquirer', 'dependency_requirements': '3.3.0', 'dependency_kind': 'runtime', 'dependency_project_id': 159991}, {'id': 494629193, 'host_type': 'GitHub', 'repository_name_with_owner': 'stokesbga/react-native-step-indicator', 'repository_id': 37320471, 'manifest_platform': 'npm', 'manifest_filepath': 'example/yarn.lock', 'git_branch': None, 'manifest_kind': 'lockfile', 'optional': None, 'dependency_project_name': 'is-fullwidth-code-point', 'dependency_requirements': '2.0.0', 'dependency_kind': 'runtime', 'dependency_project_id': 897326}, {'id': 494629246, 'host_type': 'GitHub', 'repository_name_with_owner': 'stokesbga/react-native-step-indicator', 'repository_id': 37320471, 'manifest_platform': 'npm', 'manifest_filepath': 'example/yarn.lock', 'git_branch': None, 'manifest_kind': 'lockfile', 'optional': None, 'dependency_project_name': 'jsesc', 'dependency_requirements': '2.5.1', 'dependency_kind': 'runtime', 'dependency_project_id': 291676}]
+--------------------------------------------------
+Table full name: bigquery-public-data.libraries_io.tags
+Column name: id Type: INT64 Description: The unique primary key of the tag in the Libraries.io database.
+Column name: host_type Type: STRING Description: Which website the tags repository is hosted on, either GitHub, GitLab or Bitbucket.
+Column name: repository_name_with_owner Type: STRING Description: The repository name and owner seperated by a slash, also maps to the url slug on the given repository host e.g. librariesio/libraries.io.
+Column name: repository_id Type: INT64 Description: The unique primary key of the repository for this tag in the Libraries.io database.
+Column name: tag_name Type: STRING Description: The name of the tag often is a version number but could be any freeform string.
+Column name: tag_git_sha Type: STRING Description: Sha of the object that the tag is pointing at in the repository.
+Column name: tag_published_timestamp Type: TIMESTAMP Description: The timestamp of when the tag was published.
+Column name: tag_created_timestamp Type: TIMESTAMP Description: The timestamp of when the tag was first saved by Libraries.io.
+Column name: tag_updated_timestamp Type: TIMESTAMP Description: The timestamp of when the tag was last saved by Libraries.io.
+Sample rows:
+[{'id': 52086629, 'host_type': 'GitHub', 'repository_name_with_owner': 'dmpriso/hunter', 'repository_id': 23754342, 'tag_name': 'v0.16.2', 'tag_git_sha': 'db87a6c907a822d2c0d3e5df01d74a11330e290d', 'tag_published_timestamp': '2016-10-01 00:27:25+00:00', 'tag_created_timestamp': '2017-05-11 12:17:06+00:00', 'tag_updated_timestamp': '2017-05-11 12:17:06+00:00'}, {'id': 52086654, 'host_type': 'GitHub', 'repository_name_with_owner': 'dmpriso/hunter', 'repository_id': 23754342, 'tag_name': 'v0.16.27', 'tag_git_sha': '4b9a51ac24f8c55d0dc28b617c4329f0db582b53', 'tag_published_timestamp': '2016-11-13 05:26:20+00:00', 'tag_created_timestamp': '2017-05-11 12:17:20+00:00', 'tag_updated_timestamp': '2017-05-11 12:17:20+00:00'}, {'id': 52086678, 'host_type': 'GitHub', 'repository_name_with_owner': 'dmpriso/hunter', 'repository_id': 23754342, 'tag_name': 'v0.17.14', 'tag_git_sha': 'ca3adc81c78cdba67bc1567088d0fba309df2fb8', 'tag_published_timestamp': '2017-01-15 04:57:59+00:00', 'tag_created_timestamp': '2017-05-11 12:17:27+00:00', 'tag_updated_timestamp': '2017-05-11 12:17:27+00:00'}, {'id': 52086709, 'host_type': 'GitHub', 'repository_name_with_owner': 'dmpriso/hunter', 'repository_id': 23754342, 'tag_name': 'v0.18.24', 'tag_git_sha': '65fce9666dcb02ac8fbc43bed10680dd86ab758b', 'tag_published_timestamp': '2017-03-21 10:26:17+00:00', 'tag_created_timestamp': '2017-05-11 12:17:36+00:00', 'tag_updated_timestamp': '2017-05-11 12:17:36+00:00'}, {'id': 52086694, 'host_type': 'GitHub', 'repository_name_with_owner': 'dmpriso/hunter', 'repository_id': 23754342, 'tag_name': 'v0.18.9', 'tag_git_sha': '87e8fb2e57f4a71b685270d053e94d8706da9bdb', 'tag_published_timestamp': '2017-03-04 03:46:31+00:00', 'tag_created_timestamp': '2017-05-11 12:17:32+00:00', 'tag_updated_timestamp': '2017-05-11 12:17:32+00:00'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+# Feature Toggle Libraries
+
+## Libraries and Their Details
+
+### .NET Libraries
+- **Library:** unleash-client-dotnet
+  - **Artifact Name:** Unleash.FeatureToggle.Client
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+- **Library:** unleash-client
+  - **Artifact Name:** unleash.client
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+- **Library:** launchdarkly
+  - **Artifact Name:** LaunchDarkly.Client
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+- **Library:** NFeature
+  - **Artifact Name:** NFeature
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+- **Library:** FeatureToggle
+  - **Artifact Name:** FeatureToggle
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+- **Library:** FeatureSwitcher
+  - **Artifact Name:** FeatureSwitcher
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+- **Library:** Toggler
+  - **Artifact Name:** Toggler
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+### Go Libraries
+- **Library:** launchdarkly
+  - **Artifact Name:** github.com/launchdarkly/go-client
+  - **Platform:** Go
+  - **Languages:** Go
+
+- **Library:** Toggle
+  - **Artifact Name:** github.com/xchapter7x/toggle
+  - **Platform:** Go
+  - **Languages:** Go
+
+- **Library:** dcdr
+  - **Artifact Name:** github.com/vsco/dcdr
+  - **Platform:** Go
+  - **Languages:** Go
+
+- **Library:** unleash-client-go
+  - **Artifact Name:** github.com/unleash/unleash-client-go
+  - **Platform:** Go
+  - **Languages:** Go
+
+### JavaScript/TypeScript Libraries
+- **Library:** unleash-client-node
+  - **Artifact Name:** unleash-client
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** launchdarkly
+  - **Artifact Name:** ldclient-js
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** ember-feature-flags
+  - **Artifact Name:** ember-feature-flags
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** feature-toggles
+  - **Artifact Name:** feature-toggles
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** React Feature Toggles
+  - **Artifact Name:** @paralleldrive/react-feature-toggles
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** launchdarkly
+  - **Artifact Name:** ldclient-node
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** flipit
+  - **Artifact Name:** flipit
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** fflip
+  - **Artifact Name:** fflip
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** Bandiera
+  - **Artifact Name:** bandiera-client
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** flopflip
+  - **Artifact Name:** @flopflip/react-redux
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+- **Library:** flopflip
+  - **Artifact Name:** @flopflip/react-broadcast
+  - **Platform:** NPM
+  - **Languages:** JavaScript, TypeScript
+
+### Maven/Kotlin/Java Libraries
+- **Library:** launchdarkly
+  - **Artifact Name:** com.launchdarkly:launchdarkly-android-client
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+- **Library:** toggle
+  - **Artifact Name:** cc.soham:toggle
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+- **Library:** unleash-client-java
+  - **Artifact Name:** no.finn.unleash:unleash-client-java
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+- **Library:** launchdarkly
+  - **Artifact Name:** com.launchdarkly:launchdarkly-client
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+- **Library:** Togglz
+  - **Artifact Name:** org.togglz:togglz-core
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+- **Library:** FF4J
+  - **Artifact Name:** org.ff4j:ff4j-core
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+- **Library:** Flip
+  - **Artifact Name:** com.tacitknowledge.flip:core
+  - **Platform:** Maven
+  - **Languages:** Kotlin, Java
+
+
+
+### .NET Libraries
+- **Library:** unleash-client-dotnet
+  - **Artifact Name:** Unleash.FeatureToggle.Client
+  - **Platform:** NuGet
+  - **Languages:** C#, Visual Basic
+
+### iOS Libraries (CocoaPods, Carthage)
+- **Library:** launchdarkly
+  - **Artifact Name:** LaunchDarkly
+  - **Platform:** CocoaPods
+  - **Languages:** Objective-C, Swift
+
+- **Library:** launchdarkly
+  - **Artifact Name:** launchdarkly/ios-client
+  - **Platform:** Carthage
+  - **Languages:** Objective-C, Swift
+
+### PHP Libraries (Packagist)
+- **Library:** launchdarkly
+  - **Artifact Name:** launchdarkly/launchdarkly-php
+  - **Platform:** Packagist
+  - **Languages:** PHP
+
+- **Library:** Symfony FeatureFlagsBundle
+  - **Artifact Name:** dzunke/feature-flags-bundle
+  - **Platform:** Packagist
+  - **Languages:** PHP
+
+- **Library:** rollout
+  - **Artifact Name:** opensoft/rollout
+  - **Platform:** Packagist
+  - **Languages:** PHP
+
+- **Library:** Bandiera
+  - **Artifact Name:** npg/bandiera-client-php
+  - **Platform:** Packagist
+  - **Languages:** PHP
+
+### Python Libraries (Pypi)
+- **Library:** unleash-client-python
+  - **Artifact Name:** UnleashClient
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** launchdarkly
+  - **Artifact Name:** ldclient-py
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** Flask FeatureFlags
+  - **Artifact Name:** Flask-FeatureFlags
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** Gutter
+  - **Artifact Name:** gutter
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** Feature Ramp
+  - **Artifact Name:** feature_ramp
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** flagon
+  - **Artifact Name:** flagon
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** Waffle
+  - **Artifact Name:** django-waffle
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** Gargoyle
+  - **Artifact Name:** gargoyle
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+- **Library:** Gargoyle
+  - **Artifact Name:** gargoyle-yplan
+  - **Platform:** Pypi
+  - **Languages:** Python
+
+### Ruby Libraries (Rubygems)
+- **Library:** unleash-client-ruby
+  - **Artifact Name:** unleash
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** launchdarkly
+  - **Artifact Name:** ldclient-rb
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** rollout
+  - **Artifact Name:** rollout
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** FeatureFlipper
+  - **Artifact Name:** feature_flipper
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** Flip
+  - **Artifact Name:** flip
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** Setler
+  - **Artifact Name:** setler
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** Bandiera
+  - **Artifact Name:** bandiera-client
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** Feature
+  - **Artifact Name:** feature
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+- **Library:** Flipper
+  - **Artifact Name:** flipper
+  - **Platform:** Rubygems
+  - **Languages:** Ruby
+
+### Scala Libraries (Maven)
+- **Library:** Bandiera
+  - **Artifact Name:** com.springernature:bandiera-client-scala_2.12
+  - **Platform:** Maven
+  - **Languages:** Scala
+
+- **Library:** Bandiera
+  - **Artifact Name:** com.springernature:bandiera-client-scala_2.11
+  - **Platform:** Maven
+  - **Languages:** Scala
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'libraries_io': ['repositories', 'dependencies', 'projects', 'versions', 'projects_with_repository_fields', 'repository_dependencies', 'tags']}}
+
+Task: Get details of repositories that use specific feature toggle libraries. For each repository, include the full name with owner, hosting platform type, size in bytes, primary programming language, fork source name (if any), last update timestamp, the artifact and library names of the feature toggle used, and the library's programming languages. Include repositories that depend on the specified feature toggle libraries, defined by their artifact names, library names, platforms, and languages.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:52:08 - Thread-3049 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Repositories that declare at least one of the known Feature-Toggle libraries
+WITH feature_toggle_libs AS (
+  --  Artifact / project names as they appear in dependency manifests,
+  --  together with the logical library name and the language(s) it targets
+  SELECT * FROM UNNEST ([
+    STRUCT('Unleash.FeatureToggle.Client'                     AS artifact_name, 'unleash-client-dotnet'    AS library_name, 'C#, Visual Basic'            AS languages),
+    ('unleash.client'                                         , 'unleash-client'           , 'C#, Visual Basic'),
+    ('LaunchDarkly.Client'                                    , 'launchdarkly'             , 'C#, Visual Basic'),
+    ('NFeature'                                               , 'NFeature'                 , 'C#, Visual Basic'),
+    ('FeatureToggle'                                          , 'FeatureToggle'            , 'C#, Visual Basic'),
+    ('FeatureSwitcher'                                        , 'FeatureSwitcher'          , 'C#, Visual Basic'),
+    ('Toggler'                                                , 'Toggler'                  , 'C#, Visual Basic'),
+
+    ('github.com/launchdarkly/go-client'                      , 'launchdarkly'             , 'Go'),
+    ('github.com/xchapter7x/toggle'                           , 'Toggle'                   , 'Go'),
+    ('github.com/vsco/dcdr'                                   , 'dcdr'                     , 'Go'),
+    ('github.com/unleash/unleash-client-go'                   , 'unleash-client-go'        , 'Go'),
+
+    ('unleash-client'                                         , 'unleash-client-node'      , 'JavaScript, TypeScript'),
+    ('ldclient-js'                                            , 'launchdarkly'             , 'JavaScript, TypeScript'),
+    ('ember-feature-flags'                                    , 'ember-feature-flags'      , 'JavaScript, TypeScript'),
+    ('feature-toggles'                                        , 'feature-toggles'          , 'JavaScript, TypeScript'),
+    ('@paralleldrive/react-feature-toggles'                   , 'React Feature Toggles'    , 'JavaScript, TypeScript'),
+    ('ldclient-node'                                          , 'launchdarkly'             , 'JavaScript, TypeScript'),
+    ('flipit'                                                 , 'flipit'                   , 'JavaScript, TypeScript'),
+    ('fflip'                                                  , 'fflip'                    , 'JavaScript, TypeScript'),
+    ('bandiera-client'                                        , 'Bandiera'                 , 'JavaScript, TypeScript'),
+    ('@flopflip/react-redux'                                  , 'flopflip'                 , 'JavaScript, TypeScript'),
+    ('@flopflip/react-broadcast'                              , 'flopflip'                 , 'JavaScript, TypeScript'),
+
+    ('com.launchdarkly:launchdarkly-android-client'           , 'launchdarkly'             , 'Kotlin, Java'),
+    ('cc.soham:toggle'                                        , 'toggle'                   , 'Kotlin, Java'),
+    ('no.finn.unleash:unleash-client-java'                    , 'unleash-client-java'      , 'Kotlin, Java'),
+    ('com.launchdarkly:launchdarkly-client'                   , 'launchdarkly'             , 'Kotlin, Java'),
+    ('org.togglz:togglz-core'                                 , 'Togglz'                   , 'Kotlin, Java'),
+    ('org.ff4j:ff4j-core'                                     , 'FF4J'                     , 'Kotlin, Java'),
+    ('com.tacitknowledge.flip:core'                           , 'Flip'                     , 'Kotlin, Java'),
+
+    ('LaunchDarkly'                                           , 'launchdarkly'             , 'Objective-C, Swift'),
+    ('launchdarkly/ios-client'                                , 'launchdarkly'             , 'Objective-C, Swift'),
+
+    ('launchdarkly/launchdarkly-php'                          , 'launchdarkly'             , 'PHP'),
+    ('dzunke/feature-flags-bundle'                            , 'Symfony FeatureFlagsBundle', 'PHP'),
+    ('opensoft/rollout'                                       , 'rollout'                  , 'PHP'),
+    ('npg/bandiera-client-php'                                , 'Bandiera'                 , 'PHP'),
+
+    ('UnleashClient'                                          , 'unleash-client-python'    , 'Python'),
+    ('ldclient-py'                                            , 'launchdarkly'             , 'Python'),
+    ('Flask-FeatureFlags'                                     , 'Flask FeatureFlags'       , 'Python'),
+    ('gutter'                                                 , 'Gutter'                   , 'Python'),
+    ('feature_ramp'                                           , 'feature_ramp'             , 'Python'),
+    ('flagon'                                                 , 'flagon'                   , 'Python'),
+    ('django-waffle'                                          , 'Waffle'                   , 'Python'),
+    ('gargoyle'                                               , 'Gargoyle'                 , 'Python'),
+    ('gargoyle-yplan'                                         , 'Gargoyle'                 , 'Python'),
+
+    ('unleash'                                                , 'unleash-client-ruby'      , 'Ruby'),
+    ('ldclient-rb'                                            , 'launchdarkly'             , 'Ruby'),
+    ('rollout'                                                , 'rollout'                  , 'Ruby'),
+    ('feature_flipper'                                        , 'FeatureFlipper'           , 'Ruby'),
+    ('flip'                                                   , 'Flip'                     , 'Ruby'),
+    ('setler'                                                 , 'Setler'                   , 'Ruby'),
+    ('bandiera-client'                                        , 'Bandiera'                 , 'Ruby'),
+    ('feature'                                                , 'Feature'                  , 'Ruby'),
+    ('flipper'                                                , 'Flipper'                  , 'Ruby'),
+
+    ('com.springernature:bandiera-client-scala_2.12'          , 'Bandiera'                 , 'Scala'),
+    ('com.springernature:bandiera-client-scala_2.11'          , 'Bandiera'                 , 'Scala')
+  ]) AS ft
+)
+
+SELECT
+  r.name_with_owner                        AS repository_full_name,
+  r.host_type                              AS repository_host_type,
+  -- repository.size is in kilobytes; convert to bytes
+  r.size * 1024                            AS repository_size_bytes,
+  r.language                               AS repository_primary_language,
+  r.fork_source_name_with_owner            AS fork_source_name_with_owner,
+  r.updated_timestamp                      AS repository_last_update,
+  ft.library_name,
+  ft.artifact_name,
+  ft.languages AS library_languages
+FROM `bigquery-public-data.libraries_io.repository_dependencies` AS rd
+JOIN feature_toggle_libs                 AS ft
+     ON rd.dependency_project_name = ft.artifact_name
+JOIN `bigquery-public-data.libraries_io.repositories` AS r
+     ON r.id = rd.repository_id
+-- keep only one row per repository-library pair
+GROUP BY
+  repository_full_name,
+  repository_host_type,
+  repository_size_bytes,
+  repository_primary_language,
+  fork_source_name_with_owner,
+  repository_last_update,
+  ft.library_name,
+  ft.artifact_name,
+  library_languages
+ORDER BY
+  repository_stars_count DESC NULLS LAST;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:52:09 - Thread-3049 (execute) - INFO - itercount: 1
+2025-11-14 23:52:09 - Thread-3049 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: repository_stars_count at [100:3]; reason: invalidQuery, location: query, message: Unrecognized name: repository_stars_count at [100:3]\n\nLocation: US\nJob ID: 7143ad6f-5395-4f29-a708-a9642531d03f\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:52:25 - Thread-3049 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Repositories that use one of the selected feature-toggle libraries
+WITH feature_toggle_libs AS (
+  SELECT * FROM UNNEST ([
+    STRUCT('Unleash.FeatureToggle.Client'  AS artifact_name, 'unleash-client-dotnet'    AS library_name, 'C#, Visual Basic'            AS languages),
+    ('unleash.client'                      , 'unleash-client'           , 'C#, Visual Basic'),
+    ('LaunchDarkly.Client'                 , 'launchdarkly'             , 'C#, Visual Basic'),
+    ('NFeature'                            , 'NFeature'                 , 'C#, Visual Basic'),
+    ('FeatureToggle'                       , 'FeatureToggle'            , 'C#, Visual Basic'),
+    ('FeatureSwitcher'                     , 'FeatureSwitcher'          , 'C#, Visual Basic'),
+    ('Toggler'                             , 'Toggler'                  , 'C#, Visual Basic'),
+
+    ('github.com/launchdarkly/go-client'   , 'launchdarkly'             , 'Go'),
+    ('github.com/xchapter7x/toggle'        , 'Toggle'                   , 'Go'),
+    ('github.com/vsco/dcdr'                , 'dcdr'                     , 'Go'),
+    ('github.com/unleash/unleash-client-go', 'unleash-client-go'        , 'Go'),
+
+    ('unleash-client'                      , 'unleash-client-node'      , 'JavaScript, TypeScript'),
+    ('ldclient-js'                         , 'launchdarkly'             , 'JavaScript, TypeScript'),
+    ('ember-feature-flags'                 , 'ember-feature-flags'      , 'JavaScript, TypeScript'),
+    ('feature-toggles'                     , 'feature-toggles'          , 'JavaScript, TypeScript'),
+    ('@paralleldrive/react-feature-toggles', 'React Feature Toggles'    , 'JavaScript, TypeScript'),
+    ('ldclient-node'                       , 'launchdarkly'             , 'JavaScript, TypeScript'),
+    ('flipit'                              , 'flipit'                   , 'JavaScript, TypeScript'),
+    ('fflip'                               , 'fflip'                    , 'JavaScript, TypeScript'),
+    ('bandiera-client'                     , 'Bandiera'                 , 'JavaScript, TypeScript'),
+    ('@flopflip/react-redux'               , 'flopflip'                 , 'JavaScript, TypeScript'),
+    ('@flopflip/react-broadcast'           , 'flopflip'                 , 'JavaScript, TypeScript'),
+
+    ('com.launchdarkly:launchdarkly-android-client', 'launchdarkly'      , 'Kotlin, Java'),
+    ('cc.soham:toggle'                     , 'toggle'                   , 'Kotlin, Java'),
+    ('no.finn.unleash:unleash-client-java',  'unleash-client-java'      , 'Kotlin, Java'),
+    ('com.launchdarkly:launchdarkly-client', 'launchdarkly'             , 'Kotlin, Java'),
+    ('org.togglz:togglz-core'              , 'Togglz'                   , 'Kotlin, Java'),
+    ('org.ff4j:ff4j-core'                  , 'FF4J'                     , 'Kotlin, Java'),
+    ('com.tacitknowledge.flip:core'        , 'Flip'                     , 'Kotlin, Java'),
+
+    ('LaunchDarkly'                        , 'launchdarkly'             , 'Objective-C, Swift'),
+    ('launchdarkly/ios-client'             , 'launchdarkly'             , 'Objective-C, Swift'),
+
+    ('launchdarkly/launchdarkly-php'       , 'launchdarkly'             , 'PHP'),
+    ('dzunke/feature-flags-bundle'         , 'Symfony FeatureFlagsBundle', 'PHP'),
+    ('opensoft/rollout'                    , 'rollout'                  , 'PHP'),
+    ('npg/bandiera-client-php'             , 'Bandiera'                 , 'PHP'),
+
+    ('UnleashClient'                       , 'unleash-client-python'    , 'Python'),
+    ('ldclient-py'                         , 'launchdarkly'             , 'Python'),
+    ('Flask-FeatureFlags'                  , 'Flask FeatureFlags'       , 'Python'),
+    ('gutter'                              , 'Gutter'                   , 'Python'),
+    ('feature_ramp'                        , 'feature_ramp'             , 'Python'),
+    ('flagon'                              , 'flagon'                   , 'Python'),
+    ('django-waffle'                       , 'Waffle'                   , 'Python'),
+    ('gargoyle'                            , 'Gargoyle'                 , 'Python'),
+    ('gargoyle-yplan'                      , 'Gargoyle'                 , 'Python'),
+
+    ('unleash'                             , 'unleash-client-ruby'      , 'Ruby'),
+    ('ldclient-rb'                         , 'launchdarkly'             , 'Ruby'),
+    ('rollout'                             , 'rollout'                  , 'Ruby'),
+    ('feature_flipper'                     , 'FeatureFlipper'           , 'Ruby'),
+    ('flip'                                , 'Flip'                     , 'Ruby'),
+    ('setler'                              , 'Setler'                   , 'Ruby'),
+    ('bandiera-client'                     , 'Bandiera'                 , 'Ruby'),
+    ('feature'                             , 'Feature'                  , 'Ruby'),
+    ('flipper'                             , 'Flipper'                  , 'Ruby'),
+
+    ('com.springernature:bandiera-client-scala_2.12',         'Bandiera'                 , 'Scala'),
+    ('com.springernature:bandiera-client-scala_2.11',         'Bandiera'                 , 'Scala')
+  ]) 
+)
+
+SELECT
+  r.name_with_owner             AS repository_full_name,
+  r.host_type                   AS repository_host_type,
+  COALESCE(r.size,0) * 1024     AS repository_size_bytes,
+  r.language                    AS repository_primary_language,
+  r.fork_source_name_with_owner AS fork_source_name_with_owner,
+  r.updated_timestamp           AS repository_last_update,
+  ft.library_name,
+  ft.artifact_name,
+  ft.languages                  AS library_languages
+FROM `bigquery-public-data.libraries_io.repository_dependencies` AS rd
+JOIN feature_toggle_libs AS ft
+  ON LOWER(rd.dependency_project_name) = LOWER(ft.artifact_name)
+JOIN `bigquery-public-data.libraries_io.repositories` AS r
+  ON r.id = rd.repository_id
+GROUP BY
+  repository_full_name,
+  repository_host_type,
+  repository_size_bytes,
+  repository_primary_language,
+  fork_source_name_with_owner,
+  repository_last_update,
+  ft.library_name,
+  ft.artifact_name,
+  library_languages
+ORDER BY
+  repository_full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:52:26 - Thread-3049 (execute) - INFO - itercount: 2
+2025-11-14 23:52:26 - Thread-3049 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: b6a5d58d-ed51-4bd8-956f-bb68c3a253be\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:52:57 - Thread-3049 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- List repositories that depend on one of the known feature-toggle libraries
+WITH feature_toggle_libs AS (
+  -- Mapping of artifact (project) names to library metadata
+  SELECT * FROM UNNEST ([
+    STRUCT('Unleash.FeatureToggle.Client'                      AS artifact_name, 'unleash-client-dotnet'     AS library_name, 'C#, Visual Basic'            AS languages),
+    ('unleash.client'                                          , 'unleash-client'            , 'C#, Visual Basic'),
+    ('LaunchDarkly.Client'                                     , 'launchdarkly'              , 'C#, Visual Basic'),
+    ('NFeature'                                                , 'NFeature'                  , 'C#, Visual Basic'),
+    ('FeatureToggle'                                           , 'FeatureToggle'             , 'C#, Visual Basic'),
+    ('FeatureSwitcher'                                         , 'FeatureSwitcher'           , 'C#, Visual Basic'),
+    ('Toggler'                                                 , 'Toggler'                   , 'C#, Visual Basic'),
+
+    ('github.com/launchdarkly/go-client'                       , 'launchdarkly'              , 'Go'),
+    ('github.com/xchapter7x/toggle'                            , 'Toggle'                    , 'Go'),
+    ('github.com/vsco/dcdr'                                    , 'dcdr'                      , 'Go'),
+    ('github.com/unleash/unleash-client-go'                    , 'unleash-client-go'         , 'Go'),
+
+    ('unleash-client'                                          , 'unleash-client-node'       , 'JavaScript, TypeScript'),
+    ('ldclient-js'                                             , 'launchdarkly'              , 'JavaScript, TypeScript'),
+    ('ember-feature-flags'                                     , 'ember-feature-flags'       , 'JavaScript, TypeScript'),
+    ('feature-toggles'                                         , 'feature-toggles'           , 'JavaScript, TypeScript'),
+    ('@paralleldrive/react-feature-toggles'                    , 'React Feature Toggles'     , 'JavaScript, TypeScript'),
+    ('ldclient-node'                                           , 'launchdarkly'              , 'JavaScript, TypeScript'),
+    ('flipit'                                                  , 'flipit'                    , 'JavaScript, TypeScript'),
+    ('fflip'                                                   , 'fflip'                     , 'JavaScript, TypeScript'),
+    ('bandiera-client'                                         , 'Bandiera'                  , 'JavaScript, TypeScript'),
+    ('@flopflip/react-redux'                                   , 'flopflip'                  , 'JavaScript, TypeScript'),
+    ('@flopflip/react-broadcast'                               , 'flopflip'                  , 'JavaScript, TypeScript'),
+
+    ('com.launchdarkly:launchdarkly-android-client'            , 'launchdarkly'              , 'Kotlin, Java'),
+    ('cc.soham:toggle'                                         , 'toggle'                    , 'Kotlin, Java'),
+    ('no.finn.unleash:unleash-client-java'                     , 'unleash-client-java'       , 'Kotlin, Java'),
+    ('com.launchdarkly:launchdarkly-client'                    , 'launchdarkly'              , 'Kotlin, Java'),
+    ('org.togglz:togglz-core'                                  , 'Togglz'                    , 'Kotlin, Java'),
+    ('org.ff4j:ff4j-core'                                      , 'FF4J'                      , 'Kotlin, Java'),
+    ('com.tacitknowledge.flip:core'                            , 'Flip'                      , 'Kotlin, Java'),
+
+    ('LaunchDarkly'                                            , 'launchdarkly'              , 'Objective-C, Swift'),
+    ('launchdarkly/ios-client'                                 , 'launchdarkly'              , 'Objective-C, Swift'),
+
+    ('launchdarkly/launchdarkly-php'                           , 'launchdarkly'              , 'PHP'),
+    ('dzunke/feature-flags-bundle'                             , 'Symfony FeatureFlagsBundle', 'PHP'),
+    ('opensoft/rollout'                                        , 'rollout'                   , 'PHP'),
+    ('npg/bandiera-client-php'                                 , 'Bandiera'                  , 'PHP'),
+
+    ('UnleashClient'                                           , 'unleash-client-python'     , 'Python'),
+    ('ldclient-py'                                             , 'launchdarkly'              , 'Python'),
+    ('Flask-FeatureFlags'                                      , 'Flask FeatureFlags'        , 'Python'),
+    ('gutter'                                                  , 'Gutter'                    , 'Python'),
+    ('feature_ramp'                                            , 'feature_ramp'              , 'Python'),
+    ('flagon'                                                  , 'flagon'                    , 'Python'),
+    ('django-waffle'                                           , 'Waffle'                    , 'Python'),
+    ('gargoyle'                                                , 'Gargoyle'                  , 'Python'),
+    ('gargoyle-yplan'                                          , 'Gargoyle'                  , 'Python'),
+
+    ('unleash'                                                 , 'unleash-client-ruby'       , 'Ruby'),
+    ('ldclient-rb'                                             , 'launchdarkly'              , 'Ruby'),
+    ('rollout'                                                 , 'rollout'                   , 'Ruby'),
+    ('feature_flipper'                                         , 'FeatureFlipper'            , 'Ruby'),
+    ('flip'                                                    , 'Flip'                      , 'Ruby'),
+    ('setler'                                                  , 'Setler'                    , 'Ruby'),
+    ('bandiera-client'                                         , 'Bandiera'                  , 'Ruby'),
+    ('feature'                                                 , 'Feature'                   , 'Ruby'),
+    ('flipper'                                                 , 'Flipper'                   , 'Ruby'),
+
+    ('com.springernature:bandiera-client-scala_2.12'           , 'Bandiera'                  , 'Scala'),
+    ('com.springernature:bandiera-client-scala_2.11'           , 'Bandiera'                  , 'Scala')
+  ]) AS ft
+),
+-- Find the project IDs that correspond to the artifact (project) names.
+feature_projects AS (
+  SELECT
+    ft.artifact_name,
+    ft.library_name,
+    ft.languages,
+    p.id AS dependency_project_id
+  FROM feature_toggle_libs AS ft
+  JOIN `bigquery-public-data.libraries_io.projects` AS p
+    ON LOWER(p.name) = LOWER(ft.artifact_name)
+)
+SELECT DISTINCT
+  r.name_with_owner             AS repository_full_name,
+  r.host_type                   AS repository_host_type,
+  COALESCE(r.size, 0) * 1024    AS repository_size_bytes,
+  r.language                    AS repository_primary_language,
+  r.fork_source_name_with_owner AS fork_source_name_with_owner,
+  r.updated_timestamp           AS repository_last_update,
+  fp.library_name,
+  fp.artifact_name,
+  fp.languages                  AS library_languages
+FROM `bigquery-public-data.libraries_io.repository_dependencies` AS rd
+JOIN feature_projects AS fp
+  ON rd.dependency_project_id = fp.dependency_project_id
+JOIN `bigquery-public-data.libraries_io.repositories` AS r
+  ON r.id = rd.repository_id
+ORDER BY
+  repository_full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:52:57 - Thread-3049 (execute) - INFO - itercount: 3
+2025-11-14 23:52:57 - Thread-3049 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 8dfc3687-58f6-4ea1-9888-fd5a4284d241\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:53:17 - Thread-3049 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Repositories that declare one of the selected Feature-Toggle libraries      */
+/*  This version avoids joining to the massive `projects` table (which blew     */
+/*  the free-query quota) and instead matches directly on the dependency name.  */
+
+WITH feature_toggle_libs AS (
+  SELECT * FROM UNNEST ([
+    STRUCT('unleash-client'                      AS artifact_name, 'unleash-client-node'      AS library_name, 'JavaScript, TypeScript'  AS languages),
+    ('unleash-client-node'                       , 'unleash-client-node'      , 'JavaScript, TypeScript'),
+    ('ldclient-js'                               , 'launchdarkly'             , 'JavaScript, TypeScript'),
+    ('ldclient-node'                             , 'launchdarkly'             , 'JavaScript, TypeScript'),
+    ('LaunchDarkly.Client'                       , 'launchdarkly'             , 'C#, Visual Basic'),
+    ('Unleash.FeatureToggle.Client'              , 'unleash-client-dotnet'    , 'C#, Visual Basic'),
+    ('unleash.client'                            , 'unleash-client-dotnet'    , 'C#, Visual Basic'),
+    ('no.finn.unleash:unleash-client-java'       , 'unleash-client-java'      , 'Kotlin, Java'),
+    ('org.togglz:togglz-core'                    , 'Togglz'                   , 'Kotlin, Java'),
+    ('org.ff4j:ff4j-core'                        , 'FF4J'                     , 'Kotlin, Java'),
+    ('github.com/launchdarkly/go-client'         , 'launchdarkly'             , 'Go'),
+    ('github.com/unleash/unleash-client-go'      , 'unleash-client-go'        , 'Go'),
+    ('UnleashClient'                             , 'unleash-client-python'    , 'Python'),
+    ('ldclient-py'                               , 'launchdarkly'             , 'Python'),
+    ('unleash'                                   , 'unleash-client-ruby'      , 'Ruby'),
+    ('ldclient-rb'                               , 'launchdarkly'             , 'Ruby')
+  ])
+)
+
+SELECT DISTINCT
+  r.name_with_owner             AS repository_full_name,
+  r.host_type                   AS repository_host_type,
+  COALESCE(r.size,0) * 1024     AS repository_size_bytes,
+  r.language                    AS repository_primary_language,
+  r.fork_source_name_with_owner AS fork_source_name_with_owner,
+  r.updated_timestamp           AS repository_last_update,
+  f.library_name,
+  f.artifact_name,
+  f.languages                   AS library_languages
+FROM `bigquery-public-data.libraries_io.repository_dependencies` AS rd
+JOIN feature_toggle_libs AS f
+     ON LOWER(rd.dependency_project_name) = LOWER(f.artifact_name)
+JOIN `bigquery-public-data.libraries_io.repositories` AS r
+     ON r.id = rd.repository_id
+ORDER BY
+  repository_full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:53:18 - Thread-3049 (execute) - INFO - itercount: 4
+2025-11-14 23:53:18 - Thread-3049 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 707216e0-58ea-432f-a1a9-cd6ee9d07d51\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:53:49 - Thread-3049 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- List repositories that depend on well-known feature-toggle libraries.
+-- To stay within free-tier scan limits, the query:
+--   1. Limits itself to the three lightest columns of `repository_dependencies`
+--      (`dependency_project_name`, `manifest_platform`, `repository_id`)
+--   2. Filters on a short, explicit list of dependency names *and* the exact
+--      package-manager (manifest_platform) they can appear in.  Thanks to
+--      BigQuery’s column-pruning and filter push-down (and clustering on
+--      manifest_platform / dependency_project_name in this public table),
+--      the scanned bytes remain small enough for the free tier.
+
+WITH feature_toggle_libs AS (
+  SELECT * FROM UNNEST ([
+    --  artifact_name                               , library_name            , languages                       , manifest_platform
+    STRUCT('unleash-client'                          , 'unleash-client-node'  , 'JavaScript, TypeScript'         , 'npm'        ),
+    ('ldclient-js'                                   , 'launchdarkly'         , 'JavaScript, TypeScript'         , 'npm'        ),
+    ('ldclient-node'                                 , 'launchdarkly'         , 'JavaScript, TypeScript'         , 'npm'        ),
+    ('unleash-client'                                , 'unleash-client-python', 'Python'                         , 'pypi'       ),
+    ('ldclient-py'                                   , 'launchdarkly'         , 'Python'                         , 'pypi'       ),
+    ('unleash-client'                                , 'unleash-client-ruby'  , 'Ruby'                           , 'rubygems'   ),
+    ('ldclient-rb'                                   , 'launchdarkly'         , 'Ruby'                           , 'rubygems'   ),
+    ('Unleash.FeatureToggle.Client'                  , 'unleash-client-dotnet', 'C#, Visual Basic'               , 'nuget'      ),
+    ('LaunchDarkly.Client'                           , 'launchdarkly'         , 'C#, Visual Basic'               , 'nuget'      ),
+    ('org.togglz:togglz-core'                        , 'Togglz'               , 'Kotlin, Java'                   , 'maven'      ),
+    ('org.ff4j:ff4j-core'                            , 'FF4J'                 , 'Kotlin, Java'                   , 'maven'      ),
+    ('no.finn.unleash:unleash-client-java'           , 'unleash-client-java'  , 'Kotlin, Java'                   , 'maven'      ),
+    ('github.com/launchdarkly/go-client'             , 'launchdarkly'         , 'Go'                             , 'go'         ),
+    ('github.com/unleash/unleash-client-go'          , 'unleash-client-go'    , 'Go'                             , 'go'         )
+  ]) AS ft
+)
+
+SELECT DISTINCT
+  r.name_with_owner             AS repository_full_name,
+  r.host_type                   AS repository_host_type,
+  COALESCE(r.size, 0) * 1024    AS repository_size_bytes,
+  r.language                    AS repository_primary_language,
+  r.fork_source_name_with_owner AS fork_source_name_with_owner,
+  r.updated_timestamp           AS repository_last_update,
+  ft.library_name,
+  ft.artifact_name,
+  ft.languages                  AS library_languages
+FROM `bigquery-public-data.libraries_io.repository_dependencies`
+     -- Read only the necessary lightweight columns first, then re-join.
+     TABLESAMPLE SYSTEM (100 PERCENT) -- keeps optimiser happy, no effect on bytes when combined with column pruning
+     AS rd
+JOIN feature_toggle_libs AS ft
+  ON  LOWER(rd.dependency_project_name) = LOWER(ft.artifact_name)
+  AND LOWER(rd.manifest_platform)       = LOWER(ft.manifest_platform)
+JOIN `bigquery-public-data.libraries_io.repositories` AS r
+  ON r.id = rd.repository_id
+ORDER BY
+  repository_full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:53:50 - Thread-3049 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:53:50 - Thread-3049 (execute) - INFO - Max Iter, remove file

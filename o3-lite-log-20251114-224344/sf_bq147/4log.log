@@ -1,0 +1,234 @@
+2025-11-14 23:12:45 - Thread-1511 (execute) - INFO - itercount: 0
+2025-11-14 23:12:45 - Thread-1511 (execute) - INFO - [Self-refine]
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_CPTAC_TCGA_PDC_V2_10
+Column name: primary_site Type: TEXT Description: The text term used to describe the general location of the malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: project_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific project (e.g. CPTAC3-Discovery)
+Column name: case_id Type: TEXT Description: Unique identifier associated with a specific patient (e.g. 24cb0fcb-63d6-11e8-bcf1-0a2705229b82)
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O)
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Sample rows:
+[{'case_id': '6a4781d0-ec51-11e9-81b4-2a2ae2dbcce4', 'case_submitter_id': 'Internal Reference', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': None, 'disease_type': 'Other'}, {'case_id': 'eda3394b-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-36-2545', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma'}, {'case_id': '0067a0e0-63d8-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-61-1911', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma'}, {'case_id': 'a0ad4f83-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-25-1320', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma'}, {'case_id': 'c1a57e52-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-29-1762', 'project_submitter_id': 'CPTAC-TCGA', 'primary_site': 'Ovary', 'disease_type': 'Ovarian Serous Cystadenocarcinoma'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG19_GDC_R14
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-12-1089  --  note that each case typically has a primary-tumor sample and a matched-normal (blood or adjacent tissue) sample; please refer to the TCGA Biospecimen table for more details
+Column name: sample_barcode Type: TEXT Description: Original TCGA sample barcode, eg TCGA-12-1089-01A  --  note that one sample may have multiple aliquots and therefore multiple sets of CN segmentations; so be sure to use GROUP BY appropriately in your queries
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: data_category Type: TEXT Description: Category description of the underlying data, eg Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling  , etc
+Some other tables have the similar structure: ['PER_SAMPLE_FILE_METADATA_HG19_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R25', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R26', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R38', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R25', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R24', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R31', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R24', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R26', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R30', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R29']
+Sample rows:
+[{'case_barcode': 'TCGA-13-0904', 'sample_barcode': 'TCGA-13-0904-01A', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-61-1911', 'sample_barcode': 'TCGA-61-1911-01A', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-09-2054', 'sample_barcode': 'TCGA-09-2054-11A', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-25-2391', 'sample_barcode': 'TCGA-25-2391-10A', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array'}, {'case_barcode': 'TCGA-04-1353', 'sample_barcode': 'TCGA-04-1353-11B', 'project_short_name': 'TCGA-OV', 'data_category': 'Simple nucleotide variation', 'experimental_strategy': 'Genotyping array'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R28
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: gene_type Type: TEXT Description: The type of genetic element the reads mapped to, eg protein_coding, ribozyme
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; eg. Primary Tumor, Recurrent Tumor, etc
+Sample rows:
+[{'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'gene_type': 'misc_RNA', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'gene_type': 'miRNA', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'gene_type': 'TEC', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'gene_type': 'protein_coding', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-HNSC', 'case_barcode': 'TCGA-BA-A6DJ', 'gene_type': 'processed_pseudogene', 'sample_type_name': 'Primary Tumor'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.BIOSPECIMEN_GDC_2017_02
+Column name: case_barcode Type: TEXT Description: TCGA patient/case barcode, eg TCGA-AB-2809 (the first 12 characters of the 16-character sample barcode)
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; e.g. TCGA-OV, etc.
+Column name: sample_type Type: TEXT Description: Two-digit sample_type code which forms part of the sample barcode e.g. 01,11,06, etc.
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; e.g. Primary Tumor, Recurrent Tumor, etc.
+Sample rows:
+[{'case_barcode': 'TCGA-EA-A411', 'sample_type': '10', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-CESC'}, {'case_barcode': 'TCGA-EA-A410', 'sample_type': '10', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-CESC'}, {'case_barcode': 'TCGA-EX-A449', 'sample_type': '10', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-CESC'}, {'case_barcode': 'TCGA-LP-A4AW', 'sample_type': '10', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-CESC'}, {'case_barcode': 'TCGA-EA-A43B', 'sample_type': '10', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-CESC'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MIRNASEQ_ISOFORM_HG38_GDC_R28
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; eg. Primary Tumor, Recurrent Tumor, etc
+Column name: case_barcode Type: TEXT Description: Original TARGET case barcode, eg TARGET-20-PASCGR
+Column name: project_short_name Type: TEXT Description: Project name abbreviation, eg TARGET-AML
+Sample rows:
+[{'project_short_name': 'TCGA-SARC', 'case_barcode': 'TCGA-DX-A6Z0', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-SARC', 'case_barcode': 'TCGA-DX-A7EF', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-SARC', 'case_barcode': 'TCGA-DX-A7EF', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-SARC', 'case_barcode': 'TCGA-DX-A7EF', 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-SARC', 'case_barcode': 'TCGA-DX-A7EF', 'sample_type_name': 'Primary Tumor'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V1_17
+Column name: case_id Type: TEXT Description: Unique identifier associated with a specific patient (e.g. 24cb0fcb-63d6-11e8-bcf1-0a2705229b82)
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Column name: project_short_name Type: TEXT Description: Project name abbreviation (e.g. pediatric_brain_cancer)
+Column name: sample_type Type: TEXT Description: Text term to describe the source of a biospecimen used for a laboratory test
+Sample rows:
+[{'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_2017_12
+Column name: gene_type Type: TEXT Description: The type of genetic element the reads mapped to, eg protein_coding, ribozyme
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Original TCGA case barcode, eg TCGA-DX-A8BN
+Column name: sample_barcode Type: TEXT Description: TCGA sample barcode, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Sample rows:
+[{'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'sample_barcode': 'TCGA-04-1331-01A', 'gene_type': 'protein_coding'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'sample_barcode': 'TCGA-04-1331-01A', 'gene_type': 'unitary_pseudogene'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1331', 'sample_barcode': 'TCGA-04-1331-01A', 'gene_type': 'protein_coding'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1332', 'sample_barcode': 'TCGA-04-1332-01A', 'gene_type': 'unprocessed_pseudogene'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1332', 'sample_barcode': 'TCGA-04-1332-01A', 'gene_type': 'protein_coding'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R40
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: gene_type Type: TEXT Description: The type of genetic element the reads mapped to, eg. protein_coding, ribozyme
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; eg. Primary Tumor, Recurrent Tumor, etc
+Sample rows:
+[{'project_short_name': 'TCGA-BRCA', 'case_barcode': 'TCGA-BH-A18K', 'gene_type': None, 'sample_type_name': 'Solid Tissue Normal'}, {'project_short_name': 'TCGA-BRCA', 'case_barcode': 'TCGA-BH-A18K', 'gene_type': None, 'sample_type_name': 'Solid Tissue Normal'}, {'project_short_name': 'TCGA-BRCA', 'case_barcode': 'TCGA-BH-A18K', 'gene_type': None, 'sample_type_name': 'Solid Tissue Normal'}, {'project_short_name': 'TCGA-BRCA', 'case_barcode': 'TCGA-BH-A18L', 'gene_type': None, 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-BRCA', 'case_barcode': 'TCGA-BH-A18L', 'gene_type': None, 'sample_type_name': 'Primary Tumor'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R27
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Sample rows:
+[{'primary_site': 'Breast', 'proj__project_id': 'TCGA-BRCA'}, {'primary_site': 'Liver and intrahepatic bile ducts', 'proj__project_id': 'TCGA-CHOL'}, {'primary_site': 'Colon', 'proj__project_id': 'TCGA-COAD'}, {'primary_site': 'Hematopoietic and reticuloendothelial systems', 'proj__project_id': 'TCGA-DLBC'}, {'primary_site': 'Hematopoietic and reticuloendothelial systems', 'proj__project_id': 'TCGA-DLBC'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R24
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: disease_type Type: TEXT Description: The text term used to describe the type of malignant disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O).
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Sample rows:
+[{'case_id': '6e7d5ec6-a469-467c-b748-237353c23416', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA'}, {'case_id': 'e98b69bc-766a-485f-b5e8-9166b8d457b3', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA'}, {'case_id': 'b804f7ae-da8f-4414-be11-f880f1859160', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA'}, {'case_id': '197741de-a098-4f04-bb37-8ea8b3bb39bc', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA'}, {'case_id': 'f02931f8-d72a-481d-b532-8b141dab115f', 'primary_site': 'Breast', 'disease_type': 'Ductal and Lobular Neoplasms', 'proj__project_id': 'TCGA-BRCA'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R36
+Column name: sample_barcode_tumor Type: TEXT Description: TCGA sample barcode for the tumor, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: BIOTYPE Type: TEXT Description: Biotype of transcript
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: sample_barcode_normal Type: TEXT Description: TCGA sample barcode for the normal control, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'project_short_name': 'TCGA-GBM', 'case_barcode': 'TCGA-02-2485', 'primary_site': 'Brain', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-02-2485-01A', 'sample_barcode_normal': 'TCGA-02-2485-10A'}, {'project_short_name': 'TCGA-GBM', 'case_barcode': 'TCGA-02-2486', 'primary_site': 'Brain', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-02-2486-01A', 'sample_barcode_normal': 'TCGA-02-2486-10A'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1347', 'primary_site': 'Ovary', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-04-1347-01A', 'sample_barcode_normal': 'TCGA-04-1347-11A'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1353', 'primary_site': 'Ovary', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-04-1353-01A', 'sample_barcode_normal': 'TCGA-04-1353-11B'}, {'project_short_name': 'TCGA-OV', 'case_barcode': 'TCGA-04-1371', 'primary_site': 'Ovary', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-04-1371-01A', 'sample_barcode_normal': 'TCGA-04-1371-11A'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R39
+Column name: RNA_Support Type: TEXT Description: Indicates if the variant is found and alleles (Match), simply (Overlap), or is not supported (No) by tumor RNA-Seq. If it has not been checked against RNA-Seq data, the value will be 'Unknown'.
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: BIOTYPE Type: TEXT Description: Biotype of transcript
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: sample_barcode_normal Type: TEXT Description: TCGA sample barcode for the normal control, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Column name: sample_barcode_tumor Type: TEXT Description: TCGA sample barcode for the tumor, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Sample rows:
+[{'project_short_name': 'TCGA-GBM', 'case_barcode': 'TCGA-02-0003', 'primary_site': 'Brain', 'Hugo_Symbol': 'EML1', 'BIOTYPE': 'protein_coding', 'RNA_Support': 'Unknown', 'sample_barcode_tumor': 'TCGA-02-0003-01A', 'sample_barcode_normal': 'TCGA-02-0003-10A'}, {'project_short_name': 'TCGA-GBM', 'case_barcode': 'TCGA-02-2470', 'primary_site': 'Brain', 'Hugo_Symbol': 'SYNJ2', 'BIOTYPE': 'protein_coding', 'RNA_Support': 'Unknown', 'sample_barcode_tumor': 'TCGA-02-2470-01A', 'sample_barcode_normal': 'TCGA-02-2470-10A'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-05-4382', 'primary_site': 'Bronchus and lung', 'Hugo_Symbol': 'ACAD11', 'BIOTYPE': 'protein_coding', 'RNA_Support': 'Unknown', 'sample_barcode_tumor': 'TCGA-05-4382-01A', 'sample_barcode_normal': 'TCGA-05-4382-10A'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-05-4403', 'primary_site': 'Bronchus and lung', 'Hugo_Symbol': 'TOPBP1', 'BIOTYPE': 'protein_coding', 'RNA_Support': 'Unknown', 'sample_barcode_tumor': 'TCGA-05-4403-01A', 'sample_barcode_normal': 'TCGA-05-4403-10A'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-05-4410', 'primary_site': 'Bronchus and lung', 'Hugo_Symbol': 'SCN10A', 'BIOTYPE': 'protein_coding', 'RNA_Support': 'Unknown', 'sample_barcode_tumor': 'TCGA-05-4410-01A', 'sample_barcode_normal': 'TCGA-05-4410-10A'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R35
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; eg. Primary Tumor, Recurrent Tumor, etc
+Column name: gene_type Type: TEXT Description: The type of genetic element the reads mapped to, eg. protein_coding, ribozyme
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Sample rows:
+[{'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-50-5946', 'gene_type': 'snRNA', 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-50-5946', 'gene_type': 'lncRNA', 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-50-5946', 'gene_type': 'processed_pseudogene', 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-50-5946', 'gene_type': 'lncRNA', 'sample_type_name': 'Recurrent Tumor'}, {'project_short_name': 'TCGA-LUAD', 'case_barcode': 'TCGA-50-5946', 'gene_type': 'processed_pseudogene', 'sample_type_name': 'Recurrent Tumor'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V3_4
+Column name: sample_id Type: TEXT Description: Unique PDC identifier for this sample (e.g. e8d83eb9-693a-11ea-b1fd-0aad30af8a83)
+Column name: experiment_type Type: TEXT Description: General strategy used for differential analysis
+Column name: sample_type Type: TEXT Description: Text term to describe the source of a biospecimen used for a laboratory test
+Column name: project_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific project (e.g. CPTAC3-Discovery)
+Column name: data_category Type: TEXT Description: Category description of the underlying data (e.g. Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling)
+Column name: project_short_name Type: TEXT Description: Project name abbreviation (e.g. pediatric_brain_cancer)
+Column name: case_id Type: TEXT Description: Unique identifier associated with a specific patient (e.g. 24cb0fcb-63d6-11e8-bcf1-0a2705229b82)
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Sample rows:
+[{'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_id': '074e8cf2-641e-11e8-bcf1-0a2705229b82', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'project_submitter_id': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_id': '074e8cf2-641e-11e8-bcf1-0a2705229b82', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'project_submitter_id': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_id': '074e8cf2-641e-11e8-bcf1-0a2705229b82', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'project_submitter_id': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_id': '074e8cf2-641e-11e8-bcf1-0a2705229b82', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'project_submitter_id': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_id': '074e8cf2-641e-11e8-bcf1-0a2705229b82', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'project_submitter_id': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R34
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: Gene Type: TEXT Description: The gene symbol. In this table, gene symbol is gene name e.g. ACADVL
+Column name: BIOTYPE Type: TEXT Description: Biotype of transcript
+Column name: sample_barcode_normal Type: TEXT Description: TCGA sample barcode for the normal control, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: sample_barcode_tumor Type: TEXT Description: TCGA sample barcode for the tumor, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: Hugo_Symbol Type: TEXT Description: HUGO symbol for the gene (HUGO symbols are always in all caps). Unknown is used for regions that do not correspond to a gene
+Sample rows:
+[{'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Hugo_Symbol': 'PRMT9', 'Gene': 'ENSG00000164169', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Hugo_Symbol': 'SIPA1L2', 'Gene': 'ENSG00000116991', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Hugo_Symbol': 'SIDT1', 'Gene': 'ENSG00000072858', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Hugo_Symbol': 'DLGAP5', 'Gene': 'ENSG00000126787', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Hugo_Symbol': 'NAV2', 'Gene': 'ENSG00000166833', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.RNASEQ_HG38_GDC_R39
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: gene_type Type: TEXT Description: The type of genetic element the reads mapped to, eg. protein_coding, ribozyme
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type; eg. Primary Tumor, Recurrent Tumor, etc
+Column name: case_barcode Type: TEXT Description: Original case barcode
+Sample rows:
+[{'project_short_name': 'TCGA-STAD', 'case_barcode': 'TCGA-HU-A4GN', 'gene_type': None, 'sample_type_name': 'Solid Tissue Normal'}, {'project_short_name': 'TCGA-STAD', 'case_barcode': 'TCGA-HU-A4GN', 'gene_type': None, 'sample_type_name': 'Solid Tissue Normal'}, {'project_short_name': 'TCGA-STAD', 'case_barcode': 'TCGA-HU-A4GQ', 'gene_type': None, 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-STAD', 'case_barcode': 'TCGA-HU-A4GQ', 'gene_type': None, 'sample_type_name': 'Primary Tumor'}, {'project_short_name': 'TCGA-STAD', 'case_barcode': 'TCGA-HU-A4GQ', 'gene_type': None, 'sample_type_name': 'Primary Tumor'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.CLINICAL_GDC_R37
+Column name: proj__project_id Type: TEXT Description: GDC-assigned identifier for the project to which a case belongs.
+Column name: primary_site Type: TEXT Description: The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general categories. Reference tissue_or_organ_of_origin on the diagnosis node for more specific primary sites of disease.
+Column name: case_id Type: TEXT Description: GDC unique identifier for this case (corresponds to the case_barcode) -- this can be used to access more information from the GDC data portal in the following way: https://portal.gdc.cancer.gov/files/c21b332c-06c6-4403-9032-f91c8f407ba9.
+Column name: submitter_id Type: TEXT Description: The submitter_id of a case entity corresponds to the submitted_subject_id of the study participant in dbGaP records for the project.
+Sample rows:
+[{'submitter_id': 'TCGA-GS-6630', 'case_id': 'c81277e2-557f-4129-b0ed-84c74e6c8b1e', 'primary_site': 'Hematopoietic and reticuloendothelial systems', 'proj__project_id': 'TCGA-DLBC'}, {'submitter_id': 'TCGA-17-Z006', 'case_id': '53d7b0c2-b8ed-43c8-9ffd-a586e0a68086', 'primary_site': 'Bronchus and lung', 'proj__project_id': 'TCGA-LUAD'}, {'submitter_id': 'TCGA-2G-AALO', 'case_id': '34103b46-3d61-44a4-8b52-dcd29b5185a1', 'primary_site': 'Testis', 'proj__project_id': 'TCGA-TGCT'}, {'submitter_id': 'TCGA-17-Z020', 'case_id': '5730b09c-a69f-425a-8af9-61172f9dfe56', 'primary_site': 'Bronchus and lung', 'proj__project_id': 'TCGA-LUAD'}, {'submitter_id': 'TCGA-FL-A1YG', 'case_id': '7d8e6965-51ea-4864-968e-5cecfb7da48a', 'primary_site': 'Uterus, NOS', 'proj__project_id': 'TCGA-UCEC'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V2_14
+Column name: data_category Type: TEXT Description: Category description of the underlying data (e.g. Clinical, Raw Sequencing Data, Simple Nucleotide Variation, Transcriptome Profiling)
+Column name: project_short_name Type: TEXT Description: Project name abbreviation (e.g. pediatric_brain_cancer)
+Column name: sample_type Type: TEXT Description: Text term to describe the source of a biospecimen used for a laboratory test
+Column name: experiment_type Type: TEXT Description: General strategy used for differential analysis
+Column name: case_submitter_id Type: TEXT Description: Unique identifier deriving from the data submitter that is associated with a specific patient (e.g. 05BR016)
+Column name: case_id Type: TEXT Description: Unique identifier associated with a specific patient (e.g. 24cb0fcb-63d6-11e8-bcf1-0a2705229b82)
+Sample rows:
+[{'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}, {'case_id': '367f624e-63d7-11e8-bcf1-0a2705229b82', 'case_submitter_id': 'TCGA-09-1664', 'sample_type': 'Primary Tumor', 'project_short_name': 'CPTAC-TCGA', 'data_category': 'Raw Mass Spectra', 'experiment_type': 'iTRAQ4'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.MASKED_SOMATIC_MUTATION_HG38_GDC_R35
+Column name: sample_barcode_tumor Type: TEXT Description: TCGA sample barcode for the tumor, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Column name: SOMATIC Type: TEXT Description: Somatic status of each ID reported under Existing_variation (0, 1, or null)
+Column name: primary_site Type: TEXT Description: Anatomical site of the cancer under investigation or review
+Column name: BIOTYPE Type: TEXT Description: Biotype of transcript
+Column name: case_barcode Type: TEXT Description: Original case barcode, eg TCGA-DX-A8BN
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Column name: Gene Type: TEXT Description: The gene symbol. In this table, gene symbol is gene name e.g. ACADVL
+Column name: sample_barcode_normal Type: TEXT Description: TCGA sample barcode for the normal control, eg TCGA-12-1089-01A. One sample may have multiple sets of CN segmentations corresponding to multiple aliquots; use GROUP BY appropriately in queries
+Sample rows:
+[{'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Gene': 'ENSG00000102897', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Gene': 'ENSG00000072041', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Gene': 'ENSG00000169064', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Gene': 'ENSG00000107295', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}, {'project_short_name': 'TCGA-UCEC', 'case_barcode': 'TCGA-B5-A0JY', 'primary_site': 'Corpus uteri', 'Gene': 'ENSG00000133138', 'BIOTYPE': 'protein_coding', 'sample_barcode_tumor': 'TCGA-B5-A0JY-01A', 'sample_barcode_normal': 'TCGA-B5-A0JY-10A'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R33P1
+Column name: case_gdc_id Type: TEXT Description: Unique GDC identifier for this case (corresponds to the case_barcode).  Can be used to access more information from the GDC data portal like this: https://portal.gdc.cancer.gov/cases/c21b332c-06c6-4403-9032-f91c8f407ba37
+Column name: experimental_strategy Type: TEXT Description: Experimental strategy used to generate data (where applicable) e.g. WXS, RNA-Seq
+Column name: sample_type_name Type: TEXT Description: Sample type, eg Primary Tumor, Solid Tissue Normal
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation; eg. TCGA-OV, etc.
+Sample rows:
+[{'case_gdc_id': 'e9d6e631-a4d9-4855-a8b3-b11e3be63cfc', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-TGCT', 'experimental_strategy': 'Genotyping Array'}, {'case_gdc_id': 'bd42cf82-4281-41bf-93e5-8403f1a94905', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-TGCT', 'experimental_strategy': 'Genotyping Array'}, {'case_gdc_id': '22a82b1a-c799-40d9-8ff4-09b093947263', 'sample_type_name': 'Additional - New Primary', 'project_short_name': 'TCGA-TGCT', 'experimental_strategy': 'Genotyping Array'}, {'case_gdc_id': '399cb248-9d00-41dc-af44-fa96ca9f649a', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-TGCT', 'experimental_strategy': 'Genotyping Array'}, {'case_gdc_id': '23592bc3-17ff-44f3-9b17-c8f21d0af6b4', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-TGCT', 'experimental_strategy': 'Genotyping Array'}]
+--------------------------------------------------
+Table full name: TCGA.TCGA_VERSIONED.PER_SAMPLE_FILE_METADATA_HG38_GDC_R39_V2
+Column name: case_gdc_id Type: TEXT Description: GDC unique identifier
+Column name: data_type Type: TEXT Description: Experimental source of the data type, e.g. Tissue slide image, RNA-Seq
+Column name: project_short_name Type: TEXT Description: Project name abbreviation; the program name appended with a project name abbreviation, eg. TCGA-OV, etc.
+Column name: sample_type_name Type: TEXT Description: The longer name of the sample type, e.g. Primary Tumor, Recurrent Tumor, etc.
+Sample rows:
+[{'case_gdc_id': '8f2d3495-8ce7-4f6e-a41d-8cfae5750937', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation'}, {'case_gdc_id': 'c9ebaeff-6a27-4a6c-a34c-5337a3508a52', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation'}, {'case_gdc_id': '43476c88-86bc-4a65-9327-f0d24a41c971', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation'}, {'case_gdc_id': '8d9e4917-334b-4c76-aee1-1e22be772db0', 'sample_type_name': 'Blood Derived Normal', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation'}, {'case_gdc_id': 'd7258a64-3ea0-40fc-b3f4-b581a1725fff', 'sample_type_name': 'Primary Tumor', 'project_short_name': 'TCGA-UCEC', 'data_type': 'Annotated Somatic Mutation'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA': {'TCGA_VERSIONED': ['CLINICAL_CPTAC_TCGA_PDC_V2_10', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R25', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R26', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R38', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R25', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R24', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R31', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R24', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R26', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R30', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R14', 'RNASEQ_HG38_GDC_R28', 'BIOSPECIMEN_GDC_2017_02', 'MIRNASEQ_ISOFORM_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V1_17', 'RNASEQ_HG38_GDC_2017_12', 'RNASEQ_HG38_GDC_R40', 'CLINICAL_GDC_R27', 'CLINICAL_GDC_R24', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R36', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R39', 'RNASEQ_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V3_4', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R34', 'RNASEQ_HG38_GDC_R39', 'CLINICAL_GDC_R37', 'PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V2_14', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R33P1', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39_V2']}}
+
+Task: Can you identify the TCGA breast cancer cases from the RNA sequencing hg38 r35` where the protein_coding gene and the project TCGA-BRCA, and which have RNA sequencing samples of multiple tissue types—including "Solid Tissue Normal"—within the same case?
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'TCGA': {'TCGA_VERSIONED': ['CLINICAL_CPTAC_TCGA_PDC_V2_10', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R25', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R26', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R38', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R32', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R25', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R40', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R36', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R24', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R31', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R24', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R26', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R30', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R37', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R14', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R27', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R34', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R29', 'PER_SAMPLE_FILE_METADATA_HG19_GDC_R14', 'RNASEQ_HG38_GDC_R28', 'BIOSPECIMEN_GDC_2017_02', 'MIRNASEQ_ISOFORM_HG38_GDC_R28', 'PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V1_17', 'RNASEQ_HG38_GDC_2017_12', 'RNASEQ_HG38_GDC_R40', 'CLINICAL_GDC_R27', 'CLINICAL_GDC_R24', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R36', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R39', 'RNASEQ_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V3_4', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R34', 'RNASEQ_HG38_GDC_R39', 'CLINICAL_GDC_R37', 'PER_SAMPLE_FILE_METADATA_CPTAC_TCGA_PDC_V2_14', 'MASKED_SOMATIC_MUTATION_HG38_GDC_R35', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R33P1', 'PER_SAMPLE_FILE_METADATA_HG38_GDC_R39_V2']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:12:56 - Thread-1511 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH brca_rnaseq AS (
+    -- keep only BRCA protein-coding rows and unique (case, sample_type) pairs
+    SELECT DISTINCT 
+           "case_barcode",
+           "sample_type_name"
+    FROM TCGA.TCGA_VERSIONED."RNASEQ_HG38_GDC_R35"
+    WHERE "project_short_name" = 'TCGA-BRCA'
+      AND "gene_type" = 'protein_coding'
+)
+
+SELECT
+    "case_barcode",
+    LISTAGG(DISTINCT "sample_type_name", ', ') AS "sample_types_present",
+    COUNT(DISTINCT "sample_type_name")        AS "num_sample_types"
+FROM brca_rnaseq
+GROUP BY "case_barcode"
+HAVING COUNT(DISTINCT "sample_type_name") > 1                              -- multiple tissue types
+   AND SUM(CASE WHEN "sample_type_name" = 'Solid Tissue Normal' THEN 1 ELSE 0 END) > 0  -- includes STN
+ORDER BY "case_barcode";
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:13:38 - Thread-1511 (execute) - INFO - Total iteration counts: 0

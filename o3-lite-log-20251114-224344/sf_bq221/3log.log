@@ -1,0 +1,975 @@
+2025-11-15 00:47:25 - Thread-5101 (execute) - INFO - itercount: 0
+2025-11-15 00:47:25 - Thread-5101 (execute) - INFO - [Self-refine]
+Table full name: PATENTS.PATENTS.DISCLOSURES_13
+Column name: serial_cleaned Type: TEXT
+Column name: sso Type: TEXT
+Column name: disclosure_event Type: TEXT
+Column name: reciprocity Type: TEXT
+Column name: patent_owner_harmonized Type: TEXT
+Column name: record_id Type: TEXT
+Column name: family_id Type: TEXT
+Column name: blanket_scope Type: TEXT
+Column name: copyright Type: TEXT
+Column name: standard Type: TEXT
+Column name: licensing_commitment Type: TEXT
+Column name: committee_project Type: TEXT
+Column name: sc_name Type: TEXT
+Column name: blanket_type Type: TEXT
+Column name: pub_cleaned Type: TEXT
+Column name: third_party Type: TEXT
+Column name: wg_name Type: TEXT
+Column name: patent_owner_unharmonized Type: TEXT
+Column name: tc_name Type: TEXT
+Column name: date Type: NUMBER
+Sample rows:
+[{'family_id': '22549751', 'record_id': 'REC00002', 'disclosure_event': 'DE0001', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19751124, 'standard': 'X3.55;X3.56', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3692255'}, {'family_id': '23170520', 'record_id': 'REC00001', 'disclosure_event': 'DE0001', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19751124, 'standard': 'X3.55;X3.56', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3861619'}, {'family_id': '23170520', 'record_id': 'REC00006', 'disclosure_event': 'DE0003', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19890711, 'standard': 'X3.55;X3.56;X3.72;X3.116;X3.127;X3.136', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'Specific Terms', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3861619'}, {'family_id': '22549751', 'record_id': 'REC00008', 'disclosure_event': 'DE0004', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19890906, 'standard': '', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '2', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3692255'}, {'family_id': '23418274', 'record_id': 'REC00024', 'disclosure_event': 'DE0013', 'sso': 'ANSI', 'patent_owner_harmonized': 'Agilent Technologies', 'patent_owner_unharmonized': 'Agilent Technologies', 'date': 20020606, 'standard': '1588', 'committee_project': 'IEEE', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US5566180'}]
+--------------------------------------------------
+Table full name: PATENTS.PATENTS.PUBLICATIONS
+Column name: examiner Type: VARIANT Description: Is this text truncated?
+Column name: fterm Type: VARIANT Description: For US publications only, the description in HTML, limited to the first 9 megabytes
+Column name: application_number_formatted Type: TEXT Description: Application number, formatted to the patent office format where possible.
+Column name: application_number Type: TEXT Description: Patent application number (DOCDB compatible), eg: 'US-87124404-A'. This may not always be set.
+Column name: grant_date Type: NUMBER Description: For US publications only, the claims in plain text
+Column name: cpc Type: VARIANT Description: Two-letter language code for this text
+Column name: locarno Type: VARIANT Description: Localized text
+Column name: description_localized_html Type: VARIANT Description: Localized text
+Column name: publication_date Type: NUMBER Description: Two-letter language code for this text
+Column name: kind_code Type: TEXT Description: Kind code, indicating application, grant, search report, correction, etc. These are different for each country.
+Column name: spif_publication_number Type: TEXT Description: SPIF standard (spif.group) publication number, after 2000
+Column name: ipc Type: VARIANT Description: Localized text
+Column name: pct_number Type: TEXT Description: PCT number for this application if it was part of a PCT filing, eg: 'PCT/EP2008/062623'.
+Column name: entity_status Type: TEXT Description: The filing date.
+Column name: filing_date Type: NUMBER Description: Is this text truncated?
+Column name: abstract_localized Type: VARIANT Description: Localized text
+Column name: description_localized Type: VARIANT Description: The publication abstracts in different languages
+Column name: assignee Type: VARIANT Description: Localized text
+Column name: citation Type: VARIANT Description: Two-letter language code for this text
+Column name: fi Type: VARIANT Description: Is this text truncated?
+Column name: claims_localized_html Type: VARIANT Description: Is this text truncated?
+Column name: inventor_harmonized Type: VARIANT Description: For US publications only, the claims in HTML
+Column name: inventor Type: VARIANT Description: Is this text truncated?
+Column name: claims_localized Type: VARIANT Description: Two-letter language code for this text
+Column name: priority_date Type: NUMBER Description: Localized text
+Column name: application_kind Type: TEXT Description: High-level kind of the application: A=patent; U=utility; P=provision; W= PCT; F=design; T=translation.
+Column name: priority_claim Type: VARIANT Description: Two-letter language code for this text
+Column name: assignee_harmonized Type: VARIANT Description: Two-letter language code for this text
+Column name: title_localized Type: VARIANT Description: The publication titles in different languages
+Column name: art_unit Type: TEXT Description: The grant date, or 0 if not granted.
+Column name: child Type: VARIANT Description: The publication date.
+Column name: family_id Type: TEXT Description: Family ID (simple family). Grouping on family ID will return all publications associated with a simple patent family (all publications share the same priority claims).
+Column name: spif_application_number Type: TEXT Description: SPIF standard (spif.group) application number, after 2000
+Column name: uspc Type: VARIANT Description: For US publications only, the description in plain text, limited to the first 9 megabytes
+Column name: publication_number Type: TEXT Description: Patent publication number (DOCDB compatible), eg: 'US-7650331-B1'
+Column name: country_code Type: TEXT Description: Country code, eg: 'US', 'EP', etc
+Column name: parent Type: VARIANT Description: Is this text truncated?
+Sample rows:
+[{'publication_number': 'DE-69611147-T2', 'application_number': 'DE-69611147-T', 'country_code': 'DE', 'kind_code': 'T2', 'application_kind': 'T', 'application_number_formatted': 'DE1996611147', 'pct_number': '', 'family_id': '9483724', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Schloss vom Typ eines entkuppelbaren Rotors",\n    "truncated": false\n  }\n]', 'abstract_localized': '[]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 20010621, 'filing_date': 19961015, 'grant_date': 20010621, 'priority_date': 19951018, 'priority_claim': '[\n  {\n    "application_number": "FR-9512326-A",\n    "category": "",\n    "filing_date": 19951018,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "MENAGER, CHRISTOPHE",\n  "CANARD, LOUIS",\n  "CADOUOT, PATRICK",\n  "GOURDIN, DOMINIQUE"\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "FR",\n    "name": "MENAGER CHRISTOPHE"\n  },\n  {\n    "country_code": "FR",\n    "name": "CANARD LOUIS"\n  },\n  {\n    "country_code": "FR",\n    "name": "CADOUOT PATRICK"\n  },\n  {\n    "country_code": "FR",\n    "name": "GOURDIN DOMINIQUE"\n  }\n]', 'assignee': '[\n  "Valeo Securite Habitacle, Creteil Cedex"\n]', 'assignee_harmonized': '[\n  {\n    "country_code": "FR",\n    "name": "VALEO SECURITE HABITACLE"\n  }\n]', 'examiner': '[]', 'uspc': '[]', 'ipc': '[\n  {\n    "code": "E05B17/04",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "E05B17/00",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'cpc': '[\n  {\n    "code": "E05B77/00",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "E05B17/0058",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  }\n]', 'fi': '[]', 'fterm': '[]', 'locarno': '[]', 'citation': '[]', 'parent': '[]', 'child': '[]', 'entity_status': '', 'art_unit': ''}, {'publication_number': 'DE-69630331-T2', 'application_number': 'DE-69630331-T', 'country_code': 'DE', 'kind_code': 'T2', 'application_kind': 'T', 'application_number_formatted': 'DE1996630331', 'pct_number': '', 'family_id': '23689246', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Verfahren zur gesicherten Sitzungsschlüsselerzeugung und zur Authentifizierung",\n    "truncated": false\n  }\n]', 'abstract_localized': '[]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 20040729, 'filing_date': 19960416, 'grant_date': 20040729, 'priority_date': 19950421, 'priority_claim': '[\n  {\n    "application_number": "US-42609095-A",\n    "category": "",\n    "filing_date": 19950421,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "VANSTONE SCOTT .A, WATERLOO",\n  "MENEZES ALFRED JOHN, AUBURN",\n  "MINGHUA QU,"\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "CA",\n    "name": "VANSTONE SCOTT A WATERLOO"\n  },\n  {\n    "country_code": "US",\n    "name": "MENEZES ALFRED JOHN AUBURN"\n  },\n  {\n    "country_code": "CA",\n    "name": "MINGHUA QU"\n  }\n]', 'assignee': '[\n  "Certicom Corp., Mississauga"\n]', 'assignee_harmonized': '[\n  {\n    "country_code": "CA",\n    "name": "CERTICOM CORP"\n  }\n]', 'examiner': '[]', 'uspc': '[]', 'ipc': '[\n  {\n    "code": "H04L9/08",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "G06F7/72",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  }\n]', 'cpc': '[\n  {\n    "code": "G06F7/725",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "H04L9/0844",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "H04L9/0838",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "H04L9/0844",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "G06F7/725",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  }\n]', 'fi': '[]', 'fterm': '[]', 'locarno': '[]', 'citation': '[]', 'parent': '[]', 'child': '[]', 'entity_status': '', 'art_unit': ''}, {'publication_number': 'DE-69636755-T2', 'application_number': 'DE-69636755-T', 'country_code': 'DE', 'kind_code': 'T2', 'application_kind': 'T', 'application_number_formatted': 'DE1996636755', 'pct_number': '', 'family_id': '8224764', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Immortalisierte menschliche Epithelzell-Linie",\n    "truncated": false\n  }\n]', 'abstract_localized': '[\n  {\n    "language": "en",\n    "text": "Immortalised human corneal epithelial cell line, comprises cells of the cell line which are capable of stratification and expressing metabolic markers specific for nonimmortalised human epithelial cells, differentiation markers specific for nonimmortalised human corneal epithelial cells and markers specific for an inflammatory reaction.",\n    "truncated": false\n  }\n]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 20071011, 'filing_date': 19961224, 'grant_date': 20071011, 'priority_date': 19961224, 'priority_claim': '[\n  {\n    "application_number": "EP-96203707-A",\n    "category": "",\n    "filing_date": 19961224,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "OFFORD CAVIN, ELIZABETH",\n  "TROMVOUKIS, YVONNE",\n  "PFEIFER, ANDREA M.A.",\n  "SHARIF, NAJ"\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "CH",\n    "name": "OFFORD CAVIN ELIZABETH"\n  },\n  {\n    "country_code": "CH",\n    "name": "TROMVOUKIS YVONNE"\n  },\n  {\n    "country_code": "CH",\n    "name": "PFEIFER ANDREA M A"\n  },\n  {\n    "country_code": "US",\n    "name": "SHARIF NAJ"\n  }\n]', 'assignee': '[\n  "Société des Produits Nestlé S.A."\n]', 'assignee_harmonized': '[\n  {\n    "country_code": "CH",\n    "name": "NESTLE SA"\n  }\n]', 'examiner': '[]', 'uspc': '[]', 'ipc': '[\n  {\n    "code": "C12N5/10",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "G01N33/50",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C12R1/91",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "C12N15/09",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C12N5/00",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "A61K35/44",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "G01N33/48",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C12Q1/68",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C12N5/071",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'cpc': '[\n  {\n    "code": "C12N2503/02",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "C12N5/0621",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C12N2503/02",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "C12N2510/04",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "C12N5/0621",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C12N2510/04",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  }\n]', 'fi': '[]', 'fterm': '[]', 'locarno': '[]', 'citation': '[]', 'parent': '[]', 'child': '[]', 'entity_status': '', 'art_unit': ''}, {'publication_number': 'DE-69728658-T2', 'application_number': 'DE-69728658-T', 'country_code': 'DE', 'kind_code': 'T2', 'application_kind': 'T', 'application_number_formatted': 'DE1997628658', 'pct_number': '', 'family_id': '24437397', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Lithographische dünne filmstruktur und diese enthaltende druckplatte",\n    "truncated": false\n  }\n]', 'abstract_localized': '[\n  {\n    "language": "en",\n    "text": "A lithographic laser imageable thin film structure comprising a substrate having first and second surfaces. A vacuum-deposited metal layer is carried by the first surface of the substrate. A layer of semiconductor material is adhered to and overlies the metal layer. The metal layer and the semiconductor material have thicknesses which are selected to maximize absorption of laser energy impinging on the same.",\n    "truncated": false\n  }\n]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 20040812, 'filing_date': 19970115, 'grant_date': 20040812, 'priority_date': 19960229, 'priority_claim': '[\n  {\n    "application_number": "US-9700408-W",\n    "category": "",\n    "filing_date": 19970115,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  },\n  {\n    "application_number": "US-60864696-A",\n    "category": "",\n    "filing_date": 19960229,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "FISHER, P.",\n  "PHILLIPS, W.",\n  "DAVIS, F.",\n  "LEGALLEE, CHARLOTTE"\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "US",\n    "name": "FISHER P"\n  },\n  {\n    "country_code": "US",\n    "name": "PHILLIPS W"\n  },\n  {\n    "country_code": "US",\n    "name": "DAVIS F"\n  },\n  {\n    "country_code": "US",\n    "name": "LEGALLEE CHARLOTTE"\n  }\n]', 'assignee': '[\n  "Presstek, Inc."\n]', 'assignee_harmonized': 
+--------------------------------------------------
+Table full name: PATENTS.PATENTS.CPC_DEFINITION
+Column name: status Type: TEXT
+Column name: precedenceLimitingReferences Type: VARIANT
+Column name: rules Type: VARIANT
+Column name: childGroups Type: VARIANT
+Column name: scopeLimitingReferences Type: VARIANT
+Column name: level Type: FLOAT
+Column name: titlePart Type: VARIANT
+Column name: residualReferences Type: VARIANT
+Column name: definition Type: VARIANT
+Column name: breakdownCode Type: BOOLEAN
+Column name: limitingReferences Type: VARIANT
+Column name: glossary Type: VARIANT
+Column name: applicationReferences Type: VARIANT
+Column name: notAllocatable Type: BOOLEAN
+Column name: titleFull Type: TEXT
+Column name: dateRevised Type: FLOAT
+Column name: informativeReferences Type: VARIANT
+Column name: symbol Type: TEXT
+Column name: synonyms Type: VARIANT
+Column name: children Type: VARIANT
+Column name: parents Type: VARIANT
+Column name: ipcConcordant Type: TEXT
+Sample rows:
+[{'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2227/10",\n  "A01K2227/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2227/108', 'synonyms': '[]', 'titleFull': 'Swine', 'titlePart': '[\n  "Swine"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2227/10",\n  "A01K2227/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2227/105', 'synonyms': '[]', 'titleFull': 'Murine', 'titlePart': '[\n  "Murine"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2227/10",\n  "A01K2227/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2227/107', 'synonyms': '[]', 'titleFull': 'Rabbit', 'titlePart': '[\n  "Rabbit"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2267/02",\n  "A01K2267/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2267/025', 'synonyms': '[]', 'titleFull': 'Animal producing cells or organs for transplantation', 'titlePart': '[\n  "Animal producing cells or organs for transplantation"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[\n  "A01K2267/0312",\n  "A01K2267/0318",\n  "A01K2267/0325"\n]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2267/03",\n  "A01K2267/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2267/0306', 'synonyms': '[]', 'titleFull': 'Animal model for genetic diseases', 'titlePart': '[\n  "Animal model for genetic diseases"\n]'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+### Document: Sliding Window Calculation for Weighted Moving Average
+
+#### 1. **Overview**
+In the SQL query, the **Weighted Moving Average (WMA)** method is applied to smooth the annual patent filing counts for each CPC technology area and identify the "best year" for each CPC group. This sliding window calculation is used to highlight years with significant patent filing activity by giving more weight to recent years while considering past data.
+
+The goal of this method is to reduce the impact of short-term fluctuations and better capture long-term trends in patent filing activities, particularly in fast-evolving technology areas.
+
+#### 2. **Weighted Moving Average (WMA) Calculation**
+
+##### 2.1 **Definition**
+Weighted Moving Average (WMA) is a method where each data point is given a different weight, with more recent data points typically receiving higher weights. This approach is useful for identifying trends over time while minimizing the effect of older data that might not be as relevant.
+
+##### 2.2 **Formula**
+The formula for calculating the Weighted Moving Average is as follows:
+
+\[
+WMA_t = \alpha \cdot x_t + (1 - \alpha) \cdot WMA_{t-1}
+\]
+
+Where:
+- \(WMA_t\): The weighted moving average for the current year (t).
+- \(x_t\): The patent filing count for the current year.
+- \(WMA_{t-1}\): The weighted moving average for the previous year.
+- \(\alpha\): The smoothing factor (in this case, 0.1).
+
+##### 2.3 **Explanation**
+- **Smoothing Factor (\(\alpha\))**: The smoothing factor determines how much weight is given to the most recent data point. In this case, the smoothing factor is 0.1, meaning 10% of the weight is assigned to the current year's filing count, and the remaining 90% is based on the previous year’s moving average.
+- **Sliding Window**: As we move through the years, the weighted average continuously updates using the most recent filing count and the previous year's weighted average. This creates a "sliding window" where each year's filing count is incorporated into the calculation.
+
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'PATENTS': {'PATENTS': ['DISCLOSURES_13', 'PUBLICATIONS', 'CPC_DEFINITION']}}
+
+Task: Identify the CPC technology areas with the highest exponential moving average of patent filings each year (with a smoothing factor of 0.2), considering only the first CPC code for each patent that has a valid filing date and a non-empty application number, and report the full CPC title along with the best year associated with the highest exponential moving average for each CPC group at level 5.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'PATENTS': {'PATENTS': ['DISCLOSURES_13', 'PUBLICATIONS', 'CPC_DEFINITION']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:48:48 - Thread-5101 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* -------------------------------------------------------------
+   Identify the CPC technology areas (level-5) that reach the
+   highest Exponential Moving Average (EMA) of yearly patent
+   filings (α = 0.2).  Only the first CPC code of every patent
+   application having a valid filing date and a non-empty
+   application number is considered.
+----------------------------------------------------------------*/
+WITH
+
+/* 1. Take publications with a valid filing date & application
+      number and keep ONLY the first CPC code per publication   */
+pub_first_cpc AS (
+    SELECT
+        p."publication_number",
+        p."application_number",
+        p."filing_date",
+        f.value:"code"::STRING                       AS cpc_code,
+        ROW_NUMBER() OVER (PARTITION BY p."publication_number"
+                           ORDER BY f.index)         AS rn
+    FROM PATENTS.PATENTS.PUBLICATIONS   p
+    JOIN LATERAL FLATTEN(INPUT => p."cpc") f
+    WHERE p."application_number" IS NOT NULL
+      AND p."application_number" <> ''
+      AND p."filing_date" IS NOT NULL
+      AND p."filing_date" <> 0
+),
+first_cpc AS (
+    SELECT
+        "publication_number",
+        "application_number",
+        "filing_date",
+        cpc_code
+    FROM pub_first_cpc
+    WHERE rn = 1
+),
+
+/* 2. Attach CPC definition information                         */
+cpc_info AS (
+    SELECT
+        fc."publication_number",
+        fc."application_number",
+        fc."filing_date",
+        fc.cpc_code,
+        cd."symbol"      AS symbol_full,
+        cd."level"       AS level_full,
+        cd."parents"     AS parents_array
+    FROM first_cpc fc
+    LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+           ON cd."symbol" = fc.cpc_code
+),
+
+/* 3. Map every CPC code to its LEVEL-5 parent (or itself if it
+      already is level-5)                                      */
+cpc_lvl5_map AS (
+    SELECT
+        ci."publication_number",
+        ci."application_number",
+        ci."filing_date",
+        ci.cpc_code,
+        /* if not already level-5, look for the first parent that is */
+        CASE
+            WHEN ci.level_full = 5 THEN ci.symbol_full
+            ELSE lp.symbol
+        END                              AS cpc_group_code
+    FROM cpc_info ci
+    /* search the first parent whose level = 5                    */
+    LEFT JOIN LATERAL (
+        SELECT cd2."symbol" AS symbol
+        FROM LATERAL FLATTEN(INPUT => ci.parents_array) pf
+        JOIN PATENTS.PATENTS.CPC_DEFINITION cd2
+              ON cd2."symbol" = pf.value::STRING
+        WHERE cd2."level" = 5
+        ORDER BY pf.index        /* keep the nearest ancestor */
+        LIMIT 1
+    ) lp ON TRUE
+),
+valid_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_group_code
+    FROM cpc_lvl5_map
+    WHERE cpc_group_code IS NOT NULL
+),
+
+/* 4. Yearly filing counts per CPC level-5 code                 */
+yearly_counts AS (
+    SELECT
+        cpc_group_code,
+        TO_NUMBER(SUBSTR("filing_date"::STRING,1,4)) AS filing_year,
+        COUNT(*)                                     AS filings
+    FROM valid_cpc
+    GROUP BY cpc_group_code, filing_year
+),
+
+/* 5. Add row numbers per CPC group ordered by year             */
+rowed AS (
+    SELECT
+        cpc_group_code,
+        filing_year,
+        filings,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY filing_year)     AS rn
+    FROM yearly_counts
+),
+
+/* 6. Recursive computation of EMA with α = 0.2                 */
+RECURSIVE ema_calc AS (
+    /* Base case: first year                                     */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        CAST(r.filings AS FLOAT)                AS ema,   -- EMA₁ = x₁
+        r.rn
+    FROM rowed r
+    WHERE r.rn = 1
+    UNION ALL
+    /* Recursive step                                            */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        0.2 * r.filings + 0.8 * ec.ema         AS ema,    -- EMAₜ
+        r.rn
+    FROM rowed r
+    JOIN ema_calc ec
+      ON  ec.cpc_group_code = r.cpc_group_code
+     AND r.rn = ec.rn + 1
+),
+
+/* 7. Best (highest-EMA) year for every CPC level-5 code        */
+best_years AS (
+    SELECT
+        cpc_group_code,
+        MAX_BY(filing_year, ema)  AS best_year,
+        MAX(ema)                  AS max_ema
+    FROM ema_calc
+    GROUP BY cpc_group_code
+)
+
+/* 8. Attach the full CPC title and present the result          */
+SELECT
+    by.cpc_group_code                         AS "CPC_CODE_LEVEL5",
+    cd."titleFull"                            AS "CPC_TITLE_FULL",
+    by.best_year                              AS "BEST_YEAR",
+    ROUND(by.max_ema, 4)                      AS "MAX_EMA_FILINGS"
+FROM best_years by
+LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+       ON cd."symbol" = by.cpc_group_code
+ORDER BY "MAX_EMA_FILINGS" DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:48:50 - Thread-5101 (execute) - INFO - itercount: 1
+2025-11-15 00:48:50 - Thread-5101 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##001003 (42000): SQL compilation error:\nsyntax error line 101 at position 10 unexpected 'ema_calc'.\nsyntax error line 137 at position 4 unexpected 'by'.\nsyntax error line 141 at position 16 unexpected 'by'.\nsyntax error line 143 at position 7 unexpected 'ON'."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:49:29 - Thread-5101 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+
+/*------------------------------------------------------------------
+1.  Keep publications that have
+      • a non-empty application number
+      • a non-null / non-zero filing date
+    and retain ONLY the first CPC code for every publication
+------------------------------------------------------------------*/
+first_pub_cpc AS (
+    SELECT
+        p."publication_number",
+        p."application_number",
+        p."filing_date",
+        f.value:"code"::STRING                       AS cpc_code,
+        ROW_NUMBER() OVER (PARTITION BY p."publication_number"
+                           ORDER BY f.index)         AS rn
+    FROM PATENTS.PATENTS.PUBLICATIONS  p,
+         LATERAL FLATTEN(INPUT => p."cpc") f
+    WHERE p."application_number" IS NOT NULL
+      AND p."application_number" <> ''
+      AND p."filing_date" IS NOT NULL
+      AND p."filing_date" <> 0
+),
+first_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_code
+    FROM first_pub_cpc
+    WHERE rn = 1
+),
+
+/*------------------------------------------------------------------
+2.  Attach CPC definition information
+------------------------------------------------------------------*/
+cpc_info AS (
+    SELECT
+        fc."publication_number",
+        fc."filing_date",
+        fc.cpc_code,
+        cd."symbol"      AS symbol_full,
+        cd."level"       AS level_full,
+        cd."parents"     AS parents_array
+    FROM first_cpc fc
+    LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+           ON cd."symbol" = fc.cpc_code
+),
+
+/*------------------------------------------------------------------
+3.  Map each CPC to its level-5 ancestor (or itself if already level-5)
+------------------------------------------------------------------*/
+cpc_level5 AS (
+    SELECT
+        ci."publication_number",
+        ci."filing_date",
+        COALESCE(
+            /* if already level-5, keep it */
+            CASE WHEN ci.level_full = 5 THEN ci.symbol_full END,
+            /* otherwise take the nearest parent that is level-5 */
+            (
+              SELECT cd2."symbol"
+              FROM TABLE(FLATTEN(INPUT => ci.parents_array)) pf
+              JOIN PATENTS.PATENTS.CPC_DEFINITION cd2
+                ON cd2."symbol" = pf.value::STRING
+              WHERE cd2."level" = 5
+              ORDER BY pf.index
+              LIMIT 1
+            )
+        )                                           AS cpc_group_code
+    FROM cpc_info ci
+),
+valid_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_group_code
+    FROM cpc_level5
+    WHERE cpc_group_code IS NOT NULL
+),
+
+/*------------------------------------------------------------------
+4.  Yearly filing counts per CPC level-5 group
+------------------------------------------------------------------*/
+yearly_counts AS (
+    SELECT
+        cpc_group_code,
+        TO_NUMBER(SUBSTR("filing_date"::STRING, 1, 4)) AS filing_year,
+        COUNT(*)                                       AS filings
+    FROM valid_cpc
+    GROUP BY cpc_group_code, filing_year
+),
+
+/*------------------------------------------------------------------
+5.  Add row numbers per CPC group ordered by year
+------------------------------------------------------------------*/
+rowed AS (
+    SELECT
+        cpc_group_code,
+        filing_year,
+        filings,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY filing_year)       AS rn
+    FROM yearly_counts
+),
+
+/*------------------------------------------------------------------
+6.  Recursive computation of EMA with α = 0.20
+------------------------------------------------------------------*/
+ema_calc (cpc_group_code, filing_year, filings, ema, rn) AS (
+    /* Anchor: first year per CPC group */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        CAST(r.filings AS FLOAT)               AS ema,
+        r.rn
+    FROM rowed r
+    WHERE r.rn = 1
+
+    UNION ALL
+
+    /* Recursive step */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        0.2 * r.filings + 0.8 * ec.ema         AS ema,
+        r.rn
+    FROM rowed r
+    JOIN ema_calc ec
+      ON  ec.cpc_group_code = r.cpc_group_code
+     AND r.rn = ec.rn + 1
+),
+
+/*------------------------------------------------------------------
+7.  For each CPC level-5 group, pick the year with the highest EMA
+------------------------------------------------------------------*/
+best_years AS (
+    SELECT
+        cpc_group_code,
+        filing_year      AS best_year,
+        ema              AS max_ema,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY ema DESC, filing_year) AS rk
+    FROM ema_calc
+)
+
+/*------------------------------------------------------------------
+8.  Final result
+------------------------------------------------------------------*/
+SELECT
+    b.cpc_group_code                       AS "CPC_CODE_LEVEL5",
+    cd."titleFull"                         AS "CPC_TITLE_FULL",
+    b.best_year                            AS "BEST_YEAR",
+    ROUND(b.max_ema, 4)                    AS "MAX_EMA_FILINGS"
+FROM best_years b
+JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+  ON cd."symbol" = b.cpc_group_code
+WHERE b.rk = 1
+ORDER BY "MAX_EMA_FILINGS" DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:49:30 - Thread-5101 (execute) - INFO - itercount: 2
+2025-11-15 00:49:30 - Thread-5101 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##002031 (42601): SQL compilation error:\nUnsupported subquery type cannot be evaluated'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:50:02 - Thread-5101 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* ================================================================
+   Highest-EMA year (α = 0.20) of patent filings for each CPC
+   level-5 technology area, considering only the FIRST CPC code
+   of every patent application with a valid filing date.
+===================================================================*/
+WITH RECURSIVE
+
+/*------------------------------------------------------------------
+1.  Publications having a filing date & application number.
+    Keep only the FIRST CPC code per publication.
+------------------------------------------------------------------*/
+first_pub_cpc AS (
+    SELECT
+        p."publication_number",
+        p."filing_date",
+        f.value:"code"::STRING                       AS cpc_code,
+        ROW_NUMBER() OVER (PARTITION BY p."publication_number"
+                           ORDER BY f.index)         AS rn
+    FROM PATENTS.PATENTS.PUBLICATIONS p,
+         LATERAL FLATTEN(INPUT => p."cpc") f
+    WHERE p."application_number" IS NOT NULL
+      AND p."application_number" <> ''
+      AND p."filing_date" IS NOT NULL
+      AND p."filing_date" <> 0
+),
+first_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_code
+    FROM first_pub_cpc
+    WHERE rn = 1
+),
+
+/*------------------------------------------------------------------
+2.  Add CPC meta-data (level & parents array)
+------------------------------------------------------------------*/
+cpc_info AS (
+    SELECT
+        fc."publication_number",
+        fc."filing_date",
+        fc.cpc_code,
+        cd."symbol"      AS symbol_full,
+        cd."level"       AS level_full,
+        cd."parents"     AS parents_array
+    FROM first_cpc fc
+    LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+           ON cd."symbol" = fc.cpc_code
+),
+
+/*------------------------------------------------------------------
+3.  Map every CPC to its level-5 ancestor (or itself if already 5)
+------------------------------------------------------------------*/
+cpc_level5 AS (
+    SELECT
+        ci."publication_number",
+        ci."filing_date",
+        /* choose nearest level-5 parent (smallest index) */
+        CASE
+            WHEN ci.level_full = 5 THEN ci.symbol_full
+            ELSE FIRST_VALUE(pl.parent_symbol) OVER (
+                     PARTITION BY ci."publication_number"
+                     ORDER BY pl.parent_index
+                 )
+        END                                           AS cpc_group_code
+    FROM cpc_info ci
+    LEFT JOIN LATERAL (
+        SELECT
+            pf.value::STRING              AS parent_symbol,
+            pf.index                      AS parent_index
+        FROM TABLE(FLATTEN(INPUT => ci.parents_array)) pf
+        JOIN PATENTS.PATENTS.CPC_DEFINITION cd2
+          ON cd2."symbol" = pf.value::STRING
+        WHERE cd2."level" = 5
+    ) pl ON TRUE
+),
+valid_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_group_code
+    FROM cpc_level5
+    WHERE cpc_group_code IS NOT NULL
+),
+
+/*------------------------------------------------------------------
+4.  Yearly filing counts per CPC level-5 group
+------------------------------------------------------------------*/
+yearly_counts AS (
+    SELECT
+        cpc_group_code,
+        TO_NUMBER(SUBSTR("filing_date"::STRING, 1, 4)) AS filing_year,
+        COUNT(*)                                       AS filings
+    FROM valid_cpc
+    GROUP BY cpc_group_code, filing_year
+),
+
+/*------------------------------------------------------------------
+5.  Row numbers per CPC group ordered by year
+------------------------------------------------------------------*/
+rowed AS (
+    SELECT
+        cpc_group_code,
+        filing_year,
+        filings,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY filing_year)       AS rn
+    FROM yearly_counts
+),
+
+/*------------------------------------------------------------------
+6.  Recursive EMA computation (α = 0.20)
+------------------------------------------------------------------*/
+ema_calc (cpc_group_code, filing_year, filings, ema, rn) AS (
+    /* Anchor */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        CAST(r.filings AS FLOAT)               AS ema,
+        r.rn
+    FROM rowed r
+    WHERE r.rn = 1
+    UNION ALL
+    /* Step */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        0.2 * r.filings + 0.8 * ec.ema         AS ema,
+        r.rn
+    FROM rowed r
+    JOIN ema_calc ec
+      ON  ec.cpc_group_code = r.cpc_group_code
+     AND r.rn = ec.rn + 1
+),
+
+/*------------------------------------------------------------------
+7.  Identify best (max-EMA) year per CPC level-5 group
+------------------------------------------------------------------*/
+best_years AS (
+    SELECT
+        cpc_group_code,
+        filing_year      AS best_year,
+        ema              AS max_ema,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY ema DESC, filing_year) AS rk
+    FROM ema_calc
+)
+
+/*------------------------------------------------------------------
+8.  Final output with CPC titles
+------------------------------------------------------------------*/
+SELECT
+    b.cpc_group_code                       AS "CPC_CODE_LEVEL5",
+    cd."titleFull"                         AS "CPC_TITLE_FULL",
+    b.best_year                            AS "BEST_YEAR",
+    ROUND(b.max_ema, 4)                    AS "MAX_EMA_FILINGS"
+FROM best_years b
+JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+  ON cd."symbol" = b.cpc_group_code
+WHERE b.rk = 1
+ORDER BY "MAX_EMA_FILINGS" DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:50:03 - Thread-5101 (execute) - INFO - itercount: 3
+2025-11-15 00:50:03 - Thread-5101 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##002031 (42601): SQL compilation error:\nUnsupported subquery type cannot be evaluated'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:50:30 - Thread-5101 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* =====================================================================
+   Highest-EMA (α = 0.20) year of patent-filing activity for every
+   CPC level-5 technology area, considering only the FIRST CPC code
+   of each patent application that has a valid filing date.
+=====================================================================*/
+WITH RECURSIVE
+
+/*--------------------------------------------------------------------
+1.  Select publications with a non-empty application number and a
+    valid filing date; keep ONLY the first CPC code per publication.
+--------------------------------------------------------------------*/
+first_pub_cpc AS (
+    SELECT
+        p."publication_number",
+        p."filing_date",
+        f.value:"code"::STRING                       AS cpc_code,
+        ROW_NUMBER() OVER (PARTITION BY p."publication_number"
+                           ORDER BY f.index)         AS rn
+    FROM PATENTS.PATENTS.PUBLICATIONS  p,
+         LATERAL FLATTEN(INPUT => p."cpc") f
+    WHERE p."application_number" IS NOT NULL
+      AND p."application_number" <> ''
+      AND p."filing_date" IS NOT NULL
+      AND p."filing_date" <> 0
+),
+first_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_code
+    FROM first_pub_cpc
+    WHERE rn = 1
+),
+
+/*--------------------------------------------------------------------
+2.  Attach CPC metadata (level and parents array).
+--------------------------------------------------------------------*/
+cpc_info AS (
+    SELECT
+        fc."publication_number",
+        fc."filing_date",
+        fc.cpc_code,
+        cd."symbol"      AS symbol_full,
+        cd."level"       AS level_full,
+        cd."parents"     AS parents_array
+    FROM first_cpc fc
+    LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+           ON cd."symbol" = fc.cpc_code
+),
+
+/*--------------------------------------------------------------------
+3.  Map each CPC code to its level-5 ancestor (or itself if already 5).
+    MIN_BY(expr, order_by) picks the nearest (smallest index) parent.
+--------------------------------------------------------------------*/
+cpc_level5 AS (
+    SELECT
+        ci."publication_number",
+        ci."filing_date",
+        COALESCE(
+            CASE WHEN ci.level_full = 5 THEN ci.symbol_full END,
+            MIN_BY(cd2."symbol", pf.index)
+        ) AS cpc_group_code
+    FROM cpc_info ci
+    LEFT JOIN TABLE(FLATTEN(INPUT => ci.parents_array)) pf
+           ON TRUE
+    LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd2
+           ON cd2."symbol" = pf.value::STRING
+          AND cd2."level"  = 5
+    GROUP BY
+        ci."publication_number",
+        ci."filing_date",
+        ci.level_full,
+        ci.symbol_full
+),
+valid_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_group_code
+    FROM cpc_level5
+    WHERE cpc_group_code IS NOT NULL
+),
+
+/*--------------------------------------------------------------------
+4.  Yearly filing counts per CPC level-5 group.
+--------------------------------------------------------------------*/
+yearly_counts AS (
+    SELECT
+        cpc_group_code,
+        TO_NUMBER(SUBSTR("filing_date"::STRING, 1, 4)) AS filing_year,
+        COUNT(*)                                       AS filings
+    FROM valid_cpc
+    GROUP BY cpc_group_code, filing_year
+),
+
+/*--------------------------------------------------------------------
+5.  Add row numbers per CPC group ordered by year.
+--------------------------------------------------------------------*/
+rowed AS (
+    SELECT
+        cpc_group_code,
+        filing_year,
+        filings,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY filing_year)         AS rn
+    FROM yearly_counts
+),
+
+/*--------------------------------------------------------------------
+6.  Recursive EMA computation with α = 0.20.
+--------------------------------------------------------------------*/
+ema_calc (cpc_group_code, filing_year, filings, ema, rn) AS (
+    /* Anchor row (first year of each CPC group) */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        CAST(r.filings AS FLOAT)              AS ema,
+        r.rn
+    FROM rowed r
+    WHERE r.rn = 1
+    UNION ALL
+    /* Recursive step */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        0.2 * r.filings + 0.8 * ec.ema        AS ema,
+        r.rn
+    FROM rowed r
+    JOIN ema_calc ec
+      ON ec.cpc_group_code = r.cpc_group_code
+     AND r.rn = ec.rn + 1
+),
+
+/*--------------------------------------------------------------------
+7.  Determine the best (highest-EMA) year for every CPC group.
+--------------------------------------------------------------------*/
+best_years AS (
+    SELECT
+        cpc_group_code,
+        filing_year     AS best_year,
+        ema             AS max_ema,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY ema DESC, filing_year) AS rk
+    FROM ema_calc
+)
+
+/*--------------------------------------------------------------------
+8.  Final output enriched with CPC full titles.
+--------------------------------------------------------------------*/
+SELECT
+    b.cpc_group_code                       AS "CPC_CODE_LEVEL5",
+    cd."titleFull"                         AS "CPC_TITLE_FULL",
+    b.best_year                            AS "BEST_YEAR",
+    ROUND(b.max_ema, 4)                    AS "MAX_EMA_FILINGS"
+FROM best_years b
+JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+  ON cd."symbol" = b.cpc_group_code
+WHERE b.rk = 1
+ORDER BY "MAX_EMA_FILINGS" DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:50:30 - Thread-5101 (execute) - INFO - itercount: 4
+2025-11-15 00:50:30 - Thread-5101 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##000002 (0A000): Unsupported feature 'lateral table function called with OUTER JOIN syntax or a join predicate (ON clause)'."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:51:00 - Thread-5101 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH RECURSIVE
+
+/*------------------------------------------------------------------
+1.  Publications with valid application number & filing date.
+    Retain ONLY the first CPC code per publication.
+------------------------------------------------------------------*/
+first_pub_cpc AS (
+    SELECT
+        p."publication_number",
+        p."filing_date",
+        f.value:"code"::STRING                       AS cpc_code,
+        ROW_NUMBER() OVER (PARTITION BY p."publication_number"
+                           ORDER BY f.index)         AS rn
+    FROM PATENTS.PATENTS.PUBLICATIONS p,
+         LATERAL FLATTEN(INPUT => p."cpc") f
+    WHERE p."application_number" IS NOT NULL
+      AND p."application_number" <> ''
+      AND p."filing_date" IS NOT NULL
+      AND p."filing_date" <> 0
+),
+first_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_code
+    FROM first_pub_cpc
+    WHERE rn = 1
+),
+
+/*------------------------------------------------------------------
+2.  Attach CPC metadata (level & parents).
+------------------------------------------------------------------*/
+cpc_info AS (
+    SELECT
+        fc."publication_number",
+        fc."filing_date",
+        fc.cpc_code,
+        cd."level"       AS level_full,
+        cd."symbol"      AS symbol_full,
+        cd."parents"     AS parents_array
+    FROM first_cpc fc
+    LEFT JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+           ON cd."symbol" = fc.cpc_code
+),
+
+/*------------------------------------------------------------------
+3.  Map each CPC to its level-5 ancestor (or itself if already 5).
+    Uses scalar sub-query to pick the nearest level-5 parent.
+------------------------------------------------------------------*/
+cpc_level5 AS (
+    SELECT
+        ci."publication_number",
+        ci."filing_date",
+        COALESCE(
+            CASE WHEN ci.level_full = 5
+                 THEN ci.symbol_full
+            END,
+            ( SELECT cd2."symbol"
+              FROM TABLE(FLATTEN(INPUT => ci.parents_array)) pf
+              JOIN PATENTS.PATENTS.CPC_DEFINITION cd2
+                ON cd2."symbol" = pf.value::STRING
+               AND cd2."level"  = 5
+              ORDER BY pf.index        -- nearest ancestor
+              LIMIT 1 )
+        ) AS cpc_group_code
+    FROM cpc_info ci
+),
+valid_cpc AS (
+    SELECT
+        "publication_number",
+        "filing_date",
+        cpc_group_code
+    FROM cpc_level5
+    WHERE cpc_group_code IS NOT NULL
+),
+
+/*------------------------------------------------------------------
+4.  Yearly filing counts per CPC level-5 group.
+------------------------------------------------------------------*/
+yearly_counts AS (
+    SELECT
+        cpc_group_code,
+        FLOOR("filing_date" / 10000)                 AS filing_year,
+        COUNT(*)                                     AS filings
+    FROM valid_cpc
+    GROUP BY cpc_group_code, filing_year
+),
+
+/*------------------------------------------------------------------
+5.  Row numbers per CPC group ordered by year.
+------------------------------------------------------------------*/
+rowed AS (
+    SELECT
+        cpc_group_code,
+        filing_year,
+        filings,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY filing_year)     AS rn
+    FROM yearly_counts
+),
+
+/*------------------------------------------------------------------
+6.  Recursive EMA computation (α = 0.20).
+------------------------------------------------------------------*/
+ema_calc (cpc_group_code, filing_year, filings, ema, rn) AS (
+    /* Anchor row */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        CAST(r.filings AS FLOAT)                     AS ema,
+        r.rn
+    FROM rowed r
+    WHERE r.rn = 1
+
+    UNION ALL
+
+    /* Recursive step */
+    SELECT
+        r.cpc_group_code,
+        r.filing_year,
+        r.filings,
+        0.2 * r.filings + 0.8 * ec.ema               AS ema,
+        r.rn
+    FROM rowed r
+    JOIN ema_calc ec
+      ON ec.cpc_group_code = r.cpc_group_code
+     AND r.rn = ec.rn + 1
+),
+
+/*------------------------------------------------------------------
+7.  Best (highest-EMA) year for each CPC group.
+------------------------------------------------------------------*/
+best_years AS (
+    SELECT
+        cpc_group_code,
+        filing_year      AS best_year,
+        ema              AS max_ema,
+        ROW_NUMBER() OVER (PARTITION BY cpc_group_code
+                           ORDER BY ema DESC, filing_year) AS rk
+    FROM ema_calc
+)
+
+/*------------------------------------------------------------------
+8.  Final output with CPC full titles.
+------------------------------------------------------------------*/
+SELECT
+    b.cpc_group_code                       AS "CPC_CODE_LEVEL5",
+    cd."titleFull"                         AS "CPC_TITLE_FULL",
+    b.best_year                            AS "BEST_YEAR",
+    ROUND(b.max_ema, 4)                    AS "MAX_EMA_FILINGS"
+FROM best_years b
+JOIN PATENTS.PATENTS.CPC_DEFINITION cd
+  ON cd."symbol" = b.cpc_group_code
+WHERE b.rk = 1
+ORDER BY "MAX_EMA_FILINGS" DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:51:01 - Thread-5101 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:51:01 - Thread-5101 (execute) - INFO - Max Iter, remove file

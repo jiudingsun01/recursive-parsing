@@ -1,0 +1,705 @@
+2025-11-15 00:18:54 - Thread-4012 (execute) - INFO - itercount: 0
+2025-11-15 00:18:54 - Thread-4012 (execute) - INFO - [Self-refine]
+Table full name: PATENTSVIEW.PATENTSVIEW.BRF_SUM_TEXT
+Column name: uuid Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: text Type: TEXT
+Sample rows:
+[{'uuid': 'trk41aa0c2vx03i8zta2low1w', 'patent_id': '8340917', 'text': 'BACKGROUND Research in many areas of biotechnology, such as drug discovery, disease analysis, and crop improvements, involves matching fragments of sequences that are generated from a sample, with long sequences that represent biological components. For example, the human genome is a double helix of sequences of nucleotides, where one sequence is a complement of the other. There are 4 nucleotides in DNA sequences, more in RNA and protein sequences. Each nucleotide in a DNA sequence is represented by a character from the alphabet {a,c,t,g}. Each strand of the double helix that constitutes the human genome is a sequence of more than 3 billion characters. The 2 strands are not independent. For each character position in one strand, there is a complementary character in the corresponding position of the second strand. The characters a and t are complements of one another, and the characters c and g are complements of one another. Each character is also called a base, hence a genomic sequence is often said to contain more than 3 billion base-pairs (a base and its complement). An average laboratory test of a DNA sample takes hours to days, and typically generates over 100 million test fragments, each having a small number of letters, usually between 36 and 500 letters. Although test fragments are in the form of a single strand, a test fragment must be matched against both strands because it is unknown from which strand the test fragment originates. Typically, the test fragments are individually matched to selected chromosomes in a process that may take many hours or days. Matching between the fragments and the chromosomes typically allows for 1 or 2 errors in the match, such as mismatched letters or surplus characters in the fragment, to account for experimental errors. Some algorithms that perform fragment matching while allowing for errors are called BLAST algorithms. BLAST algorithms utilize in-memory analysis and are computationally intensive. Thus, they are generally inadequate for the high numbers of fragments that are generated for matching.'}, {'uuid': '3su3q8p4ekjd6xhnx2t4jys8t', 'patent_id': '9223704', 'text': 'BACKGROUND The present disclosure relates to a memory access control circuit, and more particularly, to a memory access control circuit, prefetch circuit, memory device and information processing system for gaining burst access to a memory. A processor uses a memory both as an instruction storage area and as a data storage area. Therefore, it is necessary for the processor to access the memory highly frequently during the execution of a program. In order to reduce the burden on the memory resulting from such frequent accesses, a cache memory is provided between the processor and memory. A cache memory manages a plurality of continuous words as a line. Therefore, the plurality of words are filled altogether at the time of a cache mishit. At this time, a burst transfer is used to transfer data from the memory. In order to achieve transfer of a plurality of words using a burst transfer, a system is known which can change the sequence of the words to be transferred by using the wraparound function adapted to wrap around the addresses in a specific range. For example, a data processor has been proposed which allows different types of burst transfer such as four-burst wrap (WRAP4), eight-burst wrap (WRAP8) and 16-burst wrap (WRAP16) to be specified (refer, for example, to Japanese Patent Laid-Open No. 2006-155488). As the memory becomes increasingly layered, a prefetch buffer may be provided between the cache memory and memory. In this case, the size in which the prefetch buffer is managed is likely larger than the line size of the cache memory, thus resulting in a larger burst transfer size. For example, if the processor requests a four-burst wrap, it is likely that the prefetch buffer may request a 16-burst wrap to the memory. If the wraparound function is used in this case, and if the start address is the third word as illustrated in FIG. 7A , the remaining zeroth to second words are not transferred quickly, thus causing the processor to stall. The present disclosure has been made in light of the foregoing, and it is desirable, when generating a wraparound memory access request, different in size from the original, to perform start address conversion so as to reduce the processor stall cycles. According to a first mode of the present disclosure, there are provided a memory access control circuit, prefetch buffer, memory device and information processing system. Each of the memory access control circuit, memory device and information processing system includes a determination section, request generation section and address conversion section. The determination section determines whether a target requested by a first wraparound memory access request from a processor is stored in the prefetch buffer. The request generation section generates a second wraparound memory access request including the target if it is determined that the target is not stored in the prefetch buffer. The address conversion section converts the start address of the first wraparound memory access request according to predetermined rules for use as a start address of the second wraparound memory access request. This speeds up the time it takes to complete the response to the first wraparound memory access request, thus providing reduced processor stall cycles. Further, in the first mode, the address conversion section may achieve the address conversion by replacing a lower bit portion of the unit of burst of the start address of the first wraparound memory access request with a predetermined value. In this case, the address conversion section may achieve the address conversion by replacing, of the start address of the first wraparound memory access request, the lower bit portion appropriate in length to the wraparound size of the first wraparound memory access request with the predetermined value. Further, the address conversion section may achieve the address conversion by replacing the lower bit portion of the start address of the first wraparound memory access request with zeros. In particular, if the first wraparound memory access request is intended to request a four-burst wraparound, and if the second wraparound memory access request is intended to request a 16-burst wraparound, the address conversion section may achieve the address conversion by replacing the lower two bits of the unit of burst of the start address of the first wraparound memory access request with zeros. Further, if the first wraparound memory access request is intended to request a four-burst wraparound, and if the second wraparound memory access request is intended to request an eight-burst wraparound, the address conversion section may achieve the address conversion by replacing the lower two bits of the unit of burst of the start address of the first wraparound memory access request with zeros. Still further, if the first wraparound memory access request is intended to request an eight-burst wraparound, and if the second wraparound memory access request is intended to request a 16-burst wraparound, the address conversion section may achieve the address conversion by replacing the lower three bits of the unit of burst of the start address of the first wraparound memory access request with zeros. The present disclosure performs start address conversion when generating a wraparound memory access request, different in size from the original, thus providing reduced processor stall cycles.'}, {'uuid': 'b0qs060fwm3tavltiwk2ye9wl', 'patent_id': '4140085', 'text': 'The invention relates to a method and an apparatus for controlling the proportion of fuel and air in a combustible fuel-air mixture fed to an internal combustion engine. More particularly, the invention relates to an apparatus in which an oxygen sensor (.lambda.-sensor) monitors the exhaust gas composition and generates a signal which is used in influencing the fuel-air ratio. For this purpose, the sensor signal is compared with a set-point or threshold value. Known in the art are systems which determine the duration of fuel injection control pulses by disposing in the exhaust system a .lambda.-sensor which generates an electrical signal that alternates abruptly between a higher and lower voltage depending on whether the mixture fed to the engine is rich or lean. This output signal is used as the actual value in a control loop and is used by the fuel injection system to determine the duration of the control pulses used to actuate the injection valves. The basic duration of the fuel injection control pulses is determined on the basis of two major variables, i.e., the engine rpm and the air flow rate aspirated by the engine. The fuel injection control pulses are generated in synchronism with crankshaft rotations. In this previously proposed system, an attempt is made to maintain the .lambda. control in the critical temperature domain, where the sensor has a very high internal resistance and is capable only to generate signals which are substantially shifted in voltage, by permitting the threshold or set-point voltage with which the sensor output is compared to follow the changing sensor potential. In this process, however, considerable non-linearities are produced. It is also particularly disadvantageous that aging an a dispersion of the characteristics of the sensor make the adjustment and the control process very difficult in this critical temperature domain. It is a principal object of the present invention to provide a fuel injection system with a method and an apparatus to permit reliable controlled operation of the fuel injection system even at relatively low oxygen sensor temperatures. It is a further object of the invention to provide a circuit for carrying out this method which is simply constructed and relatively inexpensiv
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.CLAIMS_2021
+Column name: sequence Type: NUMBER
+Column name: exemplary Type: NUMBER
+Column name: num Type: TEXT
+Column name: uuid Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: dependent Type: TEXT
+Column name: text Type: TEXT
+Sample rows:
+[{'uuid': '2bfb6c99-9cb0-11eb-9615-121df0c29c1e', 'patent_id': '10931345', 'text': '1. A testing system, comprising: a first radio frequency system comprising a first plurality of antennas; and a second radio frequency system comprising a second plurality of antennas, wherein the second radio frequency system is configured to: transmit a first test data packet to the first radio frequency system; receive a beamforming parameter from the first radio frequency system via a wired connection that bypasses the first plurality of antennas and the second plurality of antennas, wherein the beamforming parameter is configured to indicate a difference between the first test data packet and an expected data packet; and adjust a magnitude, a phase, or both, of a second test data packet based at least in part on the beamforming parameter.', 'dependent': None, 'sequence': 0, 'num': '00001', 'exemplary': 1}, {'uuid': '432b87e8-9cbb-11eb-9615-121df0c29c1e', 'patent_id': '10961653', 'text': '1. A method for controlling a laundry treatment apparatus including an outer tub, an inner tub disposed inside the outer tub, an air circulation path having a start end connected to a side surface of the outer tub and a section upwardly extending relative to the start end, a water drain path connected to a lower surface of the outer tub and configured to guide and drain water inside the outer tub to an outside, a filter part that includes a filter net disposed to traverse the upwardly extending section of the air circulation path and an edge frame disposed around the filter net and configured to support the filter net, and a plurality of nozzles configured to spray cleaning water to the filter net, the method comprising: supplying wash water into the outer tub; washing or rinsing laundry in the inner tub by using the wash water; and draining the wash water through the water drain path, wherein draining the washing water comprises: rotating the edge frame relative to the filter net, and spraying cleaning water through the plurality of nozzles while rotating the edge frame relative to the filter net, and draining the cleaning water through the water drain path.', 'dependent': None, 'sequence': 0, 'num': '00001', 'exemplary': 1}, {'uuid': 'd25104b3-b7e2-11eb-9615-121df0c29c1e', 'patent_id': '11010964', 'text': '1. A method comprising: downloading a shared description file of a group of three-dimensional graph description objects including identical attribute features and a group of different stock keeping unit (SKU) presentation commodities belonging to a same Standard Product Unit (SPU); storing the shared description file locally according to a commodity browsing record of a client terminal; downloading at least one separate description file of the group of three-dimensional graph description objects; combining the shared description file with a separate description file from the at least one separate description file to form a three-dimensional graph description file, wherein combining the shared description file with the separate description file comprises combining the shared description file stored in the client terminal locally with a downloaded separate description file of a specific SKU presentation commodity to form the three-dimensional graph description file; and automatically presenting a three-dimensional graph by using the combined three-dimensional graph description file.', 'dependent': None, 'sequence': 0, 'num': '00001', 'exemplary': 1}, {'uuid': '1df0f20d-b27b-11eb-9615-121df0c29c1e', 'patent_id': '10980557', 'text': '1. A forceps, comprising: first and second shafts each having a jaw member disposed at a distal end thereof, the first and second shafts configured to rotate about a pivot to move the jaw members relative to each other; a blade configured to cut tissue disposed between the jaw members; a trigger operably coupled to the blade and rotatable to actuate the blade to cut tissue disposed between the jaw members; an interference member configured to rotate into engagement with the trigger to prevent rotation of the trigger, the interference member defining a slot; and a protrusion extending from the first shaft toward the second shaft and having a pin extending therefrom configured to be received within the slot, the pin configured to translate along the slot to rotate the interference member.', 'dependent': None, 'sequence': 0, 'num': '00001', 'exemplary': 1}, {'uuid': '39db5d60-ebc6-11eb-b0cf-121df0c29c1e', 'patent_id': '11022634', 'text': '1. A system, comprising: a memory; and a processor to execute instructions stored in the memory to perform operations comprising: analyzing rail voltage drop (IR drop) for a full-chip to identify an IR drop violation in a block design of the full-chip; performing a block-level IR drop analysis for the block design; generating a revised block design corresponding to the block design in which the IR drop violation is identified; performing a block-level IR drop analysis on the revised block design to verify that the IR drop violation is fixed; integrating the revised block design into the full-chip to replace the block design upon verifying that the IR drop violation is fixed; and performing the IR drop analysis for the full-chip comprising the revised block design.', 'dependent': None, 'sequence': 0, 'num': '00001', 'exemplary': 1}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.FIGURES
+Column name: uuid Type: TEXT
+Column name: num_figures Type: NUMBER
+Column name: patent_id Type: TEXT
+Column name: num_sheets Type: NUMBER
+Sample rows:
+[{'uuid': 'mjc0asaj8ajqw3mihluefyczd', 'patent_id': '7945619', 'num_figures': 10, 'num_sheets': 10}, {'uuid': 'gqeaccvlqdbrbdo3huogk4s9c', 'patent_id': '9736480', 'num_figures': 10, 'num_sheets': 10}, {'uuid': '0a2fv5zg7hk23f3n6687gr0za', 'patent_id': '9806707', 'num_figures': 10, 'num_sheets': 10}, {'uuid': 'j970inpgvnoryl0nzvqhc8vi7', 'patent_id': '8181511', 'num_figures': 10, 'num_sheets': 10}, {'uuid': 'oaq9mzysfhrk33kmle25vrlzw', 'patent_id': 'D786280', 'num_figures': 10, 'num_sheets': 10}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.FOREIGNCITATION
+Column name: patent_id Type: TEXT
+Column name: category Type: TEXT
+Column name: uuid Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: date Type: TEXT
+Column name: country Type: TEXT
+Column name: number Type: TEXT
+Sample rows:
+[{'uuid': 'xhj001ca1uk574sktzgyjbpc4', 'patent_id': '7329559', 'date': '2002-12-01', 'number': 'WO 02/099907', 'country': 'WO', 'category': 'cited by other', 'sequence': 116}, {'uuid': 'wxddvgazkrhjza59ens6ajy6e', 'patent_id': '7870461', 'date': '2002-12-01', 'number': 'WO 02/100026', 'country': 'WO', 'category': 'cited by other', 'sequence': 1}, {'uuid': 'qhziqthnqr8x58o6to57fw84d', 'patent_id': '8329239', 'date': '2002-12-01', 'number': 'WO 02/100192', 'country': 'WO', 'category': 'cited by other', 'sequence': 0}, {'uuid': 'bhzwlqdqrw7ohhcskzy601g24', 'patent_id': '10907170', 'date': '2002-12-01', 'number': 'WO 02/100199', 'country': 'WO', 'category': 'cited by applicant', 'sequence': 6}, {'uuid': 't7cepyiztg16eum41z8m3vkpj', 'patent_id': '9029656', 'date': '2002-12-01', 'number': 'WO 02/100199', 'country': 'WO', 'category': 'cited by applicant', 'sequence': 7}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.INVENTOR_GENDER
+Column name: disamb_inventor_id_20170808 Type: TEXT
+Column name: disamb_inventor_id_20190312 Type: TEXT
+Column name: male Type: TEXT
+Column name: disamb_inventor_id_20181127 Type: TEXT
+Sample rows:
+[{'disamb_inventor_id_20170808': '3960863-3', 'disamb_inventor_id_20181127': '3960863-3', 'disamb_inventor_id_20190312': '3960863-3', 'male': '"'}, {'disamb_inventor_id_20170808': '6399637-5', 'disamb_inventor_id_20181127': '6399637-5', 'disamb_inventor_id_20190312': '6399637-5', 'male': '"'}, {'disamb_inventor_id_20170808': '6399637-7', 'disamb_inventor_id_20181127': '6399637-7', 'disamb_inventor_id_20190312': '6399637-7', 'male': '"'}, {'disamb_inventor_id_20170808': '3950164-6', 'disamb_inventor_id_20181127': '3950164-6', 'disamb_inventor_id_20190312': '3950164-6', 'male': '0'}, {'disamb_inventor_id_20170808': '3959510-2', 'disamb_inventor_id_20181127': '3959510-2', 'disamb_inventor_id_20190312': '3959510-2', 'male': '0'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.LOCATION
+Column name: state_fips Type: FLOAT
+Column name: city Type: TEXT
+Column name: state Type: TEXT
+Column name: latitude Type: FLOAT
+Column name: county Type: TEXT
+Column name: longitude Type: FLOAT
+Column name: county_fips Type: TEXT
+Column name: country Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': 'd7d40b84-cb90-11eb-9615-121df0c29c1e', 'city': None, 'state': None, 'country': 'AI', 'latitude': 18.4365, 'longitude': -63.1754, 'county': None, 'state_fips': None, 'county_fips': None}, {'id': '76690a33-cbae-11eb-9615-121df0c29c1e', 'city': 'Rio Cuarto', 'state': None, 'country': 'AR', 'latitude': -33.1223, 'longitude': -64.3593, 'county': None, 'state_fips': None, 'county_fips': None}, {'id': '97cde1fd-cb8f-11eb-9615-121df0c29c1e', 'city': 'St Martin', 'state': None, 'country': 'AR', 'latitude': -32.9539, 'longitude': -60.6304, 'county': None, 'state_fips': None, 'county_fips': None}, {'id': '3e139199-cb8e-11eb-9615-121df0c29c1e', 'city': 'PILLICHSDORF', 'state': None, 'country': 'AT', 'latitude': 48.3556, 'longitude': 16.5391, 'county': None, 'state_fips': None, 'county_fips': None}, {'id': '3e2297e6-cb8e-11eb-9615-121df0c29c1e', 'city': 'Gmunden', 'state': None, 'country': 'AT', 'latitude': 47.8796, 'longitude': 13.8239, 'county': None, 'state_fips': None, 'county_fips': None}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.OTHERREFERENCE
+Column name: patent_id Type: TEXT
+Column name: text Type: TEXT
+Column name: uuid Type: TEXT
+Column name: sequence Type: NUMBER
+Sample rows:
+[{'uuid': 'en76sg4rufqs84o9cyjhu3uyg', 'patent_id': '7423119', 'text': 'Database Search, DNA Sequence Alignments [BLASTN 2.2.1[Jul. 12, 2001], NCBI].', 'sequence': 207}, {'uuid': 'kbdmsnzl7bdtmmh459fkbuo84', 'patent_id': '9988908', 'text': 'International Preliminary Report on Patentability for PCT Application No. PCT/US2014/052447, dated Sep. 1, 2016.', 'sequence': 207}, {'uuid': 'd1dzkghdltx9n4xy45wohw41a', 'patent_id': '7732486', 'text': 'Moore GE, “Primary Eye Irritation Study in Rabbits,”  product safety labs , East Brunswick, New Jersey, 1-15, (Oct. 21, 1999).', 'sequence': 207}, {'uuid': 'qufqg0n8yduw5f9r002jftwjy', 'patent_id': '9888499', 'text': '3GPP TSG RAN WG1 Meeting #66bis R1-113187 Zhuhai, China, Oct. 10-14, 2011 Source: LG Electronics Title: Discussion on Simultaneous Uplink ChannelTransmission in Rel-11.', 'sequence': 207}, {'uuid': 'n34h4de0kqjumexsl5h16ekow', 'patent_id': '8968289', 'text': 'International Search Report PCT/US01/11218 dated Aug. 14, 2001.', 'sequence': 207}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PATENT
+Column name: filename Type: TEXT
+Column name: id Type: TEXT
+Column name: number Type: TEXT
+Column name: title Type: TEXT
+Column name: kind Type: TEXT
+Column name: type Type: TEXT
+Column name: date Type: TEXT
+Column name: withdrawn Type: NUMBER
+Column name: abstract Type: TEXT
+Column name: num_claims Type: NUMBER
+Column name: country Type: TEXT
+Sample rows:
+[{'id': 'D690894', 'type': 'design', 'number': 'D690894', 'country': 'US', 'date': '2013-10-01', 'abstract': None, 'title': 'Cremation remains keepsake charm', 'kind': 'S1', 'num_claims': 1, 'filename': 'ipg131001.xml', 'withdrawn': 0}, {'id': 'D755392', 'type': 'design', 'number': 'D755392', 'country': 'US', 'date': '2016-05-03', 'abstract': None, 'title': 'Pulse oximetry sensor', 'kind': 'S1', 'num_claims': 1, 'filename': 'ipg160503.xml', 'withdrawn': 0}, {'id': 'D756281', 'type': 'design', 'number': 'D756281', 'country': 'US', 'date': '2016-05-17', 'abstract': None, 'title': 'Wheel', 'kind': 'S1', 'num_claims': 1, 'filename': 'ipg160517.xml', 'withdrawn': 0}, {'id': 'D761689', 'type': 'design', 'number': 'D761689', 'country': 'US', 'date': '2016-07-19', 'abstract': None, 'title': 'Band attachment', 'kind': 'S1', 'num_claims': 1, 'filename': 'ipg160719.xml', 'withdrawn': 0}, {'id': 'D814540', 'type': 'design', 'number': 'D814540', 'country': 'US', 'date': '2018-04-03', 'abstract': None, 'title': 'Satellite equipment for robot', 'kind': 'S1', 'num_claims': 1, 'filename': 'ipg180403.xml', 'withdrawn': 0}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.RAWLOCATION
+Column name: country Type: TEXT
+Column name: location_id Type: TEXT
+Column name: city Type: TEXT
+Column name: id Type: TEXT
+Column name: state Type: TEXT
+Column name: latlong Type: TEXT
+Sample rows:
+[{'id': 'vfu7odn7e9oa9s5ypan8plop1', 'location_id': 'ff1b0420-cb90-11eb-9615-121df0c29c1e', 'city': 'Fremont', 'state': 'CA', 'country': 'US', 'latlong': '37.5308|-121.942'}, {'id': '16xusuap7rdacrx87mg3hizxe', 'location_id': 'ff1b0420-cb90-11eb-9615-121df0c29c1e', 'city': 'Fremont', 'state': 'CA', 'country': 'US', 'latlong': '37.5308|-121.942'}, {'id': '55ks2zuw1suyhtgfqke41evmm', 'location_id': 'ff1b0420-cb90-11eb-9615-121df0c29c1e', 'city': 'Fremont', 'state': 'CA', 'country': 'US', 'latlong': '37.5308|-121.942'}, {'id': '7uzkx7wep2bn07jglqqfbi3rr', 'location_id': 'ff1b0420-cb90-11eb-9615-121df0c29c1e', 'city': 'Fremont', 'state': 'CA', 'country': 'US', 'latlong': '37.5308|-121.942'}, {'id': 'ebailf7rbyx8hqt634ogbuqbb', 'location_id': 'ff1b0420-cb90-11eb-9615-121df0c29c1e', 'city': 'Fremont', 'state': 'CA', 'country': 'US', 'latlong': '37.5308|-121.942'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.USAPPLICATIONCITATION
+Column name: name Type: TEXT
+Column name: kind Type: TEXT
+Column name: application_id Type: TEXT
+Column name: country Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: uuid Type: TEXT
+Column name: category Type: TEXT
+Column name: date Type: TEXT
+Column name: number Type: TEXT
+Sample rows:
+[{'uuid': 'wckile03msbg8fr0rtxy7b2m3', 'patent_id': '8712582', 'application_id': 'WO 96/13790', 'date': '1996-05-01', 'name': 'Klingel et al.', 'kind': 'A1', 'number': 'WO 96/13790', 'country': 'US', 'category': 'cited by applicant', 'sequence': 28}, {'uuid': '18dkuauyvinnam00r3wbfft9o', 'patent_id': '6857775', 'application_id': 'D. 434674', 'date': '2000-12-01', 'name': 'Shiraishi', 'kind': 'S', 'number': 'D. 434674', 'country': 'US', 'category': 'cited by other', 'sequence': 2}, {'uuid': 'c2g37744mvmi7fq9uh7hnrelp', 'patent_id': '10857329', 'application_id': '2001/0000041', 'date': '2001-03-01', 'name': 'Selmon', 'kind': 'A1', 'number': '2001/0000041', 'country': 'US', 'category': 'cited by examiner', 'sequence': 0}, {'uuid': 'qpjmbmd0cxewanpp7fp0aj9ck', 'patent_id': '9202758', 'application_id': '2001/0000012', 'date': '2001-03-01', 'name': 'Andideh', 'kind': 'A1', 'number': '2001/0000012', 'country': 'US', 'category': 'cited by examiner', 'sequence': 28}, {'uuid': 'jne1x56qvdy444c8op202ord7', 'patent_id': '11072668', 'application_id': '2001/0000039', 'date': '2001-03-01', 'name': 'Toone et al.', 'kind': 'A1', 'number': '2001/0000039', 'country': 'US', 'category': 'cited by applicant', 'sequence': 0}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.USPC
+Column name: patent_id Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: uuid Type: TEXT
+Column name: subclass_id Type: TEXT
+Column name: mainclass_id Type: TEXT
+Sample rows:
+[{'uuid': 'vx63cj017gh32rnj8qou8whzr', 'patent_id': '4733714', 'mainclass_id': '164', 'subclass_id': '164/306', 'sequence': 6}, {'uuid': 'no3fq6xhprzuyjmzloepaacj0', 'patent_id': '4715905', 'mainclass_id': '164', 'subclass_id': '164/480', 'sequence': 6}, {'uuid': '2jzao5tdsvfggvxxi3me6dx17', 'patent_id': '7684187', 'mainclass_id': '165', 'subclass_id': '165/121', 'sequence': 6}, {'uuid': 'jitiqsy2de4rnjmvar48pi5hs', 'patent_id': '5924300', 'mainclass_id': '165', 'subclass_id': '165/122', 'sequence': 6}, {'uuid': '2vz25pigd5urhwqwb0vqvmccs', 'patent_id': '9019701', 'mainclass_id': '165', 'subclass_id': '165/122', 'sequence': 6}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.NBER_SUBCATEGORY
+Column name: id Type: TEXT
+Column name: title Type: TEXT
+Sample rows:
+[{'id': '31', 'title': 'Drugs'}, {'id': '15', 'title': 'Resins'}, {'id': '12', 'title': 'Coating'}, {'id': '33', 'title': 'Genetics'}, {'id': '68', 'title': 'Receptacles'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.NON_INVENTOR_APPLICANT
+Column name: applicant_type Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: designation Type: TEXT
+Column name: rawlocation_id Type: TEXT
+Column name: uuid Type: TEXT
+Column name: organization Type: TEXT
+Column name: lname Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: fname Type: TEXT
+Sample rows:
+[{'uuid': '1zpd0v8dy5fcks8ri0tehjph5', 'patent_id': '9593885', 'rawlocation_id': 'hj5hpw0v5loq0d1mvau2570b1', 'lname': 'Martin J.', 'fname': 'Cuerdon', 'organization': None, 'sequence': 0, 'designation': 'us-only', 'applicant_type': 'applicant'}, {'uuid': 'i5m4lekiy3q3ob4vd6bca7kzz', 'patent_id': '10076763', 'rawlocation_id': 'h5llpm30mei4bbky4qowpwg52', 'lname': 'Dawei', 'fname': 'Dong', 'organization': None, 'sequence': 0, 'designation': 'us-only', 'applicant_type': 'applicant'}, {'uuid': 'kivv0qweqpl9sptp8al7wrznb', 'patent_id': 'D724264', 'rawlocation_id': '1ss5uho1xixddj1oxte55vzzq', 'lname': 'Michael', 'fname': 'Chen', 'organization': None, 'sequence': 0, 'designation': 'us-only', 'applicant_type': 'applicant'}, {'uuid': 'kxm44okm4mnu44byd0p9f9rcs', 'patent_id': 'D701352', 'rawlocation_id': '5jr2bicr7kpj6vhwhu5oqfh4z', 'lname': 'Huazhao', 'fname': 'Xu', 'organization': None, 'sequence': 0, 'designation': 'us-only', 'applicant_type': 'applicant'}, {'uuid': 'mh94xka9g0mx1olv7ckxb7iec', 'patent_id': 'D676229', 'rawlocation_id': 'pmbhxb3j0h0wrmx8rd2syhnag', 'lname': 'Peter M.', 'fname': 'Fogg', 'organization': None, 'sequence': 0, 'designation': 'us-only', 'applicant_type': 'applicant'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PERSISTENT_ASSIGNEE_DISAMBIG
+Column name: disamb_assignee_id_20200331 Type: TEXT
+Column name: disamb_assignee_id_20181127 Type: TEXT
+Column name: disamb_assignee_id_20200929 Type: TEXT
+Column name: disamb_assignee_id_20200630 Type: TEXT
+Column name: rawassignee_id Type: TEXT
+Column name: disamb_assignee_id_20190820 Type: TEXT
+Column name: disamb_assignee_id_20190312 Type: TEXT
+Column name: disamb_assignee_id_20191008 Type: TEXT
+Column name: disamb_assignee_id_20191231 Type: TEXT
+Sample rows:
+[{'rawassignee_id': 'dp7vu225vgmbczqehgbm17r1k', 'disamb_assignee_id_20181127': 'org_HBn0m2UXFTu1sqbCc9ef', 'disamb_assignee_id_20190312': 'org_XY9itoQIZtoEnvTyof61', 'disamb_assignee_id_20190820': 'org_kEnV6I8cuBHV5fQ0ZCZN', 'disamb_assignee_id_20191008': 'org_00JIuEjOeTD9FaaMEPbp', 'disamb_assignee_id_20191231': 'org_OhzNz0dANlu1NfK7TdCR', 'disamb_assignee_id_20200331': 'org_lzqPgin2dVISUmrcJ2NI', 'disamb_assignee_id_20200630': 'org_twu8vYBiARRSKaOfpKaq', 'disamb_assignee_id_20200929': 'org_twu8vYBiARRSKaOfpKaq'}, {'rawassignee_id': 'acso0u0s2os150vuz2k87jvwi', 'disamb_assignee_id_20181127': 'org_VvOqlh1veAQhGtpEm3Pu', 'disamb_assignee_id_20190312': 'org_67YzfuOA09U6exgSWnkm', 'disamb_assignee_id_20190820': 'org_npVJ4j7RstzxqbGCrc8t', 'disamb_assignee_id_20191008': 'org_00VTI7dJwHgr26VkL4NM', 'disamb_assignee_id_20191231': 'org_03jQkU3MS8JEguCAlklK', 'disamb_assignee_id_20200331': 'org_5jmx9triBfVN0PdZ4jej', 'disamb_assignee_id_20200630': 'org_dUehhs0cRggrHyKRoXWk', 'disamb_assignee_id_20200929': 'org_dUehhs0cRggrHyKRoXWk'}, {'rawassignee_id': '0tffiqzdc02o6mxf58i3ejmjg', 'disamb_assignee_id_20181127': 'org_kQmuMf7J9WGPcfOUDdcC', 'disamb_assignee_id_20190312': 'org_kRhmBLQVcWt9PFidjhYa', 'disamb_assignee_id_20190820': 'org_HaMejF3KUiJrek2EFRh2', 'disamb_assignee_id_20191008': 'org_00ZpPHnQGwsshY7ISboK', 'disamb_assignee_id_20191231': 'org_z80x0b2N4Dk6CsEVroeT', 'disamb_assignee_id_20200331': 'org_fxokv3jRQDbQYxEDJPEr', 'disamb_assignee_id_20200630': 'org_cJeLB6TvMqU4g8HbmELx', 'disamb_assignee_id_20200929': 'org_cJeLB6TvMqU4g8HbmELx'}, {'rawassignee_id': 'fosjcgl2j5smoawu3falf1xcd', 'disamb_assignee_id_20181127': 'org_kQmuMf7J9WGPcfOUDdcC', 'disamb_assignee_id_20190312': 'org_kRhmBLQVcWt9PFidjhYa', 'disamb_assignee_id_20190820': 'org_HaMejF3KUiJrek2EFRh2', 'disamb_assignee_id_20191008': 'org_00ZpPHnQGwsshY7ISboK', 'disamb_assignee_id_20191231': 'org_z80x0b2N4Dk6CsEVroeT', 'disamb_assignee_id_20200331': 'org_fxokv3jRQDbQYxEDJPEr', 'disamb_assignee_id_20200630': 'org_cJeLB6TvMqU4g8HbmELx', 'disamb_assignee_id_20200929': 'org_cJeLB6TvMqU4g8HbmELx'}, {'rawassignee_id': 'n51b4oyfixtiqp39kpbh0lr31', 'disamb_assignee_id_20181127': 'org_nwR3OKFUYsGXWw6gcKDY', 'disamb_assignee_id_20190312': 'org_zesbQZHjDgADq1ZYDdTo', 'disamb_assignee_id_20190820': 'org_hJ5NLOW6hV2RsFGkD7hv', 'disamb_assignee_id_20191008': 'org_00czyo2zVRr7l24NARwJ', 'disamb_assignee_id_20191231': 'org_ebN3Qt2tebbNPi1PC4c7', 'disamb_assignee_id_20200331': 'org_JMLSd9sh0tOAhq8kk1Jq', 'disamb_assignee_id_20200630': 'org_EWvdcwBqhd16bYacSP9V', 'disamb_assignee_id_20200929': 'org_EWvdcwBqhd16bYacSP9V'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.SUBCLASS
+Column name: id Type: TEXT
+Sample rows:
+[{'id': '015/210.1'}, {'id': '033/334'}, {'id': '03H/110.4'}, {'id': '055/DIG10'}, {'id': '07C/597.4'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.US_TERM_OF_GRANT
+Column name: uuid Type: TEXT
+Column name: term_grant Type: TEXT
+Column name: term_extension Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: disclaimer_date Type: TEXT
+Column name: lapse_of_patent Type: TEXT
+Column name: term_disclaimer Type: TEXT
+Sample rows:
+[{'uuid': 'z9y4m0a49rrv13oobfjfhruyt', 'patent_id': '5174504', 'lapse_of_patent': 'NULL', 'disclaimer_date': '2008-05-14', 'term_disclaimer': 'NULL', 'term_grant': 'NULL', 'term_extension': 'NULL'}, {'uuid': '3zitfb2aia6u8nlr3n5uta60p', 'patent_id': '5074838', 'lapse_of_patent': 'NULL', 'disclaimer_date': '2007-03-13', 'term_disclaimer': 'NULL', 'term_grant': 'NULL', 'term_extension': 'NULL'}, {'uuid': 'q36z0hu0fuakfps1855oguvgx', 'patent_id': '4559232', 'lapse_of_patent': 'NULL', 'disclaimer_date': '2001-06-26', 'term_disclaimer': 'NULL', 'term_grant': 'NULL', 'term_extension': 'NULL'}, {'uuid': '371gdkoc6hkkigrl6vo1hp6ct', 'patent_id': '5420013', 'lapse_of_patent': 'NULL', 'disclaimer_date': '2010-10-26', 'term_disclaimer': 'NULL', 'term_grant': 'NULL', 'term_extension': 'NULL'}, {'uuid': '8tqysssc0wexdhpj4pvz036hw', 'patent_id': '4761240', 'lapse_of_patent': 'NULL', 'disclaimer_date': '2004-12-29', 'term_disclaimer': 'NULL', 'term_grant': 'NULL', 'term_extension': 'NULL'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.ASSIGNEE
+Column name: name_last Type: TEXT
+Column name: name_first Type: TEXT
+Column name: organization Type: TEXT
+Column name: type Type: FLOAT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': 'e7708504-153e-4914-91ef-d99c05a96873', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'pneuPAC Limited'}, {'id': 'e7819615-e086-4867-81e2-77c1e05d18e4', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'ACTION STAR TECHNOLOGY CO., LTD.'}, {'id': 'e79e091d-a09e-4fcc-85e4-f3d5d9be2bad', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'Burgess Micro Switch Company Limited'}, {'id': 'e7caba19-ff5b-4d45-b6d4-b60f55089b63', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'CREA N.V.'}, {'id': 'e8153061-c00d-4a64-b366-2454afab3205', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'CABCO GROUP LIMITED'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.CLAIM
+Column name: uuid Type: TEXT
+Column name: text Type: TEXT
+Column name: sequence Type: TEXT
+Column name: dependent Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: exemplary Type: TEXT
+Sample rows:
+[{'uuid': 'f14iorboawm0ew4zxz095hkf1', 'patent_id': '5080217', 'text': 'The apparatus of claim 11 further comprising:means for coupling said guide rails to said support fingers and to said lateral guide means, said coupling means permitting movement of said support fingers relative to said slots in a pair of mutually orthogonal directions whereby the width and depth of the transport channel may be varied.', 'dependent': '-1', 'sequence': '13', 'exemplary': 'False'}, {'uuid': 'br6in9paqszb9k8q5qcskbwrr', 'patent_id': '6936475', 'text': '13. A fusion protein of the formula: wherein GFP is green fluorescent protein; AEQ is aequorin; and LINKER is a polypeptide of 5-63 amino acids; wherein the linker includes the amino acid sequence Ser Gly Leu Arg Ser [SEQ ID NO: 26].', 'dependent': '-1', 'sequence': '13', 'exemplary': 'False'}, {'uuid': 'uo09zb52i0ms8tkn08uke4nl6', 'patent_id': '5934028', 'text': 'A seismic isolator as set forth in claim 10 wherein said first ends of second and third links are of a configuration for welding to said frame.', 'dependent': '-1', 'sequence': '13', 'exemplary': 'False'}, {'uuid': 'ncjwzvisu6x44ai88utr6px9d', 'patent_id': '6601158', 'text': 'The apparatus of claim 11, wherein each of the pluralities of extension value allows the output of the combining circuit to provide an output consistent with a different multi-sequence generator.', 'dependent': '-1', 'sequence': '13', 'exemplary': 'False'}, {'uuid': 'cftodyxd2112579yr15i3umz7', 'patent_id': '9746405', 'text': '13. A method for detecting free elements in a ceramic matrix composite component, the method comprising: providing a computed tomography device, comprising: positioning the ceramic matrix composite component between the radiation source and the first grating; rotating the ceramic matrix composite component orthogonally to one or both of the first grating and the second grating; stepping the first grating or the second grating at each component position in the plurality of component positions to provide phase steps; incrementally rotating one or both of the ceramic matrix composite component and the computed tomography device to provide a plurality of component positions; directing radiation from the radiation source to the detector at each phase step of each component position in the plurality of component positions to acquire information from the ceramic matrix composite component; generating phase contrast and dark field contrast images corresponding to variations in density with the information from the ceramic matrix composite component; correlating the variations in density to at least one free element; and displaying distribution of the at least one free element within the ceramic matrix composite component wherein the rotating of the component orthogonally provides information relating to plies of the ceramic matrix composite component other than 90 degree plies of the ceramic matrix composite component and the incrementally rotating provides 360 degree views of the ceramic matrix composite component.', 'dependent': '-1', 'sequence': '13', 'exemplary': 'False'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.CPC_GROUP
+Column name: title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': 'C12Y', 'title': 'ENZYMES'}, {'id': 'D05B', 'title': 'SEWING '}, {'id': 'A46B', 'title': 'BRUSHES '}, {'id': 'D04B', 'title': 'KNITTING'}, {'id': 'B23C', 'title': 'MILLING '}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.DRAW_DESC_TEXT_2021
+Column name: text Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: uuid Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'uuid': '72404f44-9964-11eb-9615-121df0c29c1e', 'patent_id': 'D908485', 'text': 'FIG. 9 is a top view of the design of FIG. 6 ;', 'sequence': 10}, {'uuid': '73f4ba4a-9964-11eb-9615-121df0c29c1e', 'patent_id': '10904214', 'text': 'FIG. 9 is a logic flow diagram of assessing a security risk and performing a security response in accordance with the present invention.', 'sequence': 10}, {'uuid': '7254487e-9964-11eb-9615-121df0c29c1e', 'patent_id': 'D909004', 'text': 'FIG. 10 is a bottom view of the remote control device shown in FIG. 7 .', 'sequence': 10}, {'uuid': 'a5934620-4015-11ec-b427-12de62d610b1', 'patent_id': '11106815', 'text': 'FIG. 4C shows a process for searching for information housed in the system in instances where a field level method of data encryption is utilized.', 'sequence': 10}, {'uuid': 'ab01dfd9-4019-11ec-b427-12de62d610b1', 'patent_id': '11123047', 'text': 'FIGS. 8A, 8B, 8C illustrate results of ex vivo imaging experiments in the abdominal aorta of a rabbit following AF750 NIR fluorophore injected into the artery wall. FIG. 8A : Three imaging sessions of the same region of the vessel were performed with catheter placed in different intraluminal positions. Representative ultrasound image of the vessel cross section obtained from each position is presented in black and white colors. Each colored circular ring represents corresponding raw NIRF or corrected NIRF signals, and are depicted on the interior of the IVUS catheter, as well as externally around the vessel wall. FIG. 8B : Representation of the raw and corrected NIRF two dimensional images obtained in different intraluminal positions. FIG. 8C Comparison between raw and corrected NIRF signals in pullback position 6 mm. All scale bars 1 mm.', 'sequence': 10}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.INVENTOR
+Column name: attribution_status Type: NUMBER
+Column name: id Type: TEXT
+Column name: male_flag Type: FLOAT
+Column name: name_last Type: TEXT
+Column name: name_first Type: TEXT
+Sample rows:
+[{'id': 'fl:r_ln:kitago-2', 'name_first': 'Ryosuke', 'name_last': 'Kitago', 'male_flag': 1.0, 'attribution_status': 1}, {'id': 'fl:r_ln:baba-13', 'name_first': 'Ryosuke', 'name_last': 'BABA', 'male_flag': 1.0, 'attribution_status': 1}, {'id': 'fl:r_ln:takeuchi-16', 'name_first': 'Ryosuke', 'name_last': 'Takeuchi', 'male_flag': 1.0, 'attribution_status': 1}, {'id': 'fl:r_ln:umino-1', 'name_first': 'Ryosuke', 'name_last': 'UMINO', 'male_flag': 1.0, 'attribution_status': 1}, {'id': 'fl:r_ln:tsuhara-1', 'name_first': 'Ryosuke', 'name_last': 'Tsuhara', 'male_flag': 1.0, 'attribution_status': 1}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.IPCR
+Column name: classification_level Type: TEXT
+Column name: ipc_version_indicator Type: TEXT
+Column name: section Type: TEXT
+Column name: classification_status Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: classification_value Type: TEXT
+Column name: uuid Type: TEXT
+Column name: classification_data_source Type: TEXT
+Column name: symbol_position Type: TEXT
+Column name: subclass Type: TEXT
+Column name: ipc_class Type: TEXT
+Column name: subgroup Type: TEXT
+Column name: main_group Type: TEXT
+Column name: action_date Type: TEXT
+Column name: sequence Type: NUMBER
+Sample rows:
+[{'uuid': 'fwu2zrloyrwcwdgaktjgkx6mr', 'patent_id': '6530169', 'classification_level': None, 'section': 'F', 'ipc_class': '41', 'subclass': 'A', 'main_group': '15', 'subgroup': '00', 'symbol_position': None, 'classification_value': None, 'classification_status': None, 'classification_data_source': None, 'action_date': None, 'ipc_version_indicator': None, 'sequence': 0}, {'uuid': 'kavup1p4zsm3wjwhdgwzfb3p0', 'patent_id': '6591733', 'classification_level': None, 'section': 'F', 'ipc_class': '41', 'subclass': 'A', 'main_group': '9', 'subgroup': '00', 'symbol_position': None, 'classification_value': None, 'classification_status': None, 'classification_data_source': None, 'action_date': None, 'ipc_version_indicator': None, 'sequence': 0}, {'uuid': 'vhdtwcqpo7bz1jpgxthx2goq2', 'patent_id': '5421114', 'classification_level': None, 'section': 'F', 'ipc_class': '41', 'subclass': 'A', 'main_group': '3', 'subgroup': '58', 'symbol_position': None, 'classification_value': None, 'classification_status': None, 'classification_data_source': None, 'action_date': None, 'ipc_version_indicator': None, 'sequence': 0}, {'uuid': 'ktdz2s1zgy5vjptntpkycb6pv', 'patent_id': '6384193', 'classification_level': None, 'section': 'C', 'ipc_class': '07', 'subclass': 'A', 'main_group': '14', 'subgroup': '00', 'symbol_position': None, 'classification_value': None, 'classification_status': None, 'classification_data_source': None, 'action_date': None, 'ipc_version_indicator': None, 'sequence': 0}, {'uuid': 'qs706yjmasctoppsibduessiw', 'patent_id': '6405468', 'classification_level': None, 'section': 'F', 'ipc_class': '41', 'subclass': 'A', 'main_group': '17', 'subgroup': '00', 'symbol_position': None, 'classification_value': None, 'classification_status': None, 'classification_data_source': None, 'action_date': None, 'ipc_version_indicator': None, 'sequence': 0}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PATENT_LAWYER
+Column name: patent_id Type: TEXT
+Column name: lawyer_id Type: TEXT
+Sample rows:
+[{'patent_id': 'D647010', 'lawyer_id': '0005647487ba7841035ebb6b6e06c1e2'}, {'patent_id': 'D735919', 'lawyer_id': '0005647487ba7841035ebb6b6e06c1e2'}, {'patent_id': 'D720263', 'lawyer_id': '0005647487ba7841035ebb6b6e06c1e2'}, {'patent_id': '7514340', 'lawyer_id': '00056e250abdbd1e1d6358ed439ed25b'}, {'patent_id': '7345545', 'lawyer_id': '00056e250abdbd1e1d6358ed439ed25b'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.RAWASSIGNEE
+Column name: assignee_id Type: TEXT
+Column name: name_first Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: rawlocation_id Type: TEXT
+Column name: uuid Type: TEXT
+Column name: organization Type: TEXT
+Column name: type Type: FLOAT
+Column name: patent_id Type: TEXT
+Column name: name_last Type: TEXT
+Sample rows:
+[{'uuid': 'kdchn2f76p5ppvohmhgjdymn3', 'patent_id': '6519094', 'assignee_id': 'a4730192-57df-482a-b741-5f51986d6d33', 'rawlocation_id': 'b9cui9stli50um6cqid7799p5', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'Matsushita Electric Industrial Co., Ltd.', 'sequence': 0}, {'uuid': 'w013fx7xgo14m9ar7rdd1y5v0', 'patent_id': '7119958', 'assignee_id': 'a4730192-57df-482a-b741-5f51986d6d33', 'rawlocation_id': 'ucwouuv2681yeotm5dg0g0c5j', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'Matsushita Electric Industrial Co., Ltd.', 'sequence': 0}, {'uuid': 'dc51eab6-0b01-41d8-8f2b-37f01e65430a', 'patent_id': '5932850', 'assignee_id': 'a4730192-57df-482a-b741-5f51986d6d33', 'rawlocation_id': 'bd2919c8-7c6c-482a-9ac9-6393421cb8c3', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'Matsushita Electric Industrial Co., Ltd.', 'sequence': 0}, {'uuid': 'pyn1zoktpbm50zb6ae5j3wlsl', 'patent_id': '5381448', 'assignee_id': 'a4730192-57df-482a-b741-5f51986d6d33', 'rawlocation_id': 'abguebrjjt18sfk3bk7b47tou', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'Matsushita Electric Industrial Co., Ltd.', 'sequence': 0}, {'uuid': 'fti7sbdaayikgmw5d6v99wd4f', 'patent_id': '6657369', 'assignee_id': 'a4730192-57df-482a-b741-5f51986d6d33', 'rawlocation_id': 'mc2hed8yo96qs4nlwi99i3dmy', 'type': 3.0, 'name_first': None, 'name_last': None, 'organization': 'Matsushita Electric Industrial Co., Ltd.', 'sequence': 0}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.DETAIL_DESC_TEXT_2021
+Column name: text Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: length Type: NUMBER
+Sample rows:
+[{'patent_id': '10936286', 'text': 'DETAILED DESCRIPTION\n\nPersons of ordinary skill in the art will realize that the following description is illustrative only and not in any way limiting. Other aspects will readily suggest themselves to such skilled persons.\n\nThe present invention improves the efficiency of existing LUT-based FPGA logic cells at implementing up, down and pop counters. When implementing each of these functions, some of the K-input LUTs in some of the logic cells remain available to generate any function of the K inputs to those LUTs.\n\nIn accordance with one aspect of the present invention, an illustrative LUT-based logic cell120that allows improved efficiency for up counters and pop counters is shown inFIG. 4, to which attention is now drawn. Some of the elements of logic cell120ofFIG. 4are common to the logic cells shown in previous drawing figures and will be referred to inFIG. 4using the same reference numerals used to designate those same elements in the previous drawing figures.\n\nThe logic cell120ofFIG. 4includes a K-input LUT shown within dashed lines122formed from a first (K-1)-input LUT124aand a second (K-1)-input LUT124b. The small squares126and128represent the configuration inputs used to define the functions of LUTs124aand124brespectively. Both LUTs124aand124bshare in common the K-1function inputs (In2, In3, . . . InKshown at reference numerals130,132, and134, respectively). A first (2-input) multiplexer136has a first data input coupled to the output F0of the first (K-1)-input LUT124a, a second data input coupled to the output F1of the second (K-1)-input LUT124b, and a select input coupled to a function input In1at reference numeral138of the K-input LUT122. The data output of the first multiplexer136serves as the output of the K-input LUT122and is directly connected to the primary output (Y) of the logic cell the main output of the logic cell120shown at reference numeral48. In one particular instance of the present invention, K=4.\n\nThe logic cell120ofFIG. 4also includes a carry-in input CI42, a counter input QI140, a carry-out output CO44, and a sum output S50. A carry circuit142in the logic cell ofFIG. 4includes a second multiplexer shown inFIG. 4as a 4-input multiplexer32having a first data input coupled to the F0output of the first 3-input LUT124a, a second data input coupled to the F1output of the second 3-input LUT124b, a third data input coupled to a logic-high constant voltage, a fourth data input coupled to a logic-low constant voltage, select inputs shown as small square34coupled to configuration circuitry for the multiplexer32used to choose which one of the inputs of the second carry multiplexer32will be passed to its data output, and a data output denoted G. A third multiplexer is shown inFIG. 4as a 4-input multiplexer36in the carry circuit142of the logic cell ofFIG. 4has a first data input coupled to the counter input QI140of the logic cell120, a second data input coupled to the output of the K-input LUT122at the first multiplexer136, a third data input coupled to a logic-high constant voltage, a fourth data input coupled to a logic-low constant voltage, select inputs shown as a small square38coupled to configuration circuitry for the third multiplexer36used to choose which one of the inputs of the third multiplexer36will be passed to its data output, and a data output denoted P. A carry-out multiplexer shown inFIG. 4as a 2-input multiplexer40in the carry circuit142of the logic cell110ofFIG. 4has a first data input coupled to the data output G of the second multiplexer32, a second data input coupled to the carry-in input CI42of the logic cell120, a select input coupled to the P data output of the third multiplexer36, and a data output coupled to the carry-out output CO44of the logic cell120. An exclusive-OR gate46in the carry circuit142of the logic cell120ofFIG. 4has a first input coupled to the carry-in input CI42of the logic cell120, a second input coupled to the data output P of the third multiplexer36, and an output coupled to the sum output S50of the logic cell120.\n\nIn some implementations of the invention, either of the F0or F1inputs from LUTs124aand124b, or the logic-high constant voltage input can be omitted from the second multiplexer32, and/or the logic-high constant voltage input can be omitted from the third multiplexer36.\n\nThe structural differences between the logic cell120according to the aspect of the invention illustrated inFIG. 4and the prior-art logic cell inFIG. 1are the use of the second 4-input multiplexer36to drive the exclusive-OR gate46that generates the sum output S50, and the addition of a QI counter input140to the logic cell120as shown inFIG. 4.\n\nBroadly, the logic cell120ofFIG. 4has K function inputs, a QI input and a carry input. The particular example shown inFIG. 4includes K function inputs In1138, In2130, IN3132, through InK134. To implement logic cells having larger values of K, additional function inputs can be added, each driving both of LUTs124aand124b. The primary output Y48of the logic cell120presents a value that is any function of the K function inputs. A second output (the carry output CO44) presents a value present on the carry input CI42or an output sourced by the second multiplexer32as selected by the output of the third multiplexer36. The inputs In1, In2, In3, . . . InK, and outputs S and Y are connected to the programmable routing network. The QI input can be driven by the flip-flop associated with the logic cell, as described above in relation toFIG. 2, but need not be driven by the programmable routing network. The carry output CO of one cell directly drives the carry input CI of the next cell in the carry chain, and neither CI nor CO need to be connected to the programmable routing network.\n\nFIG. 5is a block diagram that shows how the logic cell120ofFIG. 4can be used to implement an up counter.FIG. 5shows an N-bit up counter160formed from (N-1) logic cells120-0,120-1, and120-(N-1). As shown inFIG. 5, the second multiplexer32inFIG. 4is set so its output G is the value logic 0, and multiplexer36is set so its output P is the value at input QI140of the logic cell120ofFIG. 4. The carry-in CI input42of the logic cell120representing the lowest significant bit is set to logic 1, and the carry-in input CI42of each of the successive more significant bits is connected to the carry-out output CO44of the adjacent less significant bit logic cell120. Data flip-flops162-0through162-(N-1) each have their data inputs connected to the S output (138inFIG. 4) of the logic cell110included in their respective counter stage. The Q outputs of the flip-flops162-0through162-(N-1) are each connected to the QI input (140inFIG. 4) of the logic cell included in their respective counter stage.\n\nAs shown inFIG. 5, none of the LUT inputs (shown for convenience as In1, In2, In3, . . . InKin an instance of the invention employing K-input LUTs122), nor the Y output, of all of the logic cells (120-0,120-1, and120-(N-1) are utilized in performing the counter function and so each cell can be used to generate any function of the K inputs (In1, In2, In3, . . . InKinFIG. 5) simultaneously with the operation of the up-counter function. This is not possible using any of the prior-art logic cells.\n\nReferring now toFIG. 6, a block diagram shows a variation of the logic cell ofFIG. 4. The logic cell170ofFIG. 6includes many of the same elements present in the logic cell120ofFIG. 4. These elements common to both drawing figures will be referenced using the same reference numerals employed inFIG. 4. The elements common in the logic cell170that are common to the logic cell120are connected as described with reference toFIG. 4.\n\nThe difference between the logic cell170ofFIG. 6and the logic cell120ofFIG. 4is that the logic cell170ofFIG. 6further includes a fourth multiplexer172having a first data input and a second data input. The second data input is an inverting data input. The first and second data inputs are coupled together to the counter input QI140of the logic cell170, and a select input is coupled to configuration circuitry for the logic cell represented by small square174. The output of the fourth multiplexer172is coupled to the first data input of the third multiplexer36.\n\nThe fourth multiplexer172selectively inverts the value present at the QI input134as configured by configuration bit174. The logic cell170ofFIG. 6thus employs the fourth multiplexer172as a programmable inverter to support both an up counter and a down counter function by setting the configuration bit at reference numeral174to pass either the non-inverted or the inverted QI input at reference numeral140. As was the case with the logic cell ofFIG. 4, in some implementations of the invention, either of the F0or F1inputs from the LUTS124aand124b, or the logic-high constant voltage input can be omitted from the second multiplexer32, and/or the logic-high constant voltage input can be omitted from the third multiplexer36.\n\nFIG. 7is a block diagram showing the logic cell ofFIG. 6used to implement a down counter.FIG. 7shows an N-bit counter180that uses (N-1) logic cells. The carry-in CI input of the lowest significant bit is set to logic 0 (instead of to logic 1 in the counter depicted inFIG. 5). As shown inFIG. 7, the output of the second multiplexer32inFIG. 6is set to pass the value logic 1, and the output P of the third multiplexer36is set to pass the value at input QI140of the logic cell170ofFIG. 6inverted by the fourth multiplexer172. As also shown inFIG. 7, all of the LUT inputs of all of the logic cells (0,1, and N-1) can be used to generate any function of the K inputs simultaneously with the operation of the up or down counter function.\n\nOne of the attractive features of the present invention is that, when implementing both up and down counters, as shown respectively inFIG. 5andFIG. 7, the entire K-input LUT portion112of each logic cell120and170that is used remains a
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.MATCH
+Column name: patent_id Type: TEXT
+Column name: publication_number Type: TEXT
+Sample rows:
+[{'patent_id': '3930423', 'publication_number': 'US-3930423-A'}, {'patent_id': '3930679', 'publication_number': 'US-3930679-A'}, {'patent_id': '3930816', 'publication_number': 'US-3930816-A'}, {'patent_id': '3930947', 'publication_number': 'US-3930947-A'}, {'patent_id': '3931452', 'publication_number': 'US-3931452-A'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.USPATENTCITATION
+Column name: date Type: TEXT
+Column name: category Type: TEXT
+Column name: name Type: TEXT
+Column name: uuid Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: patent_id Type: TEXT
+Column name: citation_id Type: TEXT
+Column name: kind Type: TEXT
+Column name: country Type: TEXT
+Sample rows:
+[{'uuid': '57ncvypgc6olzvvyu8cyrup28', 'patent_id': '9089501', 'citation_id': '6966918', 'date': '2005-11-01', 'name': 'Schuldt-Hempe et al.', 'kind': 'B1', 'country': 'US', 'category': 'cited by applicant', 'sequence': 66}, {'uuid': 'ku1vpwjzed77n4wajpnj8s0bc', 'patent_id': '8568410', 'citation_id': '6966919', 'date': '2005-11-01', 'name': 'Sixto, Jr. et al.', 'kind': 'B2', 'country': 'US', 'category': 'cited by applicant', 'sequence': 574}, {'uuid': '9y51eyspby8nsi5pgsjqhvqmu', 'patent_id': '8821530', 'citation_id': '6966923', 'date': '2005-11-01', 'name': 'Gittings', 'kind': 'B2', 'country': 'US', 'category': 'cited by applicant', 'sequence': 28}, {'uuid': 'itpjgf8np2k8jjc3uw355hp7x', 'patent_id': '10219911', 'citation_id': '6966929', 'date': '2005-11-01', 'name': 'Mitchell', 'kind': 'B2', 'country': 'US', 'category': 'cited by applicant', 'sequence': 164}, {'uuid': 'm0pa59o492vy0l2so88l0xgs3', 'patent_id': '8518184', 'citation_id': '6966936', 'date': '2005-11-01', 'name': 'Yamasaki et al.', 'kind': 'B2', 'country': 'US', 'category': 'cited by applicant', 'sequence': 273}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.GOVERNMENT_ORGANIZATION
+Column name: name Type: TEXT
+Column name: level_three Type: TEXT
+Column name: level_one Type: TEXT
+Column name: level_two Type: TEXT
+Column name: organization_id Type: NUMBER
+Sample rows:
+[{'organization_id': 11, 'name': 'Postal Service', 'level_one': 'Postal Service', 'level_two': None, 'level_three': None}, {'organization_id': 4, 'name': 'Denali Commission', 'level_one': 'Denali Commission', 'level_two': None, 'level_three': None}, {'organization_id': 100, 'name': 'Agency for International Development', 'level_one': 'Department of State', 'level_two': 'Agency for International Development', 'level_three': None}, {'organization_id': 78, 'name': 'Argonne National Laboratory', 'level_one': 'Department of Energy', 'level_two': 'Argonne National Laboratory', 'level_three': None}, {'organization_id': 159, 'name': 'Brookhaven National Laboratory', 'level_one': 'Department of Energy', 'level_two': 'Brookhaven National Laboratory', 'level_three': None}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.WIPO_FIELD
+Column name: field_title Type: TEXT
+Column name: sector_title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': 'D07', 'sector_title': 'Design', 'field_title': 'Household goods, not elsewhere specified'}, {'id': 'D99', 'sector_title': 'Design', 'field_title': 'Miscellaneous'}, {'id': 'D28', 'sector_title': 'Design', 'field_title': 'Pharmaceutical and cosmetic products, toilet articles and apparatus'}, {'id': 'D25', 'sector_title': 'Design', 'field_title': 'Building units and construction elements'}, {'id': 'D27', 'sector_title': 'Design', 'field_title': "Tobacco and smokers' supplies"}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.APPLICATION
+Column name: series_code Type: TEXT
+Column name: number Type: TEXT
+Column name: date Type: TEXT
+Column name: id Type: TEXT
+Column name: country Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'id': 'D/535207', 'patent_id': 'D371814', 'series_code': 'D', 'number': 'D535207', 'country': 'US', 'date': '1990-07-26'}, {'id': 'D002048', 'patent_id': 'D390605', 'series_code': 'D', 'number': 'D002048', 'country': 'US', 'date': '1992-11-30'}, {'id': 'D013068', 'patent_id': 'D395297', 'series_code': 'D', 'number': 'D013068', 'country': 'US', 'date': '1993-09-17'}, {'id': 'D019659', 'patent_id': 'D387555', 'series_code': 'D', 'number': 'D019659', 'country': 'US', 'date': '1994-03-08'}, {'id': 'D019888', 'patent_id': 'D387736', 'series_code': 'D', 'number': 'D019888', 'country': 'US', 'date': '1994-03-11'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.BOTANIC
+Column name: variety Type: TEXT
+Column name: uuid Type: TEXT
+Column name: latin_name Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'uuid': '06i082at44feqh3567o765fxg', 'patent_id': 'PP20359', 'latin_name': 'Hebe', 'variety': 'Magic Summer'}, {'uuid': '1pi7xr52gijr0g3czo4rg3mjc', 'patent_id': 'PP16970', 'latin_name': 'Rosa', 'variety': 'RUIZ012A'}, {'uuid': 'n0lrrdyv8um0od2s7ldl34fmc', 'patent_id': 'PP32309', 'latin_name': 'Buxus', 'variety': 'HER2010B02'}, {'uuid': 'r4vgoyxcuu3u4lun4kk0bk21k', 'patent_id': 'PP19539', 'latin_name': 'Hosta', 'variety': 'Little Jay'}, {'uuid': 'az0rve7k94pn2bodr84okjns1', 'patent_id': 'PP27954', 'latin_name': 'Malus', 'variety': 'JFS-KW207'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.CPC_SUBSECTION
+Column name: title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': 'F41', 'title': 'WEAPONS'}, {'id': 'A43', 'title': 'FOOTWEAR'}, {'id': 'A42', 'title': 'HEADWEAR'}, {'id': 'G04', 'title': 'HOROLOGY'}, {'id': 'B61', 'title': 'RAILWAYS'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.GOVERNMENT_INTEREST
+Column name: patent_id Type: TEXT
+Column name: gi_statement Type: TEXT
+Sample rows:
+[{'patent_id': '10593821', 'gi_statement': 'ACKNOWLEDGEMENT OF GOVERNMENT SUPPORT This invention was made with Government support under Grant no. IIP-1134849, Grant no. 1357419, and Grant no. DGE1110007, awarded by the National Science Foundation. The Government has certain rights in this invention.'}, {'patent_id': '8377831', 'gi_statement': 'ACKNOWLEDGEMENTS This invention was made with government support under funding by the Department of Energy Basic Energy Sciences (DE-FG02-01ER15255) and the National Science Foundation (CTS-0207781). The government may have certain rights in the invention.'}, {'patent_id': '7448441', 'gi_statement': 'CONTRACTUAL ORIGIN OF THE INVENTION The United States Government has rights in this invention under Contract No. DE-AC36-99GO10337 between the U.S. Department of Energy and the National Renewable Energy Laboratory, a division of Midwest Research Institute.'}, {'patent_id': '7067022', 'gi_statement': 'CONTRACTUAL ORIGIN OF THE INVENTION This invention was made with United States Government support under contract number DE-AC07-99ID13727, awarded by the. United States Department of Energy. The United States Government has certain rights in the invention.'}, {'patent_id': '6863021', 'gi_statement': 'CROSS-REFERENCE TO RELATED DOCUMENTS This invention was made with government support under contract F33615-99-C-2961 awarded by the US Army Space and Missile Defense Command. The United States Government may therefore have certain rights to this invention.'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.LAWYER
+Column name: name_last Type: TEXT
+Column name: id Type: TEXT
+Column name: name_first Type: TEXT
+Column name: organization Type: TEXT
+Column name: country Type: TEXT
+Sample rows:
+[{'id': '007bf9adef356f708442479c51664e88', 'name_first': None, 'name_last': None, 'organization': 'Leygid, Voit & Mayer, Ltd.', 'country': None}, {'id': '0130c675635a408305bd352c862f3e8b', 'name_first': None, 'name_last': None, 'organization': 'Renner Kenner Greive Bobaktaylor & Weber', 'country': None}, {'id': '023cabbc4284663499f20a4483299643', 'name_first': None, 'name_last': None, 'organization': 'Okomato & Benedicto LLP', 'country': None}, {'id': '034a5e858ae8ab163ca1c48824102b34', 'name_first': None, 'name_last': None, 'organization': 'Schmeiser, Olsen & Watts; John R. Pivnichny', 'country': None}, {'id': '0383742d12a47a7b33eb17330c9e81f4', 'name_first': None, 'name_last': None, 'organization': 'Tarelli, Sundheim, Covell & Tummino LLP', 'country': None}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PATENT_ASSIGNEE
+Column name: assignee_id Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: location_id Type: TEXT
+Sample rows:
+[{'patent_id': '11179164', 'assignee_id': '00241bc8-9510-47c5-9ecd-62fe4ab7906c', 'location_id': None}, {'patent_id': '11139018', 'assignee_id': '00d8ce38-147e-4f7d-81fb-5650b64bb0ad', 'location_id': None}, {'patent_id': '11165899', 'assignee_id': '017cf470-956c-479f-8a37-13c7774a54cb', 'location_id': None}, {'patent_id': '11168211', 'assignee_id': '0298bb7a-1a36-4ad4-9f64-c071023ebd66', 'location_id': None}, {'patent_id': '11142954', 'assignee_id': '02fca0dd-2732-4265-ae3c-3e445711b1b8', 'location_id': None}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PATENT_GOVINTORG
+Column name: organization_id Type: NUMBER
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'patent_id': '10074282', 'organization_id': 256}, {'patent_id': '10096097', 'organization_id': 256}, {'patent_id': '10029556', 'organization_id': 256}, {'patent_id': '10127447', 'organization_id': 256}, {'patent_id': '10067112', 'organization_id': 256}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PERSISTENT_INVENTOR_DISAMB
+Column name: rawinventor_id Type: TEXT
+Column name: disamb_inventor_id_20170808 Type: TEXT
+Column name: disamb_inventor_id_20170307 Type: TEXT
+Sample rows:
+[{'rawinventor_id': 'moiwnphsjz4p21yhid35tij7k', 'disamb_inventor_id_20170307': '6352699-3', 'disamb_inventor_id_20170808': '6352699-3'}, {'rawinventor_id': 'ksnu19780aco8xp2fx6oxlmzn', 'disamb_inventor_id_20170307': '6352728-2', 'disamb_inventor_id_20170808': '6352728-2'}, {'rawinventor_id': 'hg929u0pg7z18groeqjfy2ew5', 'disamb_inventor_id_20170307': '6352728-4', 'disamb_inventor_id_20170808': '6352728-4'}, {'rawinventor_id': 'qnyi8oy5tbbtyjcl1ete7cdj5', 'disamb_inventor_id_20170307': '6352736-1', 'disamb_inventor_id_20170808': '6352736-1'}, {'rawinventor_id': '9mob51g1ulkf0atezo3h8suup', 'disamb_inventor_id_20170307': '6352798-4', 'disamb_inventor_id_20170808': '6352798-4'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PATENT_INVENTOR
+Column name: location_id Type: TEXT
+Column name: inventor_id Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'patent_id': '4633115', 'inventor_id': 'fl:m_ln:watanabe-86', 'location_id': 'ff6637c1-cb8e-11eb-9615-121df0c29c1e'}, {'patent_id': '7099733', 'inventor_id': 'fl:h_ln:naya-1', 'location_id': 'ff6637c1-cb8e-11eb-9615-121df0c29c1e'}, {'patent_id': '8373326', 'inventor_id': 'fl:y_ln:enomoto-39', 'location_id': 'ff6637c1-cb8e-11eb-9615-121df0c29c1e'}, {'patent_id': '7441399', 'inventor_id': 'fl:m_ln:utamura-1', 'location_id': 'ff6637c1-cb8e-11eb-9615-121df0c29c1e'}, {'patent_id': '6850293', 'inventor_id': 'fl:y_ln:utsumi-4', 'location_id': 'ff6637c1-cb8e-11eb-9615-121df0c29c1e'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PCT_DATA
+Column name: date Type: TEXT
+Column name: doc_type Type: TEXT
+Column name: country Type: TEXT
+Column name: kind Type: TEXT
+Column name: uuid Type: TEXT
+Column name: _371_date Type: TEXT
+Column name: _102_date Type: TEXT
+Column name: rel_id Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'uuid': 'v8ytczzfg5xril2pulgae7mpz', 'patent_id': '6136157', 'rel_id': 'PCT/SE97/00794', 'date': '1997-05-14', '_371_date': '1998-11-24', 'country': 'WO', 'kind': '00', 'doc_type': 'pct_application', '_102_date': '1998-11-24'}, {'uuid': 'f7geredanvenr1ckxav8tipvg', 'patent_id': '6183621', 'rel_id': 'WO96/37437', 'date': '1996-11-28', '_371_date': '1998-11-25', 'country': 'WO', 'kind': 'A', 'doc_type': 'wo_grant', '_102_date': '1998-11-25'}, {'uuid': 'iskblsunhiygozk3dx721g9lk', 'patent_id': '6326016', 'rel_id': 'WO97/45018', 'date': '1997-12-04', '_371_date': '1998-11-25', 'country': 'WO', 'kind': 'A', 'doc_type': 'wo_grant', '_102_date': '1998-11-25'}, {'uuid': '580ijfy1z1tihq6bf3500tz72', 'patent_id': '6273995', 'rel_id': 'WO98/03730', 'date': '1998-01-29', '_371_date': '1998-11-25', 'country': 'WO', 'kind': 'A', 'doc_type': 'wo_grant', '_102_date': '1998-11-25'}, {'uuid': 'xu31xhs9n56nafkgtqbuuclvf', 'patent_id': '6223135', 'rel_id': 'WO98/43859', 'date': '1998-10-05', '_371_date': '1998-11-25', 'country': 'WO', 'kind': 'A', 'doc_type': 'wo_grant', '_102_date': '1998-11-25'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PERSISTENT_INVENTOR_DISAMBIG
+Column name: disamb_inventor_id_20191231 Type: TEXT
+Column name: disamb_inventor_id_20200929 Type: TEXT
+Column name: disamb_inventor_id_20181127 Type: TEXT
+Column name: rawinventor_id Type: TEXT
+Column name: disamb_inventor_id_20171226 Type: TEXT
+Column name: disamb_inventor_id_20190312 Type: TEXT
+Column name: disamb_inventor_id_20180528 Type: TEXT
+Column name: disamb_inventor_id_20191008 Type: TEXT
+Column name: disamb_inventor_id_20200630 Type: TEXT
+Column name: disamb_inventor_id_20170808 Type: TEXT
+Column name: disamb_inventor_id_20171003 Type: TEXT
+Column name: disamb_inventor_id_20200331 Type: TEXT
+Column name: disamb_inventor_id_20201229 Type: TEXT
+Column name: disamb_inventor_id_20190820 Type: TEXT
+Sample rows:
+[{'rawinventor_id': 'bnotsd4fa04zyo41j8eve1tq5', 'disamb_inventor_id_20170808': None, 'disamb_inventor_id_20171003': None, 'disamb_inventor_id_20171226': '4358730-1', 'disamb_inventor_id_20180528': '4358730-1', 'disamb_inventor_id_20181127': '10006462-2', 'disamb_inventor_id_20190312': '4358730-1', 'disamb_inventor_id_20190820': '4358730-1', 'disamb_inventor_id_20191008': '4358730-1', 'disamb_inventor_id_20191231': '4358730-1', 'disamb_inventor_id_20200331': '4358730-1', 'disamb_inventor_id_20200630': '4358730-1', 'disamb_inventor_id_20200929': '4358730-1', 'disamb_inventor_id_20201229': 'fl:b_ln:beifus-1'}, {'rawinventor_id': '1f8r92z6av5b6bkwpadvojrc8', 'disamb_inventor_id_20170808': None, 'disamb_inventor_id_20171003': None, 'disamb_inventor_id_20171226': '9809753-1', 'disamb_inventor_id_20180528': '7037408-1', 'disamb_inventor_id_20181127': '7037408-1', 'disamb_inventor_id_20190312': '7037408-1', 'disamb_inventor_id_20190820': '7037408-1', 'disamb_inventor_id_20191008': '7037408-1', 'disamb_inventor_id_20191231': '7037408-1', 'disamb_inventor_id_20200331': '7037408-1', 'disamb_inventor_id_20200630': '7037408-1', 'disamb_inventor_id_20200929': '7037408-1', 'disamb_inventor_id_20201229': 'fl:d_ln:wilborn-1'}, {'rawinventor_id': '9x3oiqs5c6a4i7hg7dyurv3bh', 'disamb_inventor_id_20170808': None, 'disamb_inventor_id_20171003': None, 'disamb_inventor_id_20171226': '8833301-1', 'disamb_inventor_id_20180528': '8833301-1', 'disamb_inventor_id_20181127': '8833301-1', 'disamb_inventor_id_20190312': 'D486272-1', 'disamb_inventor_id_20190820': 'D486272-1', 'disamb_inventor_id_20191008': 'D486272-1', 'disamb_inventor_id_20191231': 'D486272-1', 'disamb_inventor_id_20200331': 'D486272-1', 'disamb_inventor_id_20200630': 'D486272-1', 'disamb_inventor_id_20200929': 'D486272-1', 'disamb_inventor_id_20201229': 'fl:r_ln:donegan-2'}, {'rawinventor_id': '3e82yh37nk0o6z7d4g38i0hbf', 'disamb_inventor_id_20170808': None, 'disamb_inventor_id_20171003': None, 'disamb_inventor_id_20171226': '8089042-2', 'disamb_inventor_id_20180528': '8089042-2', 'disamb_inventor_id_20181127': '10015435-1', 'disamb_inventor_id_20190312': '8089042-2', 'disamb_inventor_id_20190820': '8089042-2', 'disamb_inventor_id_20191008': '8089042-2', 'disamb_inventor_id_20191231': '8089042-2', 'disamb_inventor_id_20200331': '8089042-2', 'disamb_inventor_id_20200630': '8089042-2', 'disamb_inventor_id_20200929': '8089042-2', 'disamb_inventor_id_20201229': 'fl:h_ln:kim-623'}, {'rawinventor_id': '6xqpfetqn6s12w4c98vb6jij2', 'disamb_inventor_id_20170808': None, 'disamb_inventor_id_20171003': None, 'disamb_inventor_id_20171226': '4342486-1', 'disamb_inventor_id_20180528': '4342486-1', 'disamb_inventor_id_20181127': '10000247-1', 'disamb_inventor_id_20190312': '4342486-1', 'disamb_inventor_id_20190820': '4342486-1', 'disamb_inventor_id_20191008': '4342486-1', 'disamb_inventor_id_20191231': '4342486-1', 'disamb_inventor_id_20200331': '4342486-1', 'disamb_inventor_id_20200630': '4342486-1', 'disamb_inventor_id_20200929': '4342486-1', 'disamb_inventor_id_20201229': "fl:m_ln:o'neill-28"}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.RAWLAWYER
+Column name: organization Type: TEXT
+Column name: name_last Type: TEXT
+Column name: uuid Type: TEXT
+Column name: lawyer_id Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: name_first Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: country Type: TEXT
+Sample rows:
+[{'uuid': '5edfd333-e134-46a0-b034-e25351c51a02', 'lawyer_id': None, 'patent_id': '6223689', 'name_first': None, 'name_last': None, 'organization': 'Law Offices of Brian S. Steinberger', 'country': None, 'sequence': 1}, {'uuid': '3cf16744-4473-46f3-9545-e642ba5d9bbd', 'lawyer_id': None, 'patent_id': '6290358', 'name_first': None, 'name_last': None, 'organization': 'Edwards & Angell, LLP', 'country': None, 'sequence': 3}, {'uuid': '87978494-4fea-4c31-b9d1-5ca6c9ff6c89', 'lawyer_id': None, 'patent_id': '6060680', 'name_first': None, 'name_last': None, 'organization': 'Grant Patent Services', 'country': None, 'sequence': 1}, {'uuid': 'fc0f7308-372c-4bca-9b2a-86cd86e84cdd', 'lawyer_id': None, 'patent_id': '5990024', 'name_first': None, 'name_last': None, 'organization': 'Reed & Associates', 'country': None, 'sequence': 1}, {'uuid': 'e2954e82-d2a9-4138-b97d-359caa7e38e4', 'lawyer_id': None, 'patent_id': '6058307', 'name_first': None, 'name_last': None, 'organization': 'Pepper Hamilton LLP', 'country': None, 'sequence': 1}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.WIPO
+Column name: patent_id Type: TEXT
+Column name: field_id Type: TEXT
+Column name: sequence Type: TEXT
+Sample rows:
+[{'patent_id': '10020849', 'field_id': '1', 'sequence': '0'}, {'patent_id': '10027265', 'field_id': '1', 'sequence': '0'}, {'patent_id': '10037837', 'field_id': '1', 'sequence': '0'}, {'patent_id': '10050468', 'field_id': '1', 'sequence': '0'}, {'patent_id': '10069230', 'field_id': '1', 'sequence': '0'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.RAWINVENTOR
+Column name: inventor_id Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: rawlocation_id Type: TEXT
+Column name: name_first Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: name_last Type: TEXT
+Column name: uuid Type: TEXT
+Column name: rule_47 Type: TEXT
+Column name: deceased Type: TEXT
+Sample rows:
+[{'uuid': 'ug5gxv4ejs51vicvvogx84hr5', 'patent_id': '7882463', 'inventor_id': 'fl:k_ln:mccullen-2', 'rawlocation_id': 'brya0bg94ajtv3l62678tlb00', 'name_first': 'Kevin W.', 'name_last': 'McCullen', 'sequence': 2, 'rule_47': 'FALSE', 'deceased': 'FALSE'}, {'uuid': 'lfohk4vbmka08yu3djvfquwx8', 'patent_id': '9917285', 'inventor_id': 'fl:a_ln:mitani-6', 'rawlocation_id': 'vffscs241hbimzpbtn2t2mar5', 'name_first': 'Atsushi', 'name_last': 'Mitani', 'sequence': 2, 'rule_47': 'FALSE', 'deceased': 'FALSE'}, {'uuid': 'lfyo0jctwl7edc16bop8nyhkk', 'patent_id': 'D404275', 'inventor_id': 'fl:r_ln:somers-10', 'rawlocation_id': 'm360k2tqqi9th1waag446spi2', 'name_first': 'Robert I.', 'name_last': 'Somers', 'sequence': 2, 'rule_47': 'FALSE', 'deceased': 'FALSE'}, {'uuid': 'mluaxfk9eo6noyou6cn5hlzvg', 'patent_id': '9161833', 'inventor_id': 'mluaxfk9eo6noyou6cn5hlzvg', 'rawlocation_id': 'tr6mrcolatgt49air5gqlxkc0', 'name_first': 'Elisma', 'name_last': 'Caffrey', 'sequence': 2, 'rule_47': 'FALSE', 'deceased': 'FALSE'}, {'uuid': 'ol3rhtmj5su307oozric2okib', 'patent_id': '7992858', 'inventor_id': 'fl:m_ln:ueda-66', 'rawlocation_id': '34d88iu4e4e3mq5ohugo2xg7o', 'name_first': 'Masayuki', 'name_last': 'Ueda', 'sequence': 2, 'rule_47': 'FALSE', 'deceased': 'FALSE'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.CPC_CURRENT
+Column name: category Type: TEXT
+Column name: group_id Type: TEXT
+Column name: section_id Type: TEXT
+Column name: subsection_id Type: TEXT
+Column name: subgroup_id Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: uuid Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'uuid': '0fccb987-5388-476f-8391-f47d2e55a308', 'patent_id': '10396367', 'section_id': 'C', 'subsection_id': 'C08', 'group_id': 'C08K', 'subgroup_id': 'C08K5/3462', 'category': 'inventional', 'sequence': 4}, {'uuid': 'b51fcbe9-5f0b-478c-9292-7a4e7721bbe9', 'patent_id': '5308489', 'section_id': 'C', 'subsection_id': 'C08', 'group_id': 'C08L', 'subgroup_id': 'C08L101/00', 'category': 'inventional', 'sequence': 4}, {'uuid': '2313da55-6a74-4330-a280-33125f345769', 'patent_id': '7479522', 'section_id': 'C', 'subsection_id': 'C08', 'group_id': 'C08L', 'subgroup_id': 'C08L51/085', 'category': 'inventional', 'sequence': 4}, {'uuid': '9703e112-1350-4036-b9e9-8106f486783d', 'patent_id': '6930146', 'section_id': 'C', 'subsection_id': 'C08', 'group_id': 'C08L', 'subgroup_id': 'C08L67/025', 'category': 'inventional', 'sequence': 4}, {'uuid': 'd0bb650e-2a37-43c5-ab0c-2984c34a94fe', 'patent_id': '7175953', 'section_id': 'C', 'subsection_id': 'C09', 'group_id': 'C09B', 'subgroup_id': 'C09B23/083', 'category': 'inventional', 'sequence': 4}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.CPC_SUBGROUP
+Column name: title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': 'G06F12/1416', 'title': 'Accessing, addressing or allocating within memory systems or architectures -Protection against unauthorised use of memory ; or access to memory-by checking the object accessibility, e.g. type of access defined by the memory independently of subject rights '}, {'id': 'B01F15/0234', 'title': 'Accessories for mixers ; ; Auxiliary operations or auxiliary devices; Parts or details of general application-Feed or discharge mechanisms-Feed mechanisms -characterized by the means for feeding the components to the mixer-using gravity, e.g. from a hopper'}, {'id': 'B01F15/0237', 'title': 'Accessories for mixers ; ; Auxiliary operations or auxiliary devices; Parts or details of general application-Feed or discharge mechanisms-Feed mechanisms -characterized by the means for feeding the components to the mixer-using pistons, plungers, syringes'}, {'id': 'F01D15/065', 'title': 'Adaptations of machines or engines for special use; Combinations of engines with devices driven thereby -Adaptations for driving, or combinations with, hand-held tools or the like ; control thereof-with pressure-velocity transformation exclusively in rotor'}, {'id': 'Y10T156/1093', 'title': 'Adhesive bonding and miscellaneous chemical manufacture-Methods of surface bonding and/or assembly therefor-of discrete laminae to single face of additional lamina-All laminae planar and face to face-with covering of discrete laminae with additional lamina'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.DRAW_DESC_TEXT
+Column name: sequence Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: text Type: TEXT
+Column name: uuid Type: TEXT
+Sample rows:
+[{'uuid': 'bnl69b122zl4lj951qjrsulr0', 'patent_id': '8907906', 'text': 'FIG. 1J  includes a tenth view of an embodiment of a multi-screen user device;', 'sequence': '10'}, {'uuid': '2f5gqx6knnoz8hzfd535jwr6n', 'patent_id': '5940440', 'text': 'FIG. 9 is an illustrative signal point plot illustrating the circular contour of the CMA blind equalization method;', 'sequence': '10'}, {'uuid': 'drvo0nvdyzopac1tybiwejqa2', 'patent_id': '10352222', 'text': 'FIG. 6  is a flowchart illustrating an example of the slow regeneration control; and', 'sequence': '10'}, {'uuid': '0lph4ia6ie3imqcvf0djd1cm3', 'patent_id': '6569686', 'text': 'FIG. 10  shows UV spectra of (a) miconazole and (b) phenazopyridine, taken at several values of pH, typical of spectra taken in the cosolvent method. Note that the reference (right) absorbances are slightly higher than the highest sample absorbances (left), in contrast to the situation in the aqueous dilution method (FIG.  9 ). In principle, this indicates that the cosolvent method is more sensitive than the aqueous dilution method.', 'sequence': '10'}, {'uuid': '0j9p2ziuzg41xoffzesxqqm51', 'patent_id': '8216851', 'text': 'FIG. 10  shows the 2D  1 H- 13 C HSQC spectrum of A1F. The spectrum was acquired on a 600 MHz Bruker Avance spectrometer with 5 mm cryoprobe at 27° C. using a sensitivity-enhanced gradient HSQC pulse sequence. A total of 16 points were averaged for each of 1024×256 hyper complex points. The recycle delay was 1.1 s.', 'sequence': '10'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.LOCATION_ASSIGNEE
+Column name: assignee_id Type: TEXT
+Column name: location_id Type: TEXT
+Sample rows:
+[{'location_id': '001hohwabp5m', 'assignee_id': 'org_kRjyv0KZaq1vxlke8GGs'}, {'location_id': '001hohwabp5m', 'assignee_id': 'org_GsbxlLrrhwI9cCcS7lQB'}, {'location_id': '001hohwabp5m', 'assignee_id': 'org_gJFao4drReXWOIuvZuhB'}, {'location_id': '001hohwabp5m', 'assignee_id': 'org_ysZS2qmD7tsRk1PZzpBI'}, {'location_id': '002hstf5v4dg', 'assignee_id': 'org_nnPaALUO5CQEctW3RkNE'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.LOCATION_INVENTOR
+Column name: location_id Type: TEXT
+Column name: inventor_id Type: TEXT
+Sample rows:
+[{'location_id': '003kpxfcmeo4', 'inventor_id': '7877596-2'}, {'location_id': '003kpxfcmeo4', 'inventor_id': '6224117-2'}, {'location_id': '003kpxfcmeo4', 'inventor_id': 'D547056-2'}, {'location_id': '003kpxfcmeo4', 'inventor_id': 'D419001-2'}, {'location_id': '004xp0s6ifjz', 'inventor_id': '4350680-3'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.MAINCLASS_CURRENT
+Column name: title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': '5', 'title': 'BEDS'}, {'id': '70', 'title': 'LOCKS'}, {'id': '114', 'title': 'SHIPS'}, {'id': '81', 'title': 'TOOLS'}, {'id': '166', 'title': 'WELLS'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.NBER_CATEGORY
+Column name: title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': '2', 'title': 'Cmp&Cmm'}, {'id': '6', 'title': 'Others'}, {'id': '7', 'title': 'Not Classified'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.PATENT_CONTRACTAWARDNUMBER
+Column name: contract_award_number Type: TEXT
+Column name: patent_id Type: TEXT
+Sample rows:
+[{'patent_id': '10169847', 'contract_award_number': 'C '}, {'patent_id': 'PP21965', 'contract_award_number': '465'}, {'patent_id': '4534894', 'contract_award_number': '589'}, {'patent_id': '7267941', 'contract_award_number': '837'}, {'patent_id': '7547509', 'contract_award_number': '837'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.RAWEXAMINER
+Column name: uuid Type: TEXT
+Column name: name_first Type: TEXT
+Column name: role Type: TEXT
+Column name: group Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: name_last Type: TEXT
+Sample rows:
+[{'uuid': 'm9aj3t1pcki5f234kg4oo41js', 'patent_id': '9974952', 'name_first': 'Christopher A', 'name_last': 'Flory', 'role': 'primary', 'group': '3762'}, {'uuid': '5jjrb6305vakuk8d1a7g29th8', 'patent_id': '9839492', 'name_first': 'Christopher A', 'name_last': 'Flory', 'role': 'primary', 'group': '3762'}, {'uuid': 'u8b9bozgtqs2h1dhof7ozoquw', 'patent_id': '8977356', 'name_first': 'Christopher D', 'name_last': 'Koharski', 'role': 'primary', 'group': '3762'}, {'uuid': 'e5sgw9wrexh7omwocj26krmbo', 'patent_id': '8738147', 'name_first': 'Christopher D', 'name_last': 'Koharski', 'role': 'primary', 'group': '3762'}, {'uuid': 'km3grgq8vpon7mnh7v55kvqtk', 'patent_id': '8449444', 'name_first': 'Christopher D', 'name_last': 'Koharski', 'role': 'primary', 'group': '3762'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.REL_APP_TEXT
+Column name: text Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: uuid Type: TEXT
+Sample rows:
+[{'uuid': 'zbgmunbx6p8b9a81z1ct4qbn0', 'patent_id': '7899432', 'text': 'BENEFIT OF PROVISIONAL APPLICATION This application is a continuation of and claims the benefit of U.S. patent application Ser. No. 11/820,489, filed 19 Jun. 2007, which claims the benefit of U.S. Provisional Application No. 60/814,731, filed 19 Jun. 2006.'}, {'uuid': '0i5rwno3ssh2er5s1usocefd8', 'patent_id': '7160272', 'text': 'CLAIM OF PRIORITY 1. This application claims the benefit of U.S. Provisional Patent Application Ser. No. 60/385,167, filed 31 May 2002, entitled “Improved Y-Site Medical Valve.” This provisional application is incorporated herein as if fully set forth.'}, {'uuid': 'll4vrc4ztuwjbxovpsqlerzeb', 'patent_id': '9279166', 'text': 'CLAIM OF PRIORITY The present application claims the benefit of the filing date of U.S. Provisional Application Serial No 61/258,768 (filed Nov. 6, 2009) and the entirety of the contents of this application being hereby expressly incorporated by reference.'}, {'uuid': 'k9j0478ax5t2q8jhl7o73kkma', 'patent_id': '7273496', 'text': 'CLAIM OF PRIORITY This application claims priority to U.S. Provisional Application No. 60/422,021, filed on Oct. 29, 2002, entitled “ARTIFICIAL VERTEBRAL DISK REPLACEMENT IMPLANT WITH CROSSBAR SPACER AND METHOD” , which is included herein by reference.'}, {'uuid': 'm5ub01hqu4rpjaddw196xrc9j', 'patent_id': '7344982', 'text': 'CLAIM TO DOMESTIC PRIORITY The present non-provisional patent application claims priority to provisional application Ser. No. 60/524,452 entitled “Selective Deposition of Ruthenium Films by Digital CVD”, filed on Nov. 24, 2003, by Jaydeb Goswami et al.'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.SUBCLASS_CURRENT
+Column name: title Type: TEXT
+Column name: id Type: TEXT
+Sample rows:
+[{'id': '558/165', 'title': 'Divalent chalcogen, bonded directly to two carbons or to carbon and hydrogen, attached indirectly to phosphorus by acyclic nonionic bonding (wherein the hydrogen may be replaced by substituted or unsubstituted ammonium, or by a Group IA or IIA light metal)'}, {'id': '210/DIG.*', 'title': '1'}, {'id': '514/200', 'title': '1'}, {'id': '514/210.8', 'title': '1'}, {'id': '540/223', 'title': '2'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.USRELDOC
+Column name: date Type: TEXT
+Column name: reldocno Type: TEXT
+Column name: status Type: TEXT
+Column name: relkind Type: TEXT
+Column name: kind Type: TEXT
+Column name: uuid Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: sequence Type: TEXT
+Column name: country Type: TEXT
+Column name: doctype Type: TEXT
+Sample rows:
+[{'uuid': 'bg35bwgdg1rmbx1kshsjx1xf7', 'patent_id': '8618696', 'doctype': 'related-publication', 'relkind': 'NULL', 'reldocno': '20130154389', 'country': 'US', 'date': '2013-06-20', 'status': 'NULL', 'sequence': '28', 'kind': 'A1'}, {'uuid': 'z0i9pkakju0epdip0vtmcadnf', 'patent_id': '10037507', 'doctype': 'related-publication', 'relkind': 'NULL', 'reldocno': '20170262782', 'country': 'US', 'date': '2017-09-14', 'status': 'NULL', 'sequence': '19', 'kind': 'A1'}, {'uuid': 'itba71z7z5ip113q4tkwt75jf', 'patent_id': '10257822', 'doctype': 'related-publication', 'relkind': 'NULL', 'reldocno': '20180302883', 'country': 'US', 'date': '2018-10-18', 'status': 'NULL', 'sequence': '16', 'kind': 'A1'}, {'uuid': 'wg0fpahkrne5dj95a79ct5jyp', 'patent_id': '8402331', 'doctype': 'related-publication', 'relkind': 'NULL', 'reldocno': '20120239994', 'country': 'US', 'date': '2012-09-20', 'status': 'NULL', 'sequence': '25', 'kind': 'A1'}, {'uuid': 'yjpemeqlq1w4054nay25qb5kw', 'patent_id': '8133689', 'doctype': 'related-publication', 'relkind': 'NULL', 'reldocno': '20110300560', 'country': 'US', 'date': '2011-12-08', 'status': 'NULL', 'sequence': '19', 'kind': 'A1'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.MAINCLASS
+Column name: id Type: TEXT
+Sample rows:
+[{'id': '154'}, {'id': '41'}, {'id': '44'}, {'id': '460'}, {'id': '727'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.NBER
+Column name: patent_id Type: TEXT
+Column name: uuid Type: TEXT
+Column name: category_id Type: TEXT
+Column name: subcategory_id Type: TEXT
+Sample rows:
+[{'uuid': 'j8tuxh72edfxc9ap6ykjsssph', 'patent_id': '5957794', 'category_id': '5', 'subcategory_id': '53'}, {'uuid': 'je9c7em7fvi10jxtsr6f0p625', 'patent_id': '5836287', 'category_id': '5', 'subcategory_id': '53'}, {'uuid': 'jhylh7rzg3f9o1txrysn865f4', 'patent_id': '5743367', 'category_id': '5', 'subcategory_id': '53'}, {'uuid': 'jielz80we58qk9v06ri8spch5', 'patent_id': '4389981', 'category_id': '5', 'subcategory_id': '53'}, {'uuid': 'jjn4owdggqraixu7dz3t07we1', 'patent_id': '5624010', 'category_id': '5', 'subcategory_id': '53'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.FOREIGN_PRIORITY
+Column name: country_transformed Type: TEXT
+Column name: number Type: TEXT
+Column name: date Type: TEXT
+Column name: kind Type: TEXT
+Column name: sequence Type: NUMBER
+Column name: uuid Type: TEXT
+Column name: patent_id Type: TEXT
+Column name: country Type: TEXT
+Sample rows:
+[{'uuid': 'ztgvs4z21xu7ukrf4w7ki6sv9', 'patent_id': '9422244', 'sequence': 0, 'kind': 'regional', 'number': '10152097', 'date': '2010-01-29', 'country': 'EP', 'country_transformed': 'EP'}, {'uuid': '3kpkrndj6lrrficcwvvd953b2', 'patent_id': '7689264', 'sequence': 1, 'kind': 'regional', 'number': '05026538', 'date': '2005-12-06', 'country': 'EP', 'country_transformed': 'EP'}, {'uuid': '48eh65lpsj3ntpsafkn02snol', 'patent_id': '8440881', 'sequence': 1, 'kind': 'regional', 'number': '07104197', 'date': '2007-03-15', 'country': 'EP', 'country_transformed': 'EP'}, {'uuid': '5jcy1yd7clmhekp1ejuvj1kyd', 'patent_id': '8197665', 'sequence': 1, 'kind': 'regional', 'number': '08150927', 'date': '2008-01-31', 'country': 'EP', 'country_transformed': 'EP'}, {'uuid': '76mpeehux25p2mm1r04r9c6sw', 'patent_id': '7269549', 'sequence': 1, 'kind': 'regional', 'number': '02077844', 'date': '2002-07-15', 'country': 'EP', 'country_transformed': 'EP'}]
+--------------------------------------------------
+Table full name: PATENTSVIEW.PATENTSVIEW.USPC_CURRENT
+Column name: sequence Type: NUMBER
+Column name: patent_id Type: TEXT
+Column name: subclass_id Type: TEXT
+Column name: mainclass_id Type: TEXT
+Column name: uuid Type: TEXT
+Sample rows:
+[]
+
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'PATENTSVIEW': {'PATENTSVIEW': ['BRF_SUM_TEXT', 'CLAIMS_2021', 'FIGURES', 'FOREIGNCITATION', 'INVENTOR_GENDER', 'LOCATION', 'OTHERREFERENCE', 'PATENT', 'RAWLOCATION', 'USAPPLICATIONCITATION', 'USPC', 'NBER_SUBCATEGORY', 'NON_INVENTOR_APPLICANT', 'PERSISTENT_ASSIGNEE_DISAMBIG', 'SUBCLASS', 'US_TERM_OF_GRANT', 'ASSIGNEE', 'CLAIM', 'CPC_GROUP', 'DRAW_DESC_TEXT_2021', 'INVENTOR', 'IPCR', 'PATENT_LAWYER', 'RAWASSIGNEE', 'DETAIL_DESC_TEXT_2021', 'MATCH', 'USPATENTCITATION', 'GOVERNMENT_ORGANIZATION', 'WIPO_FIELD', 'APPLICATION', 'BOTANIC', 'CPC_SUBSECTION', 'GOVERNMENT_INTEREST', 'LAWYER', 'PATENT_ASSIGNEE', 'PATENT_GOVINTORG', 'PERSISTENT_INVENTOR_DISAMB', 'PATENT_INVENTOR', 'PCT_DATA', 'PERSISTENT_INVENTOR_DISAMBIG', 'RAWLAWYER', 'WIPO', 'RAWINVENTOR', 'CPC_CURRENT', 'CPC_SUBGROUP', 'DRAW_DESC_TEXT', 'LOCATION_ASSIGNEE', 'LOCATION_INVENTOR', 'MAINCLASS_CURRENT', 'NBER_CATEGORY', 'PATENT_CONTRACTAWARDNUMBER', 'RAWEXAMINER', 'REL_APP_TEXT', 'SUBCLASS_CURRENT', 'USRELDOC', 'MAINCLASS', 'NBER', 'FOREIGN_PRIORITY', 'USPC_CURRENT']}}
+
+Task: Retrieve U.S. patents with the number of forward citations within the first 3 years after the patent application date (i.e., patents citing the current patent within 3 years). Only include patents with both backward citations within 1 year before the application date and forward citations within 1 year after the application date. The query should focus on specific CPC categories, sort results by backward citations in descending order, and return the patent with the most backward citations, limiting to one result.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'PATENTSVIEW': {'PATENTSVIEW': ['BRF_SUM_TEXT', 'CLAIMS_2021', 'FIGURES', 'FOREIGNCITATION', 'INVENTOR_GENDER', 'LOCATION', 'OTHERREFERENCE', 'PATENT', 'RAWLOCATION', 'USAPPLICATIONCITATION', 'USPC', 'NBER_SUBCATEGORY', 'NON_INVENTOR_APPLICANT', 'PERSISTENT_ASSIGNEE_DISAMBIG', 'SUBCLASS', 'US_TERM_OF_GRANT', 'ASSIGNEE', 'CLAIM', 'CPC_GROUP', 'DRAW_DESC_TEXT_2021', 'INVENTOR', 'IPCR', 'PATENT_LAWYER', 'RAWASSIGNEE', 'DETAIL_DESC_TEXT_2021', 'MATCH', 'USPATENTCITATION', 'GOVERNMENT_ORGANIZATION', 'WIPO_FIELD', 'APPLICATION', 'BOTANIC', 'CPC_SUBSECTION', 'GOVERNMENT_INTEREST', 'LAWYER', 'PATENT_ASSIGNEE', 'PATENT_GOVINTORG', 'PERSISTENT_INVENTOR_DISAMB', 'PATENT_INVENTOR', 'PCT_DATA', 'PERSISTENT_INVENTOR_DISAMBIG', 'RAWLAWYER', 'WIPO', 'RAWINVENTOR', 'CPC_CURRENT', 'CPC_SUBGROUP', 'DRAW_DESC_TEXT', 'LOCATION_ASSIGNEE', 'LOCATION_INVENTOR', 'MAINCLASS_CURRENT', 'NBER_CATEGORY', 'PATENT_CONTRACTAWARDNUMBER', 'RAWEXAMINER', 'REL_APP_TEXT', 'SUBCLASS_CURRENT', 'USRELDOC', 'MAINCLASS', 'NBER', 'FOREIGN_PRIORITY', 'USPC_CURRENT']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:19:32 - Thread-4012 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH application_dates AS (   -- earliest U.S. application date for every patent
+    SELECT
+        "patent_id",
+        MIN(TO_DATE("date"))        AS "app_date"
+    FROM PATENTSVIEW.PATENTSVIEW.APPLICATION
+    WHERE "country" = 'US'
+    GROUP BY "patent_id"
+),
+/* backward citations made by the focal patent to patents applied for ≤ 1 year earlier */
+backward_cits AS (
+    SELECT
+        uc."patent_id"                         AS "patent_id",
+        COUNT(DISTINCT uc."citation_id")       AS "backward_cnt_1yr"
+    FROM PATENTSVIEW.PATENTSVIEW.USPATENTCITATION uc
+    JOIN application_dates cur   ON cur."patent_id"   = uc."patent_id"
+    JOIN application_dates cited ON cited."patent_id" = uc."citation_id"
+    WHERE cited."app_date" BETWEEN DATEADD(year,-1,cur."app_date") AND cur."app_date"
+    GROUP BY uc."patent_id"
+),
+/* forward citations received from patents applied for ≤ 3 years later */
+forward_cits_3yr AS (
+    SELECT
+        uc."citation_id"                       AS "patent_id",
+        COUNT(DISTINCT uc."patent_id")         AS "forward_cnt_3yr"
+    FROM PATENTSVIEW.PATENTSVIEW.USPATENTCITATION uc
+    JOIN application_dates cited  ON cited."patent_id"  = uc."citation_id"   -- focal patent
+    JOIN application_dates citing ON citing."patent_id" = uc."patent_id"     -- citing patent
+    WHERE citing."app_date" BETWEEN cited."app_date" AND DATEADD(year,3,cited."app_date")
+    GROUP BY uc."citation_id"
+),
+/* forward citations received within only the first year (used for eligibility test) */
+forward_cits_1yr AS (
+    SELECT
+        uc."citation_id"                       AS "patent_id",
+        COUNT(DISTINCT uc."patent_id")         AS "forward_cnt_1yr"
+    FROM PATENTSVIEW.PATENTSVIEW.USPATENTCITATION uc
+    JOIN application_dates cited  ON cited."patent_id"  = uc."citation_id"
+    JOIN application_dates citing ON citing."patent_id" = uc."patent_id"
+    WHERE citing."app_date" BETWEEN cited."app_date" AND DATEADD(year,1,cited."app_date")
+    GROUP BY uc."citation_id"
+),
+/* keep only patents that meet the backward- and forward-citation timing requirements */
+qualified AS (
+    SELECT
+        bc."patent_id",
+        bc."backward_cnt_1yr",
+        fc3."forward_cnt_3yr"
+    FROM backward_cits   bc
+    JOIN forward_cits_1yr fc1 ON fc1."patent_id" = bc."patent_id"
+    JOIN forward_cits_3yr fc3 ON fc3."patent_id" = bc."patent_id"
+    WHERE bc."backward_cnt_1yr" > 0
+      AND fc1."forward_cnt_1yr" > 0
+)
+/* final selection restricted to desired CPC groups and ordered by backward citations */
+SELECT
+    q."patent_id",
+    ad."app_date",
+    q."backward_cnt_1yr"          AS "backward_citations_within_1yr",
+    q."forward_cnt_3yr"           AS "forward_citations_within_3yr"
+FROM qualified q
+JOIN application_dates ad ON ad."patent_id" = q."patent_id"
+JOIN PATENTSVIEW.PATENTSVIEW.CPC_CURRENT cpc
+     ON cpc."patent_id" = q."patent_id"
+WHERE cpc."group_id" IN ('G06F','G06Q')        -- specify desired CPC groups here
+ORDER BY q."backward_cnt_1yr" DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:22:28 - Thread-4012 (execute) - INFO - itercount: 1
+2025-11-15 00:22:28 - Thread-4012 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##100040 (22007): Date '1977-03-00' is not recognized"}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:22:43 - Thread-4012 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH application_dates AS (   -- earliest valid U.S. application date for every patent
+    SELECT
+        "patent_id",
+        MIN(TRY_TO_DATE("date")) AS "app_date"
+    FROM PATENTSVIEW.PATENTSVIEW.APPLICATION
+    WHERE "country" = 'US'
+      AND TRY_TO_DATE("date") IS NOT NULL
+    GROUP BY "patent_id"
+),
+/* backward citations made by the focal patent to patents applied for ≤ 1 year earlier */
+backward_cits AS (
+    SELECT
+        uc."patent_id"                       AS "patent_id",
+        COUNT(DISTINCT uc."citation_id")     AS "backward_cnt_1yr"
+    FROM PATENTSVIEW.PATENTSVIEW.USPATENTCITATION uc
+    JOIN application_dates cur   ON cur."patent_id"   = uc."patent_id"
+    JOIN application_dates cited ON cited."patent_id" = uc."citation_id"
+    WHERE cited."app_date" BETWEEN DATEADD(year,-1,cur."app_date") AND cur."app_date"
+    GROUP BY uc."patent_id"
+),
+/* forward citations received from patents applied for ≤ 3 years later */
+forward_cits_3yr AS (
+    SELECT
+        uc."citation_id"                     AS "patent_id",
+        COUNT(DISTINCT uc."patent_id")       AS "forward_cnt_3yr"
+    FROM PATENTSVIEW.PATENTSVIEW.USPATENTCITATION uc
+    JOIN application_dates cited  ON cited."patent_id"  = uc."citation_id"
+    JOIN application_dates citing ON citing."patent_id" = uc."patent_id"
+    WHERE citing."app_date" BETWEEN cited."app_date" AND DATEADD(year,3,cited."app_date")
+    GROUP BY uc."citation_id"
+),
+/* forward citations received within only the first year (eligibility) */
+forward_cits_1yr AS (
+    SELECT
+        uc."citation_id"                     AS "patent_id",
+        COUNT(DISTINCT uc."patent_id")       AS "forward_cnt_1yr"
+    FROM PATENTSVIEW.PATENTSVIEW.USPATENTCITATION uc
+    JOIN application_dates cited  ON cited."patent_id"  = uc."citation_id"
+    JOIN application_dates citing ON citing."patent_id" = uc."patent_id"
+    WHERE citing."app_date" BETWEEN cited."app_date" AND DATEADD(year,1,cited."app_date")
+    GROUP BY uc."citation_id"
+),
+qualified AS (  -- patents meeting both backward and forward timing criteria
+    SELECT
+        bc."patent_id",
+        bc."backward_cnt_1yr",
+        fc3."forward_cnt_3yr"
+    FROM backward_cits    bc
+    JOIN forward_cits_1yr fc1 ON fc1."patent_id" = bc."patent_id"
+    JOIN forward_cits_3yr fc3 ON fc3."patent_id" = bc."patent_id"
+)
+/* final result restricted to specific CPC categories */
+SELECT
+    q."patent_id",
+    ad."app_date",
+    q."backward_cnt_1yr"  AS "backward_citations_within_1yr",
+    q."forward_cnt_3yr"   AS "forward_citations_within_3yr"
+FROM qualified q
+JOIN application_dates ad ON ad."patent_id" = q."patent_id"
+JOIN PATENTSVIEW.PATENTSVIEW.CPC_CURRENT cpc
+     ON cpc."patent_id" = q."patent_id"
+WHERE cpc."group_id" IN ('G06F','G06Q')    -- specify desired CPC groups here
+ORDER BY q."backward_cnt_1yr" DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:24:41 - Thread-4012 (execute) - INFO - Total iteration counts: 1

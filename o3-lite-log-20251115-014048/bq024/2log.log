@@ -1,0 +1,321 @@
+2025-11-15 07:16:31 - MainThread - INFO - [Exploration]
+Below are some exploratory BigQuery SQL statements (≤ 10) that inspect the relevant columns/joins needed to determine, for 2012, which evaluation-groups have the largest subplot–acres (keeping only the single condition with the largest subplot–acres per group).  
+Each query is accompanied by a short comment explaining its purpose.
+
+```sql
+-- 1.  List all population-evaluation records whose end_inventory_year = '2012'
+SELECT DISTINCT 
+       evaluation_sequence_number,
+       evaluation_identifier,
+       evaluation_description,
+       evaluation_group_sequence_number,
+       start_inventory_year,
+       end_inventory_year,
+       location_name
+FROM   `bigquery-public-data.usfs_fia.population_evaluation`
+WHERE  end_inventory_year = '2012';
+```
+
+```sql
+-- 2.  See which evaluation_groups (and their descriptions) correspond to 2012 evaluations
+SELECT DISTINCT 
+       eg.evaluation_group_sequence_number,
+       eg.evaluation_group,
+       eg.evaluation_group_description,
+       eg.state_code
+FROM   `bigquery-public-data.usfs_fia.population_evaluation_group` AS eg
+JOIN   `bigquery-public-data.usfs_fia.population_evaluation`  AS ev
+ON     ev.evaluation_group_sequence_number = eg.evaluation_group_sequence_number
+WHERE  ev.end_inventory_year = '2012';
+```
+
+```sql
+-- 3.  For those 2012 evaluations, list their evaluation_types (e.g., EXPCURR, EXPVOL, etc.)
+SELECT DISTINCT 
+       et.evaluation_sequence_number,
+       et.evaluation_type
+FROM   `bigquery-public-data.usfs_fia.population_evaluation_type` AS et
+JOIN   `bigquery-public-data.usfs_fia.population_evaluation` AS ev
+ON     ev.evaluation_sequence_number = et.evaluation_sequence_number
+WHERE  ev.end_inventory_year = '2012';
+```
+
+```sql
+-- 4.  Inspect population rows (they already join evaluation, estimation_unit, stratum, etc.)
+--     restricted to evaluation groups whose report window ends in 2012
+SELECT 
+       evaluation_group,
+       evaluation_identifier,
+       evaluation_type,
+       state_code,
+       plot_sequence_number,
+       stratum_sequence_number,
+       estimation_unit,
+       stratum_code,
+       stratum_assign_sequence_number
+FROM   `bigquery-public-data.usfs_fia.population`
+WHERE  end_inventory_year = '2012'
+LIMIT  100;
+```
+
+```sql
+-- 5.  Preview condition records for inventory_year = 2012 showing macro & subplot proportions
+SELECT 
+       plot_sequence_number,
+       condition_class_number,
+       condition_status_code,
+       macroplot_proportion_unadjusted,
+       subplot_proportion_unadjusted
+FROM   `bigquery-public-data.usfs_fia.condition`
+WHERE  inventory_year = 2012
+LIMIT  100;
+```
+
+```sql
+-- 6.  Compute estimated subplot acres for 2012 conditions assuming 0.1 acre per subplot
+SELECT 
+       plot_sequence_number,
+       condition_class_number,
+       subplot_proportion_unadjusted,
+       (subplot_proportion_unadjusted * 0.1)  AS subplot_acres_est
+FROM   `bigquery-public-data.usfs_fia.condition`
+WHERE  inventory_year = 2012
+LIMIT  100;
+```
+
+```sql
+-- 7.  Join population (2012) with condition to attach evaluation_group info to each condition
+SELECT 
+       p.evaluation_group,
+       p.evaluation_type,
+       p.evaluation_description,
+       p.state_code,
+       c.condition_status_code,
+       c.macroplot_proportion_unadjusted,
+       c.subplot_proportion_unadjusted
+FROM   `bigquery-public-data.usfs_fia.population` AS p
+JOIN   `bigquery-public-data.usfs_fia.condition`  AS c
+ON     p.plot_sequence_number = c.plot_sequence_number
+       AND c.condition_class_number = 1        -- most plots’ main condition
+WHERE  p.end_inventory_year = '2012'
+LIMIT  100;
+```
+
+```sql
+-- 8.  Aggregate subplot acres per (evaluation_group, condition) for 2012
+--     (again using 0.1-acre subplots; adjust if different)
+SELECT 
+       p.evaluation_group,
+       p.evaluation_type,
+       p.evaluation_description,
+       p.state_code,
+       c.condition_status_code,
+       SUM(c.subplot_proportion_unadjusted * 0.1) AS total_subplot_acres
+FROM   `bigquery-public-data.usfs_fia.population` AS p
+JOIN   `bigquery-public-data.usfs_fia.condition`  AS c
+ON     p.plot_sequence_number = c.plot_sequence_number
+WHERE  p.end_inventory_year = '2012'
+GROUP  BY 1,2,3,4,5
+ORDER  BY total_subplot_acres DESC
+LIMIT  20;
+```
+
+```sql
+-- 9.  For each evaluation_group keep only the single condition record
+--     with the maximum subplot_acres (derived) in 2012.
+WITH cond12 AS (
+  SELECT 
+    p.evaluation_group,
+    p.evaluation_type,
+    p.evaluation_description,
+    p.state_code,
+    c.condition_status_code,
+    c.macroplot_proportion_unadjusted * 1.0        AS macroplot_acres,   -- 1-acre macroplot
+    c.subplot_proportion_unadjusted * 0.1          AS subplot_acres,
+    ROW_NUMBER() OVER (PARTITION BY p.evaluation_group
+                       ORDER BY c.subplot_proportion_unadjusted * 0.1 DESC) AS rn
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+  ON   p.plot_sequence_number = c.plot_sequence_number
+  WHERE p.end_inventory_year = '2012'
+)
+SELECT *
+FROM   cond12
+WHERE  rn = 1
+ORDER  BY subplot_acres DESC
+LIMIT  10;
+```
+
+```sql
+-- 10.  Inspect the final top-10 result set (columns requested in the task)
+WITH cond12 AS (
+  SELECT 
+    p.evaluation_group,
+    p.evaluation_type,
+    c.condition_status_code,
+    p.evaluation_description,
+    p.state_code,
+    c.macroplot_proportion_unadjusted * 1.0  AS macroplot_acres,
+    c.subplot_proportion_unadjusted * 0.1    AS subplot_acres,
+    ROW_NUMBER() OVER (PARTITION BY p.evaluation_group
+                       ORDER BY c.subplot_proportion_unadjusted * 0.1 DESC) AS rn
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+  ON   p.plot_sequence_number = c.plot_sequence_number
+  WHERE p.end_inventory_year = '2012'
+)
+SELECT 
+  evaluation_group,
+  evaluation_type,
+  condition_status_code,
+  evaluation_description,
+  state_code,
+  macroplot_acres,
+  subplot_acres
+FROM cond12
+WHERE rn = 1
+ORDER BY subplot_acres DESC
+LIMIT 10;
+```
+
+These queries explore the necessary tables/columns and outline how to join them, derive subplot/macroplot acres, isolate 2012 data, pick the maximum-subplot-acre condition per evaluation-group, and finally list the top 10 evaluation-groups as requested.
+[Exploration]
+2025-11-15 07:16:31 - MainThread - INFO - [Try to execute]
+-- 1.  List all population-evaluation records whose end_inventory_year = '2012'
+SELECT DISTINCT 
+       evaluation_sequence_number,
+       evaluation_identifier,
+       evaluation_description,
+       evaluation_group_sequence_number,
+       start_inventory_year,
+       end_inventory_year,
+       location_name
+FROM   `bigquery-public-data.usfs_fia.population_evaluation`
+WHERE  end_inventory_year = '2012';
+[Try to execute]
+2025-11-15 07:16:32 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 6a162d00-59cb-4989-8469-6554dc25f980\n'}
+[Error occurred]
+2025-11-15 07:17:26 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Goal: obtain the 10 evaluation-groups (ending in 2012) whose single most-substantial
+--       condition (by subplot acres) is largest.  “Subplot acres” are derived as
+--       subplot_proportion_unadjusted × 0.1 (each FIA subplot = 0.1 acre); “macroplot acres”
+--       as macroplot_proportion_unadjusted × 1.0 (macroplot = 1 acre).
+-- Steps:
+--   1.  Join `population` (carries evaluation info) with `condition` on plot_sequence_number.
+--   2.  Restrict to population rows where end_inventory_year = '2012'.
+--   3.  For every condition, compute acres and rank (ROW_NUMBER) within each
+--       evaluation_group by descending subplot acres.
+--   4.  Keep only rn = 1 – the condition with the largest subplot acres per group.
+--   5.  Order those representatives by subplot acres, emit top 10 with requested columns.
+
+WITH per_condition AS (
+  SELECT
+    p.evaluation_group,
+    p.evaluation_type,
+    p.evaluation_description,
+    p.state_code,
+    c.condition_status_code,
+    c.macroplot_proportion_unadjusted * 1.0  AS macroplot_acres,
+    c.subplot_proportion_unadjusted  * 0.1   AS subplot_acres,
+    ROW_NUMBER() OVER (
+      PARTITION BY p.evaluation_group
+      ORDER BY c.subplot_proportion_unadjusted DESC
+    ) AS rn
+  FROM `bigquery-public-data.usfs_fia.population`  AS p
+  JOIN `bigquery-public-data.usfs_fia.condition`   AS c
+    ON p.plot_sequence_number = c.plot_sequence_number
+  WHERE p.end_inventory_year = '2012'
+)
+
+SELECT
+  evaluation_group,
+  evaluation_type,
+  condition_status_code,
+  evaluation_description,
+  state_code,
+  macroplot_acres,
+  subplot_acres
+FROM per_condition
+WHERE rn = 1
+ORDER BY subplot_acres DESC
+LIMIT 10;
+```
+[Corrected SQL]
+2025-11-15 07:17:27 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 5b2ba443-ae69-4471-a458-cd1dc143242a\n'}
+[Results for corrected sql]
+2025-11-15 07:17:50 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Fetch every evaluation that ends in 2012 while minimizing bytes scanned by selecting only the three small INTEGER columns needed (IDs and group link) and filtering early on `end_inventory_year = '2012'`.
+SELECT DISTINCT
+  evaluation_sequence_number,
+  evaluation_identifier,
+  evaluation_group_sequence_number
+FROM `bigquery-public-data.usfs_fia.population_evaluation`
+WHERE end_inventory_year = '2012';
+```
+[Corrected SQL]
+2025-11-15 07:17:51 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 9a9e28cb-9dcb-4c98-a551-e337dc095163\n'}
+[Results for corrected sql]
+2025-11-15 07:18:39 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Objective: For evaluations whose reporting window ends in 2012, find the 10 evaluation-groups
+--            whose single largest-subplot-acre condition (within that group) is greatest.
+-- Key points to minimise scanned bytes and meet quota:
+--   • Filter the `population` table first on `end_inventory_year = '2012'`, projecting only
+--     five lightweight columns needed later.  This drastically reduces the join set.
+--   • Join to `condition` on `plot_sequence_number`, again selecting only the small numeric
+--     fields required to compute acres plus a few identifiers.
+--   • Compute:
+--        subplot_acres   = subplot_proportion_unadjusted * 0.1   (0.1 acre per subplot)
+--        macroplot_acres = macroplot_proportion_unadjusted * 1.0 (1 acre per macroplot)
+--   • Use ROW_NUMBER to keep, per `evaluation_group`, just the condition with the maximum
+--     subplot acres.  Finally, list the top 10 evaluation groups by that value.
+
+WITH pop2012 AS (
+  SELECT
+    evaluation_group,
+    evaluation_type,
+    evaluation_description,
+    state_code,
+    plot_sequence_number
+  FROM `bigquery-public-data.usfs_fia.population`
+  WHERE end_inventory_year = '2012'
+)
+
+SELECT
+  evaluation_group,
+  evaluation_type,
+  condition_status_code,
+  evaluation_description,
+  state_code,
+  macroplot_acres,
+  subplot_acres
+FROM (
+  SELECT
+    p.evaluation_group,
+    p.evaluation_type,
+    c.condition_status_code,
+    p.evaluation_description,
+    p.state_code,
+    c.macroplot_proportion_unadjusted * 1.0 AS macroplot_acres,
+    c.subplot_proportion_unadjusted  * 0.1  AS subplot_acres,
+    ROW_NUMBER() OVER (PARTITION BY p.evaluation_group
+                       ORDER BY c.subplot_proportion_unadjusted DESC) AS rn
+  FROM pop2012 AS p
+  JOIN `bigquery-public-data.usfs_fia.condition` AS c
+    ON p.plot_sequence_number = c.plot_sequence_number
+)
+WHERE rn = 1
+ORDER BY subplot_acres DESC
+LIMIT 10;
+```
+[Corrected SQL]
+2025-11-15 07:18:40 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 5770f0c3-546c-4e4d-b3bf-7a3166c898cd\n'}
+[Results for corrected sql]

@@ -1,0 +1,5 @@
+SELECT "sample_repo_name"
+FROM GITHUB_REPOS.GITHUB_REPOS.SAMPLE_CONTENTS
+WHERE NOT "binary"
+  AND LOWER("sample_path") LIKE '%.swift'
+QUALIFY ROW_NUMBER() OVER (ORDER BY "copies" DESC) = 1;

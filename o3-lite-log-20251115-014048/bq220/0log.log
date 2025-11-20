@@ -1,0 +1,260 @@
+2025-11-15 08:40:40 - MainThread - INFO - [Exploration]
+```sql
+-- 1. Inspect the different values that exist in `evaluation_type`
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population`
+ORDER BY `evaluation_type`;
+```
+
+```sql
+-- 2. See the possible values in `proportion_basis` in the `condition` table
+SELECT DISTINCT `proportion_basis`
+FROM `bigquery-public-data.usfs_fia.condition`
+ORDER BY `proportion_basis`;
+```
+
+```sql
+-- 3. Quick look at one joined record (population-condition) for 2015 and evaluation_type = 'EXPCURR'
+SELECT 
+  p.`plot_sequence_number`,
+  p.`inventory_year`,
+  p.`evaluation_type`,
+  c.`proportion_basis`,
+  c.`condition_status_code`,
+  c.`condition_proportion_unadjusted`,
+  p.`expansion_factor`,
+  p.`adjustment_factor_for_the_subplot`,
+  p.`adjustment_factor_for_the_macroplot`,
+  c.`state_code_name`
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year` = 2015
+  AND c.`condition_status_code` = 1
+LIMIT 20;
+```
+
+```sql
+-- 4. Average SUBPLOT size per state for 2015 (top 10)
+SELECT
+  c.`state_code_name`           AS state,
+  AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+      p.`adjustment_factor_for_the_subplot`) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year`  = 2015
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'SUBP'
+  AND p.`adjustment_factor_for_the_subplot` > 0
+GROUP BY state
+ORDER BY avg_subplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 5. Average MACROPLOT size per state for 2015 (top 10)
+SELECT
+  c.`state_code_name`           AS state,
+  AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+      p.`adjustment_factor_for_the_macroplot`) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year`  = 2015
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'MACR'
+  AND p.`adjustment_factor_for_the_macroplot` > 0
+GROUP BY state
+ORDER BY avg_macroplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 6. Average SUBPLOT size per state for 2016 (top 10)
+SELECT
+  c.`state_code_name` AS state,
+  AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+      p.`adjustment_factor_for_the_subplot`) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year`  = 2016
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'SUBP'
+  AND p.`adjustment_factor_for_the_subplot` > 0
+GROUP BY state
+ORDER BY avg_subplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 7. Average MACROPLOT size per state for 2016 (top 10)
+SELECT
+  c.`state_code_name` AS state,
+  AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+      p.`adjustment_factor_for_the_macroplot`) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year`  = 2016
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'MACR'
+  AND p.`adjustment_factor_for_the_macroplot` > 0
+GROUP BY state
+ORDER BY avg_macroplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 8. Average SUBPLOT size per state for 2017 (top 10)
+SELECT
+  c.`state_code_name` AS state,
+  AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+      p.`adjustment_factor_for_the_subplot`) AS avg_subplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year`  = 2017
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'SUBP'
+  AND p.`adjustment_factor_for_the_subplot` > 0
+GROUP BY state
+ORDER BY avg_subplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 9. Average MACROPLOT size per state for 2017 (top 10)
+SELECT
+  c.`state_code_name` AS state,
+  AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+      p.`adjustment_factor_for_the_macroplot`) AS avg_macroplot_size
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+ON p.`plot_sequence_number` = c.`plot_sequence_number`
+   AND p.`inventory_year`  = c.`inventory_year`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year`  = 2017
+  AND c.`condition_status_code` = 1
+  AND c.`proportion_basis` = 'MACR'
+  AND p.`adjustment_factor_for_the_macroplot` > 0
+GROUP BY state
+ORDER BY avg_macroplot_size DESC
+LIMIT 10;
+```
+
+```sql
+-- 10. Combine winners: for 2015-2017 pick state with max avg subplot and macroplot sizes
+WITH calc AS (
+  SELECT
+    p.`inventory_year`,
+    c.`state_code_name` AS state,
+    'SUBPLOT' AS plot_type,
+    AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+        p.`adjustment_factor_for_the_subplot`) AS avg_size
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+    AND p.`inventory_year`  = c.`inventory_year`
+  WHERE p.`evaluation_type` = 'EXPCURR'
+    AND c.`condition_status_code` = 1
+    AND c.`proportion_basis` = 'SUBP'
+    AND p.`adjustment_factor_for_the_subplot` > 0
+    AND p.`inventory_year` IN (2015,2016,2017)
+  GROUP BY inventory_year, state
+  UNION ALL
+  SELECT
+    p.`inventory_year`,
+    c.`state_code_name`,
+    'MACROPLOT',
+    AVG(p.`expansion_factor` * c.`condition_proportion_unadjusted` *
+        p.`adjustment_factor_for_the_macroplot`)
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+    AND p.`inventory_year`  = c.`inventory_year`
+  WHERE p.`evaluation_type` = 'EXPCURR'
+    AND c.`condition_status_code` = 1
+    AND c.`proportion_basis` = 'MACR'
+    AND p.`adjustment_factor_for_the_macroplot` > 0
+    AND p.`inventory_year` IN (2015,2016,2017)
+  GROUP BY inventory_year, state
+)
+SELECT *
+FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY plot_type, inventory_year ORDER BY avg_size DESC) AS rn
+  FROM calc
+)
+WHERE rn = 1
+ORDER BY plot_type, inventory_year;
+```
+
+[Exploration]
+2025-11-15 08:40:40 - MainThread - INFO - [Try to execute]
+-- 1. Inspect the different values that exist in `evaluation_type`
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population`
+ORDER BY `evaluation_type`;
+[Try to execute]
+2025-11-15 08:40:41 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 8fdae004-5f99-4bea-9a27-50b94a16ddb8\n'}
+[Error occurred]
+2025-11-15 08:41:04 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- We need all distinct values appearing in `evaluation_type`, but querying the huge
+-- `population` table exceeded the free-tier scan quota.  To reduce scanned bytes,
+-- we’ll instead use `population_evaluation_type`, a compact reference table that
+-- also stores every evaluation type in the database.  Pulling DISTINCT values from
+-- this table achieves the same informational goal while staying well within quota.
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_type`
+ORDER BY `evaluation_type`;
+```
+[Corrected SQL]
+2025-11-15 08:41:04 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 4c67956e-f8ac-4680-8d8f-fc97345b7757\n'}
+[Results for corrected sql]
+2025-11-15 08:41:22 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: We need the unique values of `evaluation_type`, but querying the full
+--`population` table exceeds free-tier byte limits. A lighter approach is to read from
+--`population_evaluation_type`, a small lookup/reference table that already contains
+--all evaluation types used across the database. This avoids large scans while giving
+--the complete set of values.
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_type`
+ORDER BY `evaluation_type`;
+```
+[Corrected SQL]
+2025-11-15 08:41:22 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: fcb47500-2029-4d18-b394-75941265fd82\n'}
+[Results for corrected sql]
+2025-11-15 08:41:39 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To avoid the quota-exceeded error caused by scanning the very large
+--`population` table, we switch to the far smaller lookup table
+--`population_evaluation_type`, which still contains every `evaluation_type`
+--used in the database. Selecting DISTINCT here delivers the complete list while
+--keeping scanned bytes minimal and within the free-tier quota.
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_type`
+ORDER BY `evaluation_type`;
+```
+[Corrected SQL]
+2025-11-15 08:41:40 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 313a71c5-c000-4f23-8bad-1cbb67b19339\n'}
+[Results for corrected sql]

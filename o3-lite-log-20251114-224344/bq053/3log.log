@@ -1,0 +1,876 @@
+2025-11-14 22:44:06 - Thread-45 (execute) - INFO - itercount: 0
+2025-11-14 22:44:07 - Thread-45 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2016
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': '1', 'pickup_datetime': '2016-06-22 20:51:24+00:00', 'dropoff_datetime': '2016-06-22 20:51:24+00:00', 'passenger_count': 2, 'trip_distance': 0.0, 'pickup_longitude': -73.99983215332031, 'pickup_latitude': 40.728336334228516, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': 0.0, 'dropoff_latitude': 0.0, 'payment_type': '2', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2016-12-29 21:00:02+00:00', 'dropoff_datetime': '2016-12-29 21:00:03+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': nan, 'pickup_latitude': nan, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': nan, 'dropoff_latitude': nan, 'payment_type': '1', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2016-05-10 18:39:04+00:00', 'dropoff_datetime': '2016-05-10 18:39:10+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': 0.0, 'dropoff_latitude': 0.0, 'payment_type': '1', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '1', 'pickup_datetime': '2016-12-23 01:57:33+00:00', 'dropoff_datetime': '2016-12-23 01:57:33+00:00', 'passenger_count': 5, 'trip_distance': 0.0, 'pickup_longitude': nan, 'pickup_latitude': nan, 'rate_code': 5, 'store_and_fwd_flag': 'Y', 'dropoff_longitude': nan, 'dropoff_latitude': nan, 'payment_type': '2', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2016-10-19 09:13:32+00:00', 'dropoff_datetime': '2016-10-19 09:14:26+00:00', 'passenger_count': 1, 'trip_distance': 0.01, 'pickup_longitude': nan, 'pickup_latitude': nan, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': nan, 'dropoff_latitude': nan, 'payment_type': '2', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tree_census_1995
+Column name: recordid Type: INT64
+Column name: address Type: STRING
+Column name: house_number Type: STRING
+Column name: street Type: STRING
+Column name: zip_original Type: INT64
+Column name: cb_original Type: INT64
+Column name: site Type: STRING
+Column name: species Type: STRING
+Column name: diameter Type: INT64
+Column name: status Type: STRING
+Column name: wires Type: STRING
+Column name: sidewalk_condition Type: STRING
+Column name: support_structure Type: STRING
+Column name: borough Type: STRING
+Column name: x Type: FLOAT64
+Column name: y Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: cb_new Type: INT64
+Column name: zip_new Type: INT64
+Column name: censustract_2010 Type: STRING
+Column name: censusblock_2010 Type: STRING
+Column name: nta_2010 Type: STRING
+Column name: segmentid Type: INT64
+Column name: spc_common Type: STRING
+Column name: spc_latin Type: STRING
+Column name: location Type: STRING
+Sample rows:
+[{'recordid': 21111, 'address': '700 W 123 ST', 'house_number': '700.0', 'street': 'W 123 ST', 'zip_original': 0, 'cb_original': 0, 'site': 'Across', 'species': 'QUPA', 'diameter': 15, 'status': 'Poor', 'wires': 'None', 'sidewalk_condition': 'Good', 'support_structure': 'None', 'borough': 'Manhattan', 'x': 1.0, 'y': 1.0, 'longitude': 1.0, 'latitude': 1.0, 'cb_new': 0, 'zip_new': 0, 'censustract_2010': None, 'censusblock_2010': None, 'nta_2010': 'Unknown', 'segmentid': 0, 'spc_common': 'OAK, PIN', 'spc_latin': 'QUERCUS PALUSTRIS', 'location': '(1.0, 1.0)'}, {'recordid': 21116, 'address': '700 W 123 ST', 'house_number': '700.0', 'street': 'W 123 ST', 'zip_original': 0, 'cb_original': 0, 'site': 'Across', 'species': 'QUPA', 'diameter': 13, 'status': 'Good', 'wires': 'None', 'sidewalk_condition': 'Good', 'support_structure': 'None', 'borough': 'Manhattan', 'x': 1.0, 'y': 1.0, 'longitude': 1.0, 'latitude': 1.0, 'cb_new': 0, 'zip_new': 0, 'censustract_2010': None, 'censusblock_2010': None, 'nta_2010': 'Unknown', 'segmentid': 0, 'spc_common': 'OAK, PIN', 'spc_latin': 'QUERCUS PALUSTRIS', 'location': '(1.0, 1.0)'}, {'recordid': 3219, 'address': '53-054 WASHINGTON SQ W', 'house_number': None, 'street': 'WASHINGTON SQ W', 'zip_original': 0, 'cb_original': 0, 'site': 'Across', 'species': 'QUPA', 'diameter': 7, 'status': 'Good', 'wires': 'None', 'sidewalk_condition': 'Good', 'support_structure': 'None', 'borough': 'Manhattan', 'x': 1.0, 'y': 1.0, 'longitude': 1.0, 'latitude': 1.0, 'cb_new': 0, 'zip_new': 0, 'censustract_2010': None, 'censusblock_2010': None, 'nta_2010': 'Unknown', 'segmentid': 0, 'spc_common': 'OAK, PIN', 'spc_latin': 'QUERCUS PALUSTRIS', 'location': '(1.0, 1.0)'}, {'recordid': 32660, 'address': '870/860 1 AV', 'house_number': None, 'street': '1 AV', 'zip_original': 0, 'cb_original': 0, 'site': 'Across', 'species': 'QUPH', 'diameter': 11, 'status': 'Good', 'wires': 'None', 'sidewalk_condition': 'Good', 'support_structure': 'None', 'borough': 'Manhattan', 'x': 1.0, 'y': 1.0, 'longitude': 1.0, 'latitude': 1.0, 'cb_new': 0, 'zip_new': 0, 'censustract_2010': None, 'censusblock_2010': None, 'nta_2010': 'Unknown', 'segmentid': 0, 'spc_common': 'OAK, WILLOW', 'spc_latin': 'QUERCUS PHELLOS', 'location': '(1.0, 1.0)'}, {'recordid': 32661, 'address': '870/860 1 AV', 'house_number': None, 'street': '1 AV', 'zip_original': 0, 'cb_original': 0, 'site': 'Across', 'species': 'QUPH', 'diameter': 11, 'status': 'Good', 'wires': 'None', 'sidewalk_condition': 'Good', 'support_structure': 'None', 'borough': 'Manhattan', 'x': 1.0, 'y': 1.0, 'longitude': 1.0, 'latitude': 1.0, 'cb_new': 0, 'zip_new': 0, 'censustract_2010': None, 'censusblock_2010': None, 'nta_2010': 'Unknown', 'segmentid': 0, 'spc_common': 'OAK, WILLOW', 'spc_latin': 'QUERCUS PHELLOS', 'location': '(1.0, 1.0)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_fhv_trips_2016
+Column name: location_id Type: INT64 Description: The TLC taxi zone of the trip pick-up
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time of the trip pick-up.
+Column name: dispatching_base_num Type: STRING Description: The TLC Base License Number of the base that dispatched the trip.
+Column name: borough Type: STRING
+Column name: zone Type: STRING
+Column name: service_zone Type: STRING
+Sample rows:
+[{'location_id': None, 'pickup_datetime': '2016-04-03 10:40:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2016-04-20 18:33:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2016-05-04 12:19:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2016-02-05 11:08:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2016-10-09 12:00:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2014
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': 'CMT', 'pickup_datetime': '2014-06-29 00:53:24+00:00', 'dropoff_datetime': '2014-06-29 01:12:28+00:00', 'passenger_count': 1, 'trip_distance': 6.3, 'pickup_longitude': -73.996524, 'pickup_latitude': 40.763226, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -74.049285, 'dropoff_latitude': 40.716007, 'payment_type': 'NOC', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 9.0, 'imp_surcharge': nan, 'total_amount': 9.0}, {'vendor_id': 'VTS', 'pickup_datetime': '2014-07-09 09:59:00+00:00', 'dropoff_datetime': '2014-07-09 09:59:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.937773, 'pickup_latitude': 40.758355, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.93777, 'dropoff_latitude': 40.758355, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2014-09-17 15:07:00+00:00', 'dropoff_datetime': '2014-09-17 15:07:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.937865, 'pickup_latitude': 40.758327, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.937865, 'dropoff_latitude': 40.758327, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'CMT', 'pickup_datetime': '2014-08-21 00:38:08+00:00', 'dropoff_datetime': '2014-08-21 00:49:53+00:00', 'passenger_count': 1, 'trip_distance': 1.9, 'pickup_longitude': -74.000107, 'pickup_latitude': 40.737927, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.992025, 'dropoff_latitude': 40.717645, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2014-05-20 15:58:00+00:00', 'dropoff_datetime': '2014-05-20 15:58:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.973297, 'pickup_latitude': 40.785137, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': 0.0, 'dropoff_latitude': 0.0, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.5, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 3.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2010
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged.
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter.
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use.
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included.
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': 'CMT', 'pickup_datetime': '2010-02-16 07:51:56+00:00', 'dropoff_datetime': '2010-02-16 09:44:33+00:00', 'passenger_count': 1, 'trip_distance': 244.8, 'pickup_longitude': -73.958222, 'pickup_latitude': 40.76072, 'rate_code': 1, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.981036, 'dropoff_latitude': 40.720758, 'payment_type': 'NA', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2010-02-20 00:17:34+00:00', 'dropoff_datetime': '2010-02-20 00:49:20+00:00', 'passenger_count': 1, 'trip_distance': 8.2, 'pickup_longitude': -73.992009, 'pickup_latitude': 40.769465, 'rate_code': 1, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.933746, 'dropoff_latitude': 40.704124, 'payment_type': 'NA', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2010-02-23 11:51:51+00:00', 'dropoff_datetime': '2010-02-23 12:42:12+00:00', 'passenger_count': 1, 'trip_distance': 18.5, 'pickup_longitude': -73.789342, 'pickup_latitude': 40.644175, 'rate_code': 1, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.981941, 'dropoff_latitude': 40.755511, 'payment_type': 'NA', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2010-02-16 13:17:44+00:00', 'dropoff_datetime': '2010-02-16 13:17:47+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.995773, 'pickup_latitude': 40.761368, 'rate_code': 1, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.995773, 'dropoff_latitude': 40.761368, 'payment_type': 'NA', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2010-02-01 13:49:39+00:00', 'dropoff_datetime': '2010-02-01 13:53:24+00:00', 'passenger_count': 1, 'trip_distance': 0.3, 'pickup_longitude': -73.979939, 'pickup_latitude': 40.760183, 'rate_code': 1, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.982599, 'dropoff_latitude': 40.762841, 'payment_type': 'NA', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2009
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value.
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged.
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included.
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Sample rows:
+[{'vendor_id': 'CMT', 'pickup_datetime': '2009-04-17 16:26:01+00:00', 'dropoff_datetime': '2009-04-17 16:26:06+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.964196, 'pickup_latitude': 40.758816, 'rate_code': None, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.964196, 'dropoff_latitude': 40.758816, 'payment_type': 'Cash', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': nan, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'total_amount': 2.5, 'imp_surcharge': nan}, {'vendor_id': 'CMT', 'pickup_datetime': '2009-09-01 13:51:41+00:00', 'dropoff_datetime': '2009-09-01 13:51:51+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.948684, 'pickup_latitude': 40.744915, 'rate_code': None, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.948686, 'dropoff_latitude': 40.744917, 'payment_type': 'Cash', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': nan, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'total_amount': 2.5, 'imp_surcharge': nan}, {'vendor_id': 'CMT', 'pickup_datetime': '2009-06-25 22:39:57+00:00', 'dropoff_datetime': '2009-06-25 22:40:09+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.958497, 'pickup_latitude': 40.774645, 'rate_code': None, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.958825, 'dropoff_latitude': 40.774696, 'payment_type': 'Cash', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': nan, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'total_amount': 2.5, 'imp_surcharge': nan}, {'vendor_id': 'CMT', 'pickup_datetime': '2009-05-13 19:41:50+00:00', 'dropoff_datetime': '2009-05-13 19:58:51+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.981715, 'pickup_latitude': 40.758094, 'rate_code': None, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.944279, 'dropoff_latitude': 40.775741, 'payment_type': 'Cash', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': nan, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'total_amount': 2.5, 'imp_surcharge': nan}, {'vendor_id': 'CMT', 'pickup_datetime': '2009-07-21 14:50:56+00:00', 'dropoff_datetime': '2009-07-21 14:51:02+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.964675, 'pickup_latitude': 40.760345, 'rate_code': None, 'store_and_fwd_flag': '0', 'dropoff_longitude': -73.964675, 'dropoff_latitude': 40.760345, 'payment_type': 'Cash', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': nan, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'total_amount': 2.5, 'imp_surcharge': nan}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_green_trips_2013
+Column name: vendor_id Type: STRING Description: A code indicating the LPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc.
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was timed off
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was timed off.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use.
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included.
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip
+Column name: ehail_fee Type: FLOAT64
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Column name: payment_type Type: INT64 Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: distance_between_service Type: FLOAT64
+Column name: time_between_service Type: INT64
+Column name: trip_type Type: INT64 Description: A code indicating whether the trip was a street-hail or a dispatch that is automatically assigned based on the metered rate in use but can be altered by the driver. 1= Street-hail 2= Dispatch
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed on hailed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Sample rows:
+[{'vendor_id': '1', 'pickup_datetime': '2013-11-24 05:07:38+00:00', 'dropoff_datetime': '2013-11-24 05:19:24+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.95421600341797, 'pickup_latitude': 40.81146240234375, 'dropoff_longitude': -73.92520141601562, 'dropoff_latitude': 40.83795166015625, 'passenger_count': 0, 'trip_distance': 3.1, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2013-12-29 12:32:21+00:00', 'dropoff_datetime': '2013-12-29 12:36:26+00:00', 'store_and_fwd_flag': 'Y', 'rate_code': 5, 'pickup_longitude': -73.94367980957031, 'pickup_latitude': 40.82390594482422, 'dropoff_longitude': -73.9310531616211, 'dropoff_latitude': 40.81930923461914, 'passenger_count': 0, 'trip_distance': 0.8, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2013-12-05 13:53:00+00:00', 'dropoff_datetime': '2013-12-05 13:53:20+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.92071533203125, 'pickup_latitude': 40.832515716552734, 'dropoff_longitude': -73.92072296142578, 'dropoff_latitude': 40.83251953125, 'passenger_count': 0, 'trip_distance': 0.0, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2013-11-16 08:51:29+00:00', 'dropoff_datetime': '2013-11-16 09:09:54+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.8348159790039, 'pickup_latitude': 40.77275848388672, 'dropoff_longitude': -73.83705139160156, 'dropoff_latitude': 40.77248764038086, 'passenger_count': 0, 'trip_distance': 1.9, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2013-11-15 06:35:38+00:00', 'dropoff_datetime': '2013-11-15 06:45:41+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.849853515625, 'pickup_latitude': 40.74083709716797, 'dropoff_longitude': -73.85218811035156, 'dropoff_latitude': 40.74333953857422, 'passenger_count': 0, 'trip_distance': 0.3, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tree_census_2005
+Column name: objectid Type: INT64
+Column name: cen_year Type: INT64 Description: This is the year the tree was inventoried in. Data collection for the 2005 census spanned multiple seasons. Data is in YYYY format.
+Column name: tree_dbh Type: INT64 Description: The diameter of the tree in whole inches, measured at breast height. (4.5 feet from the ground.)
+Column name: tree_loc Type: STRING Description: Establishes the location of the tree in relation to the address provided
+Column name: pit_type Type: STRING
+Column name: soil_lvl Type: STRING
+Column name: status Type: STRING Description: Excellent: full, well balanced crown and limb structure; leaves normal size color; no dead or broken branches; trunk solid; bark intact. Good: crown uneven or misshapen; some mechanical damage to bark or trunk; some signs of insects or disease; leaves somewhat below normal size and quantity; some dead or broken branches (less than half of the tree). Poor: large dead limbs with over one- half of the tree already dead or removed; large cavities; drastic deformities; leaves significantly below normal size and quantity; severe insect or disease damage. Dead: dead tree; leaves absent; twigs brittle. Shaft: all branches removed; trunk left standing; sprouts may or may not be evident. Stump: stump shorter than breast height; leaves entirely absent or present only on stump sprouts Empty pit: Pit contains exposed soil and no tree
+Column name: spc_latin Type: STRING Description: The scientific name of the species.
+Column name: spc_common Type: STRING Description: The common name of the species.
+Column name: vert_other Type: STRING Description: Other Vertical Treatment Present
+Column name: vert_pgrd Type: STRING Description: Perimeter guard present
+Column name: vert_tgrd Type: STRING Description: Tall guard present
+Column name: vert_wall Type: STRING Description: Walled tree well present
+Column name: horz_blck Type: STRING Description: Block pavers present
+Column name: horz_grate Type: STRING Description: Tree grates present
+Column name: horz_plant Type: STRING Description: Plantings present
+Column name: horz_other Type: STRING Description: Other horizontal treatment present
+Column name: sidw_crack Type: STRING Description: Cracked sidewalk present
+Column name: sidw_raise Type: STRING Description: Raised sidewalk present
+Column name: wire_htap Type: STRING Description: Indicates the presence of house tap wires
+Column name: wire_prime Type: STRING Description: Indicates the presence of primary wires
+Column name: wire_2nd Type: STRING Description: Indicates the presence of secondary wires
+Column name: wire_other Type: STRING Description: Indicates the presence of other wires
+Column name: inf_canopy Type: STRING Description: Canopy debris present
+Column name: inf_guard Type: STRING Description: Choking guard or grate present
+Column name: inf_wires Type: STRING Description: Choking wires present
+Column name: inf_paving Type: STRING Description: Close paving present
+Column name: inf_outlet Type: STRING Description: Electrical outlet present
+Column name: inf_shoes Type: STRING Description: Sneakers present
+Column name: inf_lights Type: STRING Description: Tree lights present
+Column name: inf_other Type: STRING Description: Other infrastructure conflicts present
+Column name: trunk_dmg Type: STRING Description: Describes specific damage or wounds found on the trunk
+Column name: zipcode Type: INT64 Description: 2005 zipcode that the tree falls in.
+Column name: zip_city Type: STRING Description: City, as derived from the zipcode
+Column name: cb_num Type: INT64 Description: Community Board that the tree falls in.
+Column name: borocode Type: INT64 Description: Borough tree is in, using a one-digit borough code: 1 – Manhattan, 2 – Bronx, 3 – Brooklyn, 4 – Queens, 5 – Staten Island
+Column name: boroname Type: STRING Description: Borough tree is in, full text
+Column name: cncldist Type: INT64 Description: New York City Council District tree point is in.
+Column name: st_assem Type: INT64 Description: State Assembly District tree point is in.
+Column name: st_senate Type: INT64 Description: State Senate District tree point is in.
+Column name: nta Type: STRING Description: nta code for the neighborhood tabulation area the tree point is in, from the 2010 census
+Column name: nta_name Type: STRING Description: Nta name for the neighborhood tabulation area the tree point is in
+Column name: boro_ct Type: INT64 Description: This is the boro_ct identifier for the census tract that the tree point falls into.
+Column name: x_sp Type: INT64 Description: X field
+Column name: y_sp Type: INT64 Description: y field
+Column name: objectid_1 Type: INT64
+Column name: location_1 Type: STRING
+Sample rows:
+[{'objectid': 1090640, 'cen_year': 0, 'tree_dbh': 12, 'tree_loc': 'Assigned', 'pit_type': 'Lawn', 'soil_lvl': 'Level', 'status': 'Good', 'spc_latin': 'QUERCUS PALUSTRIS', 'spc_common': 'OAK, PIN', 'vert_other': 'No', 'vert_pgrd': 'No', 'vert_tgrd': 'No', 'vert_wall': 'No', 'horz_blck': 'No', 'horz_grate': 'No', 'horz_plant': 'No', 'horz_other': 'No', 'sidw_crack': 'No', 'sidw_raise': 'Yes', 'wire_htap': 'No', 'wire_prime': 'No', 'wire_2nd': 'No', 'wire_other': 'No', 'inf_canopy': 'No', 'inf_guard': 'No', 'inf_wires': 'No', 'inf_paving': 'No', 'inf_outlet': 'No', 'inf_shoes': 'No', 'inf_lights': 'No', 'inf_other': 'No', 'trunk_dmg': 'None', 'zipcode': 0, 'zip_city': '', 'cb_num': 0, 'borocode': 5, 'boroname': '5', 'cncldist': 0, 'st_assem': 0, 'st_senate': 0, 'nta': '', 'nta_name': '', 'boro_ct': None, 'x_sp': 0, 'y_sp': 0, 'objectid_1': 498267, 'location_1': '(0, 0)'}, {'objectid': 1090639, 'cen_year': 0, 'tree_dbh': 13, 'tree_loc': 'Assigned', 'pit_type': 'Lawn', 'soil_lvl': 'Level', 'status': 'Good', 'spc_latin': 'QUERCUS PALUSTRIS', 'spc_common': 'OAK, PIN', 'vert_other': 'No', 'vert_pgrd': 'No', 'vert_tgrd': 'No', 'vert_wall': 'No', 'horz_blck': 'No', 'horz_grate': 'No', 'horz_plant': 'No', 'horz_other': 'No', 'sidw_crack': 'No', 'sidw_raise': 'No', 'wire_htap': 'No', 'wire_prime': 'No', 'wire_2nd': 'No', 'wire_other': 'No', 'inf_canopy': 'No', 'inf_guard': 'No', 'inf_wires': 'No', 'inf_paving': 'No', 'inf_outlet': 'No', 'inf_shoes': 'No', 'inf_lights': 'No', 'inf_other': 'No', 'trunk_dmg': 'None', 'zipcode': 0, 'zip_city': '', 'cb_num': 0, 'borocode': 5, 'boroname': '5', 'cncldist': 0, 'st_assem': 0, 'st_senate': 0, 'nta': '', 'nta_name': '', 'boro_ct': None, 'x_sp': 0, 'y_sp': 0, 'objectid_1': 498266, 'location_1': '(0, 0)'}, {'objectid': 1091294, 'cen_year': 0, 'tree_dbh': 8, 'tree_loc': 'Front', 'pit_type': 'Lawn', 'soil_lvl': 'Level', 'status': 'Good', 'spc_latin': 'UNKNOWN', 'spc_common': 'UNKNOWN', 'vert_other': 'No', 'vert_pgrd': 'No', 'vert_tgrd': 'No', 'vert_wall': 'No', 'horz_blck': 'No', 'horz_grate': 'No', 'horz_plant': 'No', 'horz_other': 'No', 'sidw_crack': 'No', 'sidw_raise': 'No', 'wire_htap': 'No', 'wire_prime': 'No', 'wire_2nd': 'No', 'wire_other': 'No', 'inf_canopy': 'No', 'inf_guard': 'No', 'inf_wires': 'No', 'inf_paving': 'No', 'inf_outlet': 'No', 'inf_shoes': 'No', 'inf_lights': 'No', 'inf_other': 'No', 'trunk_dmg': 'None', 'zipcode': 0, 'zip_city': '', 'cb_num': 0, 'borocode': 5, 'boroname': '5', 'cncldist': 0, 'st_assem': 0, 'st_senate': 0, 'nta': '', 'nta_name': '', 'boro_ct': None, 'x_sp': 0, 'y_sp': 0, 'objectid_1': 498921, 'location_1': '(0, 0)'}, {'objectid': 1099282, 'cen_year': 0, 'tree_dbh': 13, 'tree_loc': 'Front', 'pit_type': 'Lawn', 'soil_lvl': 'Level', 'status': 'Good', 'spc_latin': 'PLATANUS ACERIFOLIA', 'spc_common': 'LONDON PLANETREE', 'vert_other': 'No', 'vert_pgrd': 'Yes', 'vert_tgrd': 'No', 'vert_wall': 'No', 'horz_blck': 'No', 'horz_grate': 'No', 'horz_plant': 'No', 'horz_other': 'No', 'sidw_crack': 'No', 'sidw_raise': 'No', 'wire_htap': 'No', 'wire_prime': 'No', 'wire_2nd': 'No', 'wire_other': 'No', 'inf_canopy': 'No', 'inf_guard': 'No', 'inf_wires': 'No', 'inf_paving': 'No', 'inf_outlet': 'No', 'inf_shoes': 'No', 'inf_lights': 'No', 'inf_other': 'No', 'trunk_dmg': 'None', 'zipcode': 0, 'zip_city': '', 'cb_num': 0, 'borocode': 5, 'boroname': '5', 'cncldist': 0, 'st_assem': 0, 'st_senate': 0, 'nta': '', 'nta_name': '', 'boro_ct': None, 'x_sp': 0, 'y_sp': 0, 'objectid_1': 506909, 'location_1': '(0, 0)'}, {'objectid': 1094575, 'cen_year': 0, 'tree_dbh': 1, 'tree_loc': 'Side', 'pit_type': 'Lawn', 'soil_lvl': 'Level', 'status': 'Excellent', 'spc_latin': 'UNKNOWN', 'spc_common': 'UNKNOWN', 'vert_other': 'No', 'vert_pgrd': 'No', 'vert_tgrd': 'No', 'vert_wall': 'No', 'horz_blck': 'No', 'horz_grate': 'No', 'horz_plant': 'No', 'horz_other': 'No', 'sidw_crack': 'No', 'sidw_raise': 'No', 'wire_htap': 'No', 'wire_prime': 'No', 'wire_2nd': 'No', 'wire_other': 'No', 'inf_canopy': 'No', 'inf_guard': 'No', 'inf_wires': 'No', 'inf_paving': 'No', 'inf_outlet': 'No', 'inf_shoes': 'No', 'inf_lights': 'No', 'inf_other': 'No', 'trunk_dmg': 'None', 'zipcode': 0, 'zip_city': '', 'cb_num': 0, 'borocode': 5, 'boroname': '5', 'cncldist': 0, 'st_assem': 0, 'st_senate': 0, 'nta': '', 'nta_name': '', 'boro_ct': None, 'x_sp': 0, 'y_sp': 0, 'objectid_1': 502202, 'location_1': '(0, 0)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2012
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': 'VTS', 'pickup_datetime': '2012-07-25 10:02:00+00:00', 'dropoff_datetime': '2012-07-25 10:02:00+00:00', 'passenger_count': 1, 'trip_distance': 0.02, 'pickup_longitude': -73.955998, 'pickup_latitude': 40.767542, 'rate_code': 4, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.955957, 'dropoff_latitude': 40.767598, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2012-06-01 10:11:00+00:00', 'dropoff_datetime': '2012-06-01 10:11:00+00:00', 'passenger_count': 5, 'trip_distance': 0.0, 'pickup_longitude': -73.981448, 'pickup_latitude': 40.773438, 'rate_code': 4, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.981512, 'dropoff_latitude': 40.773435, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2012-03-23 07:46:00+00:00', 'dropoff_datetime': '2012-03-23 07:46:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.937827, 'pickup_latitude': 40.758252, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.937827, 'dropoff_latitude': 40.758252, 'payment_type': 'CRD', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2012-10-20 10:18:00+00:00', 'dropoff_datetime': '2012-10-20 10:18:00+00:00', 'passenger_count': 2, 'trip_distance': 0.0, 'pickup_longitude': -73.978698, 'pickup_latitude': 40.762497, 'rate_code': 4, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.978698, 'dropoff_latitude': 40.762497, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2012-01-18 14:15:00+00:00', 'dropoff_datetime': '2012-01-18 14:15:00+00:00', 'passenger_count': 1, 'trip_distance': 0.01, 'pickup_longitude': -73.98847, 'pickup_latitude': 40.736818, 'rate_code': 4, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.988433, 'dropoff_latitude': 40.736895, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2015
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': '2', 'pickup_datetime': '2015-08-18 05:56:49+00:00', 'dropoff_datetime': '2015-08-18 05:57:01+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.90199279785156, 'pickup_latitude': 40.76367950439453, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.90203857421875, 'dropoff_latitude': 40.76372146606445, 'payment_type': '2', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2015-12-30 15:47:09+00:00', 'dropoff_datetime': '2015-12-30 15:47:42+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.9365463256836, 'pickup_latitude': 40.76464080810547, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.9365463256836, 'dropoff_latitude': 40.76464080810547, 'payment_type': '1', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2015-07-14 07:17:52+00:00', 'dropoff_datetime': '2015-07-14 07:18:58+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.90223693847656, 'pickup_latitude': 40.76414108276367, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.90225219726562, 'dropoff_latitude': 40.76411437988281, 'payment_type': '2', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2015-11-05 06:08:09+00:00', 'dropoff_datetime': '2015-11-05 06:09:23+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.90189361572266, 'pickup_latitude': 40.763877868652344, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.90190124511719, 'dropoff_latitude': 40.763877868652344, 'payment_type': '2', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}, {'vendor_id': '2', 'pickup_datetime': '2015-10-04 10:32:59+00:00', 'dropoff_datetime': '2015-10-04 10:33:13+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.93665313720703, 'pickup_latitude': 40.76456069946289, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.93687438964844, 'dropoff_latitude': 40.764652252197266, 'payment_type': '1', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': 0.0, 'total_amount': 0.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tree_census_2015
+Column name: tree_id Type: INT64 Description: Unique identification number for each tree point
+Column name: block_id Type: INT64 Description: Identifier linking each tree to the block in the blockface table/shapefile that it is mapped on.
+Column name: created_at Type: DATE Description: The date tree points were collected in the census software
+Column name: tree_dbh Type: INT64 Description: Diameter of the tree, measured at approximately 54" / 137cm above the ground.
+Column name: stump_diam Type: INT64 Description: Diameter of stump measured through the center, rounded to the nearest inch.
+Column name: curb_loc Type: STRING Description: Location of tree bed in relationship to the curb; trees are either along the curb (OnCurb) or offset from the curb (OffsetFromCurb)
+Column name: status Type: STRING Description: Indicates whether the tree is alive, standing dead, or a stump.
+Column name: health Type: STRING Description: Indicates the user's perception of tree health.
+Column name: spc_latin Type: STRING Description: Scientific name for species, e.g. "Acer rubrum"
+Column name: spc_common Type: STRING Description: Common name for species, e.g. "red maple"
+Column name: steward Type: STRING Description: Indicates the number of unique signs of stewardship observed for this tree. Not recorded for stumps or dead trees.
+Column name: guards Type: STRING Description: Indicates whether a guard is present, and if the user felt it was a helpful or harmful guard. Not recorded for dead trees and stumps
+Column name: sidewalk Type: STRING Description: Indicates whether one of the sidewalk flags immediately adjacent to the tree was damaged, cracked, or lifted. Not recorded for dead trees and stumps.
+Column name: user_type Type: STRING Description: This field describes the category of user who collected this tree point's data.
+Column name: problems Type: STRING
+Column name: root_stone Type: STRING Description: Indicates the presence of a root problem caused by paving stones in tree bed
+Column name: root_grate Type: STRING Description: Indicates the presence of a root problem caused by metal grates in tree bed
+Column name: root_other Type: STRING Description: Indicates the presence of other root problems
+Column name: trunk_wire Type: STRING Description: Indicates the presence of a trunk problem caused by wires or rope wrapped around the trunk
+Column name: trnk_light Type: STRING Description: Indicates the presence of a trunk problem caused by lighting installed on the tree
+Column name: trnk_other Type: STRING Description: Indicates the presence of other trunk problems
+Column name: brch_light Type: STRING Description: Indicates the presence of a branch problem caused by lights (usually string lights) or wires in the branches
+Column name: brch_shoe Type: STRING Description: Indicates the presence of a branch problem caused by sneakers in the branches
+Column name: brch_other Type: STRING Description: Indicates the presence of other branch problems
+Column name: address Type: STRING Description: Nearest estimated address to tree
+Column name: zipcode Type: INT64 Description: Five-digit zipcode in which tree is located
+Column name: zip_city Type: STRING Description: City as derived from zipcode. This is often (but not always) the same as borough.
+Column name: cb_num Type: INT64 Description: Community board in which tree point is located
+Column name: borocode Type: INT64 Description: Code for borough in which tree point is located
+Column name: boroname Type: STRING Description: Name of borough in which tree point is located
+Column name: cncldist Type: INT64 Description: Council district in which tree point is located
+Column name: st_assem Type: INT64 Description: State Assembly District in which tree point is located
+Column name: st_senate Type: INT64 Description: State Senate District in which tree point is located
+Column name: nta Type: STRING Description: This is the NTA Code corresponding to the neighborhood tabulation area from the 2010 US Census that the tree point falls into.
+Column name: nta_name Type: STRING Description: This is the NTA name corresponding to the neighborhood tabulation area from the 2010 US Census that the tree point falls into.
+Column name: boro_ct Type: INT64 Description: This is the boro_ct identifyer for the census tract that the tree point falls into.
+Column name: state Type: STRING Description: All features given value 'New York'
+Column name: latitude Type: FLOAT64 Description: Latitude of point, in decimal degrees
+Column name: longitude Type: FLOAT64 Description: Longitude of point, in decimal degrees
+Column name: x_sp Type: FLOAT64 Description: X coordinate, in state plane. Units are feet.
+Column name: y_sp Type: FLOAT64 Description: Y coordinate, in state plane. Units are feet
+Sample rows:
+[{'tree_id': 242259, 'block_id': 111782, 'created_at': '2015-09-20', 'tree_dbh': 5, 'stump_diam': 0, 'curb_loc': 'OffsetFromCurb', 'status': 'Dead', 'health': '', 'spc_latin': '', 'spc_common': '', 'steward': '', 'guards': '', 'sidewalk': '', 'user_type': 'Volunteer', 'problems': '', 'root_stone': 'No', 'root_grate': 'No', 'root_other': 'No', 'trunk_wire': 'No', 'trnk_light': 'No', 'trnk_other': 'No', 'brch_light': 'No', 'brch_shoe': 'No', 'brch_other': 'No', 'address': '991 5 AVENUE', 'zipcode': 83, 'zip_city': 'Central Park', 'cb_num': 108, 'borocode': 1, 'boroname': 'Manhattan', 'cncldist': 6, 'st_assem': 69, 'st_senate': 29, 'nta': 'MN40', 'nta_name': 'Upper East Side-Carnegie Hill', 'boro_ct': 1014300, 'state': 'New York', 'latitude': 40.77784648, 'longitude': -73.96324124, 'x_sp': 994430.5974, 'y_sp': 222669.4113}, {'tree_id': 407391, 'block_id': 111770, 'created_at': '2015-10-31', 'tree_dbh': 4, 'stump_diam': 0, 'curb_loc': 'OffsetFromCurb', 'status': 'Dead', 'health': '', 'spc_latin': '', 'spc_common': '', 'steward': '', 'guards': '', 'sidewalk': '', 'user_type': 'Volunteer', 'problems': '', 'root_stone': 'No', 'root_grate': 'No', 'root_other': 'No', 'trunk_wire': 'No', 'trnk_light': 'No', 'trnk_other': 'No', 'brch_light': 'No', 'brch_shoe': 'No', 'brch_other': 'No', 'address': '871 5 AVENUE', 'zipcode': 83, 'zip_city': 'Central Park', 'cb_num': 108, 'borocode': 1, 'boroname': 'Manhattan', 'cncldist': 6, 'st_assem': 75, 'st_senate': 29, 'nta': 'MN40', 'nta_name': 'Upper East Side-Carnegie Hill', 'boro_ct': 1014300, 'state': 'New York', 'latitude': 40.77009288, 'longitude': -73.96890291, 'x_sp': 992863.5612, 'y_sp': 219843.9081}, {'tree_id': 216053, 'block_id': 304155, 'created_at': '2015-09-11', 'tree_dbh': 8, 'stump_diam': 0, 'curb_loc': 'OnCurb', 'status': 'Dead', 'health': '', 'spc_latin': '', 'spc_common': '', 'steward': '', 'guards': '', 'sidewalk': '', 'user_type': 'Volunteer', 'problems': '', 'root_stone': 'No', 'root_grate': 'No', 'root_other': 'No', 'trunk_wire': 'No', 'trnk_light': 'No', 'trnk_other': 'No', 'brch_light': 'No', 'brch_shoe': 'No', 'brch_other': 'No', 'address': '46-020 39 AVENUE', 'zipcode': 11104, 'zip_city': 'Sunnyside', 'cb_num': 402, 'borocode': 4, 'boroname': 'Queens', 'cncldist': 26, 'st_assem': 37, 'st_senate': 12, 'nta': 'QN31', 'nta_name': 'Hunters Point-Sunnyside-West Maspeth', 'boro_ct': 4016900, 'state': 'New York', 'latitude': 40.74920717, 'longitude': -73.91678727, 'x_sp': 1007306.261, 'y_sp': 212243.983}, {'tree_id': 372922, 'block_id': 304138, 'created_at': '2015-10-24', 'tree_dbh': 5, 'stump_diam': 0, 'curb_loc': 'OnCurb', 'status': 'Dead', 'health': '', 'spc_latin': '', 'spc_common': '', 'steward': '', 'guards': '', 'sidewalk': '', 'user_type': 'Volunteer', 'problems': '', 'root_stone': 'No', 'root_grate': 'No', 'root_other': 'No', 'trunk_wire': 'No', 'trnk_light': 'No', 'trnk_other': 'No', 'brch_light': 'No', 'brch_shoe': 'No', 'brch_other': 'No', 'address': '39-003 GOSMAN AVENUE', 'zipcode': 11104, 'zip_city': 'Sunnyside', 'cb_num': 402, 'borocode': 4, 'boroname': 'Queens', 'cncldist': 26, 'st_assem': 30, 'st_senate': 12, 'nta': 'QN31', 'nta_name': 'Hunters Point-Sunnyside-West Maspeth', 'boro_ct': 4016900, 'state': 'New York', 'latitude': 40.74893152, 'longitude': -73.91555844, 'x_sp': 1007646.837, 'y_sp': 212143.8825}, {'tree_id': 29179, 'block_id': 303241, 'created_at': '2015-06-22', 'tree_dbh': 5, 'stump_diam': 0, 'curb_loc': 'OnCurb', 'status': 'Dead', 'health': '', 'spc_latin': '', 'spc_common': '', 'steward': '', 'guards': '', 'sidewalk': '', 'user_type': 'Volunteer', 'problems': '', 'root_stone': 'No', 'root_grate': 'No', 'root_other': 'No', 'trunk_wire': 'No', 'trnk_light': 'No', 'trnk_other': 'No', 'brch_light': 'No', 'brch_shoe': 'No', 'brch_other': 'No', 'address': '47-051 40 STREET', 'zipcode': 11104, 'zip_city': 'Sunnyside', 'cb_num': 402, 'borocode': 4, 'boroname': 'Queens', 'cncldist': 26, 'st_assem': 37, 'st_senate': 12, 'nta': 'QN31', 'nta_name': 'Hunters Point-Sunnyside-West Maspeth', 'boro_ct': 4018502, 'state': 'New York', 'latitude': 40.74041546, 'longitude': -73.92487671, 'x_sp': 1005067.616, 'y_sp': 209038.8579}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_fhv_trips_2015
+Column name: location_id Type: INT64 Description: The TLC taxi zone of the trip pick-up.
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time of the trip pick-up.
+Column name: dispatching_base_num Type: STRING Description: The TLC Base License Number of the base that dispatched the trip.
+Column name: borough Type: STRING
+Column name: zone Type: STRING
+Column name: service_zone Type: STRING
+Sample rows:
+[{'location_id': None, 'pickup_datetime': '2015-12-16 14:00:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2015-06-03 07:00:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2015-10-15 11:00:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2015-05-18 07:40:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}, {'location_id': None, 'pickup_datetime': '2015-06-12 18:00:00+00:00', 'dispatching_base_num': 'B00001', 'borough': '', 'zone': '', 'service_zone': ''}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.citibike_stations
+Column name: station_id Type: STRING Description: Unique identifier of a station.
+Column name: name Type: STRING Description: Public name of the station.
+Column name: short_name Type: STRING Description: Short name or other type of identifier, as used by the data publisher.
+Column name: latitude Type: FLOAT64 Description: The latitude of station. The field value must be a valid WGS 84 latitude in decimal degrees format.
+Column name: longitude Type: FLOAT64 Description: The longitude of station. The field value must be a valid WGS 84 latitude in decimal degrees format.
+Column name: region_id Type: INT64 Description: ID of the region where station is located.
+Column name: rental_methods Type: STRING Description: Array of enumerables containing the payment methods accepted at this station.
+Column name: capacity Type: INT64 Description: ANumber of total docking points installed at this station, both available and unavailable.
+Column name: eightd_has_key_dispenser Type: BOOL
+Column name: num_bikes_available Type: INT64 Description: Number of bikes available for rental.
+Column name: num_bikes_disabled Type: INT64 Description: Number of disabled bikes at the station.
+Column name: num_docks_available Type: INT64 Description: Number of docks accepting bike returns.
+Column name: num_docks_disabled Type: INT64 Description: Number of empty but disabled dock points at the station.
+Column name: is_installed Type: BOOL Description: Is the station currently on the street?
+Column name: is_renting Type: BOOL Description: Is the station currently renting bikes?
+Column name: is_returning Type: BOOL Description: Is the station accepting bike returns?
+Column name: eightd_has_available_keys Type: BOOL
+Column name: last_reported Type: TIMESTAMP Description: Timestamp indicating the last time this station reported its status to the backend, in NYC local time.
+Sample rows:
+[{'station_id': '495', 'name': 'W 47 St & 10 Ave', 'short_name': '6824.07', 'latitude': 40.76269882, 'longitude': -73.99301222, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 0, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': True, 'is_renting': True, 'is_returning': True, 'eightd_has_available_keys': False, 'last_reported': '1970-01-02 00:00:00+00:00'}, {'station_id': '3171', 'name': 'Amsterdam Ave & W 82 St', 'short_name': '7360.10', 'latitude': 40.78524672, 'longitude': -73.97667321, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 0, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': '1970-01-02 00:00:00+00:00'}, {'station_id': '3603', 'name': '31 Ave & 30 St', 'short_name': '6857.09', 'latitude': 40.7647, 'longitude': -73.9240312, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 0, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': '1970-01-02 00:00:00+00:00'}, {'station_id': '3733', 'name': 'Avenue C & E 18 St', 'short_name': '5769.04', 'latitude': 40.730563, 'longitude': -73.973984, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 0, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': '1970-01-02 00:00:00+00:00'}, {'station_id': '3792', 'name': 'Columbus Dr at Exchange Pl', 'short_name': 'JC106', 'latitude': 40.71687, 'longitude': -74.03281, 'region_id': 70, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 0, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': '1970-01-02 00:00:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_green_trips_2014
+Column name: vendor_id Type: STRING Description: A code indicating the LPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc.
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was timed off
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was timed off.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value.
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter.
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included.
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: ehail_fee Type: FLOAT64
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips.
+Column name: payment_type Type: INT64 Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: distance_between_service Type: FLOAT64
+Column name: time_between_service Type: INT64
+Column name: trip_type Type: INT64 Description: A code indicating whether the trip was a street-hail or a dispatch that is automatically assigned based on the metered rate in use but can be altered by the driver. 1= Street-hail 2= Dispatch
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed on hailed trips at the flag drop. The improvement surcharge began being levied in 2015
+Sample rows:
+[{'vendor_id': '1', 'pickup_datetime': '2014-06-20 23:03:13+00:00', 'dropoff_datetime': '2014-06-20 23:03:50+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -74.03489685058594, 'pickup_latitude': 40.74329376220703, 'dropoff_longitude': -74.03489685058594, 'dropoff_latitude': 40.74329376220703, 'passenger_count': 1, 'trip_distance': 6.9, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 4, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2014-01-18 16:34:47+00:00', 'dropoff_datetime': '2014-01-18 16:48:50+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.88511657714844, 'pickup_latitude': 40.841575622558594, 'dropoff_longitude': -73.9043960571289, 'dropoff_latitude': 40.862796783447266, 'passenger_count': 1, 'trip_distance': 2.5, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2014-07-09 04:59:47+00:00', 'dropoff_datetime': '2014-07-09 05:04:47+00:00', 'store_and_fwd_flag': 'Y', 'rate_code': 5, 'pickup_longitude': -73.94544219970703, 'pickup_latitude': 40.784610748291016, 'dropoff_longitude': -73.9366226196289, 'dropoff_latitude': 40.7966423034668, 'passenger_count': 1, 'trip_distance': 1.1, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2014-02-02 20:49:50+00:00', 'dropoff_datetime': '2014-02-02 20:50:14+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.86698150634766, 'pickup_latitude': 40.751983642578125, 'dropoff_longitude': -73.86698150634766, 'dropoff_latitude': 40.751991271972656, 'passenger_count': 2, 'trip_distance': 3.8, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 3, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': nan}, {'vendor_id': '1', 'pickup_datetime': '2014-07-05 21:22:15+00:00', 'dropoff_datetime': '2014-07-05 21:22:31+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.89276123046875, 'pickup_latitude': 40.746734619140625, 'dropoff_longitude': -73.89276123046875, 'dropoff_latitude': 40.746734619140625, 'passenger_count': 1, 'trip_distance': 5.4, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': nan}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tree_species
+Column name: species_scientific_name Type: STRING
+Column name: species_common_name Type: STRING
+Column name: form Type: STRING
+Column name: growth_rate Type: STRING
+Column name: fall_color Type: STRING
+Column name: environmental_tolerances Type: STRING
+Column name: location_tolerances Type: STRING
+Column name: notes_suggested_cultivars Type: STRING
+Column name: tree_size Type: STRING
+Column name: comments Type: STRING
+Sample rows:
+[{'species_scientific_name': 'Quercus phellos', 'species_common_name': 'Willow Oak', 'form': 'Rounded', 'growth_rate': 'Slow', 'fall_color': 'Yellow/Orange', 'environmental_tolerances': 'Drought and Pollution Tolerant', 'location_tolerances': 'Median Tree', 'notes_suggested_cultivars': 'Plant Spring Only', 'tree_size': 'Large (Mature Height > 50 ft)', 'comments': ''}, {'species_scientific_name': 'Cotinus sp.', 'species_common_name': 'Smoke Tree', 'form': 'Rounded', 'growth_rate': 'Slow', 'fall_color': 'Red/Bronze', 'environmental_tolerances': 'none', 'location_tolerances': 'Small Tree Pit (<3 ft)', 'notes_suggested_cultivars': "'Royal Purple' or 'Grace'", 'tree_size': 'Small (Mature Height < 25 ft)', 'comments': ''}, {'species_scientific_name': "Prunus serrulata 'Kwanzan'", 'species_common_name': 'Japanese Flowering Cherry', 'form': 'Rounded', 'growth_rate': 'Slow', 'fall_color': 'Red/Orange', 'environmental_tolerances': 'none', 'location_tolerances': 'Small Tree Pit (<3 ft)', 'notes_suggested_cultivars': 'Double–flowering', 'tree_size': 'Small (Mature Height < 25 ft)', 'comments': ''}, {'species_scientific_name': 'Amelanchier sp.', 'species_common_name': 'Serviceberry', 'form': 'Rounded', 'growth_rate': 'Slow', 'fall_color': 'Red/ Yellow', 'environmental_tolerances': 'Wet Site and Shade Tolerant', 'location_tolerances': 'Small Tree Pit (<3 ft)', 'notes_suggested_cultivars': "'Autumn Sunset,' 'Cumulus,' and 'White Pillar'", 'tree_size': 'Small (Mature Height < 25 ft)', 'comments': ''}, {'species_scientific_name': 'Prunus padus', 'species_common_name': 'European Birdcherry', 'form': 'Rounded', 'growth_rate': 'Slow', 'fall_color': 'Yellow/Bronze', 'environmental_tolerances': 'none', 'location_tolerances': 'Small Tree Pit (<3 ft)', 'notes_suggested_cultivars': 'One of the First Trees to Leaf Out in the Spring', 'tree_size': 'Small (Mature Height < 25 ft)', 'comments': ''}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.citibike_trips
+Column name: tripduration Type: INT64 Description: Trip Duration (in seconds)
+Column name: starttime Type: TIMESTAMP Description: Start Time
+Column name: stoptime Type: TIMESTAMP Description: Stop Time
+Column name: start_station_id Type: INT64 Description: Start Station ID
+Column name: start_station_name Type: STRING Description: Start Station Name
+Column name: start_station_latitude Type: FLOAT64 Description: Start Station Latitude
+Column name: start_station_longitude Type: FLOAT64 Description: Start Station Longitude
+Column name: end_station_id Type: INT64 Description: End Station ID
+Column name: end_station_name Type: STRING Description: End Station Name
+Column name: end_station_latitude Type: FLOAT64 Description: End Station Latitude
+Column name: end_station_longitude Type: FLOAT64 Description: End Station Longitude
+Column name: bikeid Type: INT64 Description: Bike ID
+Column name: usertype Type: STRING Description: User Type (Customer = 24-hour pass or 7-day pass user, Subscriber = Annual Member)
+Column name: birth_year Type: INT64 Description: Year of Birth
+Column name: gender Type: STRING Description: Gender (unknown, male, female)
+Sample rows:
+[{'tripduration': 1367, 'starttime': '2016-08-07 14:42:39+00:00', 'stoptime': '2016-08-07 15:05:26+00:00', 'start_station_id': 520, 'start_station_name': 'W 52 St & 5 Ave', 'start_station_latitude': 40.75992262, 'start_station_longitude': -73.97648516, 'end_station_id': 3265, 'end_station_name': 'E 2 St & 2 Ave', 'end_station_latitude': 40.7245634290432, 'end_station_longitude': -73.9894437789917, 'bikeid': 17847, 'usertype': 'Customer', 'birth_year': None, 'gender': 'unknown'}, {'tripduration': 1405, 'starttime': '2016-09-27 17:51:51+00:00', 'stoptime': '2016-09-27 18:15:17+00:00', 'start_station_id': 520, 'start_station_name': 'W 52 St & 5 Ave', 'start_station_latitude': 40.75992262, 'start_station_longitude': -73.97648516, 'end_station_id': 263, 'end_station_name': 'Elizabeth St & Hester St', 'end_station_latitude': 40.717590818059804, 'end_station_longitude': -73.99622440338135, 'bikeid': 25536, 'usertype': 'Subscriber', 'birth_year': 1991, 'gender': 'male'}, {'tripduration': 335, 'starttime': '2015-11-16 16:22:47+00:00', 'stoptime': '2015-11-16 16:28:22+00:00', 'start_station_id': 520, 'start_station_name': 'W 52 St & 5 Ave', 'start_station_latitude': 40.75992262, 'start_station_longitude': -73.97648516, 'end_station_id': 3234, 'end_station_name': 'E 40 St & Madison Ave', 'end_station_latitude': 40.751593684511114, 'end_station_longitude': -73.98043155670166, 'bikeid': 14914, 'usertype': 'Subscriber', 'birth_year': 1959, 'gender': 'male'}, {'tripduration': 605, 'starttime': '2016-05-09 16:59:20+00:00', 'stoptime': '2016-05-09 17:09:25+00:00', 'start_station_id': 520, 'start_station_name': 'W 52 St & 5 Ave', 'start_station_latitude': 40.75992262, 'start_station_longitude': -73.97648516, 'end_station_id': 3236, 'end_station_name': 'W 42 St & Dyer Ave', 'end_station_latitude': 40.75898481399634, 'end_station_longitude': -73.99379968643188, 'bikeid': 18863, 'usertype': 'Subscriber', 'birth_year': 1960, 'gender': 'male'}, {'tripduration': 579, 'starttime': '2016-05-31 17:08:55+00:00', 'stoptime': '2016-05-31 17:18:34+00:00', 'start_station_id': 520, 'start_station_name': 'W 52 St & 5 Ave', 'start_station_latitude': 40.75992262, 'start_station_longitude': -73.97648516, 'end_station_id': 3236, 'end_station_name': 'W 42 St & Dyer Ave', 'end_station_latitude': 40.75898481399634, 'end_station_longitude': -73.99379968643188, 'bikeid': 14917, 'usertype': 'Subscriber', 'birth_year': 1985, 'gender': 'male'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2011
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': 'CMT', 'pickup_datetime': '2011-04-28 12:25:59+00:00', 'dropoff_datetime': '2011-04-28 12:26:15+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': 0.0, 'dropoff_latitude': 0.0, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'CMT', 'pickup_datetime': '2011-07-28 23:41:56+00:00', 'dropoff_datetime': '2011-07-28 23:50:49+00:00', 'passenger_count': 1, 'trip_distance': 2.8, 'pickup_longitude': -74.001251, 'pickup_latitude': 40.736927, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.992208, 'dropoff_latitude': 40.770918, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2011-02-15 09:13:00+00:00', 'dropoff_datetime': '2011-02-15 09:13:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.937427, 'pickup_latitude': 40.758235, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.937507, 'dropoff_latitude': 40.758308, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'VTS', 'pickup_datetime': '2011-01-21 14:44:00+00:00', 'dropoff_datetime': '2011-01-21 14:44:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.951653, 'pickup_latitude': 40.76819, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.951653, 'dropoff_latitude': 40.76819, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}, {'vendor_id': 'CMT', 'pickup_datetime': '2011-01-18 22:36:26+00:00', 'dropoff_datetime': '2011-01-18 23:32:00+00:00', 'passenger_count': 1, 'trip_distance': 4.5, 'pickup_longitude': -73.984996, 'pickup_latitude': 40.746676, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.994003, 'dropoff_latitude': 40.772026, 'payment_type': 'CSH', 'fare_amount': 2.5, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 2.5}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_green_trips_2016
+Column name: vendor_id Type: STRING Description: A code indicating the LPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc.
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was timed off.
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was timed off.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value.
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included.
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: ehail_fee Type: FLOAT64
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips.
+Column name: payment_type Type: INT64 Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: distance_between_service Type: FLOAT64
+Column name: time_between_service Type: INT64
+Column name: trip_type Type: INT64 Description: A code indicating whether the trip was a street-hail or a dispatch that is automatically assigned based on the metered rate in use but can be altered by the driver. 1= Street-hail 2= Dispatch
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed on hailed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Sample rows:
+[{'vendor_id': '2', 'pickup_datetime': '2016-01-04 12:10:34+00:00', 'dropoff_datetime': 'NaT', 'store_and_fwd_flag': '', 'rate_code': 5, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'dropoff_longitude': -73.94173431396484, 'dropoff_latitude': 40.83938980102539, 'passenger_count': None, 'trip_distance': nan, 'fare_amount': nan, 'extra': nan, 'mta_tax': nan, 'tip_amount': nan, 'tolls_amount': nan, 'ehail_fee': nan, 'total_amount': nan, 'payment_type': None, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': 0.0}, {'vendor_id': '1', 'pickup_datetime': '2016-03-10 03:42:03+00:00', 'dropoff_datetime': 'NaT', 'store_and_fwd_flag': '', 'rate_code': 1, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'dropoff_longitude': 0.0, 'dropoff_latitude': 0.0, 'passenger_count': None, 'trip_distance': nan, 'fare_amount': nan, 'extra': nan, 'mta_tax': nan, 'tip_amount': nan, 'tolls_amount': nan, 'ehail_fee': nan, 'total_amount': nan, 'payment_type': None, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': 0.3}, {'vendor_id': '1', 'pickup_datetime': '2016-03-10 09:42:15+00:00', 'dropoff_datetime': 'NaT', 'store_and_fwd_flag': '', 'rate_code': 1, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'dropoff_longitude': -73.97920227050781, 'dropoff_latitude': 40.78184127807617, 'passenger_count': None, 'trip_distance': nan, 'fare_amount': nan, 'extra': nan, 'mta_tax': nan, 'tip_amount': nan, 'tolls_amount': nan, 'ehail_fee': nan, 'total_amount': nan, 'payment_type': None, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': 0.3}, {'vendor_id': '1', 'pickup_datetime': '2016-06-21 15:07:53+00:00', 'dropoff_datetime': 'NaT', 'store_and_fwd_flag': '', 'rate_code': 1, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'dropoff_longitude': -73.89466857910156, 'dropoff_latitude': 40.746437072753906, 'passenger_count': None, 'trip_distance': nan, 'fare_amount': nan, 'extra': nan, 'mta_tax': nan, 'tip_amount': nan, 'tolls_amount': nan, 'ehail_fee': nan, 'total_amount': nan, 'payment_type': None, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': 0.3}, {'vendor_id': '2', 'pickup_datetime': '2016-05-07 06:25:06+00:00', 'dropoff_datetime': 'NaT', 'store_and_fwd_flag': '', 'rate_code': 5, 'pickup_longitude': 0.0, 'pickup_latitude': 0.0, 'dropoff_longitude': -73.92227935791016, 'dropoff_latitude': 40.67008972167969, 'passenger_count': None, 'trip_distance': nan, 'fare_amount': nan, 'extra': nan, 'mta_tax': nan, 'tip_amount': nan, 'tolls_amount': nan, 'ehail_fee': nan, 'total_amount': nan, 'payment_type': None, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': None, 'imp_surcharge': 0.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_green_trips_2015
+Column name: vendor_id Type: STRING Description: A code indicating the LPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc.
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was timed off
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was timed off.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use.
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included.
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip
+Column name: ehail_fee Type: FLOAT64
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Column name: payment_type Type: INT64 Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: distance_between_service Type: FLOAT64
+Column name: time_between_service Type: INT64
+Column name: trip_type Type: INT64 Description: A code indicating whether the trip was a street-hail or a dispatch that is automatically assigned based on the metered rate in use but can be altered by the driver. 1= Street-hail 2= Dispatch
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed on hailed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Sample rows:
+[{'vendor_id': '1', 'pickup_datetime': '2015-04-25 02:35:53+00:00', 'dropoff_datetime': '2015-04-25 02:40:48+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.90876007080078, 'pickup_latitude': 40.706687927246094, 'dropoff_longitude': -73.92520904541016, 'dropoff_latitude': 40.69826126098633, 'passenger_count': 1, 'trip_distance': 1.3, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': 0.0}, {'vendor_id': '1', 'pickup_datetime': '2015-05-15 04:07:32+00:00', 'dropoff_datetime': '2015-05-15 04:40:53+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.8848648071289, 'pickup_latitude': 40.8134651184082, 'dropoff_longitude': -73.90690612792969, 'dropoff_latitude': 40.82597351074219, 'passenger_count': 1, 'trip_distance': 4.3, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': 0.0}, {'vendor_id': '1', 'pickup_datetime': '2015-10-23 10:44:28+00:00', 'dropoff_datetime': '2015-10-23 10:50:52+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.92927551269531, 'pickup_latitude': 40.76120376586914, 'dropoff_longitude': -73.91886901855469, 'dropoff_latitude': 40.765689849853516, 'passenger_count': 1, 'trip_distance': 0.9, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': 0.0}, {'vendor_id': '1', 'pickup_datetime': '2015-07-30 23:59:28+00:00', 'dropoff_datetime': '2015-07-30 23:59:54+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.87706756591797, 'pickup_latitude': 40.75157165527344, 'dropoff_longitude': -73.87706756591797, 'dropoff_latitude': 40.7515754699707, 'passenger_count': 1, 'trip_distance': 0.1, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 3, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': 0.0}, {'vendor_id': '1', 'pickup_datetime': '2015-11-26 01:29:27+00:00', 'dropoff_datetime': '2015-11-26 01:34:41+00:00', 'store_and_fwd_flag': 'N', 'rate_code': 5, 'pickup_longitude': -73.89570617675781, 'pickup_latitude': 40.882347106933594, 'dropoff_longitude': -73.9077377319336, 'dropoff_latitude': 40.88149642944336, 'passenger_count': 1, 'trip_distance': 1.1, 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'ehail_fee': nan, 'total_amount': 0.0, 'payment_type': 2, 'distance_between_service': nan, 'time_between_service': None, 'trip_type': 2, 'imp_surcharge': 0.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.tlc_yellow_trips_2013
+Column name: vendor_id Type: STRING Description: A code indicating the TPEP provider that provided the record. 1= Creative Mobile Technologies, LLC; 2= VeriFone Inc
+Column name: pickup_datetime Type: TIMESTAMP Description: The date and time when the meter was engaged.
+Column name: dropoff_datetime Type: TIMESTAMP Description: The date and time when the meter was disengaged.
+Column name: passenger_count Type: INT64 Description: The number of passengers in the vehicle. This is a driver-entered value
+Column name: trip_distance Type: FLOAT64 Description: The elapsed trip distance in miles reported by the taximeter.
+Column name: pickup_longitude Type: FLOAT64 Description: Longitude where the meter was engaged.
+Column name: pickup_latitude Type: FLOAT64 Description: Latitude where the meter was engaged.
+Column name: rate_code Type: INT64 Description: The final rate code in effect at the end of the trip. 1= Standard rate 2=JFK 3=Newark 4=Nassau or Westchester 5=Negotiated fare 6=Group ride
+Column name: store_and_fwd_flag Type: STRING Description: This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y= store and forward trip N= not a store and forward trip
+Column name: dropoff_longitude Type: FLOAT64 Description: Longitude where the meter was disengaged
+Column name: dropoff_latitude Type: FLOAT64 Description: Latitude where the meter was disengaged.
+Column name: payment_type Type: STRING Description: A numeric code signifying how the passenger paid for the trip. 1= Credit card 2= Cash 3= No charge 4= Dispute 5= Unknown 6= Voided trip
+Column name: fare_amount Type: FLOAT64 Description: The time-and-distance fare calculated by the meter
+Column name: extra Type: FLOAT64 Description: Miscellaneous extras and surcharges. Currently, this only includes the $0.50 and $1 rush hour and overnight charges.
+Column name: mta_tax Type: FLOAT64 Description: $0.50 MTA tax that is automatically triggered based on the metered rate in use
+Column name: tip_amount Type: FLOAT64 Description: Tip amount – This field is automatically populated for credit card tips. Cash tips are not included
+Column name: tolls_amount Type: FLOAT64 Description: Total amount of all tolls paid in trip.
+Column name: imp_surcharge Type: FLOAT64 Description: $0.30 improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015.
+Column name: total_amount Type: FLOAT64 Description: The total amount charged to passengers. Does not include cash tips
+Sample rows:
+[{'vendor_id': 'CMT', 'pickup_datetime': '2013-08-10 10:27:54+00:00', 'dropoff_datetime': '2013-08-10 10:29:37+00:00', 'passenger_count': 1, 'trip_distance': 0.1, 'pickup_longitude': -73.99058, 'pickup_latitude': 40.756438, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.992643, 'dropoff_latitude': 40.757762, 'payment_type': 'NOC', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'VTS', 'pickup_datetime': '2013-08-28 13:26:00+00:00', 'dropoff_datetime': '2013-08-28 13:27:00+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.969807, 'pickup_latitude': 40.750547, 'rate_code': 1, 'store_and_fwd_flag': '', 'dropoff_longitude': -73.969682, 'dropoff_latitude': 40.750507, 'payment_type': 'CSH', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2013-08-07 21:28:25+00:00', 'dropoff_datetime': '2013-08-07 21:28:30+00:00', 'passenger_count': 0, 'trip_distance': 1.8, 'pickup_longitude': -73.983216, 'pickup_latitude': 40.750969, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.983238, 'dropoff_latitude': 40.750952, 'payment_type': 'CSH', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2013-08-01 00:36:11+00:00', 'dropoff_datetime': '2013-08-01 00:37:18+00:00', 'passenger_count': 1, 'trip_distance': 1.6, 'pickup_longitude': -73.992565, 'pickup_latitude': 40.724502, 'rate_code': 5, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.993418, 'dropoff_latitude': 40.722002, 'payment_type': 'NOC', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}, {'vendor_id': 'CMT', 'pickup_datetime': '2013-08-07 14:45:16+00:00', 'dropoff_datetime': '2013-08-07 14:46:31+00:00', 'passenger_count': 1, 'trip_distance': 0.0, 'pickup_longitude': -73.902027, 'pickup_latitude': 40.763803, 'rate_code': 1, 'store_and_fwd_flag': 'N', 'dropoff_longitude': -73.902034, 'dropoff_latitude': 40.763804, 'payment_type': 'CSH', 'fare_amount': 0.0, 'extra': 0.0, 'mta_tax': 0.0, 'tip_amount': 0.0, 'tolls_amount': 0.0, 'imp_surcharge': nan, 'total_amount': 0.0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.311_service_requests
+Column name: unique_key Type: INT64
+Column name: created_date Type: TIMESTAMP
+Column name: closed_date Type: TIMESTAMP
+Column name: agency Type: STRING
+Column name: agency_name Type: STRING
+Column name: complaint_type Type: STRING
+Column name: descriptor Type: STRING
+Column name: location_type Type: STRING
+Column name: incident_zip Type: STRING
+Column name: incident_address Type: STRING
+Column name: street_name Type: STRING
+Column name: cross_street_1 Type: STRING
+Column name: cross_street_2 Type: STRING
+Column name: intersection_street_1 Type: STRING
+Column name: intersection_street_2 Type: STRING
+Column name: address_type Type: STRING
+Column name: city Type: STRING
+Column name: landmark Type: STRING
+Column name: facility_type Type: STRING
+Column name: status Type: STRING
+Column name: due_date Type: TIMESTAMP
+Column name: resolution_description Type: STRING
+Column name: resolution_action_updated_date Type: TIMESTAMP
+Column name: community_board Type: STRING
+Column name: borough Type: STRING
+Column name: x_coordinate Type: INT64
+Column name: y_coordinate Type: INT64
+Column name: park_facility_name Type: STRING
+Column name: park_borough Type: STRING
+Column name: bbl Type: INT64
+Column name: open_data_channel_type Type: STRING
+Column name: vehicle_type Type: STRING
+Column name: taxi_company_borough Type: STRING
+Column name: taxi_pickup_location Type: STRING
+Column name: bridge_highway_name Type: STRING
+Column name: bridge_highway_direction Type: STRING
+Column name: road_ramp Type: STRING
+Column name: bridge_highway_segment Type: STRING
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: location Type: STRING
+Sample rows:
+[{'unique_key': 52528578, 'created_date': '2021-11-15 03:44:35+00:00', 'closed_date': '2021-11-22 19:32:48+00:00', 'agency': 'DHS', 'agency_name': 'Department of Homeless Services', 'complaint_type': 'Homeless Person Assistance', 'descriptor': None, 'location_type': 'Subway', 'incident_zip': None, 'incident_address': None, 'street_name': None, 'cross_street_1': None, 'cross_street_2': None, 'intersection_street_1': None, 'intersection_street_2': None, 'address_type': 'ADDRESS', 'city': None, 'landmark': None, 'facility_type': None, 'status': 'Closed', 'due_date': 'NaT', 'resolution_description': 'The Department of Homeless Services has sent a mobile outreach response team to the location.', 'resolution_action_updated_date': '2021-11-15 04:44:17+00:00', 'community_board': 'Unspecified MANHATTAN', 'borough': 'MANHATTAN', 'x_coordinate': 984878, 'y_coordinate': 208075, 'park_facility_name': 'Unspecified', 'park_borough': 'MANHATTAN', 'bbl': None, 'open_data_channel_type': 'MOBILE', 'vehicle_type': None, 'taxi_company_borough': None, 'taxi_pickup_location': None, 'bridge_highway_name': 'F', 'bridge_highway_direction': 'F M Uptown & Queens', 'road_ramp': None, 'bridge_highway_segment': 'Platform', 'latitude': 40.73779442489342, 'longitude': -73.99773386344371, 'location': '(40.73779442489342, -73.99773386344371)'}, {'unique_key': 44228236, 'created_date': '2019-11-04 14:20:06+00:00', 'closed_date': '2019-11-04 18:15:43+00:00', 'agency': 'NYPD', 'agency_name': 'New York City Police Department', 'complaint_type': 'Homeless Encampment', 'descriptor': None, 'location_type': 'Street/Sidewalk', 'incident_zip': '10011', 'incident_address': 'WEST   15 STREET', 'street_name': 'WEST   15 STREET', 'cross_street_1': '5 AVENUE', 'cross_street_2': '6 AVENUE', 'intersection_street_1': '5 AVENUE', 'intersection_street_2': '6 AVENUE', 'address_type': None, 'city': None, 'landmark': None, 'facility_type': None, 'status': 'Closed', 'due_date': 'NaT', 'resolution_description': 'The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time.', 'resolution_action_updated_date': '2019-11-04 18:15:55+00:00', 'community_board': 'Unspecified MANHATTAN', 'borough': 'MANHATTAN', 'x_coordinate': None, 'y_coordinate': None, 'park_facility_name': 'Unspecified', 'park_borough': 'MANHATTAN', 'bbl': None, 'open_data_channel_type': 'PHONE', 'vehicle_type': None, 'taxi_company_borough': None, 'taxi_pickup_location': None, 'bridge_highway_name': None, 'bridge_highway_direction': None, 'road_ramp': None, 'bridge_highway_segment': None, 'latitude': nan, 'longitude': nan, 'location': None}, {'unique_key': 53578035, 'created_date': '2022-03-06 15:02:29+00:00', 'closed_date': '2022-03-06 15:15:53+00:00', 'agency': 'NYPD', 'agency_name': 'New York City Police Department', 'complaint_type': 'Encampment', 'descriptor': None, 'location_type': 'Subway', 'incident_zip': None, 'incident_address': None, 'street_name': None, 'cross_street_1': None, 'cross_street_2': None, 'intersection_street_1': None, 'intersection_street_2': None, 'address_type': None, 'city': None, 'landmark': None, 'facility_type': None, 'status': 'Closed', 'due_date': 'NaT', 'resolution_description': 'The Police Department visited the location and no Encampment was found.', 'resolution_action_updated_date': '2022-03-06 15:15:57+00:00', 'community_board': 'Unspecified MANHATTAN', 'borough': 'MANHATTAN', 'x_coordinate': 986905, 'y_coordinate': 207081, 'park_facility_name': 'Unspecified', 'park_borough': 'MANHATTAN', 'bbl': None, 'open_data_channel_type': 'MOBILE', 'vehicle_type': None, 'taxi_company_borough': None, 'taxi_pickup_location': None, 'bridge_highway_name': '4', 'bridge_highway_direction': '4 5 6 Uptown & The Bronx', 'road_ramp': None, 'bridge_highway_segment': 'Platform', 'latitude': 40.7350657642674, 'longitude': -73.99041983091914, 'location': '(40.7350657642674, -73.99041983091914)'}, {'unique_key': 52161622, 'created_date': '2021-10-12 09:33:23+00:00', 'closed_date': '2021-10-18 11:49:08+00:00', 'agency': 'DHS', 'agency_name': 'Department of Homeless Services', 'complaint_type': 'Encampment', 'descriptor': None, 'location_type': 'Bridge', 'incident_zip': None, 'incident_address': None, 'street_name': None, 'cross_street_1': None, 'cross_street_2': None, 'intersection_street_1': None, 'intersection_street_2': None, 'address_type': None, 'city': None, 'landmark': None, 'facility_type': None, 'status': 'Closed', 'due_date': 'NaT', 'resolution_description': 'The Department of Homeless Services (DHS) visited the location and is coordinating with their agency partners to address the condition. No further information will be available with 311.', 'resolution_action_updated_date': '2021-10-18 11:49:12+00:00', 'community_board': 'Unspecified MANHATTAN', 'borough': 'MANHATTAN', 'x_coordinate': None, 'y_coordinate': None, 'park_facility_name': 'Unspecified', 'park_borough': 'MANHATTAN', 'bbl': None, 'open_data_channel_type': 'ONLINE', 'vehicle_type': None, 'taxi_company_borough': None, 'taxi_pickup_location': None, 'bridge_highway_name': 'Manhattan Br', 'bridge_highway_direction': 'Manhattan Bound', 'road_ramp': 'Roadway', 'bridge_highway_segment': 'Roadway', 'latitude': nan, 'longitude': nan, 'location': None}, {'unique_key': 51523512, 'created_date': '2021-08-14 04:26:34+00:00', 'closed_date': '2021-08-14 10:16:25+00:00', 'agency': 'NYPD', 'agency_name': 'New York City Police Department', 'complaint_type': 'Encampment', 'descriptor': None, 'location_type': 'Subway', 'incident_zip': None, 'incident_address': None, 'street_name': None, 'cross_street_1': None, 'cross_street_2': None, 'intersection_street_1': None, 'intersection_street_2': None, 'address_type': None, 'city': None, 'landmark': None, 'facility_type': None, 'status': 'Closed', 'due_date': 'NaT', 'resolution_description': 'The Police Department visited the location and no Encampment was found.', 'resolution_action_updated_date': '2021-08-14 10:16:29+00:00', 'community_board': 'Unspecified QUEENS', 'borough': 'QUEENS', 'x_coordinate': 1016943, 'y_coordinate': 209794, 'park_facility_name': 'Unspecified', 'park_borough': 'QUEENS', 'bbl': None, 'open_data_channel_type': 'MOBILE', 'vehicle_type': None, 'taxi_company_borough': None, 'taxi_pickup_location': None, 'bridge_highway_name': 'R', 'bridge_highway_direction': 'M R to Forest Hills', 'road_ramp': None, 'bridge_highway_segment': 'Platform', 'latitude': 40.742452245537685, 'longitude': -73.88201910140538, 'location': '(40.742452245537685, -73.88201910140538)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.new_york.nypd_mv_collisions
+Column name: borough Type: STRING
+Column name: contributing_factor_vehicle_1 Type: STRING
+Column name: contributing_factor_vehicle_2 Type: STRING
+Column name: contributing_factor_vehicle_3 Type: STRING
+Column name: contributing_factor_vehicle_4 Type: STRING
+Column name: contributing_factor_vehicle_5 Type: STRING
+Column name: cross_street_name Type: STRING
+Column name: timestamp Type: TIMESTAMP
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: location Type: STRING
+Column name: number_of_cyclist_injured Type: INT64
+Column name: number_of_cyclist_killed Type: INT64
+Column name: number_of_motorist_injured Type: INT64
+Column name: number_of_motorist_killed Type: INT64
+Column name: number_of_pedestrians_injured Type: INT64
+Column name: number_of_pedestrians_killed Type: INT64
+Column name: number_of_persons_injured Type: INT64
+Column name: number_of_persons_killed Type: INT64
+Column name: off_street_name Type: STRING
+Column name: on_street_name Type: STRING
+Column name: unique_key Type: INT64
+Column name: vehicle_type_code1 Type: STRING
+Column name: vehicle_type_code2 Type: STRING
+Column name: vehicle_type_code_3 Type: STRING
+Column name: vehicle_type_code_4 Type: STRING
+Column name: vehicle_type_code_5 Type: STRING
+Column name: zip_code Type: INT64
+Sample rows:
+[{'borough': '', 'contributing_factor_vehicle_1': 'Unspecified', 'contributing_factor_vehicle_2': '', 'contributing_factor_vehicle_3': '', 'contributing_factor_vehicle_4': '', 'contributing_factor_vehicle_5': '', 'cross_street_name': 'COURT STREET', 'timestamp': '2017-11-01 15:55:00+00:00', 'latitude': 40.68916, 'longitude': -73.99263, 'location': '(40.68916, -73.99263)', 'number_of_cyclist_injured': 0, 'number_of_cyclist_killed': 0, 'number_of_motorist_injured': 0, 'number_of_motorist_killed': 0, 'number_of_pedestrians_injured': 0, 'number_of_pedestrians_killed': 0, 'number_of_persons_injured': 0, 'number_of_persons_killed': 0, 'off_street_name': '', 'on_street_name': 'PACIFIC STREET', 'unique_key': 3796076, 'vehicle_type_code1': 'DS', 'vehicle_type_code2': 'BU', 'vehicle_type_code_3': '', 'vehicle_type_code_4': '', 'vehicle_type_code_5': '', 'zip_code': None}, {'borough': '', 'contributing_factor_vehicle_1': 'Unspecified', 'contributing_factor_vehicle_2': '', 'contributing_factor_vehicle_3': '', 'contributing_factor_vehicle_4': '', 'contributing_factor_vehicle_5': '', 'cross_street_name': 'HOLLIS AVENUE', 'timestamp': '2017-11-01 13:30:00+00:00', 'latitude': 40.71051, 'longitude': -73.77117, 'location': '(40.71051, -73.77117)', 'number_of_cyclist_injured': 0, 'number_of_cyclist_killed': 0, 'number_of_motorist_injured': 0, 'number_of_motorist_killed': 0, 'number_of_pedestrians_injured': 0, 'number_of_pedestrians_killed': 0, 'number_of_persons_injured': 0, 'number_of_persons_killed': 0, 'off_street_name': '', 'on_street_name': 'JAMAICA AVENUE', 'unique_key': 3782006, 'vehicle_type_code1': 'BU', 'vehicle_type_code2': 'DP', 'vehicle_type_code_3': '', 'vehicle_type_code_4': '', 'vehicle_type_code_5': '', 'zip_code': None}, {'borough': '', 'contributing_factor_vehicle_1': 'Driver Inattention/Distraction', 'contributing_factor_vehicle_2': 'Unspecified', 'contributing_factor_vehicle_3': '', 'contributing_factor_vehicle_4': '', 'contributing_factor_vehicle_5': '', 'cross_street_name': 'VANWYCK EXPRESSWAY', 'timestamp': '2018-01-20 09:01:00+00:00', 'latitude': 40.699512, 'longitude': -73.81461, 'location': '(40.699512, -73.81461)', 'number_of_cyclist_injured': 0, 'number_of_cyclist_killed': 0, 'number_of_motorist_injured': 0, 'number_of_motorist_killed': 0, 'number_of_pedestrians_injured': 0, 'number_of_pedestrians_killed': 0, 'number_of_persons_injured': 0, 'number_of_persons_killed': 0, 'off_street_name': '', 'on_street_name': '91 AVENUE', 'unique_key': 3832313, 'vehicle_type_code1': 'SPORT UTILITY / STATION WAGON', 'vehicle_type_code2': 'CM', 'vehicle_type_code_3': '', 'vehicle_type_code_4': '', 'vehicle_type_code_5': '', 'zip_code': None}, {'borough': '', 'contributing_factor_vehicle_1': 'Reaction to Other Uninvolved Vehicle', 'contributing_factor_vehicle_2': 'Unspecified', 'contributing_factor_vehicle_3': '', 'contributing_factor_vehicle_4': '', 'contributing_factor_vehicle_5': '', 'cross_street_name': 'WESTCHESTER AVENUE', 'timestamp': '2017-12-06 13:48:00+00:00', 'latitude': 40.842564, 'longitude': -73.83842, 'location': '(40.842564, -73.83842)', 'number_of_cyclist_injured': 0, 'number_of_cyclist_killed': 0, 'number_of_motorist_injured': 0, 'number_of_motorist_killed': 0, 'number_of_pedestrians_injured': 0, 'number_of_pedestrians_killed': 0, 'number_of_persons_injured': 0, 'number_of_persons_killed': 0, 'off_street_name': '', 'on_street_name': 'WATERS PLACE', 'unique_key': 3805363, 'vehicle_type_code1': 'TAXI', 'vehicle_type_code2': 'TK', 'vehicle_type_code_3': '', 'vehicle_type_code_4': '', 'vehicle_type_code_5': '', 'zip_code': None}, {'borough': '', 'contributing_factor_vehicle_1': 'Unspecified', 'contributing_factor_vehicle_2': 'Unspecified', 'contributing_factor_vehicle_3': '', 'contributing_factor_vehicle_4': '', 'contributing_factor_vehicle_5': '', 'cross_street_name': 'BLONDELL AVENUE', 'timestamp': '2017-11-02 16:27:00+00:00', 'latitude': 40.841064, 'longitude': -73.84126, 'location': '(40.841064, -73.84126)', 'number_of_cyclist_injured': 0, 'number_of_cyclist_killed': 0, 'number_of_motorist_injured': 0, 'number_of_motorist_killed': 0, 'number_of_pedestrians_injured': 0, 'number_of_pedestrians_killed': 0, 'number_of_persons_injured': 0, 'number_of_persons_killed': 0, 'off_street_name': '', 'on_street_name': 'WESTCHESTER AVENUE', 'unique_key': 3783463, 'vehicle_type_code1': 'PICK-UP TRUCK', 'vehicle_type_code2': 'MOTORCYCLE', 'vehicle_type_code_3': '', 'vehicle_type_code_4': '', 'vehicle_type_code_5': '', 'zip_code': None}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'new_york': ['tlc_yellow_trips_2016', 'tree_census_1995', 'tlc_fhv_trips_2016', 'tlc_yellow_trips_2014', 'tlc_yellow_trips_2010', 'tlc_yellow_trips_2009', 'tlc_green_trips_2013', 'tree_census_2005', 'tlc_yellow_trips_2012', 'tlc_yellow_trips_2015', 'tree_census_2015', 'tlc_fhv_trips_2015', 'citibike_stations', 'tlc_green_trips_2014', 'tree_species', 'citibike_trips', 'tlc_yellow_trips_2011', 'tlc_green_trips_2016', 'tlc_green_trips_2015', 'tlc_yellow_trips_2013', '311_service_requests', 'nypd_mv_collisions']}}
+
+Task: Calculate the change in the number of living trees of each fall color in New York City from 1995 to 2015 by computing, for each tree species, the difference between the number of trees not marked as dead in 1995 and the number of trees alive in 2015, matching species by the uppercase form of their scientific names from the tree_species table. Then, group the species by their fall color and sum these differences to determine the total change in the number of trees for each fall color.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:44:36 - Thread-45 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH census_1995 AS (
+  -- Living (i.e. not 'Dead') trees recorded in 1995
+  SELECT
+    UPPER(spc_latin) AS species,
+    COUNT(*)            AS cnt_1995
+  FROM `bigquery-public-data.new_york.tree_census_1995`
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) <> 'dead'          -- keep all trees that are NOT dead
+  GROUP BY species
+),
+census_2015 AS (
+  -- Living (‘Alive’) trees recorded in 2015
+  SELECT
+    UPPER(spc_latin) AS species,
+    COUNT(*)            AS cnt_2015
+  FROM `bigquery-public-data.new_york.tree_census_2015`
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) = 'alive'          -- keep only trees marked Alive
+  GROUP BY species
+),
+species_counts AS (
+  -- Combine 1995 and 2015 counts, compute change (2015 − 1995)
+  SELECT
+    COALESCE(c15.species, c95.species)                    AS species,
+    COALESCE(c15.cnt_2015, 0) - COALESCE(c95.cnt_1995, 0) AS change_in_trees
+  FROM census_1995 c95
+  FULL JOIN census_2015 c15
+    ON c95.species = c15.species
+),
+species_color AS (
+  -- Map species to their fall color
+  SELECT DISTINCT
+    UPPER(species_scientific_name) AS species,
+    fall_color
+  FROM `bigquery-public-data.new_york.tree_species`
+)
+-- Aggregate change by fall color
+SELECT
+  COALESCE(sc.fall_color, 'Unknown') AS fall_color,
+  SUM(scnt.change_in_trees)          AS total_change_in_living_trees
+FROM species_counts scnt
+JOIN species_color sc
+  ON scnt.species = sc.species
+GROUP BY fall_color
+ORDER BY total_change_in_living_trees DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:44:37 - Thread-45 (execute) - INFO - itercount: 1
+2025-11-14 22:44:37 - Thread-45 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: e5dcd281-d201-4948-a4df-b28544e37182\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:44:52 - Thread-45 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH census_1995 AS (   -- living trees in 1995
+  SELECT
+    UPPER(spc_latin) AS species,
+    COUNT(*) AS cnt_1995
+  FROM `bigquery-public-data.new_york.tree_census_1995`
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) NOT LIKE 'dead%'          -- exclude dead trees
+  GROUP BY species
+),
+census_2015 AS (        -- living trees in 2015
+  SELECT
+    UPPER(spc_latin) AS species,
+    COUNT(*) AS cnt_2015
+  FROM `bigquery-public-data.new_york.tree_census_2015`
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) = 'alive'                 -- keep only “Alive”
+  GROUP BY species
+),
+species_change AS (     -- 2015 minus 1995, per species
+  SELECT
+    COALESCE(p.species, q.species)                         AS species,
+    COALESCE(q.cnt_2015, 0) - COALESCE(p.cnt_1995, 0)      AS change_in_trees
+  FROM census_1995 p
+  FULL JOIN census_2015 q
+    ON p.species = q.species
+),
+fall_colors AS (        -- map to fall-color palette
+  SELECT DISTINCT
+    UPPER(species_scientific_name) AS species,
+    fall_color
+  FROM `bigquery-public-data.new_york.tree_species`
+)
+-- final aggregation: total change by fall-color group
+SELECT
+  COALESCE(fc.fall_color, 'Unknown') AS fall_color,
+  SUM(sc.change_in_trees)            AS total_change_in_living_trees
+FROM species_change sc
+JOIN fall_colors fc
+  ON sc.species = fc.species
+GROUP BY fall_color
+ORDER BY total_change_in_living_trees DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:44:52 - Thread-45 (execute) - INFO - itercount: 2
+2025-11-14 22:44:52 - Thread-45 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 0c55eb09-4711-408a-9661-24dff141f8f1\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:45:10 - Thread-45 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Change in the number of living trees by fall color (2015 – 1995)
+WITH
+/* 1995 tree counts (exclude dead trees, keep only needed columns) */
+census_1995 AS (
+  SELECT
+    UPPER(spc_latin)          AS species,
+    COUNT(1)                  AS cnt_1995
+  FROM `bigquery-public-data.new_york.tree_census_1995`
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) NOT LIKE 'dead%'          -- any value starting with 'dead'
+  GROUP BY species
+),
+
+/* 2015 tree counts (only trees whose status is exactly 'Alive') */
+census_2015 AS (
+  SELECT
+    UPPER(spc_latin)          AS species,
+    COUNT(1)                  AS cnt_2015
+  FROM `bigquery-public-data.new_york.tree_census_2015`
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) = 'alive'
+  GROUP BY species
+),
+
+/* Net change per species */
+species_change AS (
+  SELECT
+    COALESCE(c15.species, c95.species)                                AS species,
+    COALESCE(c15.cnt_2015, 0) - COALESCE(c95.cnt_1995, 0)             AS change_in_trees
+  FROM census_1995 c95
+  FULL OUTER JOIN census_2015 c15
+    ON c95.species = c15.species
+),
+
+/* Map species to fall color */
+species_color AS (
+  SELECT DISTINCT
+    UPPER(species_scientific_name)                     AS species,
+    COALESCE(NULLIF(TRIM(fall_color), ''), 'Unknown')  AS fall_color
+  FROM `bigquery-public-data.new_york.tree_species`
+)
+
+/* Aggregate change by fall color */
+SELECT
+  sc.fall_color,
+  SUM(ch.change_in_trees) AS total_change_in_living_trees
+FROM species_change   AS ch
+JOIN species_color    AS sc
+  ON ch.species = sc.species
+GROUP BY sc.fall_color
+ORDER BY total_change_in_living_trees DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:45:12 - Thread-45 (execute) - INFO - itercount: 3
+2025-11-14 22:45:12 - Thread-45 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: f735735c-a906-4052-9a7e-45c9279f576c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:45:59 - Thread-45 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Change in living-tree counts from 1995 to 2015, aggregated by fall-color
+WITH counts_signed AS (
+  -- 1995: living trees count (stored as NEGATIVE for later summing)
+  SELECT
+    UPPER(spc_latin)   AS species,
+    -COUNT(*)          AS signed_cnt          -- negative so we can add 2015 later
+  FROM `bigquery-public-data.new_york.tree_census_1995`
+  WHERE spc_latin IS NOT NULL
+        AND LOWER(status) NOT LIKE 'dead%'    -- keep trees that are NOT dead
+  GROUP BY species
+
+  UNION ALL
+
+  -- 2015: alive trees count (kept as POSITIVE)
+  SELECT
+    UPPER(spc_latin)   AS species,
+    COUNT(*)           AS signed_cnt
+  FROM `bigquery-public-data.new_york.tree_census_2015`
+  WHERE spc_latin IS NOT NULL
+        AND LOWER(status) = 'alive'           -- only “Alive”
+  GROUP BY species
+),
+species_net_change AS (
+  -- net change per species = 2015_alive - 1995_living
+  SELECT
+    species,
+    SUM(signed_cnt) AS change_in_trees
+  FROM counts_signed
+  GROUP BY species
+),
+species_colors AS (
+  -- map species to fall color
+  SELECT DISTINCT
+    UPPER(species_scientific_name)                       AS species,
+    COALESCE(NULLIF(TRIM(fall_color), ''), 'Unknown')    AS fall_color
+  FROM `bigquery-public-data.new_york.tree_species`
+)
+/* Final aggregation: sum net change per fall color */
+SELECT
+  sc.fall_color,
+  SUM(nc.change_in_trees) AS total_change_in_living_trees
+FROM species_net_change  AS nc
+JOIN species_colors      AS sc
+  ON nc.species = sc.species
+GROUP BY sc.fall_color
+ORDER BY total_change_in_living_trees DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:00 - Thread-45 (execute) - INFO - itercount: 4
+2025-11-14 22:46:00 - Thread-45 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 3eee0785-0f7c-48e1-9581-1ba56bd39724\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:46:35 - Thread-45 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* -----------------------------------------------------------
+   APPROXIMATE result (uses 1% TABLE SAMPLE to remain in quota)
+   Net change (2015 – 1995) in living-tree counts, grouped by
+   fall-color of the species.
+   ----------------------------------------------------------- */
+DECLARE sample_ratio FLOAT64 DEFAULT 0.01;          -- 1 % sample
+DECLARE scale_factor INT64  DEFAULT 100;            -- 1 / 0.01
+
+WITH /* ---- 1995 living-tree counts (NEGATIVE, sampled) ---- */
+c1995 AS (
+  SELECT
+      UPPER(spc_latin)               AS species,
+     -COUNT(*) * scale_factor        AS signed_cnt         -- negative
+  FROM  `bigquery-public-data.new_york.tree_census_1995`
+  TABLESAMPLE SYSTEM (1 PERCENT)
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) NOT LIKE 'dead%'
+  GROUP BY species
+),
+
+/* ---- 2015 alive-tree counts (POSITIVE, sampled) ---- */
+c2015 AS (
+  SELECT
+      UPPER(spc_latin)               AS species,
+      COUNT(*) * scale_factor        AS signed_cnt         -- positive
+  FROM  `bigquery-public-data.new_york.tree_census_2015`
+  TABLESAMPLE SYSTEM (1 PERCENT)
+  WHERE spc_latin IS NOT NULL
+    AND LOWER(status) = 'alive'
+  GROUP BY species
+),
+
+/* ---- Net change per species (scaled) ---- */
+net_change AS (
+  SELECT
+    COALESCE(a.species, b.species)      AS species,
+    COALESCE(a.signed_cnt, 0) + COALESCE(b.signed_cnt, 0) AS change_in_trees
+  FROM c1995 a
+  FULL JOIN c2015 b
+    ON a.species = b.species
+),
+
+/* ---- Map species → fall color ---- */
+species_color AS (
+  SELECT DISTINCT
+    UPPER(species_scientific_name)                         AS species,
+    COALESCE(NULLIF(TRIM(fall_color), ''), 'Unknown')      AS fall_color
+  FROM `bigquery-public-data.new_york.tree_species`
+)
+
+/* ---- Aggregate change by fall color ---- */
+SELECT
+  sc.fall_color,
+  SUM(nc.change_in_trees) AS total_change_in_living_trees_approx
+FROM net_change     AS nc
+JOIN species_color  AS sc
+  ON nc.species = sc.species
+GROUP BY sc.fall_color
+ORDER BY total_change_in_living_trees_approx DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:37 - Thread-45 (execute) - INFO - Total iteration counts: 5
+2025-11-14 22:46:37 - Thread-45 (execute) - INFO - Max Iter, remove file

@@ -1,0 +1,1814 @@
+2025-11-14 22:44:05 - Thread-81 (execute) - INFO - itercount: 0
+2025-11-14 22:44:05 - Thread-81 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.usfs_fia.population_stratum_assign
+Column name: stratum_assign_sequence_number Type: STRING 
+Column name: stratum_sequence_number Type: INT64 
+Column name: plot_sequence_number Type: INT64 
+Column name: state_code Type: INT64 
+Column name: inventory_year Type: INT64 
+Column name: survey_unit_code Type: INT64 
+Column name: county_code Type: INT64 
+Column name: phase_2_plot_number Type: INT64 
+Column name: region_or_station_code Type: INT64 
+Column name: evaluation_identifier Type: INT64 
+Column name: estimation_unit Type: INT64 
+Column name: stratum_code Type: INT64 
+Column name: stratum_assign_created_by Type: STRING 
+Column name: stratum_assign_created_date Type: DATE 
+Column name: stratum_assign_created_in_instance Type: INT64 
+Column name: stratum_assign_modified_by Type: STRING 
+Column name: stratum_assign_modified_date Type: DATE 
+Column name: stratum_assign_modified_in_instance Type: INT64 
+Sample rows:
+[{'stratum_assign_sequence_number': '13320433010497', 'stratum_sequence_number': 13319262010497, 'plot_sequence_number': 10668816010497, 'state_code': 2, 'inventory_year': 1997, 'survey_unit_code': 1, 'county_code': 201, 'phase_2_plot_number': 9881, 'region_or_station_code': 27, 'evaluation_identifier': 110, 'estimation_unit': 1, 'stratum_code': 39, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2011-01-18', 'stratum_assign_created_in_instance': 10497, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None}, {'stratum_assign_sequence_number': '13320439010497', 'stratum_sequence_number': 13319262010497, 'plot_sequence_number': 10669907010497, 'state_code': 2, 'inventory_year': 1998, 'survey_unit_code': 1, 'county_code': 130, 'phase_2_plot_number': 4652, 'region_or_station_code': 27, 'evaluation_identifier': 110, 'estimation_unit': 1, 'stratum_code': 39, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2011-01-18', 'stratum_assign_created_in_instance': 10497, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None}, {'stratum_assign_sequence_number': '13320624010497', 'stratum_sequence_number': 13319216010497, 'plot_sequence_number': 10672124010497, 'state_code': 2, 'inventory_year': 2001, 'survey_unit_code': 1, 'county_code': 282, 'phase_2_plot_number': 28734, 'region_or_station_code': 27, 'evaluation_identifier': 110, 'estimation_unit': 1, 'stratum_code': 42, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2011-01-18', 'stratum_assign_created_in_instance': 10497, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None}, {'stratum_assign_sequence_number': '13326921010497', 'stratum_sequence_number': 13319401010497, 'plot_sequence_number': 10672212010497, 'state_code': 2, 'inventory_year': 2000, 'survey_unit_code': 1, 'county_code': 282, 'phase_2_plot_number': 30266, 'region_or_station_code': 27, 'evaluation_identifier': 111, 'estimation_unit': 1, 'stratum_code': 95, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2011-01-18', 'stratum_assign_created_in_instance': 10497, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None}, {'stratum_assign_sequence_number': '13325830010497', 'stratum_sequence_number': 13319274010497, 'plot_sequence_number': 10669558010497, 'state_code': 2, 'inventory_year': 2002, 'survey_unit_code': 1, 'county_code': 122, 'phase_2_plot_number': 30332, 'region_or_station_code': 27, 'evaluation_identifier': 111, 'estimation_unit': 1, 'stratum_code': 53, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2011-01-18', 'stratum_assign_created_in_instance': 10497, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.plot
+Column name: plot_sequence_number Type: INT64 
+Column name: survey_sequence_number Type: INT64 
+Column name: county_sequence_number Type: INT64 
+Column name: previous_plot_sequence_number Type: INT64 
+Column name: plot_inventory_year Type: INT64 
+Column name: plot_state_code Type: INT64 
+Column name: plot_state_code_name Type: STRING 
+Column name: plot_survey_unit_code Type: INT64 
+Column name: plot_county_code Type: INT64 
+Column name: plot_phase_2_plot_number Type: INT64 
+Column name: plot_status_code Type: INT64 
+Column name: plot_status_code_name Type: STRING 
+Column name: plot_nonsampled_reason_code Type: INT64 
+Column name: plot_nonsampled_reason_code_name Type: STRING 
+Column name: measurement_year Type: INT64 
+Column name: measurement_month Type: INT64 
+Column name: measurement_month_name Type: STRING 
+Column name: measurement_day Type: INT64 
+Column name: remeasurement_period Type: FLOAT64 
+Column name: sample_kind_code Type: INT64 
+Column name: sample_kind_code_name Type: STRING 
+Column name: plot_design_code Type: INT64 
+Column name: horizontal_distance_to_improved_road_code Type: INT64 
+Column name: horizontal_distance_to_improved_road_code_name Type: STRING 
+Column name: water_on_plot_code Type: INT64 
+Column name: water_on_plot_code_name Type: STRING 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: elevation Type: INT64 
+Column name: type_of_annual_volume_growth_code Type: INT64 
+Column name: type_of_annual_volume_growth_code_name Type: STRING 
+Column name: type_of_annual_mortality_volume_code Type: INT64 
+Column name: type_of_annual_mortality_volume_code_name Type: STRING 
+Column name: phase_2_panel_number Type: INT64 
+Column name: phase_3_panel_number Type: INT64 
+Column name: ecological_subsection_code Type: STRING 
+Column name: congressional_district_code Type: INT64 
+Column name: manual_version_number Type: FLOAT64 
+Column name: sample_kind_code_north_central Type: INT64 
+Column name: quality_assurance_status Type: INT64 
+Column name: quality_assurance_status_name Type: STRING 
+Column name: plot_created_by Type: STRING 
+Column name: plot_created_date Type: DATE 
+Column name: plot_created_in_instance Type: INT64 
+Column name: plot_modified_by Type: STRING 
+Column name: plot_modified_date Type: DATE 
+Column name: plot_modified_in_instance Type: INT64 
+Column name: microplot_location Type: STRING 
+Column name: declination Type: FLOAT64 
+Column name: emap_hexagon Type: INT64 
+Column name: sample_method_code Type: INT64 
+Column name: sample_method_code_name Type: STRING 
+Column name: subplots_examined_code Type: INT64 
+Column name: subplots_examined_code_name Type: STRING 
+Column name: macroplot_breakpoint_diameter Type: INT64 
+Column name: intensity Type: INT64 
+Column name: plot_inventory_cycle_number Type: INT64 
+Column name: plot_inventory_subcycle_number Type: INT64 
+Column name: ecological_unit_pacific_northwest_research_station Type: STRING 
+Column name: topographic_position_pacific_northwest_research_station Type: INT64 
+Column name: topographic_position_pacific_northwest_research_station_name Type: STRING 
+Column name: nonforest_sampling_status_code Type: INT64 
+Column name: nonforest_sampling_status_code_name Type: STRING 
+Column name: nonforest_plot_status_code Type: INT64 
+Column name: nonforest_plot_status_code_name Type: STRING 
+Column name: nonforest_plot_nonsampled_reason_code Type: INT64 
+Column name: nonforest_plot_nonsampled_reason_code_name Type: STRING 
+Column name: p2_vegetation_sampling_status_code Type: INT64 
+Column name: p2_vegetation_sampling_status_code_name Type: STRING 
+Column name: p2_vegetation_sampling_level_detail_code Type: INT64 
+Column name: p2_vegetation_sampling_level_detail_code_name Type: STRING 
+Column name: invasive_sampling_status_code Type: INT64 
+Column name: invasive_sampling_status_code_name Type: STRING 
+Column name: invasive_specimen_rule_code Type: INT64 
+Column name: invasive_specimen_rule_code_name Type: STRING 
+Column name: design_code_periodic_to_annual Type: INT64 
+Column name: manual_version_of_the_data Type: FLOAT64 
+Column name: subpanel Type: INT64 
+Column name: subpanel_name Type: STRING 
+Column name: unique_plot Type: STRING 
+Column name: colocated_code_rmrs Type: STRING
+Column name: condchng_code_rmrs Type: STRING
+Column name: futfor_code_rmrs Type: STRING
+Column name: manual_ncrs Type: STRING
+Column name: manual_ners Type: STRING
+Column name: manual_rmrs Type: STRING
+Column name: pac_island_pnwrs Type: STRING
+Column name: plot_season_ners Type: STRING
+Column name: precipitation Type: STRING
+Column name: prev_microplot_loc_rmrs Type: STRING
+Column name: prev_plot_status_code_rmrs Type: STRING
+Column name: reuse_code_1 Type: STRING
+Column name: reuse_code_2 Type: STRING
+Column name: reuse_code_3 Type: STRING
+Sample rows:
+[{'plot_sequence_number': 40220071010497, 'survey_sequence_number': 41062044010497, 'county_sequence_number': 109010497, 'previous_plot_sequence_number': None, 'plot_inventory_year': 2010, 'plot_state_code': 41, 'plot_state_code_name': 'Oregon', 'plot_survey_unit_code': 2, 'plot_county_code': 19, 'plot_phase_2_plot_number': 69868, 'plot_status_code': 1, 'plot_status_code_name': 'Sampled - at least one accessible forest land condition present on plot', 'plot_nonsampled_reason_code': None, 'plot_nonsampled_reason_code_name': '', 'measurement_year': 2011, 'measurement_month': 8, 'measurement_month_name': 'August', 'measurement_day': 12, 'remeasurement_period': nan, 'sample_kind_code': 1, 'sample_kind_code_name': 'Initial installation of a National design plot', 'plot_design_code': 1, 'horizontal_distance_to_improved_road_code': 1, 'horizontal_distance_to_improved_road_code_name': '100 ft or less', 'water_on_plot_code': 0, 'water_on_plot_code_name': 'None - no water sources within the accessible forest land condition class', 'latitude': 42.87273025512695, 'longitude': -122.73062896728516, 'elevation': 3700, 'type_of_annual_volume_growth_code': None, 'type_of_annual_volume_growth_code_name': '', 'type_of_annual_mortality_volume_code': None, 'type_of_annual_mortality_volume_code_name': '', 'phase_2_panel_number': 2, 'phase_3_panel_number': None, 'ecological_subsection_code': 'M242Bg', 'congressional_district_code': 4104, 'manual_version_number': 4.0, 'sample_kind_code_north_central': None, 'quality_assurance_status': 1, 'quality_assurance_status_name': 'Standard production plot', 'plot_created_by': None, 'plot_created_date': '2012-08-10', 'plot_created_in_instance': 20004, 'plot_modified_by': None, 'plot_modified_date': '2019-08-22', 'plot_modified_in_instance': 126144, 'microplot_location': 'OFFSET', 'declination': 16.0, 'emap_hexagon': None, 'sample_method_code': 1, 'sample_method_code_name': 'Field visited, meaning a field crew physically examined the plot and recorded information at least about subplot 1 center condition (see SUBP_EXAMINE_CD below).', 'subplots_examined_code': 4, 'subplots_examined_code_name': 'All four subplots fully described (no assumptions/inferences)', 'macroplot_breakpoint_diameter': 30, 'intensity': 201, 'plot_inventory_cycle_number': 1, 'plot_inventory_subcycle_number': 10, 'ecological_unit_pacific_northwest_research_station': None, 'topographic_position_pacific_northwest_research_station': 4, 'topographic_position_pacific_northwest_research_station_name': 'Side hill - middle 1/3, No rounding', 'nonforest_sampling_status_code': None, 'nonforest_sampling_status_code_name': '', 'nonforest_plot_status_code': None, 'nonforest_plot_status_code_name': '', 'nonforest_plot_nonsampled_reason_code': None, 'nonforest_plot_nonsampled_reason_code_name': '', 'p2_vegetation_sampling_status_code': None, 'p2_vegetation_sampling_status_code_name': '', 'p2_vegetation_sampling_level_detail_code': None, 'p2_vegetation_sampling_level_detail_code_name': '', 'invasive_sampling_status_code': 0, 'invasive_sampling_status_code_name': 'Not collecting invasive plant data', 'invasive_specimen_rule_code': None, 'invasive_specimen_rule_code_name': '', 'design_code_periodic_to_annual': None, 'manual_version_of_the_data': 8.0, 'subpanel': 1, 'subpanel_name': 'Subpanel1', 'unique_plot': '41201021969868', 'colocated_code_rmrs': None, 'condchng_code_rmrs': None, 'futfor_code_rmrs': None, 'manual_ncrs': None, 'manual_ners': None, 'manual_rmrs': None, 'pac_island_pnwrs': None, 'plot_season_ners': None, 'precipitation': None, 'prev_microplot_loc_rmrs': None, 'prev_plot_status_code_rmrs': None, 'reuse_code_1': None, 'reuse_code_2': None, 'reuse_code_3': None}, {'plot_sequence_number': 40219989010497, 'survey_sequence_number': 41062044010497, 'county_sequence_number': 109010497, 'previous_plot_sequence_number': None, 'plot_inventory_year': 2010, 'plot_state_code': 41, 'plot_state_code_name': 'Oregon', 'plot_survey_unit_code': 2, 'plot_county_code': 19, 'plot_phase_2_plot_number': 73205, 'plot_status_code': 1, 'plot_status_code_name': 'Sampled - at least one accessible forest land condition present on plot', 'plot_nonsampled_reason_code': None, 'plot_nonsampled_reason_code_name': '', 'measurement_year': 2011, 'measurement_month': 9, 'measurement_month_name': 'September', 'measurement_day': 11, 'remeasurement_period': nan, 'sample_kind_code': 1, 'sample_kind_code_name': 'Initial installation of a National design plot', 'plot_design_code': 1, 'horizontal_distance_to_improved_road_code': 4, 'horizontal_distance_to_improved_road_code_name': '501 ft to 1000 ft', 'water_on_plot_code': 0, 'water_on_plot_code_name': 'None - no water sources within the accessible forest land condition class', 'latitude': 43.14338684082031, 'longitude': -122.59487915039062, 'elevation': 3700, 'type_of_annual_volume_growth_code': None, 'type_of_annual_volume_growth_code_name': '', 'type_of_annual_mortality_volume_code': None, 'type_of_annual_mortality_volume_code_name': '', 'phase_2_panel_number': 2, 'phase_3_panel_number': None, 'ecological_subsection_code': 'M242Bb', 'congressional_district_code': 4104, 'manual_version_number': 4.0, 'sample_kind_code_north_central': None, 'quality_assurance_status': 1, 'quality_assurance_status_name': 'Standard production plot', 'plot_created_by': None, 'plot_created_date': '2012-08-10', 'plot_created_in_instance': 20004, 'plot_modified_by': None, 'plot_modified_date': '2019-08-22', 'plot_modified_in_instance': 126144, 'microplot_location': 'OFFSET', 'declination': 16.0, 'emap_hexagon': None, 'sample_method_code': 1, 'sample_method_code_name': 'Field visited, meaning a field crew physically examined the plot and recorded information at least about subplot 1 center condition (see SUBP_EXAMINE_CD below).', 'subplots_examined_code': 4, 'subplots_examined_code_name': 'All four subplots fully described (no assumptions/inferences)', 'macroplot_breakpoint_diameter': 30, 'intensity': 202, 'plot_inventory_cycle_number': 1, 'plot_inventory_subcycle_number': 10, 'ecological_unit_pacific_northwest_research_station': None, 'topographic_position_pacific_northwest_research_station': 3, 'topographic_position_pacific_northwest_research_station_name': 'Side hill - upper 1/3, Convex', 'nonforest_sampling_status_code': None, 'nonforest_sampling_status_code_name': '', 'nonforest_plot_status_code': None, 'nonforest_plot_status_code_name': '', 'nonforest_plot_nonsampled_reason_code': None, 'nonforest_plot_nonsampled_reason_code_name': '', 'p2_vegetation_sampling_status_code': None, 'p2_vegetation_sampling_status_code_name': '', 'p2_vegetation_sampling_level_detail_code': None, 'p2_vegetation_sampling_level_detail_code_name': '', 'invasive_sampling_status_code': 0, 'invasive_sampling_status_code_name': 'Not collecting invasive plant data', 'invasive_specimen_rule_code': None, 'invasive_specimen_rule_code_name': '', 'design_code_periodic_to_annual': None, 'manual_version_of_the_data': 8.0, 'subpanel': 1, 'subpanel_name': 'Subpanel1', 'unique_plot': '41201021973205', 'colocated_code_rmrs': None, 'condchng_code_rmrs': None, 'futfor_code_rmrs': None, 'manual_ncrs': None, 'manual_ners': None, 'manual_rmrs': None, 'pac_island_pnwrs': None, 'plot_season_ners': None, 'precipitation': None, 'prev_microplot_loc_rmrs': None, 'prev_plot_status_code_rmrs': None, 'reuse_code_1': None, 'reuse_code_2': None, 'reuse_code_3': None}, {'plot_sequence_number': 40220049010497, 'survey_sequence_number': 41062044010497, 'county_sequence_number': 109010497, 'previous_plot_sequence_number': None, 'plot_inventory_year': 2010, 'plot_state_code': 41, 'plot_state_code_name': 'Oregon', 'plot_survey_unit_code': 2, 'plot_county_code': 19, 'plot_phase_2_plot_number': 69685, 'plot_status_code': 1, 'plot_status_code_name': 'Sampled - at least one accessible forest land condition present on plot', 'plot_nonsampled_reason_code': None, 'plot_nonsampled_reason_code_name': '', 'measurement_year': 2011, 'measurement_month': 9, 'measurement_month_name': 'September', 'measurement_day': 4, 'remeasurement_period': nan, 'sample_kind_code': 1, 'sample_kind_code_name': 'Initial installation of a National design plot', 'plot_design_code': 1, 'horizontal_distance_to_improved_road_code': 7, 'horizontal_distance_to_improved_road_code_name': '1 to 3 miles', 'water_on_plot_code': 0, 'water_on_plot_code_name': 'None - no water sources within the accessible forest land condition class', 'latitude': 43.11918258666992, 'longitude': -122.76318359375, 'elevation': 3100, 'type_of_annual_volume_growth_code': None, 'type_of_annual_volume_growth_code_name': '', 'type_of_annual_mortality_volume_code': None, 'type_of_annual_mortality_volume_code_name': '', 'phase_2_panel_number': 2, 'phase_3_panel_number': None, 'ecological_subsection_code': 'M242Bb', 'congressional_district_code': 4104, 'manual_version_number': 4.0, 'sample_kind_code_north_central': None, 'quality_assurance_status': 1, 'quality_assurance_status_name': 'Standard production plot', 'plot_created_by': None, 'plot_created_date': '2012-08-10', 'plot_created_in_instance': 20004, 'plot_modified_by': None, 'plot_modified_date': '2019-08-22', 'plot_modified_in_instance': 126144, 'microplot_location': 'OFFSET', 'declination': 16.0, 'emap_hexagon': None, 'sample_method_code': 1, 'sample_method_code_name': 'Field visited, meaning a field crew physically examined the plot and recorded information at least about subplot 1 center condition (see SUBP_EXAMINE_CD below).', 'subplots_examined_code': 4, 'subplots_examined_code_name': 'All four subplots fully described (no assumptions/inferences)', 'macroplot_breakpoint_diameter': 30, 'intensity': 202, 'plot_inventory_cycle_number': 1, 'plot_inventory_subcycle_number': 10, 'ecological_unit_pacific_northwest_research_station': None, 'topographic_position_pacific_northwest_research_station': 3, 'topographic_position_pacific_northwest_research_station_name': 'Side hill - upper 1/3, Convex', 'nonforest_sampling_status
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.plot_tree
+Column name: plot_sequence_number Type: INT64 
+Column name: survey_sequence_number Type: INT64 
+Column name: county_sequence_number Type: INT64 
+Column name: previous_plot_sequence_number Type: INT64 
+Column name: plot_inventory_year Type: INT64 
+Column name: plot_state_code Type: INT64 
+Column name: plot_state_code_name Type: STRING 
+Column name: plot_survey_unit_code Type: INT64 
+Column name: plot_county_code Type: INT64 
+Column name: plot_phase_2_plot_number Type: INT64 
+Column name: plot_status_code Type: INT64 
+Column name: plot_status_code_name Type: STRING 
+Column name: plot_nonsampled_reason_code Type: INT64 
+Column name: plot_nonsampled_reason_code_name Type: STRING 
+Column name: measurement_year Type: INT64 
+Column name: measurement_month Type: INT64 
+Column name: measurement_month_name Type: STRING 
+Column name: measurement_day Type: INT64 
+Column name: remeasurement_period Type: FLOAT64 
+Column name: sample_kind_code Type: INT64 
+Column name: sample_kind_code_name Type: STRING 
+Column name: plot_design_code Type: INT64 
+Column name: horizontal_distance_to_improved_road_code Type: INT64 
+Column name: horizontal_distance_to_improved_road_code_name Type: STRING 
+Column name: water_on_plot_code Type: INT64 
+Column name: water_on_plot_code_name Type: STRING 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: elevation Type: INT64 
+Column name: type_of_annual_volume_growth_code Type: INT64 
+Column name: type_of_annual_volume_growth_code_name Type: STRING 
+Column name: type_of_annual_mortality_volume_code Type: INT64 
+Column name: type_of_annual_mortality_volume_code_name Type: STRING 
+Column name: phase_2_panel_number Type: INT64 
+Column name: phase_3_panel_number Type: INT64 
+Column name: ecological_subsection_code Type: STRING 
+Column name: congressional_district_code Type: INT64 
+Column name: manual_version_number Type: FLOAT64 
+Column name: sample_kind_code_north_central Type: INT64 
+Column name: quality_assurance_status Type: INT64 
+Column name: quality_assurance_status_name Type: STRING 
+Column name: plot_created_by Type: STRING 
+Column name: plot_created_date Type: DATE 
+Column name: plot_created_in_instance Type: INT64 
+Column name: plot_modified_by Type: STRING 
+Column name: plot_modified_date Type: DATE 
+Column name: plot_modified_in_instance Type: INT64 
+Column name: microplot_location Type: STRING 
+Column name: declination Type: FLOAT64 
+Column name: emap_hexagon Type: INT64 
+Column name: sample_method_code Type: INT64 
+Column name: sample_method_code_name Type: STRING 
+Column name: subplots_examined_code Type: INT64 
+Column name: subplots_examined_code_name Type: STRING 
+Column name: macroplot_breakpoint_diameter Type: INT64 
+Column name: intensity Type: INT64 
+Column name: plot_inventory_cycle_number Type: INT64 
+Column name: plot_inventory_subcycle_number Type: INT64 
+Column name: ecological_unit_pacific_northwest_research_station Type: STRING 
+Column name: topographic_position_pacific_northwest_research_station Type: INT64 
+Column name: topographic_position_pacific_northwest_research_station_name Type: STRING 
+Column name: nonforest_sampling_status_code Type: INT64 
+Column name: nonforest_sampling_status_code_name Type: STRING 
+Column name: nonforest_plot_status_code Type: INT64 
+Column name: nonforest_plot_status_code_name Type: STRING 
+Column name: nonforest_plot_nonsampled_reason_code Type: INT64 
+Column name: nonforest_plot_nonsampled_reason_code_name Type: STRING 
+Column name: p2_vegetation_sampling_status_code Type: INT64 
+Column name: p2_vegetation_sampling_status_code_name Type: STRING 
+Column name: p2_vegetation_sampling_level_detail_code Type: INT64 
+Column name: p2_vegetation_sampling_level_detail_code_name Type: STRING 
+Column name: invasive_sampling_status_code Type: INT64 
+Column name: invasive_sampling_status_code_name Type: STRING 
+Column name: invasive_specimen_rule_code Type: INT64 
+Column name: invasive_specimen_rule_code_name Type: STRING 
+Column name: design_code_periodic_to_annual Type: INT64 
+Column name: manual_version_of_the_data Type: FLOAT64 
+Column name: subpanel Type: INT64 
+Column name: subpanel_name Type: STRING 
+Column name: unique_plot Type: STRING 
+Column name: colocated_code_rmrs Type: STRING
+Column name: condchng_code_rmrs Type: STRING
+Column name: futfor_code_rmrs Type: STRING
+Column name: manual_ncrs Type: STRING
+Column name: manual_ners Type: STRING
+Column name: manual_rmrs Type: STRING
+Column name: pac_island_pnwrs Type: STRING
+Column name: plot_season_ners Type: STRING
+Column name: precipitation Type: STRING
+Column name: prev_microplot_loc_rmrs Type: STRING
+Column name: prev_plot_status_code_rmrs Type: STRING
+Column name: reuse_code_1 Type: STRING
+Column name: reuse_code_2 Type: STRING
+Column name: reuse_code_3 Type: STRING
+Column name: tree_sequence_number Type: INT64 
+Column name: previous_tree_sequence_number Type: INT64 
+Column name: tree_inventory_year Type: INT64 
+Column name: tree_state_code Type: INT64 
+Column name: tree_survey_unit_code Type: INT64 
+Column name: tree_county_code Type: INT64 
+Column name: tree_phase_2_plot_number Type: INT64 
+Column name: subplot_number Type: INT64 
+Column name: tree_record_number Type: INT64 
+Column name: condition_class_number Type: INT64 
+Column name: azimuth Type: INT64 
+Column name: horizontal_distance Type: FLOAT64 
+Column name: previous_condition_number Type: INT64 
+Column name: tree_status_code Type: INT64 
+Column name: tree_status_code_name Type: STRING 
+Column name: species_code Type: INT64 
+Column name: species_common_name Type: STRING 
+Column name: species_scientific_name Type: STRING 
+Column name: species_group_code Type: INT64 
+Column name: species_group_code_name Type: STRING 
+Column name: current_diameter Type: FLOAT64 
+Column name: diameter_height_code Type: INT64 
+Column name: diameter_height_code_name Type: STRING 
+Column name: total_height Type: INT64 
+Column name: height_method_code Type: INT64 
+Column name: height_method_code_name Type: STRING 
+Column name: actual_height Type: INT64 
+Column name: tree_class_code Type: INT64 
+Column name: tree_class_code_name Type: STRING 
+Column name: compacted_crown_ratio Type: INT64 
+Column name: crown_class_code Type: INT64 
+Column name: crown_class_code_name Type: STRING 
+Column name: tree_grade_code Type: INT64 
+Column name: cause_death_agent_code Type: INT64 
+Column name: cause_death_agent_code_name Type: STRING 
+Column name: rotten_and_missing_cull Type: INT64 
+Column name: damage_location_1 Type: INT64 
+Column name: damage_location_1_name Type: STRING 
+Column name: damage_type_1 Type: INT64 
+Column name: damage_type_1_name Type: STRING 
+Column name: damage_severity_1 Type: INT64 
+Column name: damage_severity_1_name Type: STRING 
+Column name: damage_location_2 Type: INT64 
+Column name: damage_location_2_name Type: STRING 
+Column name: damage_type_2 Type: INT64 
+Column name: damage_type_2_name Type: STRING 
+Column name: damage_severity_2 Type: INT64 
+Column name: damage_severity_2_name Type: STRING 
+Column name: decay_class_code Type: INT64 
+Column name: decay_class_code_name Type: STRING 
+Column name: tree_stocking Type: FLOAT64 
+Column name: woodland_tree_species_stem_count Type: INT64 
+Column name: net_cubicfoot_volume Type: FLOAT64 
+Column name: gross_cubicfoot_volume Type: FLOAT64 
+Column name: net_cubicfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: gross_cubicfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: net_boardfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: gross_boardfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: sound_cubicfoot_volume Type: FLOAT64 
+Column name: net_annual_merchantable_cubicfoot_growth_growingstock_tree_timberland Type: FLOAT64 
+Column name: net_annual_merchantable_boardfoot_growth_sawtimber_tree_timberland Type: FLOAT64 
+Column name: net_annual_sound_cubicfoot_growth_live_tree_timberland Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_timberland_mortality_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_timberland_mortality_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_tree_timberland_mortality_purposes Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_timberland_removal_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_timberland_removal_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_live_tree_timberland_removal_purposes Type: FLOAT64 
+Column name: diameter_check_code Type: INT64 
+Column name: diameter_check_code_name Type: STRING 
+Column name: mortality_year Type: INT64 
+Column name: salvable_dead_code Type: INT64 
+Column name: salvable_dead_code_name Type: STRING 
+Column name: uncompacted_live_crown_ratio Type: INT64 
+Column name: crown_position_code Type: INT64 
+Column name: crown_position_code_name Type: STRING 
+Column name: crown_light_exposure_code Type: INT64 
+Column name: crown_light_exposure_code_name Type: STRING 
+Column name: crown_vigor_code_sapling Type: INT64 
+Column name: crown_vigor_code_sapling_name Type: STRING 
+Column name: crown_density_code Type: INT64 
+Column name: crown_density_code_name Type: STRING 
+Column name: crown_dieback_code Type: INT64 
+Column name: crown_dieback_code_name Type: STRING 
+Column name: foliage_transparency_code Type: INT64 
+Column name: foliage_transparency_code_name Type: STRING 
+Column name: tree_history_code Type: INT64 
+Column name: current_diameter_calculated Type: FLOAT64 
+Column name: breast_height_age Type: INT64 
+Column name: total_age Type: INT64 
+Column name: dead_cull Type: INT64 
+Column name: form_cull Type: INT64 
+Column name: missing_top_cull_field_recorded Type: INT64 
+Column name: boardfoot_cull Type: INT64 
+Column name: cubicfoot_cull Type: INT64 
+Column name: boardfootcull_soundness Type: INT64 
+Column name: cubicfootcull_soundness Type: INT64 
+Column name: sawlog_height Type: INT64 
+Column name: bole_height Type: INT64 
+Column name: form_class Type: INT64 
+Column name: form_class_name Type: STRING 
+Column name: current_height_calculated Type: INT64 
+Column name: hardwood_clump_code Type: INT64 
+Column name: calculated_site_index Type: INT64 
+Column name: tree_created_by Type: INT64 
+Column name: tree_created_date Type: DATE 
+Column name: tree_created_in_instance Type: INT64 
+Column name: tree_modified_by Type: INT64 
+Column name: tree_modified_date Type: DATE 
+Column name: tree_modified_in_instance Type: INT64 
+Column name: mortality_code Type: INT64 
+Column name: mortality_code_name Type: STRING 
+Column name: height_to_diameter_measurement_point Type: FLOAT64 
+Column name: rough_cull Type: INT64 
+Column name: mistletoe_class_code Type: INT64 
+Column name: mistletoe_class_code_name Type: STRING 
+Column name: rotten_missing_cull_field_recorded Type: INT64 
+Column name: reconcile_code Type: INT64 
+Column name: reconcile_code_name Type: STRING 
+Column name: previous_diameter Type: FLOAT64 
+Column name: net_annual_merchantable_cubicfoot_growth_growingstock_tree_forest_land Type: FLOAT64 
+Column name: net_annual_merchantable_boardfoot_growth_sawtimber_tree_forest_land Type: FLOAT64 
+Column name: net_annual_sound_cubicfoot_growth_live_tree_forest_land Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_forest_land_mortality_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_forest_land_mortality_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_tree_forest_land_mortality_purposes Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_forest_land_removal_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_forest_land_removal_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_live_tree_forest_land_removal_purposes Type: FLOAT64 
+Column name: periodic_annual_growth_removal_mortality_flag Type: STRING 
+Column name: tree_class_code_northeastern_research_station Type: INT64 
+Column name: tree_class_code_northeastern_research_station_name Type: STRING 
+Column name: tree_class_code_southern_research_station Type: INT64 
+Column name: tree_class_code_southern_research_station_name Type: STRING 
+Column name: tree_class_code_north_central_research_station Type: INT64 
+Column name: tree_class_code_north_central_research_station_name Type: STRING 
+Column name: tree_class_code_rocky_mountain_research_station Type: INT64 
+Column name: tree_class_code_rocky_mountain_research_station_name Type: STRING 
+Column name: standing_dead_code Type: INT64 
+Column name: standing_dead_code_name Type: STRING 
+Column name: previous_tree_status_code Type: INT64 
+Column name: previous_tree_status_code_name Type: STRING 
+Column name: previous_woodland_stem_count Type: STRING 
+Column name: trees_per_acre_unadjusted Type: FLOAT64 
+Column name: mortality_trees_per_acre_per_year_unadjusted Type: FLOAT64 
+Column name: removal_trees_per_acre_per_year_unadjusted Type: FLOAT64 
+Column name: growth_trees_per_acre_unadjusted Type: FLOAT64 
+Column name: dry_biomass_in_the_merchantable_bole Type: FLOAT64 
+Column name: dry_biomass_top_limbs_tree Type: FLOAT64 
+Column name: dry_biomass_tree_stump_at_T_1 Type: FLOAT64 
+Column name: aboveground_dry_biomass_saplings Type: FLOAT64 
+Column name: aboveground_dry_biomass_woodland_tree_species Type: FLOAT64 
+Column name: belowground_dry_biomass Type: FLOAT64 
+Column name: aboveground_carbon Type: FLOAT64 
+Column name: belowground_carbon Type: FLOAT64 
+Column name: tree_inventory_cycle_number Type: INT64 
+Column name: tree_inventory_subcycle_number Type: INT64 
+Column name: tree_bored_code_pacific_northwest_research_station Type: INT64 
+Column name: tree_bored_code_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_location_1_pacific_northwest_research_station Type: INT64 
+Column name: damage_location_1_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_location_2_pacific_northwest_research_station Type: INT64 
+Column name: damage_location_2_pacific_northwest_research_station_name Type: STRING 
+Column name: diameter_check_pacific_northwest_research_station Type: INT64 
+Column name: diameter_check_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_agent_1_pacific_northwest_research_station Type: INT64 
+Column name: damage_agent_2_pacific_northwest_research_station Type: INT64 
+Column name: damage_agent_3_pacific_northwest_research_station Type: INT64 
+Column name: leafy_mistletoe_class_code_pacific_northwest_research_station Type: INT64 
+Column name: leafy_mistletoe_class_code_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_severity_1_pacific_northwest_research_station_years_2001_2004 Type: INT64 
+Column name: damage_severity_1_a_pacific_northwest_research_station Type: INT64 
+Column name: damage_severity_1_b_pacific_northwest_research_station Type: INT64 
+Column name: damage_severity_1_b_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_severity_2_pacific_northwest_research_station_years_2001_2004 Type: INT64 
+Column name: damage_severity_2_a_pacific_northwest_research_station_starting_2005 Type: INT64 
+Column name: damage_severity_2_b_pacific_northwest_research_station_starting_2005 Type: STRING 
+Column name: damage_severity_3_pacific_northwest_research_station_years_2001_2004 Type: INT64 
+Column name: unknown_damage_type_1_pacific_northwest_research_station Type: INT64 
+Column name: unknown_damage_type_1_pacific_northwest_research_station_name Type: STRING 
+Column name: unknown_damage_type_2_pacific_northwest_research_station Type: INT64 
+Column name: unknown_damage_type_2_pacific_northwest_research_station_name Type: STRING 
+Column name: previous_periodic_prism_point_tree_number_southern_research_station Type: INT64 
+Column name: disease_southern_research_station Type: INT64 
+Column name: disease_southern_research_station_name Type: STRING 
+Column name: dieback_severity_southern_research_station Type: INT64 
+Column name: dieback_severity_southern_research_station_name Type: STRING 
+Column name: damage_agent_code_1 Type: INT64 
+Column name: damage_agent_code_1_name Type: STRING 
+Column name: damage_agent_code_2 Type: STRING 
+Column name: damage_agent_code_2_name Type: STRING 
+Column name: damage_agent_code_3 Type: INT64 
+Column name: damage_agent_code_3_name Type: STRING 
+Column name: centroid_diameter Type: FLOAT64 
+Column name: calculated_centroid_diameter_height Type: FLOAT64 
+Column name: actual_centroid_diameter_height Type: FLOAT64 
+Column name: upper_stem_diameter Type: INT64 
+Column name: upper_stem_diameter_height Type: INT64 
+Column name: sound_cubicfoot_volume_sawlog_portion Type: FLOAT64 
+Column name: dry_biomass_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: damage_agent_code_1_southern_research_station Type: INT64 
+Column name: damage_agent_code_2_southern_research_station Type: INT64 
+Column name: damage_agent_code_3_southern_research_station Type: STRING 
+Column name: aboveground_dry_biomass Type: FLOAT64 
+Column name: unique_tree Type: STRING 
+Column name: actualht_calc Type: STRING
+Column name: actualht_calc_code Type: STRING
+Column name: cull_bf_rotten Type: STRING
+Column name: cull_bf_rotten_code Type: STRING
+Column name: cull_bf_rough Type: STRING
+Column name: cull_bf_rough_code Type: STRING
+Column name: prevdia_fld Type: STRING
+Column name: treecl_code_31_ncrs Type: STRING
+Column name: tree_grade_ncrs Type: STRING
+Column name: boughs_available_ncrs Type: STRING
+Column name: boughs_hrvst_ncrs Type: STRING
+Column name: treecl_code_31_ners Type: STRING
+Column name: agent_code_ners Type: STRING
+Column name: bfsnd_code_ners Type: STRING
+Column name: agechk_code_rmrs Type: STRING
+Column name: dia_1yrago_rmrs Type: STRING
+Column name: growbfscr_rmrs Type: STRING
+Column name: growcfsawlog_rmrs Type: STRING
+Column name: ht_1yrago_rmrs Type: STRING
+Column name: prev_actualht_rmrs Type: STRING
+Column name: prev_agechk_code_rmrs Type: STRING
+Column name: prev_bhage_rmrs Type: STRING
+Column name: prev_ht_rmrs Type: STRING
+Column name: prev_totage_rmrs Type: STRING
+Column name: prev_treecl_code_rmrs Type: STRING
+Column name: radage_code_rmrs Type: STRING
+Column name: radgrw_rmrs Type: STRING
+Column name: volbfscrgrs_rmrs Type: STRING
+Column name: volbfscrnet_rmrs Type: STRING
+Column name: volcfdeadgrs_rmrs Type: STRING
+Column name: volcfsawgrs_rmrs Type: STRING
+Column name: volcfsawnet_rmrs Type: STRING
+Column name: volcftotnet_rmrs Type: STRING
+Column name: volcfuppgrs_rmrs Type: STRING
+Column name: volcfuppnet_rmrs Type: STRING
+Column name: sapling_fusiform_srs Type: STRING
+Column name: epiphyte_pnwrs Type: STRING
+Column name: root_ht_pnwrs Type: STRING
+Column name: cavity_use_pnwrs Type: STRING
+Column name: core_length_pnwrs Type: STRING
+Column name: culturally_killed_pnwrs Type: STRING
+Column name: dia_est_pnwrs Type: STRING
+Column name: gst_pnwrs Type: STRING
+Column name: inc10yr_pnwrs Type: STRING
+Column name: inc5yrht_pnwrs Type: STRING
+Column name: inc5yr_pnwrs Type: STRING
+Column name: ring_count_inner_2inches_pnwrs Type: STRING
+Column name: ring_count_pnwrs Type: STRING
+Column name: snag_dis_code_pnwrs Type: STRING
+Sample rows:
+[{'plot_sequence_number': 385729959489998, 'survey_sequence_number': 385727404489998, 'county_sequence_number': 680010478, 'previous_plot_sequence_number': 236497899010854, 'plot_inventory_year': 2016, 'plot_state_code': 13, 'plot_state_code_name': 'Georgia', 'plot_survey_unit_code': 1, 'plot_county_code': 191, 'plot_phase_2_plot_number': 66, 'plot_status_code': 2, 'plot_status_code_name': 'Sampled - no accessible forest land condition present on plot', 'plot_nonsampled_reason_code': None, 'plot_nonsampled_reason_code_name': '', 'measurement_year': 2016, 'measurement_month': 6, 'measurement_month_name': 'June', 'measurement_day': 1, 'remeasurement_period': 5.0, 'sample_kind_code': 2, 'sample_kind_code_name': 'Remeasurement of previously installed National design plot', 'plot_design_code': 1, 'horizontal_distance_to_improved_road_code': None, 'horizontal_distance_to_improved_road_code_name': '', 'water_on_plot_code': None, 'water_on_plot_code_name': '', 'latitude': 31.5231990814209, 'longitude': -81.13510131835938, 'elevation': 0, 'type_of_annual_volume_growth_code': 2, 'type_of_annual_volume_growth_code_name': 'Periodic annual', 'type_of_annual_mortality_volume_code': 2, 'type_of_annual_mortality_volume_code_name': 'Periodic annual', 'phase_2_panel_number': 3, 'phase_3_panel_number': None, 'ecological_subsection_code': ' 232Ce', 'congressional_district_code': 1301, 'manual_version_number': 7.0, 'sample_kind_code_north_central': None, 'quality_assurance_status': 1, 'quality_assurance_status_name': 'Standard production plot', 'plot_created_by': None, 'plot_created_date': '2018-02-07', 'plot_created_in_instance': 126144, 'plot_modified_by': None, 'plot_modified_date': '2019-07-26', 'plot_modified_in_instance': 126144, 'microplot_location': 'OFFSET', 'declination': nan, 'emap_hexagon': None, 'sample_method_code': 2, 'sample_method_code_name': 'Remotely sensed, meaning a determination was made using some type of imagery that a field visit was not necessary. WHEN sample_method_code = the plot is sampled remotely, the number of subplots examined (SUBP_EXAMINE_CD) usually equals 1.', 'subplots_examined_code': 4, 'subplots_examined_code_name': 'All four subplots fully described (no assumptions/inferences)', 'macroplot_breakpoint_diameter': None, 'intensity': 1, 'plot_inventory_cycle_number': 11, 'plot_inventory_subcycle_number': 2, 'ecological_unit_pacific_northwest_research_station': None, 'topographic_position_pacific_northwest_research_station': None, 'topographic_position_pacific_northwest_research_station_name': '', 'nonforest_sampling_status_code': None, 'nonforest_sampling_status_code_name': '', 'nonforest_plot_status_code': None, 'nonforest_plot_status_code_name': '', 'nonforest_plot_nonsampled_reason_code': None, 'nonforest_plot_nonsampled_reason_code_name': '', 'p2_vegetation_sampling_status_code': None, 'p2_vegetation_sampling_status_code_name': '', 'p2_vegetation_sampling_level_detail_code': None, 'p2_vegetation_sampling_level_detail_code_name': '', 'invasive_sampling_status_code': 1, 'invasive_sampling_status_code_name': 'Invasive plant data collected only on accessible forest land conditions', 'invasive_specimen_rule_code': 0, 'invasive_specimen_rule_code_name': 'FIA work unit does not require specimen collection for invasive plants', 'design_code_periodic_to_annual': None, 'manual_version_of_the_data': 8.0, 'subpanel': 2, 'subpanel_name': 'Subpanel2', 'unique_plot': '132016119166', 'colocated_code_rmrs': None, 'condchng_code_rmrs': None, 'futfor_code_rmrs': None, 'manual_ncrs': None, 'manual_ners': None, 'manual_rmrs': None, 'pac_island_pnwrs': None, 'plot_season_ners': None, 'precipitation': None, 'prev_microplot_loc_rmrs': None, 'prev_plot_status_code_rmrs': None, 'reuse_code_1': None, 'reuse_code_2': None, 'reuse_code_3': None, 'tree_sequence_number': None, 'previous_tree_sequence_number': None, 'tree_inventory_year': None, 'tree_state_code': None, 'tree_survey_unit_code': None, 'tree_county_code': None, 'tree_phase_2_plot_number': None, 'subplot_number': None, 'tree_record_number': None, 'condition_class_number': None, 'azimuth': None, 'horizontal_distance': nan, 'previous_condition_number': None, 'tree_status_code': None, 'tree_status_code_name': None, 'species_code': None, 'species_common_name': None, 'species_scientific_name': None, 'species_group_code': None, 'species_group_code_name': None, 'current_diameter': nan, 'diameter_height_code': None, 'diameter_height_code_name': None, 'total_height': None, 'height_method_code': None, 'height_method_code_name': None, 'actual_height': None, 'tree_class_code': None, 'tree_class_code_name': None, 'compacted_crown_ratio': None, 'crown_class_code': None, 'crown_class_code_name': None, 'tree_grade_code': None, 'cause_death_agent_code': None, 'cause_death_agent_code_name': None, 'rotten_and_missing_cull': None, 'damage_location_1': None, 'damage_location_1_name': None, 'damage_type_1': None, 'damage_type_1_name': None, 'damage_severity_1': None, 'damage_severity_1_name': None, 'damage_location_2': None, 'damage_location_2_name': None, 'damage_type_2': None, 'damage_type_2_name': None, 'damage_severity_2': None, 'damage_severity_2_name': None, 'decay_class_code': None, 'decay_class_code_name': None, 'tree_stocking': nan, 'woodland_tree_species_stem_count': None, 'net_cubicfoot_volume': nan, 'gross_cubicfoot_volume': nan, 'net_cubicfoot_volume_sawlog_portion_sawtimber_tree': nan, 'gross_cubicfoot_volume_sawlog_portion_sawtimber_tree': nan, 'net_boardfoot_volume_sawlog_portion_sawtimber_tree': nan, 'gross_boardfoot_volume_sawlog_portion_sawtimber_tree': nan, 'sound_cubicfoot_volume': nan, 'net_annual_merchantable_cubicfoot_growth_growingstock_tree_timberland': nan, 'net_annual_merchantable_boardfoot_growth_sawtimber_tree_timberland': nan, 'net_annual_sound_cubicfoot_growth_live_tree_timberland': nan, 'merchantable_cubicfoot_volume_growingstock_tree_timberland_mortality_purposes': nan, 'merchantable_boardfoot_volume_sawtimber_tree_timberland_mortality_purposes': nan, 'sound_cubicfoot_volume_tree_timberland_mortality_purposes': nan, 'merchantable_cubicfoot_volume_growingstock_tree_timberland_removal_purposes': nan, 'merchantable_boardfoot_volume_sawtimber_tree_timberland_removal_purposes': nan, 'sound_cubicfoot_volume_live_tree_timberland_removal_purposes': nan, 'diameter_check_code': None, 'diameter_check_code_name': None, 'mortality_year': None, 'salvable_dead_code': None, 'salvable_dead_code_name': None, 'uncompacted_live_crown_ratio': None, 'crown_position_code': None, 'crown_position_code_name': None, 'crown_light_exposure_code': None, 'crown_light_exposure_code_name': None, 'crown_vigor_code_sapling': None, 'crown_vigor_code_sapling_name': None, 'crown_density_code': None, 'crown_density_code_name': None, 'crown_dieback_code': None, 'crown_dieback_code_name': None, 'foliage_transparency_code': None, 'foliage_transparency_code_name': None, 'tree_history_code': None, 'current_diameter_calculated': nan, 'breast_height_age': None, 'total_age': None, 'dead_cull': None, 'form_cull': None, 'missing_top_cull_field_recorded': None, 'boardfoot_cull': None, 'cubicfoot_cull': None, 'boardfootcull_soundness': None, 'cubicfootcull_soundness': None, 'sawlog_height': None, 'bole_height': None, 'form_class': None, 'form_class_name': None, 'current_height_calculated': None, 'hardwood_clump_code': None, 'calculated_site_index': None, 'tree_created_by': None, 'tree_created_date': 'NaT', 'tree_created_in_instance': None, 'tree_modified_by': None, 'tree_modified_date': 'NaT', 'tree_modified_in_instance': None, 'mortality_code': None, 'mortality_code_name': None, 'height_to_diameter_measurement_point': nan, 'rough_cull': None, 'mistletoe_class_code': None, 'mistletoe_class_code_name': None, 'rotten_missing_cull_field_recorded': None, 'reconcile_code': None, 'reconcile_code_name': None, 'previous_diameter': nan, 'net_annual_merchantable_cubicfoot_growth_growingstock_tree_forest_land': nan, 'net_annual_merchantable_boardfoot_growth_sawtimber_tree_forest_land': nan, 'net_annual_sound_cubicfoot_growth_live_tree_forest_land': nan, 'merchantable_cubicfoot_volume_growingstock_tree_forest_land_mortality_purposes': nan, 'merchantable_boardfoot_volume_sawtimber_tree_forest_land_mortality_purposes': nan, 'sound_cubicfoot_volume_tree_forest_land_mortality_purposes': nan, 'merchantable_cubicfoot_volume_growingstock_tree_forest_land_removal_purposes': nan, 'merchantable_boardfoot_volume_sawtimber_tree_forest_land_removal_purposes': nan, 'sound_cubicfoot_volume_live_tree_forest_land_removal_purposes': nan, 'periodic_annual_growth_removal_mortality_flag': None, 'tree_class_code_northeastern_research_station': None, 'tree_class_code_northeastern_research_station_name': None, 'tree_class_code_southern_research_station': None, 'tree_class_code_southern_research_station_name': None, 'tree_class_code_north_central_research_station': None, 'tree_class_code_north_central_research_station_name': None, 'tree_class_code_rocky_mountain_research_station': None, 'tree_class_code_rocky_mountain_research_station_name': None, 'standing_dead_code': None, 'standing_dead_code_name': None, 'previous_tree_status_code': None, 'previous_tree_status_code_name': None, 'previous_woodland_stem_count': None, 'trees_per_acre_unadjusted': nan, 'mortality_trees_per_acre_per_year_unadjusted': nan, 'removal_trees_per_acre_per_year_unadjusted': nan, 'growth_trees_per_acre_unadjusted': nan, 'dry_biomass_in_the_merchantable_bole': nan, 'dry_biomass_top_limbs_tree': nan, 'dry_biomass_tree_stump_at_T_1': nan, 'aboveground_dry_biomass_saplings': nan, 'aboveground_dry_biomass_woodland_tree_species': nan, 'belowground_dry_biomass': nan, 'aboveground_carbon': nan, 'belowground_carbon': nan, 'tree_inventory_cycle_number': None, 'tree_inventory_subcycle_number': None, 'tree_bored_code_pacific_northwest_research_station': None, 'tree_bored_code_pacific_northwest_research_station_name': None, 'damage_location_1_pacific_northwest_research_st
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.tree
+Column name: tree_sequence_number Type: INT64 
+Column name: plot_sequence_number Type: INT64 
+Column name: previous_tree_sequence_number Type: INT64 
+Column name: tree_inventory_year Type: INT64 
+Column name: tree_state_code Type: INT64 
+Column name: tree_survey_unit_code Type: INT64 
+Column name: tree_county_code Type: INT64 
+Column name: tree_phase_2_plot_number Type: INT64 
+Column name: subplot_number Type: INT64 
+Column name: tree_record_number Type: INT64 
+Column name: condition_class_number Type: INT64 
+Column name: azimuth Type: INT64 
+Column name: horizontal_distance Type: FLOAT64 
+Column name: previous_condition_number Type: INT64 
+Column name: tree_status_code Type: INT64 
+Column name: tree_status_code_name Type: STRING 
+Column name: species_code Type: INT64 
+Column name: species_common_name Type: STRING 
+Column name: species_scientific_name Type: STRING 
+Column name: species_group_code Type: INT64 
+Column name: species_group_code_name Type: STRING 
+Column name: current_diameter Type: FLOAT64 
+Column name: diameter_height_code Type: INT64 
+Column name: diameter_height_code_name Type: STRING 
+Column name: total_height Type: INT64 
+Column name: height_method_code Type: INT64 
+Column name: height_method_code_name Type: STRING 
+Column name: actual_height Type: INT64 
+Column name: tree_class_code Type: INT64 
+Column name: tree_class_code_name Type: STRING 
+Column name: compacted_crown_ratio Type: INT64 
+Column name: crown_class_code Type: INT64 
+Column name: crown_class_code_name Type: STRING 
+Column name: tree_grade_code Type: INT64 
+Column name: cause_death_agent_code Type: INT64 
+Column name: cause_death_agent_code_name Type: STRING 
+Column name: rotten_and_missing_cull Type: INT64 
+Column name: damage_location_1 Type: INT64 
+Column name: damage_location_1_name Type: STRING 
+Column name: damage_type_1 Type: INT64 
+Column name: damage_type_1_name Type: STRING 
+Column name: damage_severity_1 Type: INT64 
+Column name: damage_severity_1_name Type: STRING 
+Column name: damage_location_2 Type: INT64 
+Column name: damage_location_2_name Type: STRING 
+Column name: damage_type_2 Type: INT64 
+Column name: damage_type_2_name Type: STRING 
+Column name: damage_severity_2 Type: INT64 
+Column name: damage_severity_2_name Type: STRING 
+Column name: decay_class_code Type: INT64 
+Column name: decay_class_code_name Type: STRING 
+Column name: tree_stocking Type: FLOAT64 
+Column name: woodland_tree_species_stem_count Type: INT64 
+Column name: net_cubicfoot_volume Type: FLOAT64 
+Column name: gross_cubicfoot_volume Type: FLOAT64 
+Column name: net_cubicfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: gross_cubicfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: net_boardfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: gross_boardfoot_volume_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: sound_cubicfoot_volume Type: FLOAT64 
+Column name: net_annual_merchantable_cubicfoot_growth_growingstock_tree_timberland Type: FLOAT64 
+Column name: net_annual_merchantable_boardfoot_growth_sawtimber_tree_timberland Type: FLOAT64 
+Column name: net_annual_sound_cubicfoot_growth_live_tree_timberland Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_timberland_mortality_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_timberland_mortality_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_tree_timberland_mortality_purposes Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_timberland_removal_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_timberland_removal_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_live_tree_timberland_removal_purposes Type: FLOAT64 
+Column name: diameter_check_code Type: INT64 
+Column name: diameter_check_code_name Type: STRING 
+Column name: mortality_year Type: INT64 
+Column name: salvable_dead_code Type: INT64 
+Column name: salvable_dead_code_name Type: STRING 
+Column name: uncompacted_live_crown_ratio Type: INT64 
+Column name: crown_position_code Type: INT64 
+Column name: crown_position_code_name Type: STRING 
+Column name: crown_light_exposure_code Type: INT64 
+Column name: crown_light_exposure_code_name Type: STRING 
+Column name: crown_vigor_code_sapling Type: INT64 
+Column name: crown_vigor_code_sapling_name Type: STRING 
+Column name: crown_density_code Type: INT64 
+Column name: crown_density_code_name Type: STRING 
+Column name: crown_dieback_code Type: INT64 
+Column name: crown_dieback_code_name Type: STRING 
+Column name: foliage_transparency_code Type: INT64 
+Column name: foliage_transparency_code_name Type: STRING 
+Column name: tree_history_code Type: INT64 
+Column name: current_diameter_calculated Type: FLOAT64 
+Column name: breast_height_age Type: INT64 
+Column name: total_age Type: INT64 
+Column name: dead_cull Type: INT64 
+Column name: form_cull Type: INT64 
+Column name: missing_top_cull_field_recorded Type: INT64 
+Column name: boardfoot_cull Type: INT64 
+Column name: cubicfoot_cull Type: INT64 
+Column name: boardfootcull_soundness Type: INT64 
+Column name: cubicfootcull_soundness Type: INT64 
+Column name: sawlog_height Type: INT64 
+Column name: bole_height Type: INT64 
+Column name: form_class Type: INT64 
+Column name: form_class_name Type: STRING 
+Column name: current_height_calculated Type: INT64 
+Column name: hardwood_clump_code Type: INT64 
+Column name: calculated_site_index Type: INT64 
+Column name: tree_created_by Type: INT64 
+Column name: tree_created_date Type: DATE 
+Column name: tree_created_in_instance Type: INT64 
+Column name: tree_modified_by Type: INT64 
+Column name: tree_modified_date Type: DATE 
+Column name: tree_modified_in_instance Type: INT64 
+Column name: mortality_code Type: INT64 
+Column name: mortality_code_name Type: STRING 
+Column name: height_to_diameter_measurement_point Type: FLOAT64 
+Column name: rough_cull Type: INT64 
+Column name: mistletoe_class_code Type: INT64 
+Column name: mistletoe_class_code_name Type: STRING 
+Column name: rotten_missing_cull_field_recorded Type: INT64 
+Column name: reconcile_code Type: INT64 
+Column name: reconcile_code_name Type: STRING 
+Column name: previous_diameter Type: FLOAT64 
+Column name: net_annual_merchantable_cubicfoot_growth_growingstock_tree_forest_land Type: FLOAT64 
+Column name: net_annual_merchantable_boardfoot_growth_sawtimber_tree_forest_land Type: FLOAT64 
+Column name: net_annual_sound_cubicfoot_growth_live_tree_forest_land Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_forest_land_mortality_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_forest_land_mortality_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_tree_forest_land_mortality_purposes Type: FLOAT64 
+Column name: merchantable_cubicfoot_volume_growingstock_tree_forest_land_removal_purposes Type: FLOAT64 
+Column name: merchantable_boardfoot_volume_sawtimber_tree_forest_land_removal_purposes Type: FLOAT64 
+Column name: sound_cubicfoot_volume_live_tree_forest_land_removal_purposes Type: FLOAT64 
+Column name: periodic_annual_growth_removal_mortality_flag Type: STRING 
+Column name: tree_class_code_northeastern_research_station Type: INT64 
+Column name: tree_class_code_northeastern_research_station_name Type: STRING 
+Column name: tree_class_code_southern_research_station Type: INT64 
+Column name: tree_class_code_southern_research_station_name Type: STRING 
+Column name: tree_class_code_north_central_research_station Type: INT64 
+Column name: tree_class_code_north_central_research_station_name Type: STRING 
+Column name: tree_class_code_rocky_mountain_research_station Type: INT64 
+Column name: tree_class_code_rocky_mountain_research_station_name Type: STRING 
+Column name: standing_dead_code Type: INT64 
+Column name: standing_dead_code_name Type: STRING 
+Column name: previous_tree_status_code Type: INT64 
+Column name: previous_tree_status_code_name Type: STRING 
+Column name: previous_woodland_stem_count Type: STRING 
+Column name: trees_per_acre_unadjusted Type: FLOAT64 
+Column name: mortality_trees_per_acre_per_year_unadjusted Type: FLOAT64 
+Column name: removal_trees_per_acre_per_year_unadjusted Type: FLOAT64 
+Column name: growth_trees_per_acre_unadjusted Type: FLOAT64 
+Column name: dry_biomass_in_the_merchantable_bole Type: FLOAT64 
+Column name: dry_biomass_top_limbs_tree Type: FLOAT64 
+Column name: dry_biomass_tree_stump_at_t_1 Type: FLOAT64 
+Column name: aboveground_dry_biomass_saplings Type: FLOAT64 
+Column name: aboveground_dry_biomass_woodland_tree_species Type: FLOAT64 
+Column name: belowground_dry_biomass Type: FLOAT64 
+Column name: aboveground_carbon Type: FLOAT64 
+Column name: belowground_carbon Type: FLOAT64 
+Column name: tree_inventory_cycle_number Type: INT64 
+Column name: tree_inventory_subcycle_number Type: INT64 
+Column name: tree_bored_code_pacific_northwest_research_station Type: INT64 
+Column name: tree_bored_code_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_location_1_pacific_northwest_research_station Type: INT64 
+Column name: damage_location_1_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_location_2_pacific_northwest_research_station Type: INT64 
+Column name: damage_location_2_pacific_northwest_research_station_name Type: STRING 
+Column name: diameter_check_pacific_northwest_research_station Type: INT64 
+Column name: diameter_check_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_agent_1_pacific_northwest_research_station Type: INT64 
+Column name: damage_agent_2_pacific_northwest_research_station Type: INT64 
+Column name: damage_agent_3_pacific_northwest_research_station Type: INT64 
+Column name: leafy_mistletoe_class_code_pacific_northwest_research_station Type: INT64 
+Column name: leafy_mistletoe_class_code_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_severity_1_pacific_northwest_research_station_years_2001_2004 Type: INT64 
+Column name: damage_severity_1_a_pacific_northwest_research_station Type: INT64 
+Column name: damage_severity_1_b_pacific_northwest_research_station Type: INT64 
+Column name: damage_severity_1_b_pacific_northwest_research_station_name Type: STRING 
+Column name: damage_severity_2_pacific_northwest_research_station_years_2001_2004 Type: INT64 
+Column name: damage_severity_2_a_pacific_northwest_research_station_starting_2005 Type: INT64 
+Column name: damage_severity_2_b_pacific_northwest_research_station_starting_2005 Type: STRING 
+Column name: damage_severity_3_pacific_northwest_research_station_years_2001_2004 Type: INT64 
+Column name: unknown_damage_type_1_pacific_northwest_research_station Type: INT64 
+Column name: unknown_damage_type_1_pacific_northwest_research_station_name Type: STRING 
+Column name: unknown_damage_type_2_pacific_northwest_research_station Type: INT64 
+Column name: unknown_damage_type_2_pacific_northwest_research_station_name Type: STRING 
+Column name: previous_periodic_prism_point_tree_number_southern_research_station Type: INT64 
+Column name: disease_southern_research_station Type: INT64 
+Column name: disease_southern_research_station_name Type: STRING 
+Column name: dieback_severity_southern_research_station Type: INT64 
+Column name: dieback_severity_southern_research_station_name Type: STRING 
+Column name: damage_agent_code_1 Type: INT64 
+Column name: damage_agent_code_1_name Type: STRING 
+Column name: damage_agent_code_2 Type: STRING 
+Column name: damage_agent_code_2_name Type: STRING 
+Column name: damage_agent_code_3 Type: INT64 
+Column name: damage_agent_code_3_name Type: STRING 
+Column name: centroid_diameter Type: FLOAT64 
+Column name: calculated_centroid_diameter_height Type: FLOAT64 
+Column name: actual_centroid_diameter_height Type: FLOAT64 
+Column name: upper_stem_diameter Type: INT64 
+Column name: upper_stem_diameter_height Type: INT64 
+Column name: sound_cubicfoot_volume_sawlog_portion Type: FLOAT64 
+Column name: dry_biomass_sawlog_portion_sawtimber_tree Type: FLOAT64 
+Column name: damage_agent_code_1_southern_research_station Type: INT64 
+Column name: damage_agent_code_2_southern_research_station Type: INT64 
+Column name: damage_agent_code_3_southern_research_station Type: STRING 
+Column name: aboveground_dry_biomass Type: FLOAT64 
+Column name: unique_tree Type: STRING 
+Column name: actualht_calc Type: STRING
+Column name: actualht_calc_code Type: STRING
+Column name: cull_bf_rotten Type: STRING
+Column name: cull_bf_rotten_code Type: STRING
+Column name: cull_bf_rough Type: STRING
+Column name: cull_bf_rough_code Type: STRING
+Column name: prevdia_fld Type: STRING
+Column name: treecl_code_31_ncrs Type: STRING
+Column name: tree_grade_ncrs Type: STRING
+Column name: boughs_available_ncrs Type: STRING
+Column name: boughs_hrvst_ncrs Type: STRING
+Column name: treecl_code_31_ners Type: STRING
+Column name: agent_code_ners Type: STRING
+Column name: bfsnd_code_ners Type: STRING
+Column name: agechk_code_rmrs Type: STRING
+Column name: dia_1yrago_rmrs Type: STRING
+Column name: growbfscr_rmrs Type: STRING
+Column name: growcfsawlog_rmrs Type: STRING
+Column name: ht_1yrago_rmrs Type: STRING
+Column name: prev_actualht_rmrs Type: STRING
+Column name: prev_agechk_code_rmrs Type: STRING
+Column name: prev_bhage_rmrs Type: STRING
+Column name: prev_ht_rmrs Type: STRING
+Column name: prev_totage_rmrs Type: STRING
+Column name: prev_treecl_code_rmrs Type: STRING
+Column name: radage_code_rmrs Type: STRING
+Column name: radgrw_rmrs Type: STRING
+Column name: volbfscrgrs_rmrs Type: STRING
+Column name: volbfscrnet_rmrs Type: STRING
+Column name: volcfdeadgrs_rmrs Type: STRING
+Column name: volcfsawgrs_rmrs Type: STRING
+Column name: volcfsawnet_rmrs Type: STRING
+Column name: volcftotnet_rmrs Type: STRING
+Column name: volcfuppgrs_rmrs Type: STRING
+Column name: volcfuppnet_rmrs Type: STRING
+Column name: sapling_fusiform_srs Type: STRING
+Column name: epiphyte_pnwrs Type: STRING
+Column name: root_ht_pnwrs Type: STRING
+Column name: cavity_use_pnwrs Type: STRING
+Column name: core_length_pnwrs Type: STRING
+Column name: culturally_killed_pnwrs Type: STRING
+Column name: dia_est_pnwrs Type: STRING
+Column name: gst_pnwrs Type: STRING
+Column name: inc10yr_pnwrs Type: STRING
+Column name: inc5yrht_pnwrs Type: STRING
+Column name: inc5yr_pnwrs Type: STRING
+Column name: ring_count_inner_2inches_pnwrs Type: STRING
+Column name: ring_count_pnwrs Type: STRING
+Column name: snag_dis_code_pnwrs Type: STRING
+Sample rows:
+[{'tree_sequence_number': 3123494010661, 'plot_sequence_number': 3123466010661, 'previous_tree_sequence_number': None, 'tree_inventory_year': 1985, 'tree_state_code': 17, 'tree_survey_unit_code': 2, 'tree_county_code': 51, 'tree_phase_2_plot_number': 33, 'subplot_number': 109, 'tree_record_number': 4, 'condition_class_number': 1, 'azimuth': None, 'horizontal_distance': nan, 'previous_condition_number': 1, 'tree_status_code': 3, 'tree_status_code_name': 'Removed - Cut and removed by direct human activity related to harvesting, silviculture or land clearing. This tree is assumed to be utilized.', 'species_code': 541, 'species_common_name': 'white ash', 'species_scientific_name': 'Fraxinus americana', 'species_group_code': 36, 'species_group_code_name': 'Ash', 'current_diameter': 12.199999809265137, 'diameter_height_code': 1, 'diameter_height_code_name': 'Breast height (DBH)', 'total_height': None, 'height_method_code': None, 'height_method_code_name': '', 'actual_height': None, 'tree_class_code': 0, 'tree_class_code_name': '', 'compacted_crown_ratio': None, 'crown_class_code': None, 'crown_class_code_name': '', 'tree_grade_code': None, 'cause_death_agent_code': 0, 'cause_death_agent_code_name': 'No agent recorded (only allowed on live trees in data prior to 1999).', 'rotten_and_missing_cull': None, 'damage_location_1': None, 'damage_location_1_name': '', 'damage_type_1': None, 'damage_type_1_name': '', 'damage_severity_1': None, 'damage_severity_1_name': '', 'damage_location_2': None, 'damage_location_2_name': '', 'damage_type_2': None, 'damage_type_2_name': '', 'damage_severity_2': None, 'damage_severity_2_name': '', 'decay_class_code': None, 'decay_class_code_name': '', 'tree_stocking': nan, 'woodland_tree_species_stem_count': None, 'net_cubicfoot_volume': 16.4237003326416, 'gross_cubicfoot_volume': nan, 'net_cubicfoot_volume_sawlog_portion_sawtimber_tree': nan, 'gross_cubicfoot_volume_sawlog_portion_sawtimber_tree': nan, 'net_boardfoot_volume_sawlog_portion_sawtimber_tree': nan, 'gross_boardfoot_volume_sawlog_portion_sawtimber_tree': nan, 'sound_cubicfoot_volume': nan, 'net_annual_merchantable_cubicfoot_growth_growingstock_tree_timberland': 0.0, 'net_annual_merchantable_boardfoot_growth_sawtimber_tree_timberland': 0.0, 'net_annual_sound_cubicfoot_growth_live_tree_timberland': nan, 'merchantable_cubicfoot_volume_growingstock_tree_timberland_mortality_purposes': 0.0, 'merchantable_boardfoot_volume_sawtimber_tree_timberland_mortality_purposes': 0.0, 'sound_cubicfoot_volume_tree_timberland_mortality_purposes': nan, 'merchantable_cubicfoot_volume_growingstock_tree_timberland_removal_purposes': 0.0, 'merchantable_boardfoot_volume_sawtimber_tree_timberland_removal_purposes': 0.0, 'sound_cubicfoot_volume_live_tree_timberland_removal_purposes': nan, 'diameter_check_code': None, 'diameter_check_code_name': '', 'mortality_year': 1985, 'salvable_dead_code': None, 'salvable_dead_code_name': '', 'uncompacted_live_crown_ratio': None, 'crown_position_code': None, 'crown_position_code_name': '', 'crown_light_exposure_code': None, 'crown_light_exposure_code_name': '', 'crown_vigor_code_sapling': None, 'crown_vigor_code_sapling_name': '', 'crown_density_code': None, 'crown_density_code_name': '', 'crown_dieback_code': None, 'crown_dieback_code_name': '', 'foliage_transparency_code': None, 'foliage_transparency_code_name': '', 'tree_history_code': None, 'current_diameter_calculated': nan, 'breast_height_age': None, 'total_age': None, 'dead_cull': None, 'form_cull': None, 'missing_top_cull_field_recorded': None, 'boardfoot_cull': None, 'cubicfoot_cull': None, 'boardfootcull_soundness': None, 'cubicfootcull_soundness': None, 'sawlog_height': None, 'bole_height': None, 'form_class': None, 'form_class_name': '', 'current_height_calculated': None, 'hardwood_clump_code': None, 'calculated_site_index': None, 'tree_created_by': None, 'tree_created_date': '2003-09-19', 'tree_created_in_instance': 10661, 'tree_modified_by': None, 'tree_modified_date': '2011-08-30', 'tree_modified_in_instance': 20004, 'mortality_code': None, 'mortality_code_name': '', 'height_to_diameter_measurement_point': nan, 'rough_cull': None, 'mistletoe_class_code': None, 'mistletoe_class_code_name': '', 'rotten_missing_cull_field_recorded': None, 'reconcile_code': None, 'reconcile_code_name': '', 'previous_diameter': nan, 'net_annual_merchantable_cubicfoot_growth_growingstock_tree_forest_land': nan, 'net_annual_merchantable_boardfoot_growth_sawtimber_tree_forest_land': nan, 'net_annual_sound_cubicfoot_growth_live_tree_forest_land': nan, 'merchantable_cubicfoot_volume_growingstock_tree_forest_land_mortality_purposes': nan, 'merchantable_boardfoot_volume_sawtimber_tree_forest_land_mortality_purposes': nan, 'sound_cubicfoot_volume_tree_forest_land_mortality_purposes': nan, 'merchantable_cubicfoot_volume_growingstock_tree_forest_land_removal_purposes': nan, 'merchantable_boardfoot_volume_sawtimber_tree_forest_land_removal_purposes': nan, 'sound_cubicfoot_volume_live_tree_forest_land_removal_purposes': nan, 'periodic_annual_growth_removal_mortality_flag': 'N', 'tree_class_code_northeastern_research_station': None, 'tree_class_code_northeastern_research_station_name': '', 'tree_class_code_southern_research_station': None, 'tree_class_code_southern_research_station_name': '', 'tree_class_code_north_central_research_station': None, 'tree_class_code_north_central_research_station_name': '', 'tree_class_code_rocky_mountain_research_station': None, 'tree_class_code_rocky_mountain_research_station_name': '', 'standing_dead_code': None, 'standing_dead_code_name': '', 'previous_tree_status_code': None, 'previous_tree_status_code_name': '', 'previous_woodland_stem_count': None, 'trees_per_acre_unadjusted': 5.03000020980835, 'mortality_trees_per_acre_per_year_unadjusted': 0.0, 'removal_trees_per_acre_per_year_unadjusted': 1.6766999959945679, 'growth_trees_per_acre_unadjusted': 5.03000020980835, 'dry_biomass_in_the_merchantable_bole': nan, 'dry_biomass_top_limbs_tree': nan, 'dry_biomass_tree_stump_at_t_1': nan, 'aboveground_dry_biomass_saplings': nan, 'aboveground_dry_biomass_woodland_tree_species': nan, 'belowground_dry_biomass': nan, 'aboveground_carbon': 0.0, 'belowground_carbon': 0.0, 'tree_inventory_cycle_number': 3, 'tree_inventory_subcycle_number': 0, 'tree_bored_code_pacific_northwest_research_station': None, 'tree_bored_code_pacific_northwest_research_station_name': '', 'damage_location_1_pacific_northwest_research_station': None, 'damage_location_1_pacific_northwest_research_station_name': '', 'damage_location_2_pacific_northwest_research_station': None, 'damage_location_2_pacific_northwest_research_station_name': '', 'diameter_check_pacific_northwest_research_station': None, 'diameter_check_pacific_northwest_research_station_name': '', 'damage_agent_1_pacific_northwest_research_station': None, 'damage_agent_2_pacific_northwest_research_station': None, 'damage_agent_3_pacific_northwest_research_station': None, 'leafy_mistletoe_class_code_pacific_northwest_research_station': None, 'leafy_mistletoe_class_code_pacific_northwest_research_station_name': '', 'damage_severity_1_pacific_northwest_research_station_years_2001_2004': None, 'damage_severity_1_a_pacific_northwest_research_station': None, 'damage_severity_1_b_pacific_northwest_research_station': None, 'damage_severity_1_b_pacific_northwest_research_station_name': '', 'damage_severity_2_pacific_northwest_research_station_years_2001_2004': None, 'damage_severity_2_a_pacific_northwest_research_station_starting_2005': None, 'damage_severity_2_b_pacific_northwest_research_station_starting_2005': None, 'damage_severity_3_pacific_northwest_research_station_years_2001_2004': None, 'unknown_damage_type_1_pacific_northwest_research_station': None, 'unknown_damage_type_1_pacific_northwest_research_station_name': '', 'unknown_damage_type_2_pacific_northwest_research_station': None, 'unknown_damage_type_2_pacific_northwest_research_station_name': '', 'previous_periodic_prism_point_tree_number_southern_research_station': None, 'disease_southern_research_station': None, 'disease_southern_research_station_name': '', 'dieback_severity_southern_research_station': None, 'dieback_severity_southern_research_station_name': '', 'damage_agent_code_1': None, 'damage_agent_code_1_name': '', 'damage_agent_code_2': None, 'damage_agent_code_2_name': '', 'damage_agent_code_3': None, 'damage_agent_code_3_name': '', 'centroid_diameter': nan, 'calculated_centroid_diameter_height': nan, 'actual_centroid_diameter_height': nan, 'upper_stem_diameter': None, 'upper_stem_diameter_height': None, 'sound_cubicfoot_volume_sawlog_portion': nan, 'dry_biomass_sawlog_portion_sawtimber_tree': nan, 'damage_agent_code_1_southern_research_station': None, 'damage_agent_code_2_southern_research_station': None, 'damage_agent_code_3_southern_research_station': None, 'aboveground_dry_biomass': nan, 'unique_tree': '31234660106611094', 'actualht_calc': None, 'actualht_calc_code': None, 'cull_bf_rotten': None, 'cull_bf_rotten_code': None, 'cull_bf_rough': None, 'cull_bf_rough_code': None, 'prevdia_fld': None, 'treecl_code_31_ncrs': None, 'tree_grade_ncrs': None, 'boughs_available_ncrs': None, 'boughs_hrvst_ncrs': None, 'treecl_code_31_ners': None, 'agent_code_ners': None, 'bfsnd_code_ners': None, 'agechk_code_rmrs': None, 'dia_1yrago_rmrs': None, 'growbfscr_rmrs': None, 'growcfsawlog_rmrs': None, 'ht_1yrago_rmrs': None, 'prev_actualht_rmrs': None, 'prev_agechk_code_rmrs': None, 'prev_bhage_rmrs': None, 'prev_ht_rmrs': None, 'prev_totage_rmrs': None, 'prev_treecl_code_rmrs': None, 'radage_code_rmrs': None, 'radgrw_rmrs': None, 'volbfscrgrs_rmrs': None, 'volbfscrnet_rmrs': None, 'volcfdeadgrs_rmrs': None, 'volcfsawgrs_rmrs': None, 'volcfsawnet_rmrs': None, 'volcftotnet_rmrs': None, 'volcfuppgrs_rmrs': None, 'volcfuppnet_rmrs': None, 'sapling_fusiform_srs': None, 'epiphyte_pnwrs': None, 'root_ht_pnwrs': None, 'cavity_use_pnwrs': None, 'core_length_pnwrs': None, 'culturally_killed
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.population_stratum
+Column name: stratum_sequence_number Type: INT64 
+Column name: estimation_unit_sequence_number Type: INT64 
+Column name: region_or_station_code Type: INT64 
+Column name: evaluation_identifier Type: INT64 
+Column name: estimation_unit Type: INT64 
+Column name: stratum_code Type: INT64 
+Column name: stratum_description Type: STRING 
+Column name: state_code Type: INT64 
+Column name: phase_1_point_count Type: INT64 
+Column name: phase_2_point_count Type: INT64 
+Column name: expansion_factor Type: FLOAT64 
+Column name: adjustment_factor_for_the_macroplot Type: FLOAT64 
+Column name: adjustment_factor_for_the_subplot Type: FLOAT64 
+Column name: adjustment_factor_for_the_microplot Type: FLOAT64 
+Column name: adjustment_factor_for_coarse_woody_debris Type: FLOAT64 
+Column name: adjustment_factor_for_small_fine_woody_debris Type: FLOAT64 
+Column name: adjustment_factor_for_large_fine_woody_debris Type: FLOAT64 
+Column name: adjustment_factor_for_the_duff_and_litter_layer Type: FLOAT64 
+Column name: pop_stratum_created_by Type: STRING 
+Column name: pop_stratum_created_date Type: DATE 
+Column name: pop_stratum_created_in_instance Type: INT64 
+Column name: pop_stratum_modified_by Type: STRING 
+Column name: pop_stratum_modified_date Type: DATE 
+Column name: pop_stratum_modified_in_instance Type: INT64 
+Column name: pop_stratum_adjustment_factor_for_piles Type: FLOAT64 
+Column name: adj_factor_regen_micr Type: STRING
+Column name: adj_factor_inv_subp Type: STRING
+Column name: adj_factor_p2veg_subp Type: STRING
+Column name: adj_factor_grndlyr_quad Type: STRING
+Sample rows:
+[{'stratum_sequence_number': 2171, 'estimation_unit_sequence_number': 8, 'region_or_station_code': 26, 'evaluation_identifier': 69401, 'estimation_unit': 992, 'stratum_code': 2171, 'stratum_description': 'FIACA-94-California remotely sensed area, no NFS', 'state_code': 6, 'phase_1_point_count': 1, 'phase_2_point_count': 1, 'expansion_factor': 91039.0, 'adjustment_factor_for_the_macroplot': nan, 'adjustment_factor_for_the_subplot': 1.0, 'adjustment_factor_for_the_microplot': nan, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2012-12-17', 'pop_stratum_created_in_instance': 20004, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': 'NaT', 'pop_stratum_modified_in_instance': None, 'pop_stratum_adjustment_factor_for_piles': nan, 'adj_factor_regen_micr': None, 'adj_factor_inv_subp': None, 'adj_factor_p2veg_subp': None, 'adj_factor_grndlyr_quad': None}, {'stratum_sequence_number': 2172, 'estimation_unit_sequence_number': 7, 'region_or_station_code': 26, 'evaluation_identifier': 69401, 'estimation_unit': 991, 'stratum_code': 2172, 'stratum_description': 'FIACA-94-California remotely sensed area, no NFS', 'state_code': 6, 'phase_1_point_count': 1, 'phase_2_point_count': 1, 'expansion_factor': 97500.2015991211, 'adjustment_factor_for_the_macroplot': nan, 'adjustment_factor_for_the_subplot': 1.0, 'adjustment_factor_for_the_microplot': nan, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2012-12-17', 'pop_stratum_created_in_instance': 20004, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': 'NaT', 'pop_stratum_modified_in_instance': None, 'pop_stratum_adjustment_factor_for_piles': nan, 'adj_factor_regen_micr': None, 'adj_factor_inv_subp': None, 'adj_factor_p2veg_subp': None, 'adj_factor_grndlyr_quad': None}, {'stratum_sequence_number': 2173, 'estimation_unit_sequence_number': 8, 'region_or_station_code': 26, 'evaluation_identifier': 69401, 'estimation_unit': 992, 'stratum_code': 2173, 'stratum_description': 'FIACA-94-California remotely sensed area, no NFS', 'state_code': 6, 'phase_1_point_count': 1, 'phase_2_point_count': 1, 'expansion_factor': 97826.0, 'adjustment_factor_for_the_macroplot': nan, 'adjustment_factor_for_the_subplot': 1.0, 'adjustment_factor_for_the_microplot': nan, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2012-12-17', 'pop_stratum_created_in_instance': 20004, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': 'NaT', 'pop_stratum_modified_in_instance': None, 'pop_stratum_adjustment_factor_for_piles': nan, 'adj_factor_regen_micr': None, 'adj_factor_inv_subp': None, 'adj_factor_p2veg_subp': None, 'adj_factor_grndlyr_quad': None}, {'stratum_sequence_number': 2174, 'estimation_unit_sequence_number': 9, 'region_or_station_code': 26, 'evaluation_identifier': 69401, 'estimation_unit': 993, 'stratum_code': 2174, 'stratum_description': 'FIACA-94-California remotely sensed area, no NFS', 'state_code': 6, 'phase_1_point_count': 1, 'phase_2_point_count': 1, 'expansion_factor': 98934.0, 'adjustment_factor_for_the_macroplot': nan, 'adjustment_factor_for_the_subplot': 1.0, 'adjustment_factor_for_the_microplot': nan, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2012-12-17', 'pop_stratum_created_in_instance': 20004, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': 'NaT', 'pop_stratum_modified_in_instance': None, 'pop_stratum_adjustment_factor_for_piles': nan, 'adj_factor_regen_micr': None, 'adj_factor_inv_subp': None, 'adj_factor_p2veg_subp': None, 'adj_factor_grndlyr_quad': None}, {'stratum_sequence_number': 2175, 'estimation_unit_sequence_number': 9, 'region_or_station_code': 26, 'evaluation_identifier': 69401, 'estimation_unit': 993, 'stratum_code': 2175, 'stratum_description': 'FIACA-94-California remotely sensed area, no NFS', 'state_code': 6, 'phase_1_point_count': 1, 'phase_2_point_count': 1, 'expansion_factor': 101265.0, 'adjustment_factor_for_the_macroplot': nan, 'adjustment_factor_for_the_subplot': 1.0, 'adjustment_factor_for_the_microplot': nan, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2012-12-17', 'pop_stratum_created_in_instance': 20004, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': 'NaT', 'pop_stratum_modified_in_instance': None, 'pop_stratum_adjustment_factor_for_piles': nan, 'adj_factor_regen_micr': None, 'adj_factor_inv_subp': None, 'adj_factor_p2veg_subp': None, 'adj_factor_grndlyr_quad': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.population_evaluation_group
+Column name: evaluation_group_sequence_number Type: INT64 
+Column name: region_or_station_code Type: INT64 
+Column name: evaluation_group Type: INT64 
+Column name: evaluation_group_description Type: STRING 
+Column name: state_code Type: INT64 
+Column name: notes Type: STRING 
+Column name: pop_evaluation_group_created_by Type: STRING 
+Column name: pop_evaluation_group_created_date Type: DATE 
+Column name: pop_evaluation_group_created_in_instance Type: INT64 
+Column name: pop_evaluation_group_modified_by Type: STRING 
+Column name: pop_evaluation_group_modified_date Type: DATE 
+Column name: pop_evaluation_group_modified_in_instance Type: INT64 
+Sample rows:
+[{'evaluation_group_sequence_number': 269063622489998, 'region_or_station_code': 22, 'evaluation_group': 42013, 'evaluation_group_description': 'ARIZONA 2013: ALL AREA, CURRENT AREA, CURRENT VOLUME, GROWTH, MORTALITY', 'state_code': 4, 'notes': 'Arizona 2013', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2014-07-14', 'pop_evaluation_group_created_in_instance': 489998, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2016-04-04', 'pop_evaluation_group_modified_in_instance': 489998}, {'evaluation_group_sequence_number': 317098797489998, 'region_or_station_code': 22, 'evaluation_group': 42014, 'evaluation_group_description': 'ARIZONA 2014: ALL AREA, CURRENT AREA, CURRENT VOLUME, GROWTH, MORTALITY', 'state_code': 4, 'notes': 'Arizona 2014', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2015-04-03', 'pop_evaluation_group_created_in_instance': 489998, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2017-05-11', 'pop_evaluation_group_modified_in_instance': 489998}, {'evaluation_group_sequence_number': 389711278489998, 'region_or_station_code': 22, 'evaluation_group': 42015, 'evaluation_group_description': 'ARIZONA 2015: ALL AREA, CURRENT AREA, CURRENT VOLUME, GROWTH, MORTALITY, DWM', 'state_code': 4, 'notes': 'Arizona 2015', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2016-06-08', 'pop_evaluation_group_created_in_instance': 489998, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2018-08-13', 'pop_evaluation_group_modified_in_instance': 126144}, {'evaluation_group_sequence_number': 469681604489998, 'region_or_station_code': 22, 'evaluation_group': 42016, 'evaluation_group_description': 'ARIZONA 2016: ALL AREA, CURRENT AREA, CURRENT VOLUME, GROWTH, MORTALITY, DWM', 'state_code': 4, 'notes': 'Arizona 2016', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2017-05-15', 'pop_evaluation_group_created_in_instance': 489998, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2019-07-22', 'pop_evaluation_group_modified_in_instance': 126144}, {'evaluation_group_sequence_number': 247194990489998, 'region_or_station_code': 22, 'evaluation_group': 82011, 'evaluation_group_description': 'COLORADO 2011: ALL AREA, CURRENT AREA, CURRENT VOLUME, GROWTH, MORTALITY', 'state_code': 8, 'notes': 'Colorado 2011', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2014-03-18', 'pop_evaluation_group_created_in_instance': 489998, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2015-06-16', 'pop_evaluation_group_modified_in_instance': 489998}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.condition
+Column name: sequence_number Type: INT64 
+Column name: plot_sequence_number Type: INT64 
+Column name: inventory_year Type: INT64 
+Column name: state_code Type: INT64 
+Column name: state_code_name Type: STRING
+Column name: survey_unit_code Type: INT64 
+Column name: survey_unit_code_name Type: STRING
+Column name: county_code Type: INT64 
+Column name: county_code_name Type: STRING
+Column name: phase_2_plot_number Type: INT64 
+Column name: condition_class_number Type: INT64 
+Column name: condition_status_code Type: INT64 
+Column name: condition_status_code_name Type: STRING
+Column name: condition_nonsampled_reason_code Type: INT64 
+Column name: condition_nonsampled_reason_code_name Type: STRING
+Column name: reserved_status_code Type: INT64 
+Column name: reserved_status_code_name Type: STRING
+Column name: owner_class_code Type: INT64 
+Column name: owner_class_code_name Type: STRING
+Column name: owner_group_code Type: INT64 
+Column name: owner_group_code_name Type: STRING
+Column name: private_owner_industrial_status_code Type: BOOL 
+Column name: private_owner_industrial_status_code_name Type: STRING
+Column name: administrative_forest_code Type: INT64 
+Column name: administrative_forest_code_name Type: STRING
+Column name: forest_type_code Type: INT64 
+Column name: forest_type_code_name Type: STRING
+Column name: field_forest_type_code Type: INT64 
+Column name: field_forest_type_code_name Type: STRING
+Column name: mapping_density Type: INT64 
+Column name: mapping_density_name Type: STRING
+Column name: stand_age Type: INT64 
+Column name: standsize_class_code Type: INT64 
+Column name: standsize_class_code_name Type: STRING
+Column name: field_standsize_class_code Type: INT64 
+Column name: field_standsize_class_code_name Type: STRING
+Column name: site_productivity_class_code Type: INT64 
+Column name: site_productivity_class_code_name Type: STRING
+Column name: site_index_for_the_condition Type: INT64 
+Column name: site_index_base_age Type: INT64 
+Column name: site_index_species_code Type: INT64 
+Column name: stand_origin_code Type: BOOL 
+Column name: stand_origin_code_name Type: STRING
+Column name: stand_origin_species_code Type: INT64 
+Column name: stand_origin_species_code_name Type: STRING
+Column name: proportion_basis Type: STRING 
+Column name: condition_proportion_unadjusted Type: FLOAT64 
+Column name: microplot_proportion_unadjusted Type: FLOAT64 
+Column name: subplot_proportion_unadjusted Type: FLOAT64 
+Column name: macroplot_proportion_unadjusted Type: FLOAT64 
+Column name: slope Type: INT64 
+Column name: aspect Type: INT64 
+Column name: physiographic_class_code Type: INT64 
+Column name: physiographic_class_code_name Type: STRING
+Column name: growingstock_stocking_code Type: STRING 
+Column name: growingstock_stocking_code_name Type: STRING
+Column name: all_live_stocking_code Type: INT64 
+Column name: disturbance_code_1 Type: INT64 
+Column name: disturbance_code_1_name Type: STRING
+Column name: disturbance_year_1 Type: INT64 
+Column name: disturbance_code_2 Type: INT64 
+Column name: disturbance_year_2 Type: INT64 
+Column name: disturbance_code_3 Type: INT64 
+Column name: disturbance_year_3 Type: INT64 
+Column name: treatment_code_1 Type: INT64 
+Column name: treatment_code_1_name Type: STRING
+Column name: treatment_year_1 Type: INT64 
+Column name: treatment_code_2 Type: INT64 
+Column name: treatment_year_2 Type: INT64 
+Column name: treatment_code_3 Type: INT64 
+Column name: treatment_year_3 Type: INT64 
+Column name: present_nonforest_code Type: INT64 
+Column name: present_nonforest_code_name Type: STRING
+Column name: basal_area_per_acre_of_live_trees Type: FLOAT64 
+Column name: fieldrecorded_stand_age Type: INT64 
+Column name: alllivetree_stocking_percent Type: FLOAT64 
+Column name: growingstock_stocking_percent Type: FLOAT64 
+Column name: forest_type_code_calculated Type: INT64 
+Column name: habitat_type_code_1 Type: STRING 
+Column name: habitat_type_code_1_publication_code Type: STRING 
+Column name: habitat_type_code_1_description_publication_code Type: STRING 
+Column name: habitat_type_code_2 Type: STRING 
+Column name: habitat_type_code_2_publication_code Type: STRING 
+Column name: habitat_type_code_2_description_publication_code Type: STRING 
+Column name: mixed_conifer_code Type: STRING 
+Column name: mixed_conifer_code_name Type: STRING
+Column name: volume_location_group Type: STRING 
+Column name: volume_location_group_name Type: STRING
+Column name: site_productivity_class_code_estimated Type: INT64 
+Column name: site_productivity_class_code_estimated_name Type: STRING
+Column name: site_tree_tree_number Type: INT64 
+Column name: site_class_method Type: INT64 
+Column name: site_class_method_name Type: STRING
+Column name: carbon_in_down_dead Type: FLOAT64 
+Column name: carbon_in_litter Type: FLOAT64 
+Column name: carbon_in_soil_organic_material Type: FLOAT64 
+Column name: carbon_in_standing_dead_trees Type: FLOAT64 
+Column name: carbon_in_understory_aboveground Type: FLOAT64 
+Column name: carbon_in_understory_belowground Type: FLOAT64 
+Column name: created_by Type: STRING 
+Column name: created_date Type: DATE 
+Column name: created_in_instance Type: INT64 
+Column name: modified_by Type: STRING 
+Column name: modified_date Type: DATE 
+Column name: modified_in_instance Type: INT64 
+Column name: inventory_cycle_number Type: INT64 
+Column name: inventory_subcycle_number Type: INT64 
+Column name: soil_rooting_depth_pacific_northwest_research_station Type: INT64 
+Column name: soil_rooting_depth_pacific_northwest_research_station_name Type: STRING
+Column name: present_ground_land_class_pacific_northwest_research_station Type: INT64 
+Column name: present_ground_land_class_pacific_northwest_research_station_name Type: STRING
+Column name: plant_stockability_factor_pacific_northwest_research_station Type: FLOAT64 
+Column name: stand_condition_code_pacific_northwest_research_station Type: INT64 
+Column name: stand_condition_code_pacific_northwest_research_station_name Type: STRING
+Column name: stand_structure_code_pacific_northwest_research_station Type: INT64 
+Column name: stand_structure_code_pacific_northwest_research_station_name Type: STRING
+Column name: stump_code_pacific_northwest_research_station Type: STRING 
+Column name: stump_code_pacific_northwest_research_station_name Type: STRING
+Column name: fire_southern_research_station Type: BOOL 
+Column name: fire_southern_research_station_name Type: STRING
+Column name: grazing_southern_research_station Type: BOOL 
+Column name: grazing_southern_research_station_name Type: STRING
+Column name: harvest_type_code_1_southern_research_station Type: INT64 
+Column name: harvest_type_code_1_southern_research_station_name Type: STRING
+Column name: harvest_type_code_2_southern_research_station Type: INT64 
+Column name: harvest_type_code_3_southern_research_station Type: INT64 
+Column name: land_use_southern_research_station Type: INT64 
+Column name: land_use_southern_research_station_name Type: STRING
+Column name: operability_southern_research_station Type: INT64 
+Column name: operability_southern_research_station_name Type: STRING
+Column name: stand_structure_southern_research_station Type: INT64 
+Column name: stand_structure_southern_research_station_name Type: STRING
+Column name: nonforest_condition_status_code Type: INT64 
+Column name: nonforest_condition_status_code_name Type: STRING
+Column name: nonforest_condition_nonsampled_reason_code Type: INT64 
+Column name: nonforest_condition_nonsampled_reason_code_name Type: STRING
+Column name: canopy_cover_sample_method_code Type: INT64 
+Column name: canopy_cover_sample_method_code_name Type: STRING
+Column name: live_canopy_cover_percent Type: INT64 
+Column name: live_plus_missing_canopy_cover_percent Type: INT64 
+Column name: number_of_live_stems Type: INT64 
+Column name: owner_subclass_code Type: STRING 
+Column name: owner_subclass_code_name Type: STRING
+Column name: industrial_code_in_fiadb Type: STRING 
+Column name: industrial_code_in_fiadb_name Type: STRING
+Column name: reserve_code_field Type: BOOL 
+Column name: reserve_code_field_name Type: STRING
+Column name: administratively_withdrawn_code Type: STRING 
+Column name: administratively_withdrawn_code_name Type: STRING
+Column name: chaining_code Type: BOOL 
+Column name: chaining_code_name Type: STRING
+Column name: land_cover_class Type: INT64 
+Column name: land_cover_class_name Type: STRING
+Column name: current_afforestation_code Type: BOOL 
+Column name: current_afforestation_code_name Type: STRING
+Column name: previous_afforestation_code Type: BOOL 
+Column name: previous_afforestation_code_name Type: STRING
+Column name: dwm_condition_fuelbed_type_code Type: STRING 
+Column name: dwm_condition_fuelbed_type_code_name Type: STRING
+Column name: unique_condition Type: STRING 
+Sample rows:
+[{'sequence_number': 44895032020004, 'plot_sequence_number': 48205986010497, 'inventory_year': 2011, 'state_code': 41, 'state_code_name': 'Oregon', 'survey_unit_code': 2, 'survey_unit_code_name': '', 'county_code': 29, 'county_code_name': '', 'phase_2_plot_number': 60119, 'condition_class_number': 1, 'condition_status_code': 1, 'condition_status_code_name': 'Accessible forest land', 'condition_nonsampled_reason_code': None, 'condition_nonsampled_reason_code_name': None, 'reserved_status_code': 0, 'reserved_status_code_name': 'Not reserved', 'owner_class_code': 46, 'owner_class_code_name': 'Undifferentiated private and Native American', 'owner_group_code': 40, 'owner_group_code_name': 'Private and Native American (OWNCD 41, 42, 43, 44, 45, 46).', 'private_owner_industrial_status_code': None, 'private_owner_industrial_status_code_name': None, 'administrative_forest_code': None, 'administrative_forest_code_name': None, 'forest_type_code': 262, 'forest_type_code_name': None, 'field_forest_type_code': 267, 'field_forest_type_code_name': None, 'mapping_density': 1, 'mapping_density_name': 'Initial tree density class.', 'stand_age': 70, 'standsize_class_code': 3, 'standsize_class_code_name': 'Small diameter - Stands with an all live stocking value of at least 10 (base 100) on which at least 50 percent of the stocking is in small diameter trees.', 'field_standsize_class_code': 3, 'field_standsize_class_code_name': '9.0 - 19.9 inches (softwoods)/ 11.0 - 19.9 inches (hardwoods). At least 10 percent stocking (or 10 percent canopy cover if stocking standards are not available) in trees, seedlings, and sapling; and at least one-third of the canopy cover is in trees >5.0 inches d.b.h./d.r.c. and the plurality of the canopy cover is in softwoods 9.0 - 19.9 inches diameter and/or hardwoods between 11.0 -19.9 inches d.b.h., and for woodland trees 9.0 - 19.9 inches d.r.c.', 'site_productivity_class_code': 3, 'site_productivity_class_code_name': '120-164 cubic feet/acre/year.', 'site_index_for_the_condition': 87, 'site_index_base_age': 50, 'site_index_species_code': 17, 'stand_origin_code': False, 'stand_origin_code_name': 'Natural stands.', 'stand_origin_species_code': None, 'stand_origin_species_code_name': None, 'proportion_basis': 'MACR', 'condition_proportion_unadjusted': 0.8130279779434204, 'microplot_proportion_unadjusted': 0.9283530116081238, 'subplot_proportion_unadjusted': 0.8778650164604187, 'macroplot_proportion_unadjusted': 0.8130279779434204, 'slope': 12, 'aspect': 321, 'physiographic_class_code': 23, 'physiographic_class_code_name': 'Moist Slopes and Coves - Moist slopes and coves with relatively deep, fertile soils. Often these sites have a northern or eastern exposure and are partially shielded from wind and sun. Includes moist mountain tops and saddles.', 'growingstock_stocking_code': '4', 'growingstock_stocking_code_name': 'Poorly stocked (10 - 34%).', 'all_live_stocking_code': 4, 'disturbance_code_1': 0, 'disturbance_code_1_name': 'No visible disturbance.', 'disturbance_year_1': None, 'disturbance_code_2': 0, 'disturbance_year_2': None, 'disturbance_code_3': 0, 'disturbance_year_3': None, 'treatment_code_1': 0, 'treatment_code_1_name': 'No observable treatment.', 'treatment_year_1': None, 'treatment_code_2': 0, 'treatment_year_2': None, 'treatment_code_3': 0, 'treatment_year_3': None, 'present_nonforest_code': None, 'present_nonforest_code_name': None, 'basal_area_per_acre_of_live_trees': 40.3827018737793, 'fieldrecorded_stand_age': 70, 'alllivetree_stocking_percent': 27.389299392700195, 'growingstock_stocking_percent': 27.389299392700195, 'forest_type_code_calculated': 262, 'habitat_type_code_1': 'CWC722', 'habitat_type_code_1_publication_code': '653', 'habitat_type_code_1_description_publication_code': '', 'habitat_type_code_2': '', 'habitat_type_code_2_publication_code': '', 'habitat_type_code_2_description_publication_code': '', 'mixed_conifer_code': '', 'mixed_conifer_code_name': None, 'volume_location_group': 'S26LORJJ', 'volume_location_group_name': 'Oregon, Jackson and Josephine Counties.', 'site_productivity_class_code_estimated': None, 'site_productivity_class_code_estimated_name': None, 'site_tree_tree_number': None, 'site_class_method': 5, 'site_class_method_name': 'Site index or site productivity class estimated using multiple site trees.', 'carbon_in_down_dead': 2.236496925354004, 'carbon_in_litter': 14.89077377319336, 'carbon_in_soil_organic_material': 27.720882415771484, 'carbon_in_standing_dead_trees': 4.176538944244385, 'carbon_in_understory_aboveground': 1.3834480047225952, 'carbon_in_understory_belowground': 0.15371599793434143, 'created_by': '', 'created_date': '2012-07-26', 'created_in_instance': 20004, 'modified_by': '', 'modified_date': '2021-10-28', 'modified_in_instance': 290487, 'inventory_cycle_number': 6, 'inventory_subcycle_number': 2, 'soil_rooting_depth_pacific_northwest_research_station': 1, 'soil_rooting_depth_pacific_northwest_research_station_name': '<= 20 inches', 'present_ground_land_class_pacific_northwest_research_station': 120, 'present_ground_land_class_pacific_northwest_research_station_name': 'Timberland - Forest land that is potentially capable of producing at least 20 cubic feet/acre/year at culmination in fully stocked, natural stands of continuous crops of trees to industrial roundwood size and quality. Industrial roundwood requires species that grow to size and quality adequate to produce lumber and other manufactured products (exclude fence posts and fuel wood that are not considered manufactured). Timberland is characterized by no severe limitations on artificial or natural restocking with species capable of producing industrial roundwood.', 'plant_stockability_factor_pacific_northwest_research_station': 1.0, 'stand_condition_code_pacific_northwest_research_station': None, 'stand_condition_code_pacific_northwest_research_station_name': None, 'stand_structure_code_pacific_northwest_research_station': 1, 'stand_structure_code_pacific_northwest_research_station_name': 'Even-aged single-storied.', 'stump_code_pacific_northwest_research_station': '', 'stump_code_pacific_northwest_research_station_name': None, 'fire_southern_research_station': None, 'fire_southern_research_station_name': None, 'grazing_southern_research_station': None, 'grazing_southern_research_station_name': None, 'harvest_type_code_1_southern_research_station': None, 'harvest_type_code_1_southern_research_station_name': None, 'harvest_type_code_2_southern_research_station': None, 'harvest_type_code_3_southern_research_station': None, 'land_use_southern_research_station': None, 'land_use_southern_research_station_name': None, 'operability_southern_research_station': None, 'operability_southern_research_station_name': None, 'stand_structure_southern_research_station': None, 'stand_structure_southern_research_station_name': None, 'nonforest_condition_status_code': None, 'nonforest_condition_status_code_name': None, 'nonforest_condition_nonsampled_reason_code': None, 'nonforest_condition_nonsampled_reason_code_name': None, 'canopy_cover_sample_method_code': 1, 'canopy_cover_sample_method_code_name': 'Ocular method', 'live_canopy_cover_percent': 40, 'live_plus_missing_canopy_cover_percent': 60, 'number_of_live_stems': None, 'owner_subclass_code': '', 'owner_subclass_code_name': None, 'industrial_code_in_fiadb': '', 'industrial_code_in_fiadb_name': None, 'reserve_code_field': False, 'reserve_code_field_name': 'Not Reserved', 'administratively_withdrawn_code': '', 'administratively_withdrawn_code_name': None, 'chaining_code': None, 'chaining_code_name': None, 'land_cover_class': None, 'land_cover_class_name': None, 'current_afforestation_code': None, 'current_afforestation_code_name': None, 'previous_afforestation_code': None, 'previous_afforestation_code_name': None, 'dwm_condition_fuelbed_type_code': '', 'dwm_condition_fuelbed_type_code_name': None, 'unique_condition': '48205986010497_1'}, {'sequence_number': 645137607126144, 'plot_sequence_number': 490388558126144, 'inventory_year': 2018, 'state_code': 41, 'state_code_name': 'Oregon', 'survey_unit_code': 2, 'survey_unit_code_name': '', 'county_code': 29, 'county_code_name': '', 'phase_2_plot_number': 84242, 'condition_class_number': 1, 'condition_status_code': 1, 'condition_status_code_name': 'Accessible forest land', 'condition_nonsampled_reason_code': None, 'condition_nonsampled_reason_code_name': None, 'reserved_status_code': 0, 'reserved_status_code_name': 'Not reserved', 'owner_class_code': 22, 'owner_class_code_name': 'Bureau of Land Management.', 'owner_group_code': 20, 'owner_group_code_name': 'Other federal (OWNCD 21, 22, 23, 24, 25).', 'private_owner_industrial_status_code': None, 'private_owner_industrial_status_code_name': None, 'administrative_forest_code': 0, 'administrative_forest_code_name': None, 'forest_type_code': 961, 'forest_type_code_name': None, 'field_forest_type_code': 201, 'field_forest_type_code_name': None, 'mapping_density': 1, 'mapping_density_name': 'Initial tree density class.', 'stand_age': 28, 'standsize_class_code': 3, 'standsize_class_code_name': 'Small diameter - Stands with an all live stocking value of at least 10 (base 100) on which at least 50 percent of the stocking is in small diameter trees.', 'field_standsize_class_code': 2, 'field_standsize_class_code_name': '5.0 - 8.9 inches (softwoods)/ 5.0 - 10.9 inches (hardwoods). At least 10 percent stocking (or 10 percent canopy cover if stocking standards are not available) in trees, seedlings, and saplings; and at least one-third of the canopy cover is in trees >5.0 inches d.b.h./d.r.c. and the plurality of the canopy cover is in softwoods 5.0 - 8.9 inches diameter and/or hardwoods 5.0 -10.9 inches d.b.h., and/or for woodland trees 5.0 - 8.9 inches d.r.c.', 'site_productivity_class_code': 5, 'site_productivity_class_code_name': '50-84 cubic feet/acre/year.', 'site_index_for_the_condition': 93, 'site_index_base_age': 100, 'site_index_species_code': 122, 'stand_o
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.population_evaluation
+Column name: evaluation_sequence_number Type: INT64 
+Column name: evaluation_group_sequence_number Type: INT64 
+Column name: region_or_station_code Type: INT64 
+Column name: evaluation_identifier Type: INT64 
+Column name: evaluation_description Type: STRING 
+Column name: state_code Type: INT64 
+Column name: location_name Type: STRING 
+Column name: report_year_name Type: STRING 
+Column name: start_inventory_year Type: STRING 
+Column name: end_inventory_year Type: STRING 
+Column name: land_only Type: STRING 
+Column name: timberland_only Type: STRING 
+Column name: growth_accounting Type: STRING 
+Column name: estimation_method Type: STRING 
+Column name: notes Type: STRING 
+Column name: pop_evaluation_created_by Type: STRING 
+Column name: pop_evaluation_created_date Type: DATE 
+Column name: pop_evaluation_created_in_instance Type: INT64 
+Column name: pop_evaluation_modified_by Type: STRING 
+Column name: pop_evaluation_modified_date Type: DATE 
+Column name: pop_evaluation_modified_in_instance Type: INT64 
+Sample rows:
+[{'evaluation_sequence_number': 741468457290487, 'evaluation_group_sequence_number': 699249562126144, 'region_or_station_code': 22, 'evaluation_identifier': 41800, 'evaluation_description': 'ARIZONA 2018: 2009-2018: ALL AREA', 'state_code': 4, 'location_name': 'Arizona', 'report_year_name': '2009;2010;2011;2012;2013;2014;2015;2016;2017;2018', 'start_inventory_year': '2009', 'end_inventory_year': '2018', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'N', 'estimation_method': 'Post-Stratification', 'notes': None, 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2020-04-15', 'pop_evaluation_created_in_instance': 290487, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2020-04-15', 'pop_evaluation_modified_in_instance': 290487}, {'evaluation_sequence_number': 782214871290487, 'evaluation_group_sequence_number': 783913176290487, 'region_or_station_code': 22, 'evaluation_identifier': 41900, 'evaluation_description': 'ARIZONA 2019: 2010-2019: ALL AREA', 'state_code': 4, 'location_name': 'Arizona', 'report_year_name': '2010;2011;2012;2013;2014;2015;2016;2017;2018;2019', 'start_inventory_year': '2010', 'end_inventory_year': '2019', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'N', 'estimation_method': 'Post-Stratification', 'notes': None, 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2020-09-10', 'pop_evaluation_created_in_instance': 290487, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2020-09-21', 'pop_evaluation_modified_in_instance': 290487}, {'evaluation_sequence_number': 782214872290487, 'evaluation_group_sequence_number': 783913176290487, 'region_or_station_code': 22, 'evaluation_identifier': 41901, 'evaluation_description': 'ARIZONA 2019: 2010-2019: CURRENT AREA, CURRENT VOLUME', 'state_code': 4, 'location_name': 'Arizona', 'report_year_name': '2010;2011;2012;2013;2014;2015;2016;2017;2018;2019', 'start_inventory_year': '2010', 'end_inventory_year': '2019', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'N', 'estimation_method': 'Post-Stratification', 'notes': None, 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2020-09-10', 'pop_evaluation_created_in_instance': 290487, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2020-09-21', 'pop_evaluation_modified_in_instance': 290487}, {'evaluation_sequence_number': 782214873290487, 'evaluation_group_sequence_number': 783913176290487, 'region_or_station_code': 22, 'evaluation_identifier': 41909, 'evaluation_description': 'ARIZONA 2019: 2010-2019: INVASIVE', 'state_code': 4, 'location_name': 'Arizona', 'report_year_name': '2010;2011;2012;2013;2014;2015;2016;2017;2018;2019', 'start_inventory_year': '2010', 'end_inventory_year': '2019', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'N', 'estimation_method': 'Post-Stratification', 'notes': None, 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2020-09-10', 'pop_evaluation_created_in_instance': 290487, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2020-09-21', 'pop_evaluation_modified_in_instance': 290487}, {'evaluation_sequence_number': 782214874290487, 'evaluation_group_sequence_number': 783913176290487, 'region_or_station_code': 22, 'evaluation_identifier': 41910, 'evaluation_description': 'ARIZONA 2019: 2010-2019: VEG PROFILE', 'state_code': 4, 'location_name': 'Arizona', 'report_year_name': '2010;2011;2012;2013;2014;2015;2016;2017;2018;2019', 'start_inventory_year': '2010', 'end_inventory_year': '2019', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'N', 'estimation_method': 'Post-Stratification', 'notes': None, 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2020-09-10', 'pop_evaluation_created_in_instance': 290487, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2020-09-21', 'pop_evaluation_modified_in_instance': 290487}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.population_estimation_unit
+Column name: estimation_unit_sequence_number Type: INT64 
+Column name: evaluation_sequence_number Type: INT64 
+Column name: region_or_station_code Type: INT64 
+Column name: evaluation_identifier Type: INT64 
+Column name: estimation_unit Type: INT64 
+Column name: estimation_unit_description Type: STRING 
+Column name: state_code Type: INT64 
+Column name: land_area_within_the_estimation_unit Type: FLOAT64 
+Column name: total_area_within_the_estimation_unit Type: FLOAT64 
+Column name: area_used_to_calculate_all_expansion_factors Type: FLOAT64 
+Column name: area_source Type: STRING 
+Column name: phase_1_point_count_for_the_estimation_unit Type: INT64 
+Column name: phase_1_source Type: STRING 
+Column name: eval_unit_created_by Type: STRING 
+Column name: eval_unit_created_date Type: DATE 
+Column name: eval_unit_created_in_instance Type: INT64 
+Column name: eval_unit_modified_by Type: STRING 
+Column name: eval_unit_modified_date Type: DATE 
+Column name: eval_unit_modified_in_instance Type: INT64 
+Sample rows:
+[{'estimation_unit_sequence_number': 471626010839, 'evaluation_sequence_number': 445881010839, 'region_or_station_code': 22, 'evaluation_identifier': 49901, 'estimation_unit': 2, 'estimation_unit_description': '2', 'state_code': 4, 'land_area_within_the_estimation_unit': 0.0, 'total_area_within_the_estimation_unit': 30526030.03, 'area_used_to_calculate_all_expansion_factors': 30526030.03, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 152631, 'phase_1_source': None, 'eval_unit_created_by': None, 'eval_unit_created_date': '2007-05-01', 'eval_unit_created_in_instance': 10839, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None}, {'estimation_unit_sequence_number': 471620010839, 'evaluation_sequence_number': 445879010839, 'region_or_station_code': 22, 'evaluation_identifier': 48501, 'estimation_unit': 2, 'estimation_unit_description': '2', 'state_code': 4, 'land_area_within_the_estimation_unit': 0.0, 'total_area_within_the_estimation_unit': 26599152.75, 'area_used_to_calculate_all_expansion_factors': 26599152.75, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 133000, 'phase_1_source': None, 'eval_unit_created_by': None, 'eval_unit_created_date': '2007-05-01', 'eval_unit_created_in_instance': 10839, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None}, {'estimation_unit_sequence_number': 472003010839, 'evaluation_sequence_number': 445888010839, 'region_or_station_code': 22, 'evaluation_identifier': 88401, 'estimation_unit': 2, 'estimation_unit_description': '2', 'state_code': 8, 'land_area_within_the_estimation_unit': 0.0, 'total_area_within_the_estimation_unit': 5403153.23, 'area_used_to_calculate_all_expansion_factors': 5403153.23, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 27015, 'phase_1_source': None, 'eval_unit_created_by': None, 'eval_unit_created_date': '2007-05-01', 'eval_unit_created_in_instance': 10839, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None}, {'estimation_unit_sequence_number': 473457010839, 'evaluation_sequence_number': 445895010839, 'region_or_station_code': 22, 'evaluation_identifier': 169101, 'estimation_unit': 2, 'estimation_unit_description': '2', 'state_code': 16, 'land_area_within_the_estimation_unit': 0.0, 'total_area_within_the_estimation_unit': 12604314.07, 'area_used_to_calculate_all_expansion_factors': 12604314.07, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 63023, 'phase_1_source': None, 'eval_unit_created_by': None, 'eval_unit_created_date': '2007-05-01', 'eval_unit_created_in_instance': 10839, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None}, {'estimation_unit_sequence_number': 475470010839, 'evaluation_sequence_number': 445902010839, 'region_or_station_code': 22, 'evaluation_identifier': 308901, 'estimation_unit': 2, 'estimation_unit_description': '2', 'state_code': 30, 'land_area_within_the_estimation_unit': 0.0, 'total_area_within_the_estimation_unit': 7578071.68, 'area_used_to_calculate_all_expansion_factors': 7578071.68, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 37890, 'phase_1_source': None, 'eval_unit_created_by': None, 'eval_unit_created_date': '2007-05-01', 'eval_unit_created_in_instance': 10839, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.population_evaluation_type
+Column name: evaluation_type_sequence_number Type: INT64 
+Column name: evaluation_group_sequence_number Type: INT64 
+Column name: evaluation_sequence_number Type: INT64 
+Column name: evaluation_type Type: STRING 
+Column name: eval_type_created_by Type: STRING 
+Column name: eval_type_created_date Type: DATE 
+Column name: eval_type_created_in_instance Type: INT64 
+Column name: eval_type_modified_by Type: STRING 
+Column name: eval_type_modified_date Type: DATE 
+Column name: eval_type_modified_in_instance Type: INT64 
+Sample rows:
+[{'evaluation_type_sequence_number': 247340670010854, 'evaluation_group_sequence_number': 246589849010854, 'evaluation_sequence_number': 247334062010854, 'evaluation_type': 'EXPGROW', 'eval_type_created_by': None, 'eval_type_created_date': '2010-08-27', 'eval_type_created_in_instance': 10854, 'eval_type_modified_by': None, 'eval_type_modified_date': 'NaT', 'eval_type_modified_in_instance': None}, {'evaluation_type_sequence_number': 247340671010854, 'evaluation_group_sequence_number': 246589849010854, 'evaluation_sequence_number': 247334062010854, 'evaluation_type': 'EXPREMV', 'eval_type_created_by': None, 'eval_type_created_date': '2010-08-27', 'eval_type_created_in_instance': 10854, 'eval_type_modified_by': None, 'eval_type_modified_date': 'NaT', 'eval_type_modified_in_instance': None}, {'evaluation_type_sequence_number': 247340672010854, 'evaluation_group_sequence_number': 246589849010854, 'evaluation_sequence_number': 247334062010854, 'evaluation_type': 'EXPMORT', 'eval_type_created_by': None, 'eval_type_created_date': '2010-08-27', 'eval_type_created_in_instance': 10854, 'eval_type_modified_by': None, 'eval_type_modified_date': 'NaT', 'eval_type_modified_in_instance': None}, {'evaluation_type_sequence_number': 215078424010854, 'evaluation_group_sequence_number': 209643348010854, 'evaluation_sequence_number': 209643345010854, 'evaluation_type': 'EXPCURR', 'eval_type_created_by': None, 'eval_type_created_date': '2009-12-15', 'eval_type_created_in_instance': 10854, 'eval_type_modified_by': None, 'eval_type_modified_date': 'NaT', 'eval_type_modified_in_instance': None}, {'evaluation_type_sequence_number': 215078427010854, 'evaluation_group_sequence_number': 209643348010854, 'evaluation_sequence_number': 209643346010854, 'evaluation_type': 'EXPVOL', 'eval_type_created_by': None, 'eval_type_created_date': '2009-12-15', 'eval_type_created_in_instance': 10854, 'eval_type_modified_by': None, 'eval_type_modified_date': 'NaT', 'eval_type_modified_in_instance': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.usfs_fia.population
+Column name: stratum_assign_sequence_number Type: STRING 
+Column name: stratum_sequence_number Type: INT64 
+Column name: plot_sequence_number Type: INT64 
+Column name: state_code Type: INT64 
+Column name: inventory_year Type: INT64 
+Column name: survey_unit_code Type: INT64 
+Column name: county_code Type: INT64 
+Column name: phase_2_plot_number Type: INT64 
+Column name: region_or_station_code Type: INT64 
+Column name: evaluation_identifier Type: INT64 
+Column name: estimation_unit Type: INT64 
+Column name: stratum_code Type: INT64 
+Column name: stratum_assign_created_by Type: STRING 
+Column name: stratum_assign_created_date Type: DATE 
+Column name: stratum_assign_created_in_instance Type: INT64 
+Column name: stratum_assign_modified_by Type: STRING 
+Column name: stratum_assign_modified_date Type: DATE 
+Column name: stratum_assign_modified_in_instance Type: INT64 
+Column name: estimation_unit_sequence_number Type: INT64 
+Column name: evaluation_sequence_number Type: INT64 
+Column name: estimation_unit_description Type: STRING 
+Column name: land_area_within_the_estimation_unit Type: FLOAT64 
+Column name: total_area_within_the_estimation_unit Type: FLOAT64 
+Column name: area_used_to_calculate_all_expansion_factors Type: FLOAT64 
+Column name: area_source Type: STRING 
+Column name: phase_1_point_count_for_the_estimation_unit Type: INT64 
+Column name: phase_1_source Type: STRING 
+Column name: eval_unit_created_by Type: STRING 
+Column name: eval_unit_created_date Type: DATE 
+Column name: eval_unit_created_in_instance Type: INT64 
+Column name: eval_unit_modified_by Type: STRING 
+Column name: eval_unit_modified_date Type: DATE 
+Column name: eval_unit_modified_in_instance Type: INT64 
+Column name: evaluation_group_sequence_number Type: INT64 
+Column name: evaluation_description Type: STRING 
+Column name: location_name Type: STRING 
+Column name: report_year_name Type: STRING 
+Column name: start_inventory_year Type: STRING 
+Column name: end_inventory_year Type: STRING 
+Column name: land_only Type: STRING 
+Column name: timberland_only Type: STRING 
+Column name: growth_accounting Type: STRING 
+Column name: estimation_method Type: STRING 
+Column name: notes Type: STRING 
+Column name: pop_evaluation_created_by Type: STRING 
+Column name: pop_evaluation_created_date Type: DATE 
+Column name: pop_evaluation_created_in_instance Type: INT64 
+Column name: pop_evaluation_modified_by Type: STRING 
+Column name: pop_evaluation_modified_date Type: DATE 
+Column name: pop_evaluation_modified_in_instance Type: INT64 
+Column name: evaluation_type_sequence_number Type: INT64 
+Column name: evaluation_type Type: STRING 
+Column name: eval_type_created_by Type: STRING 
+Column name: eval_type_created_date Type: DATE 
+Column name: eval_type_created_in_instance Type: INT64 
+Column name: eval_type_modified_by Type: STRING 
+Column name: eval_type_modified_date Type: DATE 
+Column name: eval_type_modified_in_instance Type: INT64 
+Column name: stratum_description Type: STRING 
+Column name: phase_1_point_count Type: INT64 
+Column name: phase_2_point_count Type: INT64 
+Column name: expansion_factor Type: FLOAT64 
+Column name: adjustment_factor_for_the_macroplot Type: FLOAT64 
+Column name: adjustment_factor_for_the_subplot Type: FLOAT64 
+Column name: adjustment_factor_for_the_microplot Type: FLOAT64 
+Column name: adjustment_factor_for_coarse_woody_debris Type: FLOAT64 
+Column name: adjustment_factor_for_small_fine_woody_debris Type: FLOAT64 
+Column name: adjustment_factor_for_large_fine_woody_debris Type: FLOAT64 
+Column name: adjustment_factor_for_the_duff_and_litter_layer Type: FLOAT64 
+Column name: pop_stratum_created_by Type: STRING 
+Column name: pop_stratum_created_date Type: DATE 
+Column name: pop_stratum_created_in_instance Type: INT64 
+Column name: pop_stratum_modified_by Type: STRING 
+Column name: pop_stratum_modified_date Type: DATE 
+Column name: pop_stratum_modified_in_instance Type: INT64 
+Column name: pop_stratum_adjustment_factor_for_piles Type: FLOAT64 
+Column name: evaluation_group Type: INT64 
+Column name: evaluation_group_description Type: STRING 
+Column name: pop_evaluation_group_created_by Type: STRING 
+Column name: pop_evaluation_group_created_date Type: DATE 
+Column name: pop_evaluation_group_created_in_instance Type: INT64 
+Column name: pop_evaluation_group_modified_by Type: STRING 
+Column name: pop_evaluation_group_modified_date Type: DATE 
+Column name: pop_evaluation_group_modified_in_instance Type: INT64 
+Sample rows:
+[{'stratum_assign_sequence_number': '603185815126144', 'stratum_sequence_number': 603181940126144, 'plot_sequence_number': 465284177489998, 'state_code': 38, 'inventory_year': 2018, 'survey_unit_code': 1, 'county_code': 7, 'phase_2_plot_number': 22294, 'region_or_station_code': 23, 'evaluation_identifier': 381803, 'estimation_unit': 1, 'stratum_code': 1, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2019-02-12', 'stratum_assign_created_in_instance': 126144, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None, 'estimation_unit_sequence_number': 610043637126144, 'evaluation_sequence_number': 609995122126144, 'estimation_unit_description': 'Dakota Prairie NGL', 'land_area_within_the_estimation_unit': nan, 'total_area_within_the_estimation_unit': 1101992.9, 'area_used_to_calculate_all_expansion_factors': 1101992.9, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 4955119, 'phase_1_source': 'NLCD LANDSAT 2011 Tree Canopy Cover', 'eval_unit_created_by': None, 'eval_unit_created_date': '2019-02-12', 'eval_unit_created_in_instance': 126144, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None, 'evaluation_group_sequence_number': 610055595126144, 'evaluation_description': 'NORTH DAKOTA 2018: 2007-2012 to 2012-2018: AREA CHANGE, GROWTH, REMOVALS, MORTALITY', 'location_name': 'North Dakota', 'report_year_name': '2012;2013;2014;2015;2016;2017;2018', 'start_inventory_year': '2012', 'end_inventory_year': '2018', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'Y', 'estimation_method': 'Post-Stratification', 'notes': 'ND 2018: 2012-2018', 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2019-02-12', 'pop_evaluation_created_in_instance': 126144, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2021-06-30', 'pop_evaluation_modified_in_instance': 290487, 'evaluation_type_sequence_number': 610041385126144, 'evaluation_type': 'EXPCHNG', 'eval_type_created_by': None, 'eval_type_created_date': '2019-02-12', 'eval_type_created_in_instance': 126144, 'eval_type_modified_by': None, 'eval_type_modified_date': '2019-02-12', 'eval_type_modified_in_instance': 126144, 'stratum_description': 'Canopy cover 0 - 5', 'phase_1_point_count': 3970147, 'phase_2_point_count': 143, 'expansion_factor': 6174.4070566164255, 'adjustment_factor_for_the_macroplot': 0.0, 'adjustment_factor_for_the_subplot': 1.001751313485114, 'adjustment_factor_for_the_microplot': 1.001751313485114, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2019-02-12', 'pop_stratum_created_in_instance': 126144, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': '2019-02-12', 'pop_stratum_modified_in_instance': 126144, 'pop_stratum_adjustment_factor_for_piles': nan, 'evaluation_group': 382018, 'evaluation_group_description': 'NORTH DAKOTA 2018: ALL AREA, CURRENT AREA, CURRENT VOLUME, AREA CHANGE, GROWTH, REMOVALS, MORTALITY, DWM, REGENERATION, INVASIVE, VEG PROFILE, CROWN', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2019-02-12', 'pop_evaluation_group_created_in_instance': 126144, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2021-01-06', 'pop_evaluation_group_modified_in_instance': 290487}, {'stratum_assign_sequence_number': '603186206126144', 'stratum_sequence_number': 603181940126144, 'plot_sequence_number': 304210401489998, 'state_code': 38, 'inventory_year': 2016, 'survey_unit_code': 1, 'county_code': 53, 'phase_2_plot_number': 22451, 'region_or_station_code': 23, 'evaluation_identifier': 381803, 'estimation_unit': 1, 'stratum_code': 1, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2019-02-12', 'stratum_assign_created_in_instance': 126144, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None, 'estimation_unit_sequence_number': 610043637126144, 'evaluation_sequence_number': 609995122126144, 'estimation_unit_description': 'Dakota Prairie NGL', 'land_area_within_the_estimation_unit': nan, 'total_area_within_the_estimation_unit': 1101992.9, 'area_used_to_calculate_all_expansion_factors': 1101992.9, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 4955119, 'phase_1_source': 'NLCD LANDSAT 2011 Tree Canopy Cover', 'eval_unit_created_by': None, 'eval_unit_created_date': '2019-02-12', 'eval_unit_created_in_instance': 126144, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None, 'evaluation_group_sequence_number': 610055595126144, 'evaluation_description': 'NORTH DAKOTA 2018: 2007-2012 to 2012-2018: AREA CHANGE, GROWTH, REMOVALS, MORTALITY', 'location_name': 'North Dakota', 'report_year_name': '2012;2013;2014;2015;2016;2017;2018', 'start_inventory_year': '2012', 'end_inventory_year': '2018', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'Y', 'estimation_method': 'Post-Stratification', 'notes': 'ND 2018: 2012-2018', 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2019-02-12', 'pop_evaluation_created_in_instance': 126144, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2021-06-30', 'pop_evaluation_modified_in_instance': 290487, 'evaluation_type_sequence_number': 610041385126144, 'evaluation_type': 'EXPCHNG', 'eval_type_created_by': None, 'eval_type_created_date': '2019-02-12', 'eval_type_created_in_instance': 126144, 'eval_type_modified_by': None, 'eval_type_modified_date': '2019-02-12', 'eval_type_modified_in_instance': 126144, 'stratum_description': 'Canopy cover 0 - 5', 'phase_1_point_count': 3970147, 'phase_2_point_count': 143, 'expansion_factor': 6174.4070566164255, 'adjustment_factor_for_the_macroplot': 0.0, 'adjustment_factor_for_the_subplot': 1.001751313485114, 'adjustment_factor_for_the_microplot': 1.001751313485114, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_layer': nan, 'pop_stratum_created_by': None, 'pop_stratum_created_date': '2019-02-12', 'pop_stratum_created_in_instance': 126144, 'pop_stratum_modified_by': None, 'pop_stratum_modified_date': '2019-02-12', 'pop_stratum_modified_in_instance': 126144, 'pop_stratum_adjustment_factor_for_piles': nan, 'evaluation_group': 382018, 'evaluation_group_description': 'NORTH DAKOTA 2018: ALL AREA, CURRENT AREA, CURRENT VOLUME, AREA CHANGE, GROWTH, REMOVALS, MORTALITY, DWM, REGENERATION, INVASIVE, VEG PROFILE, CROWN', 'pop_evaluation_group_created_by': None, 'pop_evaluation_group_created_date': '2019-02-12', 'pop_evaluation_group_created_in_instance': 126144, 'pop_evaluation_group_modified_by': None, 'pop_evaluation_group_modified_date': '2021-01-06', 'pop_evaluation_group_modified_in_instance': 290487}, {'stratum_assign_sequence_number': '603186209126144', 'stratum_sequence_number': 603181940126144, 'plot_sequence_number': 304210424489998, 'state_code': 38, 'inventory_year': 2016, 'survey_unit_code': 1, 'county_code': 87, 'phase_2_plot_number': 22296, 'region_or_station_code': 23, 'evaluation_identifier': 381803, 'estimation_unit': 1, 'stratum_code': 1, 'stratum_assign_created_by': None, 'stratum_assign_created_date': '2019-02-12', 'stratum_assign_created_in_instance': 126144, 'stratum_assign_modified_by': None, 'stratum_assign_modified_date': 'NaT', 'stratum_assign_modified_in_instance': None, 'estimation_unit_sequence_number': 610043637126144, 'evaluation_sequence_number': 609995122126144, 'estimation_unit_description': 'Dakota Prairie NGL', 'land_area_within_the_estimation_unit': nan, 'total_area_within_the_estimation_unit': 1101992.9, 'area_used_to_calculate_all_expansion_factors': 1101992.9, 'area_source': 'Pixel count', 'phase_1_point_count_for_the_estimation_unit': 4955119, 'phase_1_source': 'NLCD LANDSAT 2011 Tree Canopy Cover', 'eval_unit_created_by': None, 'eval_unit_created_date': '2019-02-12', 'eval_unit_created_in_instance': 126144, 'eval_unit_modified_by': None, 'eval_unit_modified_date': 'NaT', 'eval_unit_modified_in_instance': None, 'evaluation_group_sequence_number': 610055595126144, 'evaluation_description': 'NORTH DAKOTA 2018: 2007-2012 to 2012-2018: AREA CHANGE, GROWTH, REMOVALS, MORTALITY', 'location_name': 'North Dakota', 'report_year_name': '2012;2013;2014;2015;2016;2017;2018', 'start_inventory_year': '2012', 'end_inventory_year': '2018', 'land_only': 'N', 'timberland_only': 'N', 'growth_accounting': 'Y', 'estimation_method': 'Post-Stratification', 'notes': 'ND 2018: 2012-2018', 'pop_evaluation_created_by': None, 'pop_evaluation_created_date': '2019-02-12', 'pop_evaluation_created_in_instance': 126144, 'pop_evaluation_modified_by': None, 'pop_evaluation_modified_date': '2021-06-30', 'pop_evaluation_modified_in_instance': 290487, 'evaluation_type_sequence_number': 610041385126144, 'evaluation_type': 'EXPCHNG', 'eval_type_created_by': None, 'eval_type_created_date': '2019-02-12', 'eval_type_created_in_instance': 126144, 'eval_type_modified_by': None, 'eval_type_modified_date': '2019-02-12', 'eval_type_modified_in_instance': 126144, 'stratum_description': 'Canopy cover 0 - 5', 'phase_1_point_count': 3970147, 'phase_2_point_count': 143, 'expansion_factor': 6174.4070566164255, 'adjustment_factor_for_the_macroplot': 0.0, 'adjustment_factor_for_the_subplot': 1.001751313485114, 'adjustment_factor_for_the_microplot': 1.001751313485114, 'adjustment_factor_for_coarse_woody_debris': nan, 'adjustment_factor_for_small_fine_woody_debris': nan, 'adjustment_factor_for_large_fine_woody_debris': nan, 'adjustment_factor_for_the_duff_and_litter_la
+--------------------------------------------------
+External knowledge that might be helpful: 
+# Subplot Size and Macroplot Size Calculation Methods
+
+## Overview
+
+In forest inventory analysis, different types of plots are used to estimate forest characteristics. Two commonly used plot sizes are **subplot** and **macroplot**, each serving a distinct purpose for data collection at different scales.
+
+This document provides a detailed explanation of the **subplot size** and **macroplot size** calculation methods using mathematical formulas.
+
+## Subplot Size Calculation
+
+### Definition
+A **subplot** is a smaller area within a larger plot, often used to collect more detailed forest data. Subplots are utilized when fine-grained measurements are needed for specific forest conditions.
+
+### Calculation Formula
+The size of a subplot is calculated as follows:
+
+\[
+\text{Subplot Area} = 
+\begin{cases} 
+E \times P \times A_s, & \text{if proportion basis} = \text{'SUBP'} \text{ and } A_s > 0 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+### Explanation of Terms:
+- **E** (Expansion Factor): A multiplier used to adjust the size of the subplot to account for its proportion within a larger area.
+- **P** (Condition Proportion Unadjusted): Represents the unadjusted proportion of the forest condition within the subplot.
+- **A_s** (Adjustment Factor for Subplot): A factor applied to adjust the subplot size based on specific conditions or measurements.
+
+### Interpretation:
+If the **proportion basis** is `'SUBP'` and the **adjustment factor for the subplot** \( A_s \) is greater than 0, the subplot size is calculated by multiplying the **expansion factor** \( E \), **condition proportion** \( P \), and the **adjustment factor** \( A_s \):
+
+\[
+\text{Subplot Area} = E \times P \times A_s
+\]
+
+If these conditions are not met, the subplot size is set to 0.
+
+## Macroplot Size Calculation
+
+### Definition
+A **macroplot** is a larger area within a forest inventory used for broader data collection. Macroplots cover more extensive areas compared to subplots and are used to estimate forest characteristics applicable to large sections of the forest.
+
+### Calculation Formula
+The size of a macroplot is calculated as follows:
+
+\[
+\text{Macroplot Area} = 
+\begin{cases} 
+E \times P \times A_m, & \text{if proportion basis} = \text{'MACR'} \text{ and } A_m > 0 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+### Explanation of Terms:
+- **E** (Expansion Factor): A factor that adjusts the macroplot size to reflect its relative size within the larger forest area.
+- **P** (Condition Proportion Unadjusted): The unadjusted proportion of the forest condition within the macroplot.
+- **A_m** (Adjustment Factor for Macroplot): A factor used to adjust the macroplot size based on specific forest conditions or measurements.
+
+### Interpretation:
+If the **proportion basis** is `'MACR'` and the **adjustment factor for the macroplot** \( A_m \) is greater than 0, the macroplot size is calculated using the following formula:
+
+\[
+\text{Macroplot Area} = E \times P \times A_m
+\]
+
+If these conditions are not met, the macroplot size is set to 0.
+
+## Summary of Key Differences
+
+| Parameter                     | Subplot Size Calculation                   | Macroplot Size Calculation                  |
+|--------------------------------|--------------------------------------------|---------------------------------------------|
+| **Proportion Basis**           | `'SUBP'`                                   | `'MACR'`                                    |
+| **Adjustment Factor Applied**  | Adjustment Factor for Subplot \( A_s \)     | Adjustment Factor for Macroplot \( A_m \)   |
+| **Applicability**              | Used for fine-grained data collection       | Used for broader, large-scale data collection |
+
+### Common Calculation Components:
+Both **subplot** and **macroplot** calculations use:
+- **E** (Expansion Factor): Reflects how much area the plot represents in the larger forest.
+- **P** (Condition Proportion Unadjusted): The proportion of the forest condition applicable to the plot.
+
+These components are scaled based on whether the condition applies to a subplot or macroplot.
+
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'usfs_fia': ['population_stratum_assign', 'plot', 'plot_tree', 'tree', 'population_stratum', 'population_evaluation_group', 'condition', 'population_evaluation', 'population_estimation_unit', 'population_evaluation_type', 'population']}}
+
+Task: Based on the condition, plot_tree, and population tables in bigquery-public-data.usfs_fia, for the evaluation_type set to 'EXPCURR' and condition_status_code equal to 1, which states had the largest average subplot size and the largest average macroplot size, respectively, for each of the years 2015, 2016, and 2017? Please include the type of plot (subplot or macroplot), the specific year, the state, and the corresponding average size in your results.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:44:40 - Thread-81 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+--  For every inventory year 2015-2017
+--     • keep only conditions on accessible forest land (CONDITION_STATUS_CODE = 1)
+--     • use only population records belonging to CURRENT-AREA evaluations (EVALUATION_TYPE = 'EXPCURR')
+--     • compute subplot- and macroplot-level areas
+--     • average those areas by (year, state)
+--     • pick, for each year, the state with the largest average subplot-size
+--       and the state with the largest average macroplot-size
+
+WITH pop_curr AS (                       -- one “EXPCURR” population row / plot
+  SELECT *
+  FROM (
+    SELECT
+      p.*,
+      ROW_NUMBER() OVER (PARTITION BY p.plot_sequence_number
+                         ORDER BY p.stratum_assign_sequence_number) AS rn
+    FROM `bigquery-public-data.usfs_fia.population` AS p
+    WHERE p.evaluation_type = 'EXPCURR'
+  )
+  WHERE rn = 1
+),
+cond AS (                                -- conditions that meet the study criteria
+  SELECT
+    c.plot_sequence_number,
+    c.inventory_year,
+    c.state_code,
+    c.state_code_name,
+    c.proportion_basis,
+    c.condition_proportion_unadjusted,
+    c.condition_status_code
+  FROM `bigquery-public-data.usfs_fia.condition` AS c
+  WHERE c.condition_status_code = 1
+    AND c.inventory_year IN (2015, 2016, 2017)
+),
+joined AS (                              -- join conditions to their population records
+  SELECT
+    c.inventory_year,
+    c.state_code,
+    c.state_code_name,
+    c.proportion_basis,
+    c.condition_proportion_unadjusted,
+    p.expansion_factor,
+    p.adjustment_factor_for_the_subplot AS adj_subp,
+    p.adjustment_factor_for_the_macroplot AS adj_macr
+  FROM cond AS c
+  JOIN pop_curr AS p
+  ON p.plot_sequence_number = c.plot_sequence_number
+),
+calc AS (                                -- calculate subplot / macroplot areas
+  SELECT
+    inventory_year,
+    state_code,
+    state_code_name,
+    CASE
+      WHEN proportion_basis = 'SUBP' AND adj_subp > 0
+      THEN expansion_factor * condition_proportion_unadjusted * adj_subp
+    END AS subplot_area,
+    CASE
+      WHEN proportion_basis = 'MACR' AND adj_macr > 0
+      THEN expansion_factor * condition_proportion_unadjusted * adj_macr
+    END AS macroplot_area
+  FROM joined
+),
+subplot_avg AS (                         -- average subplot size per state & year
+  SELECT
+    inventory_year,
+    state_code,
+    ANY_VALUE(state_code_name) AS state_name,
+    AVG(subplot_area) AS avg_size
+  FROM calc
+  WHERE subplot_area IS NOT NULL
+  GROUP BY inventory_year, state_code
+),
+macroplot_avg AS (                       -- average macroplot size per state & year
+  SELECT
+    inventory_year,
+    state_code,
+    ANY_VALUE(state_code_name) AS state_name,
+    AVG(macroplot_area) AS avg_size
+  FROM calc
+  WHERE macroplot_area IS NOT NULL
+  GROUP BY inventory_year, state_code
+),
+subplot_top AS (                         -- state with largest avg subplot size
+  SELECT
+    'subplot'          AS plot_type,
+    inventory_year     AS year,
+    state_name,
+    avg_size,
+    ROW_NUMBER() OVER (PARTITION BY inventory_year
+                       ORDER BY avg_size DESC) AS rk
+  FROM subplot_avg
+),
+macroplot_top AS (                       -- state with largest avg macroplot size
+  SELECT
+    'macroplot'        AS plot_type,
+    inventory_year     AS year,
+    state_name,
+    avg_size,
+    ROW_NUMBER() OVER (PARTITION BY inventory_year
+                       ORDER BY avg_size DESC) AS rk
+  FROM macroplot_avg
+)
+SELECT
+  plot_type,
+  year,
+  state_name                               AS state,
+  avg_size                                 AS average_size
+FROM (
+  SELECT * FROM subplot_top  WHERE rk = 1
+  UNION ALL
+  SELECT * FROM macroplot_top WHERE rk = 1
+)
+ORDER BY plot_type, year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:44:41 - Thread-81 (execute) - INFO - itercount: 1
+2025-11-14 22:44:41 - Thread-81 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 0d93e292-ec9e-4ff3-ac74-0178d2aecead\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:45:21 - Thread-81 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Largest average subplot-size and macroplot-size (accessible forest land,
+-- “EXPCURR” evaluations) for 2015-2017
+
+WITH cond AS (   -- only the columns and rows we need from CONDITION
+  SELECT
+    plot_sequence_number,
+    inventory_year,
+    state_code_name,
+    proportion_basis,
+    condition_proportion_unadjusted
+  FROM `bigquery-public-data.usfs_fia.condition`
+  WHERE condition_status_code = 1                 -- accessible forest land
+    AND inventory_year IN (2015, 2016, 2017)      -- years of interest
+),
+pop AS (        -- only the columns and rows we need from POPULATION
+  SELECT
+    plot_sequence_number,
+    expansion_factor,
+    adjustment_factor_for_the_subplot   AS adj_subp,
+    adjustment_factor_for_the_macroplot AS adj_macr
+  FROM `bigquery-public-data.usfs_fia.population`
+  WHERE evaluation_type = 'EXPCURR'                 -- current-area evaluations
+    AND (adjustment_factor_for_the_subplot IS NOT NULL
+         OR adjustment_factor_for_the_macroplot IS NOT NULL)
+),
+joined AS (     -- merge the two reduced tables
+  SELECT
+    c.inventory_year,
+    c.state_code_name        AS state,
+    c.proportion_basis,
+    c.condition_proportion_unadjusted,
+    p.expansion_factor,
+    p.adj_subp,
+    p.adj_macr
+  FROM cond AS c
+  JOIN pop  AS p
+  USING (plot_sequence_number)
+),
+areas AS (      -- compute condition-level subplot / macroplot areas
+  SELECT
+    inventory_year,
+    state,
+    CASE
+      WHEN proportion_basis = 'SUBP' AND adj_subp > 0
+      THEN expansion_factor * condition_proportion_unadjusted * adj_subp
+    END AS subplot_area,
+    CASE
+      WHEN proportion_basis = 'MACR' AND adj_macr > 0
+      THEN expansion_factor * condition_proportion_unadjusted * adj_macr
+    END AS macroplot_area
+  FROM joined
+),
+subplot_avg AS (   -- average subplot size per state & year
+  SELECT
+    inventory_year,
+    state,
+    AVG(subplot_area) AS avg_size
+  FROM areas
+  WHERE subplot_area IS NOT NULL
+  GROUP BY inventory_year, state
+),
+macroplot_avg AS ( -- average macroplot size per state & year
+  SELECT
+    inventory_year,
+    state,
+    AVG(macroplot_area) AS avg_size
+  FROM areas
+  WHERE macroplot_area IS NOT NULL
+  GROUP BY inventory_year, state
+),
+subplot_top AS (   -- top state per year for subplot
+  SELECT
+    'subplot'        AS plot_type,
+    inventory_year   AS year,
+    state,
+    avg_size,
+    ROW_NUMBER() OVER (PARTITION BY inventory_year ORDER BY avg_size DESC) AS rk
+  FROM subplot_avg
+),
+macroplot_top AS ( -- top state per year for macroplot
+  SELECT
+    'macroplot'      AS plot_type,
+    inventory_year   AS year,
+    state,
+    avg_size,
+    ROW_NUMBER() OVER (PARTITION BY inventory_year ORDER BY avg_size DESC) AS rk
+  FROM macroplot_avg
+)
+SELECT
+  plot_type,
+  year,
+  state,
+  avg_size AS average_size
+FROM (
+  SELECT * FROM subplot_top  WHERE rk = 1
+  UNION ALL
+  SELECT * FROM macroplot_top WHERE rk = 1
+)
+ORDER BY plot_type, year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:45:23 - Thread-81 (execute) - INFO - itercount: 2
+2025-11-14 22:45:23 - Thread-81 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: d243969f-4240-4f03-8f78-eb8b40ef595b\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:46:07 - Thread-81 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Largest average subplot-size and macroplot-size (accessible forest land,
+    “EXPCURR” evaluations) for inventory years 2015-2017                       */
+
+WITH year_filter AS UNNEST([2015,2016,2017]) AS yr
+
+/* ---------- 1. CONDITIONS: only rows we need --------------------------------*/
+, cond AS (
+  SELECT
+    c.plot_sequence_number,
+    c.inventory_year                       AS yr,
+    c.state_code_name                      AS state,
+    c.proportion_basis,
+    c.condition_proportion_unadjusted      AS prop_unadj
+  FROM `bigquery-public-data.usfs_fia.condition` AS c
+  WHERE c.condition_status_code = 1
+    AND c.inventory_year IN (SELECT yr FROM year_filter)
+    AND c.proportion_basis IN ('SUBP','MACR')
+)
+
+/* ---------- 2. POPULATION: only EXPCURR + same years ------------------------*/
+, pop AS (
+  SELECT
+    plot_sequence_number,
+    expansion_factor,
+    adjustment_factor_for_the_subplot   AS adj_subp,
+    adjustment_factor_for_the_macroplot AS adj_macr
+  FROM `bigquery-public-data.usfs_fia.population`
+  WHERE evaluation_type = 'EXPCURR'
+    AND inventory_year IN (SELECT yr FROM year_filter)
+)
+
+/* ---------- 3. JOIN & area calculation --------------------------------------*/
+, areas AS (
+  SELECT
+    c.yr,
+    c.state,
+    -- subplot area
+    CASE
+      WHEN c.proportion_basis = 'SUBP'
+           AND p.adj_subp IS NOT NULL
+           AND p.adj_subp > 0
+      THEN p.expansion_factor * c.prop_unadj * p.adj_subp
+    END AS subplot_area,
+    -- macroplot area
+    CASE
+      WHEN c.proportion_basis = 'MACR'
+           AND p.adj_macr IS NOT NULL
+           AND p.adj_macr > 0
+      THEN p.expansion_factor * c.prop_unadj * p.adj_macr
+    END AS macroplot_area
+  FROM cond AS c
+  JOIN pop  AS p
+  USING (plot_sequence_number)
+)
+
+/* ---------- 4. Average areas by state & year --------------------------------*/
+, sub_avg AS (
+  SELECT
+    yr,
+    state,
+    AVG(subplot_area) AS avg_area
+  FROM areas
+  WHERE subplot_area IS NOT NULL
+  GROUP BY yr, state
+)
+, mac_avg AS (
+  SELECT
+    yr,
+    state,
+    AVG(macroplot_area) AS avg_area
+  FROM areas
+  WHERE macroplot_area IS NOT NULL
+  GROUP BY yr, state
+)
+
+/* ---------- 5. Pick the largest per year for each plot type -----------------*/
+, top_sub AS (
+  SELECT
+    'subplot' AS plot_type,
+    yr        AS year,
+    state,
+    avg_area,
+    ROW_NUMBER() OVER (PARTITION BY yr ORDER BY avg_area DESC) AS rk
+  FROM sub_avg
+)
+, top_mac AS (
+  SELECT
+    'macroplot' AS plot_type,
+    yr          AS year,
+    state,
+    avg_area,
+    ROW_NUMBER() OVER (PARTITION BY yr ORDER BY avg_area DESC) AS rk
+  FROM mac_avg
+)
+
+/* ---------- 6. Final result --------------------------------------------------*/
+SELECT
+  plot_type,
+  year,
+  state,
+  avg_area AS average_size
+FROM (
+  SELECT * FROM top_sub WHERE rk = 1
+  UNION ALL
+  SELECT * FROM top_mac WHERE rk = 1
+)
+ORDER BY plot_type, year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:08 - Thread-81 (execute) - INFO - itercount: 3
+2025-11-14 22:46:08 - Thread-81 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Syntax error: Expected "(" but got keyword UNNEST at [4:21]; reason: invalidQuery, location: query, message: Syntax error: Expected "(" but got keyword UNNEST at [4:21]\n\nLocation: US\nJob ID: 2ea097cb-7061-4537-b084-fc87160719c4\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:46:37 - Thread-81 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Largest average subplot-size and macroplot-size (accessible forest land,
+    “EXPCURR” evaluations) for inventory years 2015-2017                      */
+
+WITH year_filter AS (                     -- years of interest
+  SELECT yr
+  FROM UNNEST([2015, 2016, 2017]) AS yr
+),
+
+/* 1.  CONDITIONS: keep only needed rows & columns */
+cond AS (
+  SELECT
+    plot_sequence_number,
+    inventory_year                       AS yr,
+    state_code_name                      AS state,
+    proportion_basis,
+    condition_proportion_unadjusted      AS prop_unadj
+  FROM `bigquery-public-data.usfs_fia.condition`
+  WHERE condition_status_code = 1
+    AND inventory_year IN (SELECT yr FROM year_filter)
+    AND proportion_basis IN ('SUBP','MACR')
+),
+
+/* 2.  POPULATION: only EXPCURR records for the same years */
+pop AS (
+  SELECT
+    plot_sequence_number,
+    expansion_factor,
+    adjustment_factor_for_the_subplot   AS adj_subp,
+    adjustment_factor_for_the_macroplot AS adj_macr
+  FROM `bigquery-public-data.usfs_fia.population`
+  WHERE evaluation_type = 'EXPCURR'
+    AND inventory_year IN (SELECT yr FROM year_filter)
+),
+
+/* 3.  JOIN & compute condition-level areas */
+areas AS (
+  SELECT
+    c.yr,
+    c.state,
+    CASE
+      WHEN c.proportion_basis = 'SUBP'
+           AND p.adj_subp IS NOT NULL
+           AND p.adj_subp > 0
+      THEN p.expansion_factor * c.prop_unadj * p.adj_subp
+    END AS subplot_area,
+    CASE
+      WHEN c.proportion_basis = 'MACR'
+           AND p.adj_macr IS NOT NULL
+           AND p.adj_macr > 0
+      THEN p.expansion_factor * c.prop_unadj * p.adj_macr
+    END AS macroplot_area
+  FROM cond AS c
+  JOIN pop  AS p
+  USING (plot_sequence_number)
+),
+
+/* 4.  Average areas by state & year */
+sub_avg AS (
+  SELECT
+    yr,
+    state,
+    AVG(subplot_area) AS avg_area
+  FROM areas
+  WHERE subplot_area IS NOT NULL
+  GROUP BY yr, state
+),
+mac_avg AS (
+  SELECT
+    yr,
+    state,
+    AVG(macroplot_area) AS avg_area
+  FROM areas
+  WHERE macroplot_area IS NOT NULL
+  GROUP BY yr, state
+),
+
+/* 5.  Identify state with largest average area per year for each plot type */
+sub_top AS (
+  SELECT
+    'subplot' AS plot_type,
+    yr        AS year,
+    state,
+    avg_area,
+    ROW_NUMBER() OVER (PARTITION BY yr ORDER BY avg_area DESC) AS rk
+  FROM sub_avg
+),
+mac_top AS (
+  SELECT
+    'macroplot' AS plot_type,
+    yr          AS year,
+    state,
+    avg_area,
+    ROW_NUMBER() OVER (PARTITION BY yr ORDER BY avg_area DESC) AS rk
+  FROM mac_avg
+)
+
+/* 6.  Final result */
+SELECT
+  plot_type,
+  year,
+  state,
+  avg_area AS average_size
+FROM (
+  SELECT * FROM sub_top WHERE rk = 1
+  UNION ALL
+  SELECT * FROM mac_top WHERE rk = 1
+)
+ORDER BY plot_type, year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:46:39 - Thread-81 (execute) - INFO - itercount: 4
+2025-11-14 22:46:39 - Thread-81 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 7b0f29d6-2588-4bf6-8eac-7bd93f1e6a42\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:47:23 - Thread-81 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Find, for inventory years 2015-2017, the state that shows
+    (a) the largest average SUBPLOT size
+    (b) the largest average MACROPLOT size
+    using only:
+      • accessible-forest-land conditions   (condition_status_code = 1)
+      • population records that belong to   evaluation_type = 'EXPCURR'
+*/
+
+-- years we are asked about
+WITH yrs AS (SELECT 2015 AS yr UNION ALL SELECT 2016 UNION ALL SELECT 2017),
+
+/* 1.  All CURRENT-AREA (“EXPCURR”) evaluations – keep only their identifiers */
+curr_eval AS (
+  SELECT DISTINCT pe.evaluation_identifier
+  FROM `bigquery-public-data.usfs_fia.population_evaluation`        pe
+  JOIN `bigquery-public-data.usfs_fia.population_evaluation_type`   pt
+       ON pt.evaluation_sequence_number = pe.evaluation_sequence_number
+  WHERE pt.evaluation_type = 'EXPCURR'
+),
+
+/* 2.  Stratum-assignment rows that belong to those evaluations and years  */
+stratum_assign AS (
+  SELECT
+    plot_sequence_number,
+    stratum_sequence_number
+  FROM `bigquery-public-data.usfs_fia.population_stratum_assign`
+  WHERE evaluation_identifier IN (SELECT evaluation_identifier FROM curr_eval)
+    AND inventory_year IN (SELECT yr FROM yrs)
+),
+
+/* 3.  Stratum table – grab expansion & adjustment factors once per stratum   */
+stratum AS (
+  SELECT
+    stratum_sequence_number,
+    expansion_factor,
+    adjustment_factor_for_the_subplot   AS adj_subp,
+    adjustment_factor_for_the_macroplot AS adj_macr
+  FROM `bigquery-public-data.usfs_fia.population_stratum`
+),
+
+/* 4.  Conditions on accessible forest land, restricted to our three years   */
+cond AS (
+  SELECT
+    plot_sequence_number,
+    inventory_year                       AS yr,
+    state_code_name                      AS state,
+    proportion_basis,
+    condition_proportion_unadjusted      AS prop_unadj
+  FROM `bigquery-public-data.usfs_fia.condition`
+  WHERE condition_status_code = 1
+    AND inventory_year IN (SELECT yr FROM yrs)
+    AND proportion_basis IN ('SUBP','MACR')
+),
+
+/* 5.  Connect conditions -> (plot → stratum) -> stratum factors              */
+cond_with_factors AS (
+  SELECT
+    c.yr,
+    c.state,
+    c.proportion_basis,
+    c.prop_unadj,
+    s.expansion_factor,
+    s.adj_subp,
+    s.adj_macr
+  FROM cond            AS c
+  JOIN stratum_assign  AS sa ON sa.plot_sequence_number = c.plot_sequence_number
+  JOIN stratum         AS s  ON s.stratum_sequence_number = sa.stratum_sequence_number
+),
+
+/* 6.  Compute areas for each condition record                                 */
+areas AS (
+  SELECT
+    yr,
+    state,
+    CASE
+      WHEN proportion_basis = 'SUBP' AND adj_subp > 0
+      THEN expansion_factor * prop_unadj * adj_subp
+    END AS subplot_area,
+    CASE
+      WHEN proportion_basis = 'MACR' AND adj_macr > 0
+      THEN expansion_factor * prop_unadj * adj_macr
+    END AS macroplot_area
+  FROM cond_with_factors
+),
+
+/* 7.  Average subplot / macroplot sizes per (year,state)                      */
+sub_avg AS (
+  SELECT
+    yr AS year,
+    state,
+    AVG(subplot_area) AS avg_size
+  FROM areas
+  WHERE subplot_area IS NOT NULL
+  GROUP BY year, state
+),
+mac_avg AS (
+  SELECT
+    yr AS year,
+    state,
+    AVG(macroplot_area) AS avg_size
+  FROM areas
+  WHERE macroplot_area IS NOT NULL
+  GROUP BY year, state
+),
+
+/* 8.  Pick the maximum-average state for each year & plot type                */
+sub_max AS (
+  SELECT *
+  FROM (
+    SELECT
+      'subplot' AS plot_type,
+      year,
+      state,
+      avg_size,
+      ROW_NUMBER() OVER (PARTITION BY year ORDER BY avg_size DESC) AS rn
+    FROM sub_avg
+  )
+  WHERE rn = 1
+),
+mac_max AS (
+  SELECT *
+  FROM (
+    SELECT
+      'macroplot' AS plot_type,
+      year,
+      state,
+      avg_size,
+      ROW_NUMBER() OVER (PARTITION BY year ORDER BY avg_size DESC) AS rn
+    FROM mac_avg
+  )
+  WHERE rn = 1
+)
+
+-- 9. Final answer
+SELECT
+  plot_type,
+  year,
+  state,
+  avg_size AS average_size
+FROM sub_max
+UNION ALL
+SELECT
+  plot_type,
+  year,
+  state,
+  avg_size
+FROM mac_max
+ORDER BY plot_type, year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:47:24 - Thread-81 (execute) - INFO - Total iteration counts: 5
+2025-11-14 22:47:24 - Thread-81 (execute) - INFO - Max Iter, remove file

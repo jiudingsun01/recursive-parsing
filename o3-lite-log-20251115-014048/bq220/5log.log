@@ -1,0 +1,165 @@
+2025-11-15 08:49:32 - MainThread - INFO - [Exploration]
+```sql
+-- Description: Check the different values present in `evaluation_type` to confirm 'EXPCURR' exists
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population`;
+```
+
+```sql
+-- Description: List distinct inventory years that appear in `population` for rows with evaluation_type = 'EXPCURR'
+SELECT DISTINCT `inventory_year`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+ORDER BY `inventory_year`;
+```
+
+```sql
+-- Description: Identify how many population records exist for each year (2015-2017) with evaluation_type = 'EXPCURR'
+SELECT `inventory_year`, COUNT(*) AS cnt
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` IN (2015, 2016, 2017)
+GROUP BY `inventory_year`
+ORDER BY `inventory_year`;
+```
+
+```sql
+-- Description: Get distinct state codes and counts for 2015 EXPCURR population records
+SELECT `state_code`, COUNT(*) AS n_plots
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` = 2015
+GROUP BY `state_code`
+ORDER BY n_plots DESC
+LIMIT 20;
+```
+
+```sql
+-- Description: Preview key adjustment/expansion columns for 2016 EXPCURR population records
+SELECT `plot_sequence_number`,
+       `inventory_year`,
+       `state_code`,
+       `expansion_factor`,
+       `adjustment_factor_for_the_subplot`,
+       `adjustment_factor_for_the_macroplot`,
+       `condition_proportion_unadjusted`,
+       `proportion_basis`
+FROM `bigquery-public-data.usfs_fia.population`
+JOIN `bigquery-public-data.usfs_fia.condition`
+USING (`plot_sequence_number`)
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` = 2016
+  AND `condition_status_code` = 1
+LIMIT 100;
+```
+
+```sql
+-- Description: Verify values of `proportion_basis` for condition_status_code = 1 (should include 'SUBP' and 'MACR')
+SELECT DISTINCT `proportion_basis`
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE `condition_status_code` = 1;
+```
+
+```sql
+-- Description: Sample condition records for 2017 with status 1; inspect proportion & adjustment factors
+SELECT `plot_sequence_number`,
+       `inventory_year`,
+       `state_code`,
+       `proportion_basis`,
+       `condition_proportion_unadjusted`,
+       `macroplot_proportion_unadjusted`,
+       `subplot_proportion_unadjusted`,
+       `microplot_proportion_unadjusted`
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE `condition_status_code` = 1
+  AND `inventory_year` = 2017
+LIMIT 100;
+```
+
+```sql
+-- Description: Check distribution of adjustment_factor_for_the_subplot and macroplot in population table (2015)
+SELECT APPROX_QUANTILES(`adjustment_factor_for_the_subplot`, 5) AS subp_quants,
+       APPROX_QUANTILES(`adjustment_factor_for_the_macroplot`, 5) AS macr_quants
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+  AND `inventory_year` = 2015;
+```
+
+```sql
+-- Description: Explore if multiple population rows share the same plot_sequence_number but different evaluation identifiers
+SELECT `plot_sequence_number`, COUNT(DISTINCT `evaluation_identifier`) AS eval_cnt
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+GROUP BY `plot_sequence_number`
+HAVING eval_cnt > 1
+LIMIT 20;
+```
+
+```sql
+-- Description: Pull a joined sample (2015) to preview all components needed for area calc
+SELECT p.`plot_sequence_number`,
+       p.`inventory_year`,
+       p.`state_code`,
+       c.`proportion_basis`,
+       c.`condition_proportion_unadjusted`,
+       p.`expansion_factor`,
+       p.`adjustment_factor_for_the_subplot`,
+       p.`adjustment_factor_for_the_macroplot`
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.`plot_sequence_number` = c.`plot_sequence_number`
+WHERE p.`evaluation_type` = 'EXPCURR'
+  AND p.`inventory_year` = 2015
+  AND c.`condition_status_code` = 1
+LIMIT 100;
+```
+[Exploration]
+2025-11-15 08:49:32 - MainThread - INFO - [Try to execute]
+-- Description: Check the different values present in `evaluation_type` to confirm 'EXPCURR' exists
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population`;
+[Try to execute]
+2025-11-15 08:49:33 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 70bac58d-c504-417b-ba1a-f86e9fb24697\n'}
+[Error occurred]
+2025-11-15 08:49:59 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Confirm that the value 'EXPCURR' exists in `evaluation_type` while scanning the fewest possible bytes.
+-- The WHERE clause restricts the scan to rows already matching 'EXPCURR', and LIMIT 1 ensures we stop after the first hit.
+SELECT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE `evaluation_type` = 'EXPCURR'
+LIMIT 1;
+```
+[Corrected SQL]
+2025-11-15 08:50:00 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: ff1a7d04-7af1-43a3-9f16-b00de7abcce7\n'}
+[Results for corrected sql]
+2025-11-15 08:50:15 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Confirm the presence of 'EXPCURR' in `evaluation_type` while minimizing data scanned
+SELECT 'EXPCURR' AS evaluation_type
+WHERE EXISTS (
+  SELECT 1
+  FROM `bigquery-public-data.usfs_fia.population`
+  WHERE evaluation_type = 'EXPCURR'
+  LIMIT 1
+);
+```
+[Corrected SQL]
+2025-11-15 08:50:16 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##400 Query without FROM clause cannot have a WHERE clause at [3:1]; reason: invalidQuery, location: query, message: Query without FROM clause cannot have a WHERE clause at [3:1]\n\nLocation: US\nJob ID: c80b05b2-f80e-40d7-995f-c73b85f67b9c\n'}
+[Results for corrected sql]
+2025-11-15 08:50:50 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Use the compact `population_evaluation_type` table—which lists every evaluation_type ever used—
+--to confirm the presence of 'EXPCURR' without scanning the much larger `population` table.
+SELECT DISTINCT `evaluation_type`
+FROM `bigquery-public-data.usfs_fia.population_evaluation_type`
+WHERE `evaluation_type` = 'EXPCURR'
+LIMIT 1;
+```
+[Corrected SQL]
+2025-11-15 08:50:51 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 77da7a5f-9dbe-4bd7-8d2c-1684c76f6418\n'}
+[Results for corrected sql]

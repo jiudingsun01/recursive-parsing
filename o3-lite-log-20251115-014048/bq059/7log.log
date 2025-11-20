@@ -1,0 +1,270 @@
+2025-11-15 06:29:49 - MainThread - INFO - [Exploration]
+```sql
+--Description: 1) View all region IDs with their names to confirm the numeric code used for Berkeley
+SELECT DISTINCT `region_id`, `name`
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_regions`
+ORDER BY region_id;
+```
+
+```sql
+--Description: 2) Inspect a few Berkeley stations and their IDs, lat/lon coordinates and region_id
+SELECT DISTINCT `station_id`, CAST(`station_id` AS INT64) AS station_id_int, `name`, `lat`, `lon`, `region_id`
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+WHERE `region_id` = 14
+LIMIT 20;
+```
+
+```sql
+--Description: 3) Count how many trips start in Berkeley stations (joining trips with station info using start station)
+SELECT COUNT(*) AS trips_from_berkeley
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s
+ON CAST(t.start_station_id AS STRING) = s.station_id
+WHERE s.region_id = 14;
+```
+
+```sql
+--Description: 4) Count how many trips end in Berkeley stations (join on end station)
+SELECT COUNT(*) AS trips_to_berkeley
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s
+ON CAST(t.end_station_id AS STRING) = s.station_id
+WHERE s.region_id = 14;
+```
+
+```sql
+--Description: 5) Preview trips that both start and end in Berkeley (to see distance & duration fields)
+SELECT 
+  t.trip_id,
+  t.duration_sec,
+  t.start_station_id,
+  t.end_station_id,
+  t.start_station_latitude,
+  t.start_station_longitude,
+  t.end_station_latitude,
+  t.end_station_longitude,
+  t.start_date,
+  t.end_date
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s1
+  ON CAST(t.start_station_id AS STRING) = s1.station_id AND s1.region_id = 14
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s2
+  ON CAST(t.end_station_id AS STRING) = s2.station_id AND s2.region_id = 14
+LIMIT 20;
+```
+
+```sql
+--Description: 6) Compute straight-line trip distance (meters) and average speed (m/s) for Berkeley-only trips; preview top 10 longest trips
+SELECT
+  t.trip_id,
+  t.duration_sec,
+  ST_DISTANCE(t.start_station_geom, t.end_station_geom) AS distance_m,
+  ST_DISTANCE(t.start_station_geom, t.end_station_geom)/t.duration_sec AS speed_mps
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s1
+  ON CAST(t.start_station_id AS STRING) = s1.station_id AND s1.region_id = 14
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s2
+  ON CAST(t.end_station_id AS STRING) = s2.station_id AND s2.region_id = 14
+ORDER BY distance_m DESC
+LIMIT 10;
+```
+
+```sql
+--Description: 7) Find the maximum average speed (distance / duration) for Berkeley trips with computed distance > 1000 m (straight-line)
+SELECT
+  MAX(ST_DISTANCE(t.start_station_geom, t.end_station_geom)/t.duration_sec) AS max_speed_mps
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s1
+  ON CAST(t.start_station_id AS STRING) = s1.station_id AND s1.region_id = 14
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s2
+  ON CAST(t.end_station_id AS STRING) = s2.station_id AND s2.region_id = 14
+WHERE ST_DISTANCE(t.start_station_geom, t.end_station_geom) > 1000
+  AND t.duration_sec > 0;
+```
+
+```sql
+--Description: 8) Retrieve the full trip record (top few) that achieve the highest computed average speed in Berkeley
+SELECT
+  t.*,
+  ST_DISTANCE(t.start_station_geom, t.end_station_geom) AS distance_m,
+  ST_DISTANCE(t.start_station_geom, t.end_station_geom)/t.duration_sec AS speed_mps
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s1
+  ON CAST(t.start_station_id AS STRING) = s1.station_id AND s1.region_id = 14
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s2
+  ON CAST(t.end_station_id AS STRING) = s2.station_id AND s2.region_id = 14
+WHERE ST_DISTANCE(t.start_station_geom, t.end_station_geom) > 1000
+  AND t.duration_sec > 0
+ORDER BY speed_mps DESC
+LIMIT 5;
+```
+
+```sql
+--Description: 9) Examine distribution of average speeds for Berkeley trips over the threshold to detect outliers
+SELECT
+  APPROX_QUANTILES(
+    ST_DISTANCE(t.start_station_geom, t.end_station_geom)/t.duration_sec,
+    10
+  ) AS speed_quantiles_mps
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s1
+  ON CAST(t.start_station_id AS STRING) = s1.station_id AND s1.region_id = 14
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s2
+  ON CAST(t.end_station_id AS STRING) = s2.station_id AND s2.region_id = 14
+WHERE ST_DISTANCE(t.start_station_geom, t.end_station_geom) > 1000
+  AND t.duration_sec > 0;
+```
+
+```sql
+--Description: 10) (Optional) Check for any trips with implausibly high speeds (> 15 m/s) in Berkeley to assess data quality
+SELECT
+  t.trip_id,
+  ST_DISTANCE(t.start_station_geom, t.end_station_geom)/t.duration_sec AS speed_mps,
+  *
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s1
+  ON CAST(t.start_station_id AS STRING) = s1.station_id AND s1.region_id = 14
+JOIN `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info` AS s2
+  ON CAST(t.end_station_id AS STRING) = s2.station_id AND s2.region_id = 14
+WHERE ST_DISTANCE(t.start_station_geom, t.end_station_geom)/t.duration_sec > 15
+  AND ST_DISTANCE(t.start_station_geom, t.end_station_geom) > 1000
+  AND t.duration_sec > 0
+LIMIT 20;
+```
+[Exploration]
+2025-11-15 06:29:49 - MainThread - INFO - [Try to execute]
+--Description: 1) View all region IDs with their names to confirm the numeric code used for Berkeley
+SELECT DISTINCT `region_id`, `name`
+FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_regions`
+ORDER BY region_id;
+[Try to execute]
+2025-11-15 06:29:50 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: bf98e43f-68ad-46e3-9298-01cbbaa4cac7\n'}
+[Error occurred]
+2025-11-15 06:30:22 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Goal: Determine the single highest average speed (distance ÷ duration, in m/s) for any bike-share
+--       trip that is entirely within Berkeley (region_id = 14) **and** whose straight-line distance
+--       between start and end stations exceeds 1 000 m.
+-- Method:
+--   1. Create a list of Berkeley station_ids from bikeshare_station_info (region_id = 14).
+--   2. Select trips whose start AND end station_ids are in that list, ensuring they occur in Berkeley.
+--   3. Compute geodesic distance (metres) via ST_DISTANCE(start_station_geom, end_station_geom).
+--   4. Keep only trips with distance > 1 000 m and duration_sec > 0 to avoid divide-by-zero.
+--   5. Calculate average speed = distance / duration (m/s) for each qualifying trip.
+--   6. Return the maximum of those speeds, rounded to one decimal place.
+
+WITH berkeley_stations AS (
+  SELECT station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14                           -- 14 corresponds to Berkeley
+)
+SELECT
+  ROUND(MAX(speed_mps), 1) AS max_avg_speed_mps  -- final answer
+FROM (
+  SELECT
+    SAFE_DIVIDE(
+      ST_DISTANCE(t.start_station_geom, t.end_station_geom),  -- distance in metres
+      t.duration_sec                                          -- time in seconds
+    ) AS speed_mps
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips` AS t
+  JOIN berkeley_stations bs_start
+    ON CAST(t.start_station_id AS STRING) = bs_start.station_id
+  JOIN berkeley_stations bs_end
+    ON CAST(t.end_station_id   AS STRING) = bs_end.station_id
+  WHERE t.duration_sec > 0
+    AND ST_DISTANCE(t.start_station_geom, t.end_station_geom) > 1000   -- >1 000 m trips
+);
+```
+[Corrected SQL]
+2025-11-15 06:30:23 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 15e554e2-5faa-4b68-a76d-2acd6f175d2f\n'}
+[Results for corrected sql]
+2025-11-15 06:31:04 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Task & Logic
+-- • We want the maximum average speed (m/s) for bike-share trips that:
+--     1) Start AND end at Berkeley stations (region_id = 14), so the trip stayed in Berkeley.
+--     2) Have a straight-line (geodesic) distance greater than 1 000 m.
+-- • Steps:
+--   a. Pull the small list of Berkeley station_ids from bikeshare_station_info (low scan cost).
+--   b. Filter bikeshare_trips where both start_station_id and end_station_id are in that list.
+--   c. Build GEOGRAPHY points from the recorded lat/lon columns (lighter than reading trip geom).
+--   d. Use ST_DISTANCE to compute distance in metres.
+--   e. Exclude trips with duration_sec ≤ 0 (avoid divide-by-zero).
+--   f. Keep only rows where distance_m > 1 000.
+--   g. Compute average speed = distance_m / duration_sec.
+--   h. Return the maximum speed, rounded to 1 decimal.
+
+WITH berkeley_ids AS (
+  SELECT DISTINCT CAST(station_id AS INT64) AS station_id
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14                                   -- Berkeley
+)
+SELECT
+  ROUND(MAX(distance_m / duration_sec), 1) AS max_avg_speed_mps
+FROM (
+  SELECT
+    duration_sec,
+    ST_DISTANCE(
+      ST_GEOGPOINT(start_station_longitude, start_station_latitude),
+      ST_GEOGPOINT(end_station_longitude,   end_station_latitude)
+    ) AS distance_m
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`
+  WHERE CAST(start_station_id AS INT64) IN (SELECT station_id FROM berkeley_ids)
+    AND CAST(end_station_id   AS INT64) IN (SELECT station_id FROM berkeley_ids)
+    AND duration_sec > 0
+) AS trips
+WHERE distance_m > 1000;
+```
+[Corrected SQL]
+2025-11-15 06:31:05 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 8d99ce06-e1a6-48fe-8fec-6a82568486aa\n'}
+[Results for corrected sql]
+2025-11-15 06:31:40 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Goal: Obtain the highest average speed (metres / second, rounded to 1 decimal) among bike-share
+--       trips that (a) start AND end in Berkeley (region_id = 14) and (b) have a straight-line
+--       distance greater than 1 000 m.
+-- Approach (single pass, minimal data read):
+--   1. Create a small list of Berkeley station_ids from bikeshare_station_info (region_id = 14).
+--   2. Filter bikeshare_trips so both start_station_id and end_station_id are in that list.
+--   3. Build GEOGRAPHY points from the recorded latitude/longitude (lighter than reading geom column).
+--   4. Compute geodesic distance (metres) with ST_DISTANCE.
+--   5. Keep trips where distance > 1 000 m and duration_sec > 0.
+--   6. Compute speed = distance / duration (m/s) for each qualifying trip.
+--   7. Return the maximum of those speeds, rounded to one decimal.
+
+WITH berkeley_stations AS (
+  SELECT DISTINCT CAST(station_id AS INT64) AS sid
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info`
+  WHERE region_id = 14                    -- Berkeley
+)
+SELECT
+  ROUND(MAX(speed_mps), 1) AS highest_avg_speed_mps
+FROM (
+  SELECT
+    SAFE_DIVIDE(
+      ST_DISTANCE(
+        ST_GEOGPOINT(start_station_longitude, start_station_latitude),
+        ST_GEOGPOINT(end_station_longitude,   end_station_latitude)
+      ),
+      duration_sec
+    ) AS speed_mps
+  FROM `bigquery-public-data.san_francisco_bikeshare.bikeshare_trips`
+  WHERE CAST(start_station_id AS INT64) IN (SELECT sid FROM berkeley_stations)
+    AND CAST(end_station_id   AS INT64) IN (SELECT sid FROM berkeley_stations)
+    AND duration_sec > 0
+    AND ST_DISTANCE(
+          ST_GEOGPOINT(start_station_longitude, start_station_latitude),
+          ST_GEOGPOINT(end_station_longitude,   end_station_latitude)
+        ) > 1000                           -- distance > 1 000 m
+) AS qualified_trips;
+```
+[Corrected SQL]
+2025-11-15 06:31:41 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 3216129e-22a6-4576-8d58-a8b2f9a3fd60\n'}
+[Results for corrected sql]

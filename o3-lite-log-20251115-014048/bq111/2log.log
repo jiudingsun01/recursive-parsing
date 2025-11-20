@@ -1,0 +1,150 @@
+2025-11-15 08:58:15 - MainThread - INFO - [Exploration]
+```sql
+--Description: Look at all distinct morphology and topology code combinations that appear in the Cytogen table
+SELECT DISTINCT `Morph`, `Topo`
+FROM `mitelman-db.prod.Cytogen`
+```
+
+```sql
+--Description: Retrieve a handful of breast-cancer cases (Morph 3111, Topo 0401) with reference and case identifiers
+SELECT `RefNo`, `CaseNo`, `Morph`, `Topo`
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo` = '0401'
+LIMIT 20
+```
+
+```sql
+--Description: See how many unique Mitelman investigations exist for the selected breast-cancer cohort
+SELECT COUNT(DISTINCT CONCAT(CAST(`RefNo` AS STRING), ':', `CaseNo`, ':', CAST(`InvNo` AS STRING))) AS n_investigations
+FROM `mitelman-db.prod.CytogenInv`
+WHERE (`RefNo`, `CaseNo`) IN (
+  SELECT `RefNo`, `CaseNo`
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE `Morph` = '3111' AND `Topo` = '0401'
+)
+```
+
+```sql
+--Description: Inspect the distinct copy-number change categories reported by CytoConverter
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+```
+
+```sql
+--Description: Pull a few CytoConverted records for breast-cancer cases (Morph 3111 / Topo 0401) to see chromosome, coordinates, and CNA type
+SELECT `RefNo`, `CaseNo`, `InvNo`, `Clone`, `Chr`, `Start`, `End`, `Type`
+FROM `mitelman-db.prod.CytoConverted`
+WHERE (`RefNo`, `CaseNo`) IN (
+  SELECT `RefNo`, `CaseNo`
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE `Morph` = '3111' AND `Topo` = '0401'
+)
+LIMIT 20
+```
+
+```sql
+--Description: Count breast-cancer CytoConverted events by chromosome and CNA type
+SELECT `Chr`, `Type`, COUNT(*) AS n_events
+FROM `mitelman-db.prod.CytoConverted`
+WHERE (`RefNo`, `CaseNo`) IN (
+  SELECT `RefNo`, `CaseNo`
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE `Morph` = '3111' AND `Topo` = '0401'
+)
+GROUP BY `Chr`, `Type`
+ORDER BY `Chr`, `Type`
+```
+
+```sql
+--Description: Show recurrent numeric aberration data that already summarize breast-cancer (3111) / breast (0401) events
+SELECT *
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+  AND `Topo` = '0401'
+LIMIT 20
+```
+
+```sql
+--Description: List all distinct CNA strings (Abnormality field) recorded for breast-cancer cases in KaryAbnorm (may help verify CytoConverted categories)
+SELECT DISTINCT `Abnormality`
+FROM `mitelman-db.prod.KaryAbnorm`
+WHERE (`RefNo`, `CaseNo`) IN (
+  SELECT `RefNo`, `CaseNo`
+  FROM `mitelman-db.prod.Cytogen`
+  WHERE `Morph` = '3111' AND `Topo` = '0401'
+)
+LIMIT 50
+```
+
+```sql
+--Description: Obtain cytoband coordinates (hg38) for downstream mapping of Mitelman CNAs to cytobands
+SELECT `chromosome`, `cytoband_name`, `hg38_start`, `hg38_stop`
+FROM `mitelman-db.prod.CytoBands_hg38`
+WHERE `chromosome` = 'chr17'
+ORDER BY `hg38_start`
+```
+
+```sql
+--Description: Preview TCGA GISTIC-based segment-level copy-number calls (public resource) for breast cancer (TCGA-BRCA) that will be used for frequency calculation
+SELECT `case_barcode`, `chromosome`, `start`, `end`, `segment_mean`
+FROM `isb-cgc.TCGA_copy_number_data_v1.BRCA_GISTIC_ArmLevel_CopyNumber`
+LIMIT 20
+```
+
+[Exploration]
+2025-11-15 08:58:15 - MainThread - INFO - [Try to execute]
+--Description: Look at all distinct morphology and topology code combinations that appear in the Cytogen table
+SELECT DISTINCT `Morph`, `Topo`
+FROM `mitelman-db.prod.Cytogen`
+[Try to execute]
+2025-11-15 08:58:16 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 10be4a3b-43a0-45e4-9603-0b432fb9ec7d\n'}
+[Error occurred]
+2025-11-15 08:58:37 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Goal: minimise scanned data to stay within quota while still confirming that the cohort of interest
+-- (Morph = 3111, Topo = 0401, representing breast-cancer cases) actually exists and determining its size.
+-- Strategy: Apply filters in the WHERE clause so BigQuery reads only rows that match these codes,
+-- then simply count them. This single aggregate query is inexpensive and yields the required insight.
+SELECT COUNT(*) AS breast_cancer_row_count
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo`  = '0401`;
+```
+[Corrected SQL]
+2025-11-15 08:58:37 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##400 Syntax error: Unclosed string literal at [9:17]; reason: invalidQuery, location: query, message: Syntax error: Unclosed string literal at [9:17]\n\nLocation: US\nJob ID: 8f1e03e2-3467-401c-97f4-899f616cfe69\n'}
+[Results for corrected sql]
+2025-11-15 08:59:00 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Thinking process: Stay within the free-query quota by limiting the scan to just the rows
+-- we actually need (breast-cancer cases with Morph = '3111' and Topo = '0401').
+-- A simple COUNT(*) confirms the cohort’s size and verifies the codes exist,
+-- while scanning a minimal portion of the table.
+SELECT COUNT(*) AS breast_cancer_case_count
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo`  = '0401';
+```
+[Corrected SQL]
+2025-11-15 08:59:01 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 07dbb75a-1993-4ce5-9d6d-500597110bee\n'}
+[Results for corrected sql]
+2025-11-15 08:59:27 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Previous full-table scans blew past the free-tier quota. To discover morphology/topology
+-- code pairs without scanning the entire `Cytogen` table, use BigQuery’s TABLESAMPLE SYSTEM
+-- to read only 0.1 % of the data. This random block sampling dramatically lowers bytes
+-- scanned while still giving a representative view of distinct (`Morph`, `Topo`) combinations.
+SELECT DISTINCT `Morph`, `Topo`
+FROM `mitelman-db.prod.Cytogen`
+TABLESAMPLE SYSTEM (0.1 PERCENT)
+```
+[Corrected SQL]
+2025-11-15 08:59:28 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##400 TABLESAMPLE SYSTEM can only be applied directly to base tables.; reason: invalidQuery, location: query, message: TABLESAMPLE SYSTEM can only be applied directly to base tables.\n\nLocation: US\nJob ID: 37804de4-996c-43d7-8176-f21e1e87dce7\n'}
+[Results for corrected sql]

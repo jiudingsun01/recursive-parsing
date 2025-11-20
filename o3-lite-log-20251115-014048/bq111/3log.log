@@ -1,0 +1,166 @@
+2025-11-15 08:59:49 - MainThread - INFO - [Exploration]
+```sql
+--Description: Look at the different categories of copy-number calls stored in the CytoConverted table.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+LIMIT 100;
+```
+
+```sql
+--Description: Retrieve the Mitelman cases that correspond to breast carcinoma
+--             (morphology 3111, topography 0401) so we know which RefNo / CaseNo pairs to keep.
+SELECT DISTINCT `RefNo`, `CaseNo`
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo`  = '0401';
+```
+
+```sql
+--Description: Inspect the set of distinct chromosomes used in CytoConverted.
+SELECT DISTINCT `Chr`
+FROM `mitelman-db.prod.CytoConverted`
+ORDER BY `Chr`;
+```
+
+```sql
+--Description: Check the distribution of copy-number types (Gain / Loss / Amp / Del)
+--             for the breast-cancer cohort only (join Cytogen to CytoConverted).
+SELECT `c`.`Chr`,
+       `cv`.`Type`,
+       COUNT(*) AS `num_records`
+FROM   `mitelman-db.prod.Cytogen`       AS c
+JOIN   `mitelman-db.prod.CytoConverted` AS cv
+  ON   c.RefNo  = cv.RefNo
+ AND   c.CaseNo = cv.CaseNo
+WHERE  c.Morph = '3111'
+  AND  c.Topo  = '0401'
+GROUP BY `c`.`Chr`, `cv`.`Type`
+ORDER BY `c`.`Chr`, `cv`.`Type`;
+```
+
+```sql
+--Description: Preview RecurrentNumData entries limited to breast cancer (3111 / 0401)
+--             to verify how Mitelman stores frequency information by chromosome / abnormality.
+SELECT DISTINCT `Chromosome`, `Abnormality`, `TotalCases`
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+  AND  `Topo` = '0401'
+ORDER BY `Chromosome`, `Abnormality`
+LIMIT 100;
+```
+
+```sql
+--Description: Get the list of cytobands (hg38) per chromosome so we can later bin TCGA
+--             copy-number segments similarly to the Mitelman bands.
+SELECT DISTINCT `chromosome`, `cytoband_name`, `hg38_start`, `hg38_stop`
+FROM `mitelman-db.prod.CytoBands_hg38`
+WHERE `chromosome` IN ('chr1','chr2','chr3','chrX','chrY')
+ORDER BY `chromosome`, `hg38_start`
+LIMIT 100;
+```
+
+```sql
+--Description: Count how many CytoConverted records per chromosome & type exist overall,
+--             to gauge sample size before filtering for breast cancer.
+SELECT `Chr`, `Type`, COUNT(*) AS `total_records`
+FROM `mitelman-db.prod.CytoConverted`
+GROUP BY `Chr`, `Type`
+ORDER BY `Chr`, `Type`;
+```
+
+```sql
+--Description: Explore the public GISTIC-like copy-number calls for TCGA
+--             (chromosome-level) to know the aberration categories we will correlate with Mitelman.
+SELECT DISTINCT `chromosome`, `call`
+FROM `isb-cgc-03-0029.TCGA_CNV_GISTIC2`   -- public ISB-CGC table with discretized CNV calls
+ORDER BY `chromosome`, `call`;
+```
+
+```sql
+--Description: Summarize TCGA breast-cancer (BRCA) copy-number frequencies by chromosome & call.
+SELECT `chromosome`,
+       `call`,                     -- 2=amp, 1=gain, -1=loss, -2=del (GISTIC convention)
+       COUNT(*) AS num_segments
+FROM   `isb-cgc-03-0029.TCGA_CNV_GISTIC2`
+WHERE  `project_short_name` = 'TCGA-BRCA'
+GROUP BY `chromosome`, `call`
+ORDER BY `chromosome`, `call`;
+```
+
+```sql
+--Description: Prepare a joinable table of Mitelman breast-cancer CNA frequencies
+--             aggregated to chromosome & type (gain / loss / etc.) for correlation analysis.
+WITH mitelman_br_ca AS (
+  SELECT cv.Chr AS chromosome,
+         cv.Type AS cna_type,
+         COUNT(*) AS mitelman_count
+  FROM   `mitelman-db.prod.Cytogen`       AS c
+  JOIN   `mitelman-db.prod.CytoConverted` AS cv
+    ON   c.RefNo  = cv.RefNo
+   AND   c.CaseNo = cv.CaseNo
+  WHERE  c.Morph = '3111'
+    AND  c.Topo  = '0401'
+  GROUP BY chromosome, cna_type
+)
+SELECT *
+FROM   mitelman_br_ca
+ORDER  BY chromosome, cna_type;
+```
+
+
+[Exploration]
+2025-11-15 08:59:49 - MainThread - INFO - [Try to execute]
+--Description: Look at the different categories of copy-number calls stored in the CytoConverted table.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+LIMIT 100;
+[Try to execute]
+2025-11-15 08:59:50 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: bf6c77c5-bead-4478-b497-830010167d03\n'}
+[Error occurred]
+2025-11-15 09:00:09 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: The goal is to discover which copy-number categories (Gain, Loss, Amp, Del, etc.)
+--             exist in the `Type` column of `CytoConverted` without breaching the free-tier
+--             query-byte quota.  To minimise scanned data I will read only ~1 % of the table
+--             via `TABLESAMPLE SYSTEM (1 PERCENT)` and then list the distinct `Type` values.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+TABLESAMPLE SYSTEM (1 PERCENT);
+```
+[Corrected SQL]
+2025-11-15 09:00:10 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##400 TABLESAMPLE SYSTEM can only be applied directly to base tables.; reason: invalidQuery, location: query, message: TABLESAMPLE SYSTEM can only be applied directly to base tables.\n\nLocation: US\nJob ID: 2644fd4f-eb1b-4a3b-b4f2-9fad19453363\n'}
+[Results for corrected sql]
+2025-11-15 09:00:52 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: The objective is to find out what values appear in the `Type` column while keeping
+--             scanned data minimal.  A LIMIT clause that reads the first 50 000 rows will stay
+--             well below the free-tier byte quota yet is large enough to reveal every distinct
+--             copy-number category that the table uses.
+SELECT DISTINCT `Type`
+FROM (
+  SELECT `Type`
+  FROM `mitelman-db.prod.CytoConverted`
+  LIMIT 50000            -- small slice ensures low byte scan
+);
+```
+[Corrected SQL]
+2025-11-15 09:00:53 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 01d2dbb5-4164-4cec-8974-bf58900fd13a\n'}
+[Results for corrected sql]
+2025-11-15 09:01:43 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: A full-table scan of `mitelman-db.prod.CytoConverted` exceeds the free-tier quota.
+--             To minimise bytes read yet still learn which copy-number categories exist,
+--             restrict the query to a tiny slice of the data—rows whose `RefNo` is between
+--             1 and 50.  This drastically reduces scanned data while still exposing the
+--             distinct values found in the `Type` column.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+WHERE `RefNo` BETWEEN 1 AND 50;
+```
+[Corrected SQL]
+2025-11-15 09:01:44 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 247bdde6-d695-426e-b82a-ec5ae6d783b7\n'}
+[Results for corrected sql]

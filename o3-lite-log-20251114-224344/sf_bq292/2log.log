@@ -1,0 +1,193 @@
+2025-11-14 23:18:35 - Thread-1817 (execute) - INFO - itercount: 0
+2025-11-14 23:18:35 - Thread-1817 (execute) - INFO - [Self-refine]
+Table full name: CRYPTO.CRYPTO_BITCOIN_CASH.OUTPUTS
+Column name: index Type: NUMBER
+Column name: value Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Sample rows:
+[{'transaction_hash': '746dc1f7266897ac047acda6cee2ab97bb7bea7c76f330e51bd557f9a97a5000', 'index': 1, 'value': '2858.000000000'}, {'transaction_hash': '48d76f258b83d6aff8fd05073d61b353b87755cdb7f5a015cb3788920d3def23', 'index': 2, 'value': '467719733.000000000'}, {'transaction_hash': '4be25dacc786858fc8fef0ce4708d5d715fe90b1f4978adbe640e0bf7adcad68', 'index': 0, 'value': '8025.000000000'}, {'transaction_hash': 'dc76690f572dc2a21a21f0a36716b0bd275c8938c8598a75e40754b8beb28c3f', 'index': 1, 'value': '4149800.000000000'}, {'transaction_hash': '99bf4b790b9c198ff9c4f793bd332959047865cca57379f989f0ac2948d4b3f6', 'index': 1, 'value': '904900.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN_CASH.INPUTS
+Column name: value Type: NUMBER
+Column name: addresses Type: VARIANT
+Column name: transaction_hash Type: TEXT
+Column name: block_timestamp Type: NUMBER
+Sample rows:
+[{'transaction_hash': '7b4edf428b218b71143f0c3cf1479a2481785e80db76d18d166fd2b117cf6a8f', 'block_timestamp': 1679241843000000, 'addresses': '[\n  "bitcoincash:pzh922lrxs2mzwe50dx6nt623hcnqqugdsx6v2esml"\n]', 'value': '1957308.000000000'}, {'transaction_hash': 'dee0cd3d4b11fa89d5d4a05ab1095db6727736ae1dd554f78eb28399104c9748', 'block_timestamp': 1440602603000000, 'addresses': '[\n  "bitcoincash:qz6c6cga9j0hfx0r3fdsj0mdq55yklrn6v8k34kyl4"\n]', 'value': '13689300.000000000'}, {'transaction_hash': 'cb161add9ddce08aff3888568bca5f38203159c980adf46ebe3fa86d8e856e05', 'block_timestamp': 1535974586000000, 'addresses': '[\n  "bitcoincash:qr4kjpuwzdxhcshkrgc6saqg9jj40dn2ssv7u6cv7n"\n]', 'value': '1399226.000000000'}, {'transaction_hash': 'f7d695c956fe52d869a06dd1ebc91ae6374c0d32003fef2b67b28fdeab142138', 'block_timestamp': 1536081903000000, 'addresses': '[\n  "bitcoincash:qr8jg0cvr0nzhtj6edxcd8uh2ses0jdlaqrpscdjat"\n]', 'value': '2856.000000000'}, {'transaction_hash': '28a3ab9adb65c37adf3c9b325915300880b386ec412e93cb2c56a02ea17a9714', 'block_timestamp': 1535829579000000, 'addresses': '[\n  "bitcoincash:qqgd5lxg8azugud4c32w8dty7q35nzwsag9aj7g50n"\n]', 'value': '6006.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN_CASH.TRANSACTIONS
+Column name: output_count Type: NUMBER Description: The number of outputs in the transaction
+Column name: is_coinbase Type: BOOLEAN Description: true if this transaction is a coinbase transaction
+Column name: block_timestamp Type: NUMBER Description: Timestamp of the block which contains this transaction
+Column name: inputs Type: VARIANT Description: Transaction inputs
+Column name: block_timestamp_month Type: DATE Description: Month of the block which contains this transaction
+Column name: output_value Type: NUMBER Description: Total value of outputs in the transaction
+Column name: input_value Type: NUMBER Description: Total value of inputs in the transaction
+Column name: lock_time Type: NUMBER Description: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain
+Sample rows:
+[{'block_timestamp_month': '2014-03-01', 'output_count': 2, 'input_value': '1082460011.000000000', 'output_value': '1082100011.000000000', 'is_coinbase': False, 'inputs': '[\n  {\n    "addresses": [\n      "bitcoincash:qq9wzfkpfmdwrdvxc6492ylq08zjk6fzuystyprja7"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "304402201bddc5908648539ce1506a54d433d35d879b6f73546781283d4957522cca050b022037d26e6e69c70a79930021689a425e85d265eb9030f7d4d7dec4fac0352184b9[ALL] 02d1c363c1f944b9ef38a2c2af1e77b6169ac54f0a480525eae47533c5388d4fab",\n    "script_hex": "47304402201bddc5908648539ce1506a54d433d35d879b6f73546781283d4957522cca050b022037d26e6e69c70a79930021689a425e85d265eb9030f7d4d7dec4fac0352184b9012102d1c363c1f944b9ef38a2c2af1e77b6169ac54f0a480525eae47533c5388d4fab",\n    "sequence": 4294967295,\n    "spent_output_index": 0,\n    "spent_transaction_hash": "45413375f440291ecb5cdebdd593d8c4d37c5e81f4ac039d6e2d635d97fb9810",\n    "type": "pubkeyhash",\n    "value": 2180000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qzn3lg2g26nsljejvu3vdceh6r20xrstdyftglnavx"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "304402206a328a4f3d16021aeb49f2e6eddf407598b59c31dc263092535d0f534615041802203e884fd1ecdd5fd16b91fbbaa3b39b001cc724e09601341767698e0ab6f78e59[ALL] 02a143978baac788d07a59bb41cb59046dd6bc0404be6f515a3f7166193c7d2314",\n    "script_hex": "47304402206a328a4f3d16021aeb49f2e6eddf407598b59c31dc263092535d0f534615041802203e884fd1ecdd5fd16b91fbbaa3b39b001cc724e09601341767698e0ab6f78e59012102a143978baac788d07a59bb41cb59046dd6bc0404be6f515a3f7166193c7d2314",\n    "sequence": 4294967295,\n    "spent_output_index": 91,\n    "spent_transaction_hash": "45413375f440291ecb5cdebdd593d8c4d37c5e81f4ac039d6e2d635d97fb9810",\n    "type": "pubkeyhash",\n    "value": 2130000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qqraun0qtqfnnx3ksndttfdsmkjwgslc25ke0zrn6q"\n    ],\n    "index": 2,\n    "required_signatures": 1,\n    "script_asm": "3046022100a12a042b36320e80df6430d34d12015dd330415d15571761618e0ce538fd4afb022100e46312c2ef8e7d2652f87d4600916981b3ef35a791a71a80ad636856737593b5[ALL] 03d1d254c96a2d2b1dc43f6f6d96ef1332f56486564be38580caf1a4d1549699b7",\n    "script_hex": "493046022100a12a042b36320e80df6430d34d12015dd330415d15571761618e0ce538fd4afb022100e46312c2ef8e7d2652f87d4600916981b3ef35a791a71a80ad636856737593b5012103d1d254c96a2d2b1dc43f6f6d96ef1332f56486564be38580caf1a4d1549699b7",\n    "sequence": 4294967295,\n    "spent_output_index": 180,\n    "spent_transaction_hash": "45413375f440291ecb5cdebdd593d8c4d37c5e81f4ac039d6e2d635d97fb9810",\n    "type": "pubkeyhash",\n    "value": 2070000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qqd688x7pszsl9fj8avc7a7q4w7rezfakgxnu47v8j"\n    ],\n    "index": 3,\n    "required_signatures": 1,\n    "script_asm": "3045022100e36af25d933cdd8f5db7e2c514514056192452d44876e044e0b6a0290291d40d0220682d4aaf03b0fd67b3d080d6945604aa7ed4ae7aa10b18e71b1bb54539e8c063[ALL] 03eca4b404c471ce90ac9b9011508c08611635044280bb180f78fa65f29e817101",\n    "script_hex": "483045022100e36af25d933cdd8f5db7e2c514514056192452d44876e044e0b6a0290291d40d0220682d4aaf03b0fd67b3d080d6945604aa7ed4ae7aa10b18e71b1bb54539e8c063012103eca4b404c471ce90ac9b9011508c08611635044280bb180f78fa65f29e817101",\n    "sequence": 4294967295,\n    "spent_output_index": 160,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2160000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qplqvx4mqmrhjln0q9cmp55ekme2u63plg37yr3my6"\n    ],\n    "index": 4,\n    "required_signatures": 1,\n    "script_asm": "304402203139ce3e632a8bf90a9972c7e0ad0d1adf5af17c441c73a6a5037d795ea4a5870220572eaca7daa09bae247e55c47eea014f567252b46254be91c87fe6749fbfd3ed[ALL] 0371256bb0e6ede0a320de2f87e0976c4134a46158f33242a299dd99e4c7892148",\n    "script_hex": "47304402203139ce3e632a8bf90a9972c7e0ad0d1adf5af17c441c73a6a5037d795ea4a5870220572eaca7daa09bae247e55c47eea014f567252b46254be91c87fe6749fbfd3ed01210371256bb0e6ede0a320de2f87e0976c4134a46158f33242a299dd99e4c7892148",\n    "sequence": 4294967295,\n    "spent_output_index": 188,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2150000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qqk6whyvm8k4waup8qdp9mk22gr6putkes385jm73e"\n    ],\n    "index": 5,\n    "required_signatures": 1,\n    "script_asm": "30460221009a9202bc13b8c7d7ae58f69a4138fc22ecc24b340e006d8741aec2776040d09a022100a48e661c18769c49d680b8e185b686eff03599c457edba44a4410e1a41885d62[ALL] 03292dbf1aaff78770b019d84c7627ded920533fb1b0d0454cf89ba5bc98988c2c",\n    "script_hex": "4930460221009a9202bc13b8c7d7ae58f69a4138fc22ecc24b340e006d8741aec2776040d09a022100a48e661c18769c49d680b8e185b686eff03599c457edba44a4410e1a41885d62012103292dbf1aaff78770b019d84c7627ded920533fb1b0d0454cf89ba5bc98988c2c",\n    "sequence": 4294967295,\n    "spent_output_index": 313,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2070000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qrszmwv3q9x8q5tr5garerwece4kq768tg6lh9mgsk"\n    ],\n    "index": 6,\n    "required_signatures": 1,\n    "script_asm": "3044022072243c4f542497d5cb05d658a4c39e23e750caaa58002d6c8657b2b2983c85af022040a24adea078745de0cc8d21c6334d6fbecf255fd36ba8b4c40938ff6fc46855[ALL] 029dcb2108bb9466a947f5529d663f377723b9d3a086845d71a3dcea4bfd0465dd",\n    "script_hex": "473044022072243c4f542497d5cb05d658a4c39e23e750caaa58002d6c8657b2b2983c85af022040a24adea078745de0cc8d21c6334d6fbecf255fd36ba8b4c40938ff6fc468550121029dcb2108bb9466a947f5529d663f377723b9d3a086845d71a3dcea4bfd0465dd",\n    "sequence": 4294967295,\n    "spent_output_index": 328,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2070000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qq84f2887epctumsrqratxnzdr3ece0dlcwgqp3lvk"\n    ],\n    "index": 7,\n    "required_signatures": 1,\n    "script_asm": "3044022067cfc0f43e1d7ed6eecd5b13ddf76087bef4d04fd152d708d237f7ec2c3f14a102207cdcfc3a78ac42b71a286bd79c0f23fc1141766824e478e9c29ed80950d7695a[ALL] 02845daee6a1e44953b1862d87fddf19185f498dfca05d058c96f247103592a769",\n    "script_hex": "473044022067cfc0f43e1d7ed6eecd5b13ddf76087bef4d04fd152d708d237f7ec2c3f14a102207cdcfc3a78ac42b71a286bd79c0f23fc1141766824e478e9c29ed80950d7695a012102845daee6a1e44953b1862d87fddf19185f498dfca05d058c96f247103592a769",\n    "sequence": 4294967295,\n    "spent_output_index": 331,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2060000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qqs6czc3p5h3ygfrgaru44qfhsr8eyw9sg6caty2m3"\n    ],\n    "index": 8,\n    "required_signatures": 1,\n    "script_asm": "3046022100bb574cc01d2c1a5d43bc31d2fa0cd944838a9c7789e445d07aaacf7f6c189f3a0221008c7d5353ca33c0b369dd3445502a8a067dd4d19c90423529faa6c3d4ee4fdbcf[ALL] 036769be7ff105c173119a966253aaddb008235ce893de57330ea85ce3f0aff5e9",\n    "script_hex": "493046022100bb574cc01d2c1a5d43bc31d2fa0cd944838a9c7789e445d07aaacf7f6c189f3a0221008c7d5353ca33c0b369dd3445502a8a067dd4d19c90423529faa6c3d4ee4fdbcf0121036769be7ff105c173119a966253aaddb008235ce893de57330ea85ce3f0aff5e9",\n    "sequence": 4294967295,\n    "spent_output_index": 333,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2060000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qpqxmcweq559kvm6rrss9n5vdejm8lcnsq68dmyrw7"\n    ],\n    "index": 9,\n    "required_signatures": 1,\n    "script_asm": "3046022100e457c08d5c53e7d689de84df30554ab807704d920450e1c601b1045b76336453022100b49c3036667f1039b2e59e98ec2ca8d4a43fb4aaf424750d4e25cb464d595e1b[ALL] 024f0da3dc07ae733250ca738f99189c84f2c5337e5dd8a7ff2675d100f40bf62a",\n    "script_hex": "493046022100e457c08d5c53e7d689de84df30554ab807704d920450e1c601b1045b76336453022100b49c3036667f1039b2e59e98ec2ca8d4a43fb4aaf424750d4e25cb464d595e1b0121024f0da3dc07ae733250ca738f99189c84f2c5337e5dd8a7ff2675d100f40bf62a",\n    "sequence": 4294967295,\n    "spent_output_index": 340,\n    "spent_transaction_hash": "df35b1b9f1342055c146b32ca8ba9b6f131289a325c5f25bd38e1ff8c9573909",\n    "type": "pubkeyhash",\n    "value": 2060000\n  },\n  {\n    "addresses": [\n      "bitcoincash:qqmmgl0slecq4pzdeerpnfastw48ngs3r5cpqagv8e"\n    ],\n    "index": 10,\n    "required_signatures": 1,\n    "script_asm": "304502207a938431713f39716348dd741d5e00261588241a20de71b0e4fc82abf027a352022100b5ebeebd1cdb7e68acfc1861b1df6a55e27e29fb9e673b75ef7ce3659a832d42[ALL] 0274a89a4fac339c017f903af572133a3a6a52b96148d4eaac9a70bfbb678aa0f0",\n    "script_hex": "48304502207a938431713f39716348dd741d5e00261588241a20de71b0e4fc82abf027a352022100b5ebeebd1cdb7e68acfc1861b1df6a55e27e29fb9e673b75ef7ce3659a832d4201210274a89a4fac339c017f903af572133a3a6a52b96148d4eaac9a70bfbb678aa0f0",\n    "sequence": 4294967295,\n    "spent_output_index": 137,\n    "spent_transaction_hash": "c5086f6aad2e694cdacef9c89a8b9df8f80773d703d33dfdd7ae47f804690702",\n    "type": "pubkeyhash",\n    "value": 2092103\n  },\n  {\n    "addresses": [\n      "bitcoincash:qq5pf9ykgwg2f9ye2znwjnesc2hwkd5tuqyt93mcfs"\n    ],\n    "index": 11,\n    "required_signatures": 1,\n    "script_asm": "3045022100f3d3c98c4a9f32c0e4b603eb74775cd17f202756b01443227ec2ccdd59dfd41402203a9085a502174d96d40c02022595bbc20edd65df9fe31f88d7ae0ef2a8422a2e[ALL] 036910e7d292254bea16fd68690f67f99ae09fa55630ae5a683a08ed6b5db25a36",\n    "script_hex": "483045022100f3d3c98c4a9f32c0e4b603eb74775cd17f202756b01443227ec2ccdd59dfd41402203a9085a502174d96d40c02022595bbc20edd65df9fe31f88d7ae0ef2a8422a2e0121036910e7d292254bea16fd68690f67f99ae09fa55630ae5a683a08ed6b5db25a36",\n    "sequence": 4294967295,\n    "spe
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN.OUTPUTS
+Column name: block_timestamp Type: NUMBER
+Column name: addresses Type: VARIANT
+Column name: transaction_hash Type: TEXT
+Column name: index Type: NUMBER
+Column name: value Type: NUMBER
+Sample rows:
+[{'transaction_hash': '34d8931632a117f53c6db9c54f70b61b0fbf67b4a10bfbe24e8f0a372c8fbd0a', 'block_timestamp': 1582800007000000, 'index': 0, 'addresses': '[\n  "3JMaBfoL5iJHrytQcvnoMFosR3DYgpd5oQ"\n]', 'value': '24630092.000000000'}, {'transaction_hash': '69e0b0062f498e4859fcababf847b841c77540e13d81af1e8bc5cc305f16c521', 'block_timestamp': 1580885897000000, 'index': 1, 'addresses': '[\n  "1KQHfZi5Xoc161nbf5nSwDzRhj8DrJDmce"\n]', 'value': '100000000.000000000'}, {'transaction_hash': '2741d85e689a1df30558ac6b9d95a5a393f6164282ac6d296d1f7f269db4db34', 'block_timestamp': 1635175811000000, 'index': 1, 'addresses': '[\n  "bc1qkvcfy7zst85sd9zveh6dtnnhvptlxee5jvmphh"\n]', 'value': '694973.000000000'}, {'transaction_hash': 'c3f216314c7de8a0408f6f92100a68ef7248566f4cb122f5bc314c0681c3bf13', 'block_timestamp': 1634167649000000, 'index': 86, 'addresses': '[\n  "3GdxL6CodaX8ddgNihezWKK5juTkWKPsb4"\n]', 'value': '34682.000000000'}, {'transaction_hash': 'f6fb1e90ff3bf92ca83a428e76b8dd1e41217767e32d15a96f7c5ee55ea9cf34', 'block_timestamp': 1633966637000000, 'index': 1, 'addresses': '[\n  "bc1qrnn4wfhgz2e0etek66sh3n9l6k99alxk044mhr"\n]', 'value': '896618132.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN.INPUTS
+Column name: block_timestamp Type: NUMBER
+Column name: value Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Column name: addresses Type: VARIANT
+Sample rows:
+[{'transaction_hash': 'bead2683cbb2e60d1a4c2498c80303869ea047e4759d4595a000297526094037', 'block_timestamp': 1497661993000000, 'addresses': '[\n  "17HMYBpEbCR4oMXNX5boGHBZfWjG9Q6e8g"\n]', 'value': '1186209.000000000'}, {'transaction_hash': 'ce1fe7f81c72b9c060a981d927daee0d33906dbe12f1f9a4393f0ac658f81a3d', 'block_timestamp': 1599198455000000, 'addresses': '[\n  "3DM9EfvPU4EaSJXSq4Rx95NjUFUqN1PPG5"\n]', 'value': '452722.000000000'}, {'transaction_hash': '3fc28f75808e61b4ead6caed67963ca149e916eda58aae57536fb104f5e7d5df', 'block_timestamp': 1603221517000000, 'addresses': '[\n  "bc1qt8y28rmey7r5j02uacftqeg7lq0lhjtjya78wc"\n]', 'value': '1242000.000000000'}, {'transaction_hash': '1f5200493fe9a1df95e8873a240b223adfc95ec1e05eaa7c379d072c0a9dbc07', 'block_timestamp': 1531452772000000, 'addresses': '[\n  "bc1qcpcekyurwwfmx0t7rkkwd77pyp9unmjxvr2zqq"\n]', 'value': '1045.000000000'}, {'transaction_hash': 'd343f626e98193d81642457a37a05daafe1c082d14752702fe0944a97bd86f57', 'block_timestamp': 1665490257000000, 'addresses': '[\n  "1FzzWDahsGzRe2ZbSFKMPP6DptBV8oPZ8E"\n]', 'value': '677804.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN.TRANSACTIONS
+Column name: block_timestamp_month Type: DATE Description: Month of the block which contains this transaction
+Column name: lock_time Type: NUMBER Description: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain
+Column name: block_timestamp Type: NUMBER Description: Timestamp of the block which contains this transaction
+Column name: is_coinbase Type: BOOLEAN Description: true if this transaction is a coinbase transaction
+Column name: input_value Type: NUMBER Description: Total value of inputs in the transaction
+Column name: output_count Type: NUMBER Description: The number of outputs in the transaction
+Column name: output_value Type: NUMBER Description: Total value of outputs in the transaction
+Column name: inputs Type: VARIANT Description: Transaction inputs
+Sample rows:
+[{'block_timestamp_month': '2017-04-01', 'output_count': 2, 'input_value': '1274238.000000000', 'output_value': '1224518.000000000', 'is_coinbase': False, 'inputs': '[\n  {\n    "addresses": [\n      "16tqW1QosmGn4APyXML5Wxg2oyNRZ3FpMD"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "3045022100e4f95e31f0e72af20e4d70cbfc99ecd2e1f1d890c097707a47fe05d32c1e94280220401274e23681e0e020e1c285dd783145a46a6a2c2adef470252485000d70352f[ALL] 039eaf9391c98780be2317ee607354b20875b912d20c79e10045c90f8b7bbda525",\n    "script_hex": "483045022100e4f95e31f0e72af20e4d70cbfc99ecd2e1f1d890c097707a47fe05d32c1e94280220401274e23681e0e020e1c285dd783145a46a6a2c2adef470252485000d70352f0121039eaf9391c98780be2317ee607354b20875b912d20c79e10045c90f8b7bbda525",\n    "sequence": 4294967295,\n    "spent_output_index": 1,\n    "spent_transaction_hash": "67a2b918ed8538a38fe96988ffbf85c9dbd26e9b168a4b44a0a4a5bf12374108",\n    "type": "pubkeyhash",\n    "value": 1274238\n  }\n]'}, {'block_timestamp_month': '2017-04-01', 'output_count': 2, 'input_value': '6330760.000000000', 'output_value': '6303640.000000000', 'is_coinbase': False, 'inputs': '[\n  {\n    "addresses": [\n      "1BH7LxW9oUoK2y1HGWnnkoKCeAAHfWAk7c"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "30450221009dae92858abad21053ccb9a911d2c5000533f2ecbdbc43744af8d697b6c9455802205b8df6c6ba079ef1da671a8bbe5b87f82ebfd2db2df2597cb6ea8a30e4ef58a2[ALL] 0206da07234efee266fe9294d88b0633b3f92f25d31e4d3ceb1cf10704b69aaab5",\n    "script_hex": "4830450221009dae92858abad21053ccb9a911d2c5000533f2ecbdbc43744af8d697b6c9455802205b8df6c6ba079ef1da671a8bbe5b87f82ebfd2db2df2597cb6ea8a30e4ef58a201210206da07234efee266fe9294d88b0633b3f92f25d31e4d3ceb1cf10704b69aaab5",\n    "sequence": 4294967295,\n    "spent_output_index": 1,\n    "spent_transaction_hash": "40b94dae01af73f6e481cc84ca7967d5a714051ba8f91c3fa0354a2fe4f0ac6a",\n    "type": "pubkeyhash",\n    "value": 6330760\n  }\n]'}, {'block_timestamp_month': '2017-04-01', 'output_count': 2, 'input_value': '10376690.000000000', 'output_value': '10349570.000000000', 'is_coinbase': False, 'inputs': '[\n  {\n    "addresses": [\n      "1KgS5cHcgrhtnKa5NK6nkPDFjm2TD9NTot"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "3045022100e240eb7553bfb173fa2c13b02d54283ce9d6dc0aadd20bfe9494542ef0bcf4df02202dbaaad44daaa2a34957f3669b2ac32d405ad2f448156c30f7ee030cb4e60fa6[ALL] 02a2e4eab9e7b0c415a950b720d9802148f63f5b4bffc1face10ba7c82ec3af896",\n    "script_hex": "483045022100e240eb7553bfb173fa2c13b02d54283ce9d6dc0aadd20bfe9494542ef0bcf4df02202dbaaad44daaa2a34957f3669b2ac32d405ad2f448156c30f7ee030cb4e60fa6012102a2e4eab9e7b0c415a950b720d9802148f63f5b4bffc1face10ba7c82ec3af896",\n    "sequence": 4294967295,\n    "spent_output_index": 1,\n    "spent_transaction_hash": "620ea67f89db19f51ec9f21f7c60b8517fa58dec82467a9b50fa10ea2b5eb745",\n    "type": "pubkeyhash",\n    "value": 10376690\n  }\n]'}, {'block_timestamp_month': '2017-04-01', 'output_count': 2, 'input_value': '163182000.000000000', 'output_value': '163133400.000000000', 'is_coinbase': False, 'inputs': '[\n  {\n    "addresses": [\n      "18GnPNgJirXknYD7E25qjfmu2EcT2okp2o"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "30450221009fa0715caca7567e7d6e20786c729e9c061fc802d397955da7c89d38c96f3f7302206902a38b2d0c76f03e44dab89877e1af8892ac648df3c6fbbadd544db40fc3c1[ALL] 0270de7088ade9f1ca5c28b10d99de511d55d8d4a210e16b83052ccfdc3d59e47e",\n    "script_hex": "4830450221009fa0715caca7567e7d6e20786c729e9c061fc802d397955da7c89d38c96f3f7302206902a38b2d0c76f03e44dab89877e1af8892ac648df3c6fbbadd544db40fc3c101210270de7088ade9f1ca5c28b10d99de511d55d8d4a210e16b83052ccfdc3d59e47e",\n    "sequence": 4294967295,\n    "spent_output_index": 1,\n    "spent_transaction_hash": "640b97624f6c9a76a7fec204682b878d96d1fc8ce341c5130de175dbc1c5586f",\n    "type": "pubkeyhash",\n    "value": 163182000\n  }\n]'}, {'block_timestamp_month': '2017-04-01', 'output_count': 2, 'input_value': '970210.000000000', 'output_value': '939565.000000000', 'is_coinbase': False, 'inputs': '[\n  {\n    "addresses": [\n      "1MEPNChZuQpNL7b3SoiQrqdUeE6yDLiFz5"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "3045022100ddc6227503f1fa40de40ca0d173690beddddcc9c9639de744307c37b180fd0ba02201fa42e069ea09a9837bceda0f1c2d2c2574f3c19499f56eaf6bb7f40b681247d[ALL] 0355eedd388122b7925354dccf32d4005ec6fe7d3b69cec3af9ffc7b593a644fe6",\n    "script_hex": "483045022100ddc6227503f1fa40de40ca0d173690beddddcc9c9639de744307c37b180fd0ba02201fa42e069ea09a9837bceda0f1c2d2c2574f3c19499f56eaf6bb7f40b681247d01210355eedd388122b7925354dccf32d4005ec6fe7d3b69cec3af9ffc7b593a644fe6",\n    "sequence": 4294967295,\n    "spent_output_index": 1,\n    "spent_transaction_hash": "332936869daea71c839777c21f9a77fbfdebd3a12623bda7ad916452144e83aa",\n    "type": "pubkeyhash",\n    "value": 970210\n  }\n]'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_DASH.INPUTS
+Column name: spent_output_index Type: NUMBER
+Column name: block_timestamp Type: NUMBER
+Column name: value Type: NUMBER
+Column name: spent_transaction_hash Type: TEXT
+Column name: index Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Column name: addresses Type: VARIANT
+Sample rows:
+[{'transaction_hash': '998519ff7269ea1036db8e2ffb7592b371fc8adfdb54e8c88b83af5f474e6160', 'block_timestamp': 1637402788000000, 'spent_transaction_hash': '1356961f9f68ace94e0d66b7694c320733ea95a1534745f1a41d037540e0826c', 'spent_output_index': 3, 'addresses': '[\n  "XgDo8AXQu4uLDsLmC9QmDnaGUELoJLCVUc"\n]', 'value': '1000010.000000000'}, {'transaction_hash': 'a5cd2446ddfdc44c4fe9837728bddfdbb7090812c8b50e09189226fde5a6af46', 'block_timestamp': 1623866837000000, 'spent_transaction_hash': 'df938c0bbde6fad8a54805ede0ea3987cfc9aeb3d260d204f64095aafb27a18e', 'spent_output_index': 4, 'addresses': '[\n  "XpvzHhjHKbq91ucqKAC5Z4cFRz12f1SwA7"\n]', 'value': '1000010.000000000'}, {'transaction_hash': '6f8b4b0da93d5c78955652d1df33faf682902f25da32d007053c0f96cb79cbb4', 'block_timestamp': 1622690648000000, 'spent_transaction_hash': 'd43183955d749615b283e179b4807ecfe83ac8b210e8c5436d1f87cd785d2ff9', 'spent_output_index': 1, 'addresses': '[\n  "XqntMGPf2SNky67evjjZDjbaPPY22CTxXh"\n]', 'value': '1001432.000000000'}, {'transaction_hash': '50c9f48f775f8195282bb448793105b308c76e77f4d6699b396182fe98d97a92', 'block_timestamp': 1604853256000000, 'spent_transaction_hash': '186118592ebd691ab9a4035f127f344fb884cc031a8e901066e3fbd067f5644c', 'spent_output_index': 1, 'addresses': '[\n  "Xjj3nDypAzXWXqMLEBENx3n1WLrrQGTFRt"\n]', 'value': '100001.000000000'}, {'transaction_hash': 'cf066031469e93a37d94dd234b6d97ebb9e98b8688e6a936079227506cae7916', 'block_timestamp': 1618444279000000, 'spent_transaction_hash': '39a231860fbf1e7270c5692c3ce305c8a80f212d03da214ba157fb58f0050250', 'spent_output_index': 1, 'addresses': '[\n  "XevToZQoRM6TggGrnigBqVGPHCyhBz3hwb"\n]', 'value': '100001.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_DASH.TRANSACTIONS
+Column name: inputs Type: VARIANT Description: Transaction inputs
+Column name: block_timestamp_month Type: DATE Description: Month of the block which contains this transaction
+Column name: output_count Type: NUMBER Description: The number of outputs in the transaction
+Column name: input_value Type: NUMBER Description: Total value of inputs in the transaction
+Column name: is_coinbase Type: BOOLEAN Description: true if this transaction is a coinbase transaction
+Column name: lock_time Type: NUMBER Description: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain
+Column name: outputs Type: VARIANT Description: 0-indexed number of an input within a transaction
+Column name: output_value Type: NUMBER Description: Total value of outputs in the transaction
+Column name: block_timestamp Type: NUMBER Description: Timestamp of the block which contains this transaction
+Sample rows:
+[{'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248733942.000000000', 'is_coinbase': True, 'inputs': '[]', 'outputs': '[\n  {\n    "addresses": [\n      "XxEcuVw1rbDkRePTHnqtRwMTWqL42Tg9kK"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 ec5d2957c6407c8915003ad478ca459fac1b0d42 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914ec5d2957c6407c8915003ad478ca459fac1b0d4288ac",\n    "type": "pubkeyhash",\n    "value": 142275814\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106458128\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248733942.000000000', 'is_coinbase': True, 'inputs': '[]', 'outputs': '[\n  {\n    "addresses": [\n      "XcmZt2DMBb8BesoHu4C4HfmJ7nMPmDgKYM"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 16d503dd0215251b0eec1c5fc0e608d509c4f116 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a91416d503dd0215251b0eec1c5fc0e608d509c4f11688ac",\n    "type": "pubkeyhash",\n    "value": 142275814\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106458128\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248733942.000000000', 'is_coinbase': True, 'inputs': '[]', 'outputs': '[\n  {\n    "addresses": [\n      "XhWop5XBMrSKdhiuRdy4jG8mR62GuKyiqw"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 4ae308d170665da8ce5dde48ef78d4d1cf3aa710 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a9144ae308d170665da8ce5dde48ef78d4d1cf3aa71088ac",\n    "type": "pubkeyhash",\n    "value": 142275814\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106458128\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248744170.000000000', 'is_coinbase': True, 'inputs': '[]', 'outputs': '[\n  {\n    "addresses": [\n      "XypQwFFZaG7FVsMzkx4pjR9qTSSyPTao3K"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 fdb9702282bf7be11f4afc4540036b13e7d2b882 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914fdb9702282bf7be11f4afc4540036b13e7d2b88288ac",\n    "type": "pubkeyhash",\n    "value": 142281665\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106462505\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248752764.000000000', 'is_coinbase': True, 'inputs': '[]', 'outputs': '[\n  {\n    "addresses": [\n      "XnkPjguuoHjiQdMKdPYJ8bgdhNC5viEQmN"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 844d63b396b55af08136f38c8ccd74d76bff958e OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914844d63b396b55af08136f38c8ccd74d76bff958e88ac",\n    "type": "pubkeyhash",\n    "value": 142286581\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106466183\n  }\n]'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_DASH.OUTPUTS
+Column name: value Type: NUMBER
+Column name: type Type: TEXT
+Column name: index Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Sample rows:
+[{'transaction_hash': 'd8e3ee4b126fcea18d82af9945370d8db4e4bf08d884bbb6b38f6fae97483790', 'index': 1, 'type': 'pubkeyhash', 'value': '1564464353.000000000'}, {'transaction_hash': '592f9f9565b0c97460e52f125165fe9332e8ba93fcff93cb8bc3c9f7189d2e06', 'index': 185, 'type': 'scripthash', 'value': '969722.000000000'}, {'transaction_hash': 'debccd4ce5b3571570d12c5d9e2ddb6243d5b44cfb1e70aa37f788344490e0b3', 'index': 0, 'type': 'pubkeyhash', 'value': '193504.000000000'}, {'transaction_hash': '95b71c1892d5996d183fa6cb91f93186816cd918394b34074c4aaeec32e3fbb2', 'index': 289, 'type': 'pubkeyhash', 'value': '3365818.000000000'}, {'transaction_hash': '730990b243b594df64080c813772c34b05572037f99a7778b92207aab8f68d18', 'index': 0, 'type': 'pubkeyhash', 'value': '10000100.000000000'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'CRYPTO': {'CRYPTO_BITCOIN_CASH': ['OUTPUTS', 'INPUTS', 'TRANSACTIONS'], 'CRYPTO_BITCOIN': ['OUTPUTS', 'INPUTS', 'TRANSACTIONS'], 'CRYPTO_DASH': ['INPUTS', 'TRANSACTIONS', 'OUTPUTS']}}
+
+Task: Analyze Bitcoin transactions since July 2023 to determine monthly percentages of: (1)Transactions classified as CoinJoins (defined by >2 outputs, output value ≤ input value, and multiple identical-value outputs), (2) UTXOs involved in CoinJoins (calculated as the average of CoinJoin input/output ratios against total network UTXOs), (3) Transaction volume (based on input value) attributed to CoinJoins. Provide results in a table with monthly metrics for transactions, UTXOs, and volume.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'CRYPTO': {'CRYPTO_BITCOIN_CASH': ['OUTPUTS', 'INPUTS', 'TRANSACTIONS'], 'CRYPTO_BITCOIN': ['OUTPUTS', 'INPUTS', 'TRANSACTIONS'], 'CRYPTO_DASH': ['INPUTS', 'TRANSACTIONS', 'OUTPUTS']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:19:47 - Thread-1817 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  CoinJoin activity on the Bitcoin network (since 2023-07)                  */
+/*  A CoinJoin transaction is defined as:                                     */
+/*    1. more than 2 outputs                                                  */
+/*    2. total "output_value" <= "input_value" (non-negative fee)             */
+/*    3. at least two outputs that share the exact same value                 */
+/*  For every month (from 2023-07 onward) we return:                          */
+/*    • pct_coinjoin_transactions – share of total txs that are CoinJoins     */
+/*    • pct_utxos_in_coinjoins   – share of UTXOs (inputs+outputs) in CJ txs  */
+/*    • pct_coinjoin_volume      – share of total input value in CJ txs       */
+
+WITH txs AS (   -- all non-coinbase BTC transactions from 2023-07 onward
+    SELECT
+        "block_timestamp_month",
+        "hash"                                                              AS tx_hash,
+        "input_value",
+        "output_value",
+        "output_count",
+        ARRAY_SIZE("inputs")                                                AS input_cnt
+    FROM CRYPTO.CRYPTO_BITCOIN.TRANSACTIONS
+    WHERE "block_timestamp_month" >= DATE '2023-07-01'
+      AND "is_coinbase" = FALSE
+),
+
+/* Transactions that have at least one output value appearing
+   more than once (duplicate output amounts) */
+dup_value_tx AS (
+    SELECT DISTINCT o."transaction_hash"
+    FROM CRYPTO.CRYPTO_BITCOIN.OUTPUTS o
+    JOIN txs t
+      ON t.tx_hash = o."transaction_hash"
+    GROUP BY o."transaction_hash", o."value"
+    HAVING COUNT(*) > 1
+),
+
+/* CoinJoin classified transactions */
+coinjoin_txs AS (
+    SELECT t.*
+    FROM txs t
+    JOIN dup_value_tx d
+      ON d."transaction_hash" = t.tx_hash
+    WHERE t."output_count" > 2
+      AND t."output_value" <= t."input_value"
+),
+
+/* Monthly network-wide totals (all non-coinbase txs) */
+monthly_totals AS (
+    SELECT
+        "block_timestamp_month"                             AS month,
+        COUNT(*)                                            AS total_txs,
+        SUM(input_cnt)                                      AS total_input_utxos,
+        SUM("output_count")                                 AS total_output_utxos,
+        SUM("input_value")                                  AS total_volume
+    FROM txs
+    GROUP BY "block_timestamp_month"
+),
+
+/* Monthly CoinJoin aggregates */
+coinjoin_monthly AS (
+    SELECT
+        "block_timestamp_month"                             AS month,
+        COUNT(*)                                            AS coinjoin_txs,
+        SUM(input_cnt)                                      AS cj_input_utxos,
+        SUM("output_count")                                 AS cj_output_utxos,
+        SUM("input_value")                                  AS cj_volume
+    FROM coinjoin_txs
+    GROUP BY "block_timestamp_month"
+)
+
+/* Final percentage calculations */
+SELECT
+    m.month,
+    ROUND(100.0 * COALESCE(cj.coinjoin_txs, 0)             / m.total_txs,                              4) AS pct_coinjoin_transactions,
+    ROUND(
+        100.0 * COALESCE(cj.cj_input_utxos + cj.cj_output_utxos, 0)
+               / NULLIF(m.total_input_utxos + m.total_output_utxos, 0),
+        4)                                                                                            AS pct_utxos_in_coinjoins,
+    ROUND(100.0 * COALESCE(cj.cj_volume, 0)                / NULLIF(m.total_volume, 0),               4) AS pct_coinjoin_volume
+FROM monthly_totals m
+LEFT JOIN coinjoin_monthly cj
+       ON m.month = cj.month
+ORDER BY m.month;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:21:44 - Thread-1817 (execute) - INFO - Total iteration counts: 0

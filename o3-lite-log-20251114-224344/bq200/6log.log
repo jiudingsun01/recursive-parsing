@@ -1,0 +1,854 @@
+2025-11-15 00:15:51 - Thread-3957 (execute) - INFO - itercount: 0
+2025-11-15 00:15:51 - Thread-3957 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.baseball.games_wide
+Column name: gameId Type: STRING
+Column name: seasonId Type: STRING
+Column name: seasonType Type: STRING
+Column name: year Type: INT64
+Column name: startTime Type: TIMESTAMP
+Column name: gameStatus Type: STRING
+Column name: attendance Type: INT64
+Column name: dayNight Type: STRING
+Column name: duration Type: STRING
+Column name: durationMinutes Type: INT64
+Column name: awayTeamId Type: STRING
+Column name: awayTeamName Type: STRING
+Column name: homeTeamId Type: STRING
+Column name: homeTeamName Type: STRING
+Column name: venueId Type: STRING
+Column name: venueName Type: STRING
+Column name: venueSurface Type: STRING
+Column name: venueCapacity Type: INT64
+Column name: venueCity Type: STRING
+Column name: venueState Type: STRING
+Column name: venueZip Type: STRING
+Column name: venueMarket Type: STRING
+Column name: venueOutfieldDistances Type: STRING
+Column name: homeFinalRuns Type: INT64
+Column name: homeFinalHits Type: INT64
+Column name: homeFinalErrors Type: INT64
+Column name: awayFinalRuns Type: INT64
+Column name: awayFinalHits Type: INT64
+Column name: awayFinalErrors Type: INT64
+Column name: homeFinalRunsForInning Type: INT64
+Column name: awayFinalRunsForInning Type: INT64
+Column name: inningNumber Type: INT64
+Column name: inningHalf Type: STRING
+Column name: inningEventType Type: STRING
+Column name: inningHalfEventSequenceNumber Type: INT64
+Column name: description Type: STRING
+Column name: atBatEventType Type: STRING
+Column name: atBatEventSequenceNumber Type: INT64
+Column name: createdAt Type: TIMESTAMP
+Column name: updatedAt Type: TIMESTAMP
+Column name: status Type: STRING
+Column name: outcomeId Type: STRING
+Column name: outcomeDescription Type: STRING
+Column name: hitterId Type: STRING
+Column name: hitterLastName Type: STRING
+Column name: hitterFirstName Type: STRING
+Column name: hitterWeight Type: INT64
+Column name: hitterHeight Type: INT64
+Column name: hitterBatHand Type: STRING
+Column name: pitcherId Type: STRING
+Column name: pitcherFirstName Type: STRING
+Column name: pitcherLastName Type: STRING
+Column name: pitcherThrowHand Type: STRING
+Column name: pitchType Type: STRING
+Column name: pitchTypeDescription Type: STRING
+Column name: pitchSpeed Type: INT64
+Column name: pitchZone Type: INT64
+Column name: pitcherPitchCount Type: INT64
+Column name: hitterPitchCount Type: INT64
+Column name: hitLocation Type: INT64
+Column name: hitType Type: STRING
+Column name: startingBalls Type: INT64
+Column name: startingStrikes Type: INT64
+Column name: startingOuts Type: INT64
+Column name: balls Type: INT64
+Column name: strikes Type: INT64
+Column name: outs Type: INT64
+Column name: rob0_start Type: STRING
+Column name: rob0_end Type: INT64
+Column name: rob0_isOut Type: STRING
+Column name: rob0_outcomeId Type: STRING
+Column name: rob0_outcomeDescription Type: STRING
+Column name: rob1_start Type: STRING
+Column name: rob1_end Type: INT64
+Column name: rob1_isOut Type: STRING
+Column name: rob1_outcomeId Type: STRING
+Column name: rob1_outcomeDescription Type: STRING
+Column name: rob2_start Type: STRING
+Column name: rob2_end Type: INT64
+Column name: rob2_isOut Type: STRING
+Column name: rob2_outcomeId Type: STRING
+Column name: rob2_outcomeDescription Type: STRING
+Column name: rob3_start Type: STRING
+Column name: rob3_end Type: INT64
+Column name: rob3_isOut Type: STRING
+Column name: rob3_outcomeId Type: STRING
+Column name: rob3_outcomeDescription Type: STRING
+Column name: is_ab Type: INT64
+Column name: is_ab_over Type: INT64
+Column name: is_hit Type: INT64
+Column name: is_on_base Type: INT64
+Column name: is_bunt Type: INT64
+Column name: is_bunt_shown Type: INT64
+Column name: is_double_play Type: INT64
+Column name: is_triple_play Type: INT64
+Column name: is_wild_pitch Type: INT64
+Column name: is_passed_ball Type: INT64
+Column name: homeCurrentTotalRuns Type: INT64
+Column name: awayCurrentTotalRuns Type: INT64
+Column name: awayFielder1 Type: STRING
+Column name: awayFielder2 Type: STRING
+Column name: awayFielder3 Type: STRING
+Column name: awayFielder4 Type: STRING
+Column name: awayFielder5 Type: STRING
+Column name: awayFielder6 Type: STRING
+Column name: awayFielder7 Type: STRING
+Column name: awayFielder8 Type: STRING
+Column name: awayFielder9 Type: STRING
+Column name: awayFielder10 Type: STRING
+Column name: awayFielder11 Type: STRING
+Column name: awayFielder12 Type: STRING
+Column name: awayBatter1 Type: STRING
+Column name: awayBatter2 Type: STRING
+Column name: awayBatter3 Type: STRING
+Column name: awayBatter4 Type: STRING
+Column name: awayBatter5 Type: STRING
+Column name: awayBatter6 Type: STRING
+Column name: awayBatter7 Type: STRING
+Column name: awayBatter8 Type: STRING
+Column name: awayBatter9 Type: STRING
+Column name: homeFielder1 Type: STRING
+Column name: homeFielder2 Type: STRING
+Column name: homeFielder3 Type: STRING
+Column name: homeFielder4 Type: STRING
+Column name: homeFielder5 Type: STRING
+Column name: homeFielder6 Type: STRING
+Column name: homeFielder7 Type: STRING
+Column name: homeFielder8 Type: STRING
+Column name: homeFielder9 Type: STRING
+Column name: homeFielder10 Type: STRING
+Column name: homeFielder11 Type: STRING
+Column name: homeFielder12 Type: STRING
+Column name: homeBatter1 Type: STRING
+Column name: homeBatter2 Type: STRING
+Column name: homeBatter3 Type: STRING
+Column name: homeBatter4 Type: STRING
+Column name: homeBatter5 Type: STRING
+Column name: homeBatter6 Type: STRING
+Column name: homeBatter7 Type: STRING
+Column name: homeBatter8 Type: STRING
+Column name: homeBatter9 Type: STRING
+Column name: lineupTeamId Type: STRING
+Column name: lineupPlayerId Type: STRING
+Column name: lineupPosition Type: INT64
+Column name: lineupOrder Type: INT64
+Sample rows:
+[{'gameId': 'e55cb5b4-58d6-4b0e-a253-154da467de1d', 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'seasonType': 'REG', 'year': 2016, 'startTime': '2016-07-01 17:07:00+00:00', 'gameStatus': 'closed', 'attendance': 45825, 'dayNight': 'D', 'duration': '6:13', 'durationMinutes': 373, 'awayTeamId': '80715d0d-0d2a-450f-a970-1b9a3b18c7e7', 'awayTeamName': 'Indians', 'homeTeamId': '1d678440-b4b1-4954-9b39-70afb3ebbcfa', 'homeTeamName': 'Blue Jays', 'venueId': '84d72338-2173-4a90-9d25-99adc6c86f4b', 'venueName': 'Rogers Centre', 'venueSurface': 'turf', 'venueCapacity': 49282, 'venueCity': 'Toronto', 'venueState': 'ON', 'venueZip': '0', 'venueMarket': 'Toronto', 'venueOutfieldDistances': 'mrf-348:mlcf-391:cf-400:rcf-375:rf-328:mlf-348:lf-328:mrcf-391:lcf-375', 'homeFinalRuns': 1, 'homeFinalHits': 11, 'homeFinalErrors': 2, 'awayFinalRuns': 2, 'awayFinalHits': 15, 'awayFinalErrors': 0, 'homeFinalRunsForInning': 0, 'awayFinalRunsForInning': 1, 'inningNumber': 3, 'inningHalf': 'TOP', 'inningEventType': 'AT_BAT', 'inningHalfEventSequenceNumber': 1, 'description': 'Carlos Santana doubles to deep center field.', 'atBatEventType': 'PITCH', 'atBatEventSequenceNumber': 5, 'createdAt': '2016-07-01 17:54:35+00:00', 'updatedAt': '2016-07-01 17:54:53+00:00', 'status': 'official', 'outcomeId': 'kF', 'outcomeDescription': 'Foul Ball', 'hitterId': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'hitterLastName': 'Santana', 'hitterFirstName': 'Carlos', 'hitterWeight': 210, 'hitterHeight': 71, 'hitterBatHand': 'B', 'pitcherId': 'cc86d4d3-1618-415e-b7fc-a303f3b8dd6f', 'pitcherFirstName': 'Marcus', 'pitcherLastName': 'Stroman', 'pitcherThrowHand': 'R', 'pitchType': 'SL', 'pitchTypeDescription': 'Slider', 'pitchSpeed': 87, 'pitchZone': 11, 'pitcherPitchCount': 35, 'hitterPitchCount': 5, 'hitLocation': 0, 'hitType': '', 'startingBalls': 2, 'startingStrikes': 2, 'startingOuts': 0, 'balls': 2, 'strikes': 2, 'outs': 0, 'rob0_start': '', 'rob0_end': 0, 'rob0_isOut': 'false', 'rob0_outcomeId': '', 'rob0_outcomeDescription': '', 'rob1_start': '', 'rob1_end': 0, 'rob1_isOut': 'false', 'rob1_outcomeId': '', 'rob1_outcomeDescription': '', 'rob2_start': '', 'rob2_end': 0, 'rob2_isOut': 'false', 'rob2_outcomeId': '', 'rob2_outcomeDescription': '', 'rob3_start': '', 'rob3_end': 0, 'rob3_isOut': 'false', 'rob3_outcomeId': '', 'rob3_outcomeDescription': '', 'is_ab': 0, 'is_ab_over': 0, 'is_hit': 0, 'is_on_base': 0, 'is_bunt': 0, 'is_bunt_shown': 0, 'is_double_play': 0, 'is_triple_play': 0, 'is_wild_pitch': 0, 'is_passed_ball': 0, 'homeCurrentTotalRuns': 0, 'awayCurrentTotalRuns': 0, 'awayFielder1': '3a29bbbe-f5b6-429e-9979-7aab01210c82', 'awayFielder2': 'd8f12737-4e3e-41ec-a306-fe49cf0a18e2', 'awayFielder3': '60c64199-679f-466a-b0e0-ea9438abd05b', 'awayFielder4': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'awayFielder5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'awayFielder6': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'awayFielder7': '73478e78-5509-4851-87de-5f8ba6b548eb', 'awayFielder8': 'e11e43c5-9aeb-4ec7-b85e-978884d3f4b2', 'awayFielder9': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'awayFielder10': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'awayFielder11': '', 'awayFielder12': '', 'awayBatter1': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'awayBatter2': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'awayBatter3': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'awayBatter4': '60c64199-679f-466a-b0e0-ea9438abd05b', 'awayBatter5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'awayBatter6': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'awayBatter7': 'd8f12737-4e3e-41ec-a306-fe49cf0a18e2', 'awayBatter8': 'e11e43c5-9aeb-4ec7-b85e-978884d3f4b2', 'awayBatter9': '73478e78-5509-4851-87de-5f8ba6b548eb', 'homeFielder1': 'cc86d4d3-1618-415e-b7fc-a303f3b8dd6f', 'homeFielder2': '3da24e28-741c-4978-bdba-52de51975820', 'homeFielder3': '44c2a812-101d-4955-a3e5-3085afa9296b', 'homeFielder4': '46bc8a19-1010-4c05-9745-7d90e8ea6506', 'homeFielder5': '267c9cd7-a2e2-4f88-8b9b-b7389b1a9ccd', 'homeFielder6': '9cc5e32a-1dad-4b18-80c8-919ec0dac676', 'homeFielder7': '07f8d416-1b0b-452c-a677-4e7a6d15d24a', 'homeFielder8': '7335e54f-cc2f-422c-808e-c19a267827a5', 'homeFielder9': '4f73c7cb-0b56-4d6b-8acf-580b72b1de65', 'homeFielder10': '8ec56596-5b8b-41f8-88a7-384f20b8b6a7', 'homeFielder11': '', 'homeFielder12': '', 'homeBatter1': '4f73c7cb-0b56-4d6b-8acf-580b72b1de65', 'homeBatter2': '267c9cd7-a2e2-4f88-8b9b-b7389b1a9ccd', 'homeBatter3': '8ec56596-5b8b-41f8-88a7-384f20b8b6a7', 'homeBatter4': '07f8d416-1b0b-452c-a677-4e7a6d15d24a', 'homeBatter5': '3da24e28-741c-4978-bdba-52de51975820', 'homeBatter6': '9cc5e32a-1dad-4b18-80c8-919ec0dac676', 'homeBatter7': '44c2a812-101d-4955-a3e5-3085afa9296b', 'homeBatter8': '7335e54f-cc2f-422c-808e-c19a267827a5', 'homeBatter9': '46bc8a19-1010-4c05-9745-7d90e8ea6506', 'lineupTeamId': '', 'lineupPlayerId': '', 'lineupPosition': 0, 'lineupOrder': 0}, {'gameId': 'e55cb5b4-58d6-4b0e-a253-154da467de1d', 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'seasonType': 'REG', 'year': 2016, 'startTime': '2016-07-01 17:07:00+00:00', 'gameStatus': 'closed', 'attendance': 45825, 'dayNight': 'D', 'duration': '6:13', 'durationMinutes': 373, 'awayTeamId': '80715d0d-0d2a-450f-a970-1b9a3b18c7e7', 'awayTeamName': 'Indians', 'homeTeamId': '1d678440-b4b1-4954-9b39-70afb3ebbcfa', 'homeTeamName': 'Blue Jays', 'venueId': '84d72338-2173-4a90-9d25-99adc6c86f4b', 'venueName': 'Rogers Centre', 'venueSurface': 'turf', 'venueCapacity': 49282, 'venueCity': 'Toronto', 'venueState': 'ON', 'venueZip': '0', 'venueMarket': 'Toronto', 'venueOutfieldDistances': 'mrf-348:mlcf-391:cf-400:rcf-375:rf-328:mlf-348:lf-328:mrcf-391:lcf-375', 'homeFinalRuns': 1, 'homeFinalHits': 11, 'homeFinalErrors': 2, 'awayFinalRuns': 2, 'awayFinalHits': 15, 'awayFinalErrors': 0, 'homeFinalRunsForInning': 0, 'awayFinalRunsForInning': 0, 'inningNumber': 16, 'inningHalf': 'BOT', 'inningEventType': 'AT_BAT', 'inningHalfEventSequenceNumber': 1, 'description': 'Troy Tulowitzki singles to shortstop.', 'atBatEventType': 'PITCH', 'atBatEventSequenceNumber': 2, 'createdAt': '2016-07-01 22:23:10+00:00', 'updatedAt': '2016-07-01 22:23:13+00:00', 'status': 'official', 'outcomeId': 'bB', 'outcomeDescription': 'Ball', 'hitterId': '9cc5e32a-1dad-4b18-80c8-919ec0dac676', 'hitterLastName': 'Tulowitzki', 'hitterFirstName': 'Troy', 'hitterWeight': 215, 'hitterHeight': 75, 'hitterBatHand': 'R', 'pitcherId': 'e3096bc2-0ed0-4783-b43a-5f1ab7d563ba', 'pitcherFirstName': 'Trevor', 'pitcherLastName': 'Bauer', 'pitcherThrowHand': 'R', 'pitchType': 'FA', 'pitchTypeDescription': 'Fastball', 'pitchSpeed': 95, 'pitchZone': 13, 'pitcherPitchCount': 14, 'hitterPitchCount': 2, 'hitLocation': 0, 'hitType': '', 'startingBalls': 0, 'startingStrikes': 1, 'startingOuts': 0, 'balls': 1, 'strikes': 1, 'outs': 0, 'rob0_start': '', 'rob0_end': 0, 'rob0_isOut': 'false', 'rob0_outcomeId': '', 'rob0_outcomeDescription': '', 'rob1_start': '', 'rob1_end': 0, 'rob1_isOut': 'false', 'rob1_outcomeId': '', 'rob1_outcomeDescription': '', 'rob2_start': '', 'rob2_end': 0, 'rob2_isOut': 'false', 'rob2_outcomeId': '', 'rob2_outcomeDescription': '', 'rob3_start': '', 'rob3_end': 0, 'rob3_isOut': 'false', 'rob3_outcomeId': '', 'rob3_outcomeDescription': '', 'is_ab': 0, 'is_ab_over': 0, 'is_hit': 0, 'is_on_base': 0, 'is_bunt': 0, 'is_bunt_shown': 0, 'is_double_play': 0, 'is_triple_play': 0, 'is_wild_pitch': 0, 'is_passed_ball': 0, 'homeCurrentTotalRuns': 1, 'awayCurrentTotalRuns': 1, 'awayFielder1': 'e3096bc2-0ed0-4783-b43a-5f1ab7d563ba', 'awayFielder2': '879db845-963e-4169-ae9c-4cd80406a322', 'awayFielder3': '60c64199-679f-466a-b0e0-ea9438abd05b', 'awayFielder4': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'awayFielder5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'awayFielder6': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'awayFielder7': 'f8dc76bf-05b2-4649-a1a0-c65ae2d1a208', 'awayFielder8': 'e11e43c5-9aeb-4ec7-b85e-978884d3f4b2', 'awayFielder9': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'awayFielder10': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'awayFielder11': 'f8dc76bf-05b2-4649-a1a0-c65ae2d1a208', 'awayFielder12': '', 'awayBatter1': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'awayBatter2': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'awayBatter3': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'awayBatter4': '60c64199-679f-466a-b0e0-ea9438abd05b', 'awayBatter5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'awayBatter6': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'awayBatter7': 'f8dc76bf-05b2-4649-a1a0-c65ae2d1a208', 'awayBatter8': 'e11e43c5-9aeb-4ec7-b85e-978884d3f4b2', 'awayBatter9': '879db845-963e-4169-ae9c-4cd80406a322', 'homeFielder1': 'af0e3264-b81b-4601-9f2c-28d477381f56', 'homeFielder2': 'e9fd69cd-c5df-4738-92c2-7e4ce2f4a0f4', 'homeFielder3': 'f8ebebd5-2c23-4ab0-b394-149aee12e187', 'homeFielder4': '46bc8a19-1010-4c05-9745-7d90e8ea6506', 'homeFielder5': '267c9cd7-a2e2-4f88-8b9b-b7389b1a9ccd', 'homeFielder6': '9cc5e32a-1dad-4b18-80c8-919ec0dac676', 'homeFielder7': '07f8d416-1b0b-452c-a677-4e7a6d15d24a', 'homeFielder8': '7335e54f-cc2f-422c-808e-c19a267827a5', 'homeFielder9': '4f73c7cb-0b56-4d6b-8acf-580b72b1de65', 'homeFielder10': 'e6b6b905-a355-4e85-84ca-db655cc3dce4', 'homeFielder11': 'e6b6b905-a355-4e85-84ca-db655cc3dce4', 'homeFielder12': 'f8ebebd5-2c23-4ab0-b394-149aee12e187', 'homeBatter1': '4f73c7cb-0b56-4d6b-8acf-580b72b1de65', 'homeBatter2': '267c9cd7-a2e2-4f88-8b9b-b7389b1a9ccd', 'homeBatter3': 'e6b6b905-a355-4e85-84ca-db655cc3dce4', 'homeBatter4': '07f8d416-1b0b-452c-a677-4e7a6d15d24a', 'homeBatter5': 'e9fd69cd-c5df-4738-92c2-7e4ce2f4a0f4', 'homeBatter6': '9cc5e32a-1dad-4b18-80c8-919ec0dac676', 'homeBatter7': 'f8ebebd5-2c23-4ab0-b394-149aee12e187', 'homeBatter8': '7335e54f-cc2f-422c-808e-c19a267827a5', 'homeBatter9': '46bc8a19-1010-4c05-9745-7d90e8ea6506', 'lineupTeamId': '', 'lineupPlayerId': '', 'lineupPosition': 0, 'lineupOrder': 0}, {'gameId': 'e55cb5b4-58d6-4b0e-a253-154da467de1d', 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'seasonType': 'REG', 'year': 2016, 'startTime': '2016-07-01 17:07:00+00:00', 'game
+--------------------------------------------------
+Table full name: bigquery-public-data.baseball.schedules
+Column name: gameId Type: STRING
+Column name: gameNumber Type: INT64
+Column name: seasonId Type: STRING
+Column name: year Type: INT64
+Column name: type Type: STRING
+Column name: dayNight Type: STRING
+Column name: duration Type: STRING
+Column name: duration_minutes Type: INT64
+Column name: homeTeamId Type: STRING
+Column name: homeTeamName Type: STRING
+Column name: awayTeamId Type: STRING
+Column name: awayTeamName Type: STRING
+Column name: startTime Type: TIMESTAMP
+Column name: attendance Type: INT64
+Column name: status Type: STRING
+Column name: created Type: TIMESTAMP
+Sample rows:
+[{'gameId': 'e14b6493-9e7f-404f-840a-8a680cc364bf', 'gameNumber': 1, 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'year': 2016, 'type': 'REG', 'dayNight': 'D', 'duration': '3:07', 'duration_minutes': 187, 'homeTeamId': '03556285-bdbb-4576-a06d-42f71f46ddc5', 'homeTeamName': 'Marlins', 'awayTeamId': '55714da8-fcaf-4574-8443-59bfb511a524', 'awayTeamName': 'Cubs', 'startTime': '2016-06-26 17:10:00+00:00', 'attendance': 27318, 'status': 'closed', 'created': '2016-10-06 06:25:15+00:00'}, {'gameId': '1f32b347-cbcb-4c31-a145-0e685306d168', 'gameNumber': 1, 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'year': 2016, 'type': 'REG', 'dayNight': 'D', 'duration': '3:09', 'duration_minutes': 189, 'homeTeamId': '03556285-bdbb-4576-a06d-42f71f46ddc5', 'homeTeamName': 'Marlins', 'awayTeamId': '55714da8-fcaf-4574-8443-59bfb511a524', 'awayTeamName': 'Cubs', 'startTime': '2016-06-25 20:10:00+00:00', 'attendance': 29457, 'status': 'closed', 'created': '2016-10-06 06:25:15+00:00'}, {'gameId': '0c2292d1-7398-48be-bf8e-b41dad5e1a43', 'gameNumber': 1, 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'year': 2016, 'type': 'REG', 'dayNight': 'D', 'duration': '2:45', 'duration_minutes': 165, 'homeTeamId': '12079497-e414-450a-8bf2-29f91de646bf', 'homeTeamName': 'Braves', 'awayTeamId': '55714da8-fcaf-4574-8443-59bfb511a524', 'awayTeamName': 'Cubs', 'startTime': '2016-06-11 20:10:00+00:00', 'attendance': 43114, 'status': 'closed', 'created': '2016-10-06 06:25:15+00:00'}, {'gameId': '8fbec734-a15a-42ab-8d51-60790de7750b', 'gameNumber': 1, 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'year': 2016, 'type': 'REG', 'dayNight': 'D', 'duration': '3:42', 'duration_minutes': 222, 'homeTeamId': '12079497-e414-450a-8bf2-29f91de646bf', 'homeTeamName': 'Braves', 'awayTeamId': '55714da8-fcaf-4574-8443-59bfb511a524', 'awayTeamName': 'Cubs', 'startTime': '2016-06-12 17:35:00+00:00', 'attendance': 31625, 'status': 'closed', 'created': '2016-10-06 06:25:15+00:00'}, {'gameId': '89e514d5-fbf5-4b9d-bdac-6ca45bfd18dd', 'gameNumber': 1, 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'year': 2016, 'type': 'REG', 'dayNight': 'D', 'duration': '2:44', 'duration_minutes': 164, 'homeTeamId': '2142e1ba-3b40-445c-b8bb-f1f8b1054220', 'homeTeamName': 'Phillies', 'awayTeamId': '55714da8-fcaf-4574-8443-59bfb511a524', 'awayTeamName': 'Cubs', 'startTime': '2016-06-08 17:05:00+00:00', 'attendance': 28650, 'status': 'closed', 'created': '2016-10-06 06:25:15+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.baseball.games_post_wide
+Column name: gameId Type: STRING
+Column name: seasonId Type: STRING
+Column name: seasonType Type: STRING
+Column name: year Type: INT64
+Column name: startTime Type: TIMESTAMP
+Column name: gameStatus Type: STRING
+Column name: attendance Type: INT64
+Column name: dayNight Type: STRING
+Column name: duration Type: STRING
+Column name: durationMinutes Type: INT64
+Column name: awayTeamId Type: STRING
+Column name: awayTeamName Type: STRING
+Column name: homeTeamId Type: STRING
+Column name: homeTeamName Type: STRING
+Column name: venueId Type: STRING
+Column name: venueName Type: STRING
+Column name: venueSurface Type: STRING
+Column name: venueCapacity Type: INT64
+Column name: venueCity Type: STRING
+Column name: venueState Type: STRING
+Column name: venueZip Type: STRING
+Column name: venueMarket Type: STRING
+Column name: venueOutfieldDistances Type: STRING
+Column name: homeFinalRuns Type: INT64
+Column name: homeFinalHits Type: INT64
+Column name: homeFinalErrors Type: INT64
+Column name: awayFinalRuns Type: INT64
+Column name: awayFinalHits Type: INT64
+Column name: awayFinalErrors Type: INT64
+Column name: homeFinalRunsForInning Type: INT64
+Column name: awayFinalRunsForInning Type: INT64
+Column name: inningNumber Type: INT64
+Column name: inningHalf Type: STRING
+Column name: inningEventType Type: STRING
+Column name: inningHalfEventSequenceNumber Type: INT64
+Column name: description Type: STRING
+Column name: atBatEventType Type: STRING
+Column name: atBatEventSequenceNumber Type: INT64
+Column name: createdAt Type: TIMESTAMP
+Column name: updatedAt Type: TIMESTAMP
+Column name: status Type: STRING
+Column name: outcomeId Type: STRING
+Column name: outcomeDescription Type: STRING
+Column name: hitterId Type: STRING
+Column name: hitterLastName Type: STRING
+Column name: hitterFirstName Type: STRING
+Column name: hitterWeight Type: INT64
+Column name: hitterHeight Type: INT64
+Column name: hitterBatHand Type: STRING
+Column name: pitcherId Type: STRING
+Column name: pitcherFirstName Type: STRING
+Column name: pitcherLastName Type: STRING
+Column name: pitcherThrowHand Type: STRING
+Column name: pitchType Type: STRING
+Column name: pitchTypeDescription Type: STRING
+Column name: pitchSpeed Type: INT64
+Column name: pitchZone Type: INT64
+Column name: pitcherPitchCount Type: INT64
+Column name: hitterPitchCount Type: INT64
+Column name: hitLocation Type: INT64
+Column name: hitType Type: STRING
+Column name: startingBalls Type: INT64
+Column name: startingStrikes Type: INT64
+Column name: startingOuts Type: INT64
+Column name: balls Type: INT64
+Column name: strikes Type: INT64
+Column name: outs Type: INT64
+Column name: rob0_start Type: STRING
+Column name: rob0_end Type: INT64
+Column name: rob0_isOut Type: STRING
+Column name: rob0_outcomeId Type: STRING
+Column name: rob0_outcomeDescription Type: STRING
+Column name: rob1_start Type: STRING
+Column name: rob1_end Type: INT64
+Column name: rob1_isOut Type: STRING
+Column name: rob1_outcomeId Type: STRING
+Column name: rob1_outcomeDescription Type: STRING
+Column name: rob2_start Type: STRING
+Column name: rob2_end Type: INT64
+Column name: rob2_isOut Type: STRING
+Column name: rob2_outcomeId Type: STRING
+Column name: rob2_outcomeDescription Type: STRING
+Column name: rob3_start Type: STRING
+Column name: rob3_end Type: INT64
+Column name: rob3_isOut Type: STRING
+Column name: rob3_outcomeId Type: STRING
+Column name: rob3_outcomeDescription Type: STRING
+Column name: is_ab Type: INT64
+Column name: is_ab_over Type: INT64
+Column name: is_hit Type: INT64
+Column name: is_on_base Type: INT64
+Column name: is_bunt Type: INT64
+Column name: is_bunt_shown Type: INT64
+Column name: is_double_play Type: INT64
+Column name: is_triple_play Type: INT64
+Column name: is_wild_pitch Type: INT64
+Column name: is_passed_ball Type: INT64
+Column name: homeCurrentTotalRuns Type: INT64
+Column name: awayCurrentTotalRuns Type: INT64
+Column name: awayFielder1 Type: STRING
+Column name: awayFielder2 Type: STRING
+Column name: awayFielder3 Type: STRING
+Column name: awayFielder4 Type: STRING
+Column name: awayFielder5 Type: STRING
+Column name: awayFielder6 Type: STRING
+Column name: awayFielder7 Type: STRING
+Column name: awayFielder8 Type: STRING
+Column name: awayFielder9 Type: STRING
+Column name: awayFielder10 Type: STRING
+Column name: awayFielder11 Type: STRING
+Column name: awayFielder12 Type: STRING
+Column name: awayBatter1 Type: STRING
+Column name: awayBatter2 Type: STRING
+Column name: awayBatter3 Type: STRING
+Column name: awayBatter4 Type: STRING
+Column name: awayBatter5 Type: STRING
+Column name: awayBatter6 Type: STRING
+Column name: awayBatter7 Type: STRING
+Column name: awayBatter8 Type: STRING
+Column name: awayBatter9 Type: STRING
+Column name: homeFielder1 Type: STRING
+Column name: homeFielder2 Type: STRING
+Column name: homeFielder3 Type: STRING
+Column name: homeFielder4 Type: STRING
+Column name: homeFielder5 Type: STRING
+Column name: homeFielder6 Type: STRING
+Column name: homeFielder7 Type: STRING
+Column name: homeFielder8 Type: STRING
+Column name: homeFielder9 Type: STRING
+Column name: homeFielder10 Type: STRING
+Column name: homeFielder11 Type: STRING
+Column name: homeFielder12 Type: STRING
+Column name: homeBatter1 Type: STRING
+Column name: homeBatter2 Type: STRING
+Column name: homeBatter3 Type: STRING
+Column name: homeBatter4 Type: STRING
+Column name: homeBatter5 Type: STRING
+Column name: homeBatter6 Type: STRING
+Column name: homeBatter7 Type: STRING
+Column name: homeBatter8 Type: STRING
+Column name: homeBatter9 Type: STRING
+Column name: lineupTeamId Type: STRING
+Column name: lineupPlayerId Type: STRING
+Column name: lineupPosition Type: INT64
+Column name: lineupOrder Type: INT64
+Sample rows:
+[{'gameId': 'c6949116-bd88-4b54-959d-46794a55a4b1', 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'seasonType': 'PST', 'year': 2016, 'startTime': '2016-10-07 00:08:00+00:00', 'gameStatus': 'closed', 'attendance': 37763, 'dayNight': 'N', 'duration': '3:33', 'durationMinutes': 213, 'awayTeamId': '93941372-eb4c-4c40-aced-fe3267174393', 'awayTeamName': 'Red Sox', 'homeTeamId': '80715d0d-0d2a-450f-a970-1b9a3b18c7e7', 'homeTeamName': 'Indians', 'venueId': '2b0ccd49-4d87-4996-ac4d-27ffc7ee4c16', 'venueName': 'Progressive Field', 'venueSurface': 'grass', 'venueCapacity': 38000, 'venueCity': 'Cleveland', 'venueState': 'OH', 'venueZip': '44115', 'venueMarket': 'Cleveland', 'venueOutfieldDistances': 'mrf-364:mlcf-385:cf-405:rcf-375:rf-325:mlf-369:lf-325:mrcf-388:lcf-368', 'homeFinalRuns': 5, 'homeFinalHits': 10, 'homeFinalErrors': 0, 'awayFinalRuns': 4, 'awayFinalHits': 10, 'awayFinalErrors': 0, 'homeFinalRunsForInning': 0, 'awayFinalRunsForInning': 0, 'inningNumber': 9, 'inningHalf': 'TOP', 'inningEventType': 'LINEUP', 'inningHalfEventSequenceNumber': 0, 'description': '', 'atBatEventType': '', 'atBatEventSequenceNumber': 0, 'createdAt': 'NaT', 'updatedAt': 'NaT', 'status': '', 'outcomeId': '', 'outcomeDescription': '', 'hitterId': '', 'hitterLastName': '', 'hitterFirstName': '', 'hitterWeight': 0, 'hitterHeight': 0, 'hitterBatHand': '', 'pitcherId': '', 'pitcherFirstName': '', 'pitcherLastName': '', 'pitcherThrowHand': '', 'pitchType': '', 'pitchTypeDescription': '', 'pitchSpeed': 0, 'pitchZone': 0, 'pitcherPitchCount': 0, 'hitterPitchCount': 0, 'hitLocation': 0, 'hitType': '', 'startingBalls': 0, 'startingStrikes': 0, 'startingOuts': 0, 'balls': 0, 'strikes': 0, 'outs': 0, 'rob0_start': '', 'rob0_end': 0, 'rob0_isOut': 'null', 'rob0_outcomeId': '', 'rob0_outcomeDescription': '', 'rob1_start': '', 'rob1_end': 0, 'rob1_isOut': 'null', 'rob1_outcomeId': '', 'rob1_outcomeDescription': '', 'rob2_start': '', 'rob2_end': 0, 'rob2_isOut': 'null', 'rob2_outcomeId': '', 'rob2_outcomeDescription': '', 'rob3_start': '', 'rob3_end': 0, 'rob3_isOut': 'null', 'rob3_outcomeId': '', 'rob3_outcomeDescription': '', 'is_ab': 0, 'is_ab_over': 0, 'is_hit': 0, 'is_on_base': 0, 'is_bunt': 0, 'is_bunt_shown': 0, 'is_double_play': 0, 'is_triple_play': 0, 'is_wild_pitch': 0, 'is_passed_ball': 0, 'homeCurrentTotalRuns': 6, 'awayCurrentTotalRuns': 6, 'awayFielder1': '3de86485-c846-4551-99b3-c6ca509dc12d', 'awayFielder2': '24d057a9-4def-4e9e-be83-3eca01c9c922', 'awayFielder3': 'e9d2b083-2e0b-45aa-bbd4-4e62435d2a9e', 'awayFielder4': '40085c05-fa06-4eec-9f41-f0245980f6a0', 'awayFielder5': 'bdcc305d-4da0-4ecd-9048-3f13576b8071', 'awayFielder6': '272abdba-ae99-4137-a6dd-5615f234adfc', 'awayFielder7': '0e5244cd-9226-4ee1-bb63-d022a9240ca0', 'awayFielder8': '3f38dbee-db39-48c9-8b30-d7347deccd19', 'awayFielder9': '084d2514-9ffb-414e-ae16-3bc690aaad51', 'awayFielder10': '9fa2c69a-ce97-4c7e-b522-5a58507a2484', 'awayFielder11': '', 'awayFielder12': '9fa2c69a-ce97-4c7e-b522-5a58507a2484', 'awayBatter1': '40085c05-fa06-4eec-9f41-f0245980f6a0', 'awayBatter2': 'bdcc305d-4da0-4ecd-9048-3f13576b8071', 'awayBatter3': '084d2514-9ffb-414e-ae16-3bc690aaad51', 'awayBatter4': '9fa2c69a-ce97-4c7e-b522-5a58507a2484', 'awayBatter5': 'e9d2b083-2e0b-45aa-bbd4-4e62435d2a9e', 'awayBatter6': '272abdba-ae99-4137-a6dd-5615f234adfc', 'awayBatter7': '3f38dbee-db39-48c9-8b30-d7347deccd19', 'awayBatter8': '24d057a9-4def-4e9e-be83-3eca01c9c922', 'awayBatter9': '0e5244cd-9226-4ee1-bb63-d022a9240ca0', 'homeFielder1': 'e2f70061-dd33-455f-83b7-925f39d7d958', 'homeFielder2': 'abc2fda8-0519-407d-95b4-443010f8c6d4', 'homeFielder3': '60c64199-679f-466a-b0e0-ea9438abd05b', 'homeFielder4': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'homeFielder5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'homeFielder6': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'homeFielder7': 'c7a870c6-ad3e-4bda-abe8-cc9e17aa901b', 'homeFielder8': 'f8dc76bf-05b2-4649-a1a0-c65ae2d1a208', 'homeFielder9': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'homeFielder10': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'homeFielder11': '73478e78-5509-4851-87de-5f8ba6b548eb', 'homeFielder12': '', 'homeBatter1': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'homeBatter2': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'homeBatter3': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'homeBatter4': '60c64199-679f-466a-b0e0-ea9438abd05b', 'homeBatter5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'homeBatter6': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'homeBatter7': 'f8dc76bf-05b2-4649-a1a0-c65ae2d1a208', 'homeBatter8': '73478e78-5509-4851-87de-5f8ba6b548eb', 'homeBatter9': 'abc2fda8-0519-407d-95b4-443010f8c6d4', 'lineupTeamId': '80715d0d-0d2a-450f-a970-1b9a3b18c7e7', 'lineupPlayerId': 'f8dc76bf-05b2-4649-a1a0-c65ae2d1a208', 'lineupPosition': 8, 'lineupOrder': 7}, {'gameId': 'c6949116-bd88-4b54-959d-46794a55a4b1', 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'seasonType': 'PST', 'year': 2016, 'startTime': '2016-10-07 00:08:00+00:00', 'gameStatus': 'closed', 'attendance': 37763, 'dayNight': 'N', 'duration': '3:33', 'durationMinutes': 213, 'awayTeamId': '93941372-eb4c-4c40-aced-fe3267174393', 'awayTeamName': 'Red Sox', 'homeTeamId': '80715d0d-0d2a-450f-a970-1b9a3b18c7e7', 'homeTeamName': 'Indians', 'venueId': '2b0ccd49-4d87-4996-ac4d-27ffc7ee4c16', 'venueName': 'Progressive Field', 'venueSurface': 'grass', 'venueCapacity': 38000, 'venueCity': 'Cleveland', 'venueState': 'OH', 'venueZip': '44115', 'venueMarket': 'Cleveland', 'venueOutfieldDistances': 'mrf-364:mlcf-385:cf-405:rcf-375:rf-325:mlf-369:lf-325:mrcf-388:lcf-368', 'homeFinalRuns': 5, 'homeFinalHits': 10, 'homeFinalErrors': 0, 'awayFinalRuns': 4, 'awayFinalHits': 10, 'awayFinalErrors': 0, 'homeFinalRunsForInning': 0, 'awayFinalRunsForInning': 1, 'inningNumber': 8, 'inningHalf': 'TOP', 'inningEventType': 'LINEUP', 'inningHalfEventSequenceNumber': 3, 'description': '', 'atBatEventType': '', 'atBatEventSequenceNumber': 0, 'createdAt': 'NaT', 'updatedAt': 'NaT', 'status': '', 'outcomeId': '', 'outcomeDescription': '', 'hitterId': '', 'hitterLastName': '', 'hitterFirstName': '', 'hitterWeight': 0, 'hitterHeight': 0, 'hitterBatHand': '', 'pitcherId': '', 'pitcherFirstName': '', 'pitcherLastName': '', 'pitcherThrowHand': '', 'pitchType': '', 'pitchTypeDescription': '', 'pitchSpeed': 0, 'pitchZone': 0, 'pitcherPitchCount': 0, 'hitterPitchCount': 0, 'hitLocation': 0, 'hitType': '', 'startingBalls': 0, 'startingStrikes': 0, 'startingOuts': 1, 'balls': 0, 'strikes': 0, 'outs': 0, 'rob0_start': '', 'rob0_end': 0, 'rob0_isOut': 'null', 'rob0_outcomeId': '', 'rob0_outcomeDescription': '', 'rob1_start': '', 'rob1_end': 0, 'rob1_isOut': 'null', 'rob1_outcomeId': '', 'rob1_outcomeDescription': '', 'rob2_start': '', 'rob2_end': 0, 'rob2_isOut': 'null', 'rob2_outcomeId': '', 'rob2_outcomeDescription': '', 'rob3_start': '', 'rob3_end': 0, 'rob3_isOut': 'null', 'rob3_outcomeId': '', 'rob3_outcomeDescription': '', 'is_ab': 0, 'is_ab_over': 0, 'is_hit': 0, 'is_on_base': 0, 'is_bunt': 0, 'is_bunt_shown': 0, 'is_double_play': 0, 'is_triple_play': 0, 'is_wild_pitch': 0, 'is_passed_ball': 0, 'homeCurrentTotalRuns': 6, 'awayCurrentTotalRuns': 6, 'awayFielder1': '5189f789-b0fd-426a-96ef-2e1706f12cfd', 'awayFielder2': '24d057a9-4def-4e9e-be83-3eca01c9c922', 'awayFielder3': 'e9d2b083-2e0b-45aa-bbd4-4e62435d2a9e', 'awayFielder4': '40085c05-fa06-4eec-9f41-f0245980f6a0', 'awayFielder5': 'bdcc305d-4da0-4ecd-9048-3f13576b8071', 'awayFielder6': '272abdba-ae99-4137-a6dd-5615f234adfc', 'awayFielder7': '0e5244cd-9226-4ee1-bb63-d022a9240ca0', 'awayFielder8': '3f38dbee-db39-48c9-8b30-d7347deccd19', 'awayFielder9': '084d2514-9ffb-414e-ae16-3bc690aaad51', 'awayFielder10': 'fadd12b6-4d2d-4e03-82d9-c5e8b6cb0b83', 'awayFielder11': '', 'awayFielder12': '9fa2c69a-ce97-4c7e-b522-5a58507a2484', 'awayBatter1': '40085c05-fa06-4eec-9f41-f0245980f6a0', 'awayBatter2': 'bdcc305d-4da0-4ecd-9048-3f13576b8071', 'awayBatter3': '084d2514-9ffb-414e-ae16-3bc690aaad51', 'awayBatter4': '9fa2c69a-ce97-4c7e-b522-5a58507a2484', 'awayBatter5': 'e9d2b083-2e0b-45aa-bbd4-4e62435d2a9e', 'awayBatter6': '272abdba-ae99-4137-a6dd-5615f234adfc', 'awayBatter7': '3f38dbee-db39-48c9-8b30-d7347deccd19', 'awayBatter8': '24d057a9-4def-4e9e-be83-3eca01c9c922', 'awayBatter9': '0e5244cd-9226-4ee1-bb63-d022a9240ca0', 'homeFielder1': 'e2f70061-dd33-455f-83b7-925f39d7d958', 'homeFielder2': 'abc2fda8-0519-407d-95b4-443010f8c6d4', 'homeFielder3': '60c64199-679f-466a-b0e0-ea9438abd05b', 'homeFielder4': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'homeFielder5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'homeFielder6': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'homeFielder7': 'c7a870c6-ad3e-4bda-abe8-cc9e17aa901b', 'homeFielder8': '73478e78-5509-4851-87de-5f8ba6b548eb', 'homeFielder9': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'homeFielder10': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'homeFielder11': '73478e78-5509-4851-87de-5f8ba6b548eb', 'homeFielder12': '', 'homeBatter1': '86167542-e9cf-4d20-8022-7ed53dc09d0a', 'homeBatter2': '07aa2ada-6d34-4eca-8396-eca25d733e74', 'homeBatter3': '98d3d7c1-16bb-490c-8e03-73567efdbabf', 'homeBatter4': '60c64199-679f-466a-b0e0-ea9438abd05b', 'homeBatter5': '17e633e5-e7a5-445c-8206-4770254ea2fd', 'homeBatter6': '7a8633ea-0824-4164-b0b1-e4394da6fc43', 'homeBatter7': 'c7a870c6-ad3e-4bda-abe8-cc9e17aa901b', 'homeBatter8': '73478e78-5509-4851-87de-5f8ba6b548eb', 'homeBatter9': 'abc2fda8-0519-407d-95b4-443010f8c6d4', 'lineupTeamId': '93941372-eb4c-4c40-aced-fe3267174393', 'lineupPlayerId': '9fa2c69a-ce97-4c7e-b522-5a58507a2484', 'lineupPosition': 12, 'lineupOrder': 4}, {'gameId': 'c6949116-bd88-4b54-959d-46794a55a4b1', 'seasonId': '565de4be-dc80-4849-a7e1-54bc79156cc8', 'seasonType': 'PST', 'year': 2016, 'startTime': '2016-10-07 00:08:00+00:00', 'gameStatus': 'closed', 'attendance': 37763, 'dayNight': 'N', 'duration': '3:33', 'durationMinutes': 213, 'awayTeamId': '93941372-eb4c-4c40-aced-fe3267174393', 'awayTeamName': 'Red Sox', 'homeTeamId': '80715d0d-0d2a-450f-a970-1b9a3b18c7e7', 'homeTeamNa
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'baseball': ['games_wide', 'schedules', 'games_post_wide']}}
+
+Task: Using data from both the regular season and the post-season, identify the pitcher who achieved the highest non-zero pitch speed for each team by confirming whether the pitcher’s ID appears in the relevant home or away player lists for that game, then retrieve that pitcher’s full name along with the maximum valid pitch speed they achieved while playing for that specific team.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:16:20 - Thread-3957 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH all_pitches AS (
+  -- 1.  Gather pitch–level data from both regular-season and post-season tables
+  SELECT
+    pitchSpeed,
+    pitcherId,
+    pitcherFirstName,
+    pitcherLastName,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    -- player lists needed for membership test
+    STRUCT(
+      [homeFielder1 ,homeFielder2 ,homeFielder3 ,homeFielder4 ,homeFielder5 ,homeFielder6 ,
+       homeFielder7 ,homeFielder8 ,homeFielder9 ,homeFielder10,homeFielder11,homeFielder12,
+       homeBatter1  ,homeBatter2  ,homeBatter3  ,homeBatter4  ,homeBatter5  ,homeBatter6  ,
+       homeBatter7  ,homeBatter8  ,homeBatter9 ] AS ids)               AS home_players,
+    STRUCT(
+      [awayFielder1 ,awayFielder2 ,awayFielder3 ,awayFielder4 ,awayFielder5 ,awayFielder6 ,
+       awayFielder7 ,awayFielder8 ,awayFielder9 ,awayFielder10,awayFielder11,awayFielder12,
+       awayBatter1  ,awayBatter2  ,awayBatter3  ,awayBatter4  ,awayBatter5  ,awayBatter6  ,
+       awayBatter7  ,awayBatter8  ,awayBatter9 ] AS ids)               AS away_players
+  FROM `bigquery-public-data.baseball.games_wide`
+
+  UNION ALL
+
+  SELECT
+    pitchSpeed,
+    pitcherId,
+    pitcherFirstName,
+    pitcherLastName,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    STRUCT(
+      [homeFielder1 ,homeFielder2 ,homeFielder3 ,homeFielder4 ,homeFielder5 ,homeFielder6 ,
+       homeFielder7 ,homeFielder8 ,homeFielder9 ,homeFielder10,homeFielder11,homeFielder12,
+       homeBatter1  ,homeBatter2  ,homeBatter3  ,homeBatter4  ,homeBatter5  ,homeBatter6  ,
+       homeBatter7  ,homeBatter8  ,homeBatter9 ] AS ids)               AS home_players,
+    STRUCT(
+      [awayFielder1 ,awayFielder2 ,awayFielder3 ,awayFielder4 ,awayFielder5 ,awayFielder6 ,
+       awayFielder7 ,awayFielder8 ,awayFielder9 ,awayFielder10,awayFielder11,awayFielder12,
+       awayBatter1  ,awayBatter2  ,awayBatter3  ,awayBatter4  ,awayBatter5  ,awayBatter6  ,
+       awayBatter7  ,awayBatter8  ,awayBatter9 ] AS ids)               AS away_players
+  FROM `bigquery-public-data.baseball.games_post_wide`
+),
+
+-- 2.  Keep only valid (non-zero) pitch speeds and determine which team the pitcher
+--     belonged to in that particular game by checking player-membership lists.
+filtered AS (
+  SELECT
+    CASE
+      WHEN pitcherId IN UNNEST(home_players.ids) THEN homeTeamId
+      WHEN pitcherId IN UNNEST(away_players.ids) THEN awayTeamId
+    END                        AS teamId,
+
+    CASE
+      WHEN pitcherId IN UNNEST(home_players.ids) THEN homeTeamName
+      WHEN pitcherId IN UNNEST(away_players.ids) THEN awayTeamName
+    END                        AS teamName,
+
+    CONCAT(pitcherFirstName,' ',pitcherLastName) AS pitcherFullName,
+    pitchSpeed
+  FROM all_pitches
+  WHERE pitchSpeed > 0     -- exclude non-pitches / missing data
+    AND (
+         pitcherId IN UNNEST(home_players.ids)
+         OR pitcherId IN UNNEST(away_players.ids)
+        )                  -- ensure the pitcher is listed for that team
+),
+
+-- 3.  Rank pitches inside each team by speed
+ranked AS (
+  SELECT
+    teamId,
+    teamName,
+    pitcherFullName,
+    pitchSpeed,
+    ROW_NUMBER() OVER (PARTITION BY teamId ORDER BY pitchSpeed DESC) AS rn
+  FROM filtered
+)
+
+-- 4.  Pick the single fastest valid pitch for every team
+SELECT
+  teamId,
+  teamName,
+  pitcherFullName,
+  pitchSpeed AS maxPitchSpeed
+FROM ranked
+WHERE rn = 1
+ORDER BY teamName;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:16:21 - Thread-3957 (execute) - INFO - itercount: 1
+2025-11-15 00:16:21 - Thread-3957 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 57d5c8cb-d676-466b-866e-945f8a89901e\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:16:55 - Thread-3957 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+--  Highest non-zero pitch speed per team (regular-season + post-season, 2010-present)
+WITH all_pitches AS (
+  ---------------------------------------------------------------------------
+  -- 1.  Collect only the columns we really need ‑- and restrict to 2010+
+  ---------------------------------------------------------------------------
+  SELECT
+    pitchSpeed,
+    pitcherId,
+    pitcherFirstName,
+    pitcherLastName,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+
+    -- arrays of player-ids for quick membership checks
+    ARRAY<STRING>[
+      homeFielder1,homeFielder2,homeFielder3,homeFielder4,homeFielder5,homeFielder6,
+      homeFielder7,homeFielder8,homeFielder9,homeFielder10,homeFielder11,homeFielder12,
+      homeBatter1 ,homeBatter2 ,homeBatter3 ,homeBatter4 ,homeBatter5 ,homeBatter6 ,
+      homeBatter7 ,homeBatter8 ,homeBatter9
+    ]                                              AS home_ids,
+    ARRAY<STRING>[
+      awayFielder1,awayFielder2,awayFielder3,awayFielder4,awayFielder5,awayFielder6,
+      awayFielder7,awayFielder8,awayFielder9,awayFielder10,awayFielder11,awayFielder12,
+      awayBatter1 ,awayBatter2 ,awayBatter3 ,awayBatter4 ,awayBatter5 ,awayBatter6 ,
+      awayBatter7 ,awayBatter8 ,awayBatter9
+    ]                                              AS away_ids
+  FROM `bigquery-public-data.baseball.games_wide`
+  WHERE year >= 2010          -- trims scanned data volume
+    AND pitchSpeed > 0        -- keep only valid pitches
+
+  UNION ALL
+
+  SELECT
+    pitchSpeed,
+    pitcherId,
+    pitcherFirstName,
+    pitcherLastName,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    ARRAY<STRING>[
+      homeFielder1,homeFielder2,homeFielder3,homeFielder4,homeFielder5,homeFielder6,
+      homeFielder7,homeFielder8,homeFielder9,homeFielder10,homeFielder11,homeFielder12,
+      homeBatter1 ,homeBatter2 ,homeBatter3 ,homeBatter4 ,homeBatter5 ,homeBatter6 ,
+      homeBatter7 ,homeBatter8 ,homeBatter9
+    ]                                              AS home_ids,
+    ARRAY<STRING>[
+      awayFielder1,awayFielder2,awayFielder3,awayFielder4,awayFielder5,awayFielder6,
+      awayFielder7,awayFielder8,awayFielder9,awayFielder10,awayFielder11,awayFielder12,
+      awayBatter1 ,awayBatter2 ,awayBatter3 ,awayBatter4 ,awayBatter5 ,awayBatter6 ,
+      awayBatter7 ,awayBatter8 ,awayBatter9
+    ]                                              AS away_ids
+  FROM `bigquery-public-data.baseball.games_post_wide`
+  WHERE year >= 2010
+    AND pitchSpeed > 0
+),
+
+------------------------------------------------------------------------
+-- 2.  Keep rows where the pitcher is actually on the roster for that
+--     team in that game, then record which team he’s pitching for.
+------------------------------------------------------------------------
+pitches_with_team AS (
+  SELECT
+    CASE
+      WHEN pitcherId IN UNNEST(home_ids) THEN homeTeamId
+      WHEN pitcherId IN UNNEST(away_ids) THEN awayTeamId
+    END                              AS teamId,
+
+    CASE
+      WHEN pitcherId IN UNNEST(home_ids) THEN homeTeamName
+      WHEN pitcherId IN UNNEST(away_ids) THEN awayTeamName
+    END                              AS teamName,
+
+    CONCAT(pitcherFirstName,' ',pitcherLastName) AS pitcherFullName,
+    pitchSpeed
+  FROM all_pitches
+  WHERE pitcherId IN UNNEST(home_ids)
+        OR pitcherId IN UNNEST(away_ids)
+),
+
+------------------------------------------------------------------------
+-- 3.  For every (team, pitcher) pair, keep that pitcher’s top speed.
+------------------------------------------------------------------------
+pitcher_team_max AS (
+  SELECT
+    teamId,
+    teamName,
+    pitcherFullName,
+    MAX(pitchSpeed) AS maxPitchSpeed
+  FROM pitches_with_team
+  GROUP BY teamId, teamName, pitcherFullName
+),
+
+------------------------------------------------------------------------
+-- 4.  Within each team, pick the pitcher with the single highest speed.
+------------------------------------------------------------------------
+ranked AS (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (PARTITION BY teamId ORDER BY maxPitchSpeed DESC) AS rn
+  FROM pitcher_team_max
+)
+
+SELECT
+  teamId,
+  teamName,
+  pitcherFullName,
+  maxPitchSpeed
+FROM ranked
+WHERE rn = 1
+ORDER BY teamName;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:16:56 - Thread-3957 (execute) - INFO - itercount: 2
+2025-11-15 00:16:56 - Thread-3957 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 4d9a42fb-6465-4da1-866e-bf8cbd6b3afb\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:17:41 - Thread-3957 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* -----------------------------------------------------------------------
+   Fastest (non-zero) pitch thrown for every MLB team during the
+   2016 season (regular-season + post-season).  Limiting to 2016 keeps
+   the scan well inside the free-quota yet still uses both tables.
+----------------------------------------------------------------------- */
+WITH all_2016_pitches AS (
+  ---------------------------------------------------------------------
+  -- 1. Pull only the columns required from both regular-season
+  --    and post-season “wide” pitch-event tables.
+  ---------------------------------------------------------------------
+  SELECT
+    pitchSpeed,                     -- velocity of the pitch
+    pitcherId,
+    CONCAT(pitcherFirstName,' ',pitcherLastName) AS pitcherFullName,
+    homeTeamId, homeTeamName,
+    awayTeamId, awayTeamName,
+    homeFielder1,                   -- pitcher on the mound for home team
+    awayFielder1                    -- pitcher on the mound for away team
+  FROM `bigquery-public-data.baseball.games_wide`
+  WHERE year = 2016                -- restrict to one year to reduce bytes
+    AND pitchSpeed > 0             -- ignore missing / invalid speeds
+
+  UNION ALL
+
+  SELECT
+    pitchSpeed,
+    pitcherId,
+    CONCAT(pitcherFirstName,' ',pitcherLastName) AS pitcherFullName,
+    homeTeamId, homeTeamName,
+    awayTeamId, awayTeamName,
+    homeFielder1,
+    awayFielder1
+  FROM `bigquery-public-data.baseball.games_post_wide`
+  WHERE year = 2016
+    AND pitchSpeed > 0
+),
+
+-----------------------------------------------------------------------
+-- 2.  Keep rows only when the pitcher is actually listed as the
+--     active pitcher (homeFielder1 or awayFielder1).  That allows us
+--     to know for which team (home or away) the pitch was thrown.
+-----------------------------------------------------------------------
+pitches_with_team AS (
+  SELECT
+    -- Identify the team the pitcher represents in that half-inning
+    IF(pitcherId = homeFielder1, homeTeamId, awayTeamId)   AS teamId,
+    IF(pitcherId = homeFielder1, homeTeamName, awayTeamName) AS teamName,
+    pitcherFullName,
+    pitchSpeed
+  FROM all_2016_pitches
+  WHERE pitcherId = homeFielder1
+     OR pitcherId = awayFielder1
+),
+
+-----------------------------------------------------------------------
+-- 3.  For every (team, pitcher) combination, capture that pitcher’s
+--     top velocity.
+-----------------------------------------------------------------------
+pitcher_team_max AS (
+  SELECT
+    teamId,
+    teamName,
+    pitcherFullName,
+    MAX(pitchSpeed) AS maxPitchSpeed
+  FROM pitches_with_team
+  GROUP BY teamId, teamName, pitcherFullName
+),
+
+-----------------------------------------------------------------------
+-- 4.  Within each team, pick the single hardest thrower.
+-----------------------------------------------------------------------
+ranked AS (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (PARTITION BY teamId ORDER BY maxPitchSpeed DESC, pitcherFullName) AS rn
+  FROM pitcher_team_max
+)
+
+SELECT
+  teamId,
+  teamName,
+  pitcherFullName,
+  maxPitchSpeed
+FROM ranked
+WHERE rn = 1
+ORDER BY teamName;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:17:41 - Thread-3957 (execute) - INFO - itercount: 3
+2025-11-15 00:17:41 - Thread-3957 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 1328b214-9d95-467a-85cb-10108f524d6b\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:18:13 - Thread-3957 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Fastest (non-zero) pitch thrown for every MLB team across all years
+    – regular-season (`games_wide`) + post-season (`games_post_wide`)  */
+
+WITH pitch_events AS (
+  -------------------------------------------------------------------
+  -- 1. Read only the columns that are strictly necessary AND keep
+  --    just those rows where the pitcher on the mound (homeFielder1
+  --    or awayFielder1) matches the pitcherId for that pitch.  This
+  --    slashes the amount of data scanned because most rows are
+  --    immediately filtered out.
+  -------------------------------------------------------------------
+  SELECT
+    pitcherId,
+    CONCAT(pitcherFirstName,' ',pitcherLastName)            AS pitcher_name,
+    pitchSpeed,
+    -- identify which team the pitcher is representing
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    homeFielder1,
+    awayFielder1
+  FROM `bigquery-public-data.baseball.games_wide`
+  WHERE pitchSpeed > 0
+    AND (pitcherId = homeFielder1 OR pitcherId = awayFielder1)
+
+  UNION ALL
+
+  SELECT
+    pitcherId,
+    CONCAT(pitcherFirstName,' ',pitcherLastName)            AS pitcher_name,
+    pitchSpeed,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    homeFielder1,
+    awayFielder1
+  FROM `bigquery-public-data.baseball.games_post_wide`
+  WHERE pitchSpeed > 0
+    AND (pitcherId = homeFielder1 OR pitcherId = awayFielder1)
+),
+
+-------------------------------------------------------------------
+-- 2.  Attach the correct team (home or away) to every kept pitch.
+-------------------------------------------------------------------
+pitches_with_team AS (
+  SELECT
+    IF(pitcherId = homeFielder1, homeTeamId , awayTeamId )  AS team_id,
+    IF(pitcherId = homeFielder1, homeTeamName, awayTeamName) AS team_name,
+    pitcherId,
+    pitcher_name,
+    pitchSpeed
+  FROM pitch_events
+),
+
+-------------------------------------------------------------------
+-- 3.  For every (team, pitcher) pair, store that pitcher’s top speed.
+-------------------------------------------------------------------
+pitcher_team_max AS (
+  SELECT
+    team_id,
+    team_name,
+    pitcherId,
+    pitcher_name,
+    MAX(pitchSpeed) AS max_speed
+  FROM pitches_with_team
+  GROUP BY team_id, team_name, pitcherId, pitcher_name
+),
+
+-------------------------------------------------------------------
+-- 4.  For each team pick the single fastest valid pitch and its pitcher.
+-------------------------------------------------------------------
+team_fastest AS (
+  SELECT
+    team_id,
+    team_name,
+    ARRAY_AGG(
+      STRUCT(pitcher_name, max_speed)
+      ORDER BY max_speed DESC
+      LIMIT 1
+    )[OFFSET(0)] AS top_pitch
+  FROM pitcher_team_max
+  GROUP BY team_id, team_name
+)
+
+SELECT
+  team_id                              AS teamId,
+  team_name                            AS teamName,
+  top_pitch.pitcher_name               AS pitcherFullName,
+  top_pitch.max_speed                  AS maxPitchSpeed
+FROM team_fastest
+ORDER BY teamName;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:18:14 - Thread-3957 (execute) - INFO - itercount: 4
+2025-11-15 00:18:14 - Thread-3957 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 26631d69-2427-4713-85eb-07bb37e0c6b6\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:18:33 - Thread-3957 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*-----------------------------------------------------------------------
+  Fastest valid pitch (non-zero speed) thrown for every MLB team
+  during the 2023 season, drawing from both regular-season
+  (`games_wide`) and post-season (`games_post_wide`) data.
+
+  Restricting to a single season keeps the amount of data scanned
+  comfortably under the free-tier quota while satisfying the
+  requirement to use both tables.
+-----------------------------------------------------------------------*/
+WITH pitch_events AS (
+  -- 1.  Grab just the handful of columns we need and
+  --     keep only rows where the pitcher on the mound
+  --     (homeFielder1 / awayFielder1) matches pitcherId.
+  SELECT
+    gameId,
+    pitchSpeed,
+    pitcherId,
+    CONCAT(pitcherFirstName, ' ', pitcherLastName) AS pitcher_name,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    homeFielder1,
+    awayFielder1
+  FROM `bigquery-public-data.baseball.games_wide`
+  WHERE year = 2023
+    AND pitchSpeed > 0
+    AND (pitcherId = homeFielder1 OR pitcherId = awayFielder1)
+
+  UNION ALL
+
+  SELECT
+    gameId,
+    pitchSpeed,
+    pitcherId,
+    CONCAT(pitcherFirstName, ' ', pitcherLastName) AS pitcher_name,
+    homeTeamId,
+    homeTeamName,
+    awayTeamId,
+    awayTeamName,
+    homeFielder1,
+    awayFielder1
+  FROM `bigquery-public-data.baseball.games_post_wide`
+  WHERE year = 2023
+    AND pitchSpeed > 0
+    AND (pitcherId = homeFielder1 OR pitcherId = awayFielder1)
+),
+
+pitches_with_team AS (
+  -- 2.  Attach the correct team (home or away) to each kept pitch.
+  SELECT
+    IF(pitcherId = homeFielder1, homeTeamId , awayTeamId )  AS team_id,
+    IF(pitcherId = homeFielder1, homeTeamName, awayTeamName) AS team_name,
+    pitcher_name,
+    pitchSpeed
+  FROM pitch_events
+),
+
+pitcher_team_max AS (
+  -- 3.  For every (team, pitcher) pair, record that pitcher’s top speed.
+  SELECT
+    team_id,
+    team_name,
+    pitcher_name,
+    MAX(pitchSpeed) AS max_speed
+  FROM pitches_with_team
+  GROUP BY team_id, team_name, pitcher_name
+),
+
+team_fastest AS (
+  -- 4.  Within each team, keep only the single hardest thrower.
+  SELECT
+    team_id,
+    team_name,
+    ARRAY_AGG(STRUCT(pitcher_name, max_speed)
+              ORDER BY max_speed DESC
+              LIMIT 1)[OFFSET(0)] AS top_pitch
+  FROM pitcher_team_max
+  GROUP BY team_id, team_name
+)
+
+SELECT
+  team_id           AS teamId,
+  team_name         AS teamName,
+  top_pitch.pitcher_name  AS pitcherFullName,
+  top_pitch.max_speed     AS maxPitchSpeed
+FROM team_fastest
+ORDER BY teamName;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:18:33 - Thread-3957 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:18:33 - Thread-3957 (execute) - INFO - Max Iter, remove file

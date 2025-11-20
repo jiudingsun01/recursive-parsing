@@ -1,0 +1,15 @@
+SELECT
+    "FEATURE_NAME",
+    ROUND(AVG(CASE WHEN "SEX" = 'female' THEN "X_VALUE" END), 4)  AS "FEMALE_AVG",
+    ROUND(AVG(CASE WHEN "SEX" = 'male'   THEN "X_VALUE" END), 4)  AS "MALE_AVG",
+    ROUND(AVG(CASE WHEN "SEX" = 'female' THEN "X_VALUE" END) 
+        - AVG(CASE WHEN "SEX" = 'male'   THEN "X_VALUE" END), 4)  AS "DIFF_FEMALE_MINUS_MALE"
+FROM HTAN_2.HTAN.SCRNASEQ_MSK_SCLC_COMBINED_SAMPLES_CURRENT
+WHERE "CELL_TYPE"        = 'epithelial cell'
+  AND "CLUSTERS"         = '41'
+  AND "DEVELOPMENT_STAGE" = '74-year-old human stage'
+  AND "SEX" IN ('female', 'male')
+GROUP BY "FEATURE_NAME"
+HAVING COUNT(DISTINCT "SEX") = 2          -- keep genes represented in both sexes
+ORDER BY "DIFF_FEMALE_MINUS_MALE" DESC
+LIMIT 20;

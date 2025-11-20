@@ -1,0 +1,1210 @@
+2025-11-14 22:50:08 - Thread-490 (execute) - INFO - itercount: 0
+2025-11-14 22:50:08 - Thread-490 (execute) - INFO - [Self-refine]
+Table full name: NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_TRIPS
+Column name: start_station_longitude Type: FLOAT Description: Start Station Longitude
+Column name: customer_plan Type: TEXT Description: The name of the plan that determines the rate charged for the trip
+Column name: birth_year Type: NUMBER Description: Year of Birth
+Column name: end_station_name Type: TEXT Description: End Station Name
+Column name: usertype Type: TEXT Description: User Type (Customer = 24-hour pass or 7-day pass user, Subscriber = Annual Member)
+Column name: gender Type: TEXT Description: Gender (unknown, male, female)
+Column name: starttime Type: NUMBER Description: Start Time, in NYC local time.
+Column name: bikeid Type: NUMBER Description: Bike ID
+Column name: stoptime Type: NUMBER Description: Stop Time, in NYC local time.
+Column name: start_station_id Type: NUMBER Description: Start Station ID
+Column name: end_station_latitude Type: FLOAT Description: End Station Latitude
+Column name: end_station_longitude Type: FLOAT Description: End Station Longitude
+Column name: start_station_name Type: TEXT Description: Start Station Name
+Column name: start_station_latitude Type: FLOAT Description: Start Station Latitude
+Column name: tripduration Type: NUMBER Description: Trip Duration (in seconds)
+Column name: end_station_id Type: NUMBER Description: End Station ID
+Sample rows:
+[{'tripduration': 1609, 'starttime': 1468270231000000, 'stoptime': 1468271840000000, 'start_station_id': 120, 'start_station_name': 'Lexington Ave & Classon Ave', 'start_station_latitude': 40.68676793, 'start_station_longitude': -73.95928168, 'end_station_id': 307, 'end_station_name': 'Canal St & Rutgers St', 'end_station_latitude': 40.71427487, 'end_station_longitude': -73.98990025, 'bikeid': 25672, 'usertype': 'Subscriber', 'birth_year': 1995, 'gender': 'female', 'customer_plan': ''}, {'tripduration': 1174, 'starttime': 1507990925000000, 'stoptime': 1507992100000000, 'start_station_id': 195, 'start_station_name': 'Liberty St & Broadway', 'start_station_latitude': 40.70905623, 'start_station_longitude': -74.01043382, 'end_station_id': 412, 'end_station_name': 'Forsyth St & Canal St', 'end_station_latitude': 40.7158155, 'end_station_longitude': -73.99422366, 'bikeid': 30676, 'usertype': 'Subscriber', 'birth_year': 1995, 'gender': 'female', 'customer_plan': ''}, {'tripduration': 1631, 'starttime': 1505328388000000, 'stoptime': 1505330019000000, 'start_station_id': 430, 'start_station_name': 'York St & Jay St', 'start_station_latitude': 40.7014851, 'start_station_longitude': -73.98656928, 'end_station_id': 455, 'end_station_name': '1 Ave & E 44 St', 'end_station_latitude': 40.75001986, 'end_station_longitude': -73.96905301, 'bikeid': 20702, 'usertype': 'Subscriber', 'birth_year': 1995, 'gender': 'female', 'customer_plan': ''}, {'tripduration': 393, 'starttime': 1502200470000000, 'stoptime': 1502200863000000, 'start_station_id': 3233, 'start_station_name': 'E 48 St & 5 Ave', 'start_station_latitude': 40.75724567911726, 'start_station_longitude': -73.97805914282799, 'end_station_id': 362, 'end_station_name': 'Broadway & W 37 St', 'end_station_latitude': 40.75172632, 'end_station_longitude': -73.98753523, 'bikeid': 21577, 'usertype': 'Subscriber', 'birth_year': 1995, 'gender': 'female', 'customer_plan': ''}, {'tripduration': 651, 'starttime': 1524485470888000, 'stoptime': 1524486122811000, 'start_station_id': 379, 'start_station_name': 'W 31 St & 7 Ave', 'start_station_latitude': 40.749156, 'start_station_longitude': -73.9916, 'end_station_id': 537, 'end_station_name': 'Lexington Ave & E 24 St', 'end_station_latitude': 40.74025878, 'end_station_longitude': -73.98409214, 'bikeid': 30984, 'usertype': 'Subscriber', 'birth_year': 1995, 'gender': 'female', 'customer_plan': ''}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_STATIONS
+Column name: latitude Type: FLOAT Description: The latitude of station. The field value must be a valid WGS 84 latitude in decimal degrees format.
+Column name: capacity Type: NUMBER Description: ANumber of total docking points installed at this station, both available and unavailable.
+Column name: rental_methods Type: TEXT Description: Array of enumerables containing the payment methods accepted at this station.
+Column name: is_renting Type: BOOLEAN Description: Is the station currently renting bikes?
+Column name: num_bikes_disabled Type: NUMBER Description: Number of disabled bikes at the station.
+Column name: station_id Type: TEXT Description: Unique identifier of a station.
+Column name: num_docks_available Type: NUMBER Description: Number of docks accepting bike returns.
+Column name: eightd_has_available_keys Type: BOOLEAN
+Column name: region_id Type: NUMBER Description: ID of the region where station is located.
+Column name: num_bikes_available Type: NUMBER Description: Number of bikes available for rental.
+Column name: is_installed Type: BOOLEAN Description: Is the station currently on the street?
+Column name: longitude Type: FLOAT Description: The longitude of station. The field value must be a valid WGS 84 latitude in decimal degrees format.
+Column name: eightd_has_key_dispenser Type: BOOLEAN
+Column name: name Type: TEXT Description: Public name of the station.
+Column name: short_name Type: TEXT Description: Short name or other type of identifier, as used by the data publisher.
+Column name: last_reported Type: NUMBER Description: Timestamp indicating the last time this station reported its status to the backend, in NYC local time.
+Column name: is_returning Type: BOOLEAN Description: Is the station accepting bike returns?
+Column name: num_docks_disabled Type: NUMBER Description: Number of empty but disabled dock points at the station.
+Sample rows:
+[{'station_id': '66dc0dab-0aca-11e7-82f6-3863bb44ef7c', 'name': 'W 59 St & 10 Ave', 'short_name': '7023.04', 'latitude': 40.770513, 'longitude': -73.988038, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 117, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': 1726578102000000}, {'station_id': '66db4282-0aca-11e7-82f6-3863bb44ef7c', 'name': 'W 11 St & 6 Ave', 'short_name': '5914.03', 'latitude': 40.73532427, 'longitude': -73.99800419, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 47, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': 1726661906000000}, {'station_id': '66ddb6d9-0aca-11e7-82f6-3863bb44ef7c', 'name': 'University Pl & E 8 St', 'short_name': '5755.14', 'latitude': 40.73143724085228, 'longitude': -73.99490341544151, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 79, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': 1727268154000000}, {'station_id': '9b70cbe2-25fc-42f8-b6e6-ac21ef248e4b', 'name': 'Brooklyn Ave & Dean St', 'short_name': '4131.03', 'latitude': 40.67669, 'longitude': -73.94437, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 19, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': 1725540317000000}, {'station_id': '821b19c1-ab13-4482-9580-770288a377a7', 'name': 'Madison Ave & E 51 St', 'short_name': '6659.09', 'latitude': 40.75863, 'longitude': -73.97513000000001, 'region_id': 71, 'rental_methods': 'KEY, CREDITCARD', 'capacity': 43, 'eightd_has_key_dispenser': False, 'num_bikes_available': 0, 'num_bikes_disabled': 0, 'num_docks_available': 0, 'num_docks_disabled': 0, 'is_installed': False, 'is_renting': False, 'is_returning': False, 'eightd_has_available_keys': False, 'last_reported': 1729013059000000}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.NOAA_GSOD.GSOD1931
+Column name: da Type: TEXT Description: The day
+Column name: fog Type: TEXT Description: Indicators (1 = yes, 0 = no/not reported) for the occurrence during the day
+Column name: slp Type: FLOAT Description: Mean sea level pressure for the day in millibars to tenths. Missing = 9999.9
+Column name: dewp Type: FLOAT Description: Mean dew point for the day in degreesm Fahrenheit to tenths.  Missing = 9999.9
+Column name: snow_ice_pellets Type: TEXT Description: Indicators (1 = yes, 0 = no/not reported) for the occurrence during the day
+Column name: wdsp Type: TEXT Description: Mean wind speed for the day in knots to tenths. Missing = 999.9
+Column name: count_stp Type: NUMBER Description: Number of observations used in calculating mean station pressure
+Column name: stp Type: FLOAT Description: Mean station pressure for the day in millibars to tenths. Missing = 9999.9
+Column name: flag_prcp Type: TEXT Description: A = 1 report of 6-hour precipitation amount
+B = Summation of 2 reports of 6-hour precipitation amount
+C = Summation of 3 reports of 6-hour precipitation amount
+D = Summation of 4 reports of 6-hour precipitation amount
+E = 1 report of 12-hour precipitation amount
+F = Summation of 2 reports of 12-hour precipitation amount
+G = 1 report of 24-hour precipitation amount
+H = Station reported '0' as the amount for the day (eg, from 6-hour reports), but also reported at least one occurrence of precipitation in hourly observations--this could indicate a trace occurred, but should be considered as incomplete data for the day.
+I = Station did not report any precip data for the day and did not report any occurrences of precipitation in its hourly observations--it's still possible that precip occurred but was not reported
+Column name: tornado_funnel_cloud Type: TEXT Description: Indicators (1 = yes, 0 = no/not reported) for the occurrence during the day
+Column name: min Type: FLOAT Description: Minimum temperature reported during the day in Fahrenheit to tenths--time of min temp report varies by country and region, so this will sometimes not be the min for the calendar day. Missing = 9999.9
+Column name: hail Type: TEXT Description: Indicators (1 = yes, 0 = no/not reported) for the occurrence during the day
+Column name: wban Type: TEXT Description: WBAN number where applicable--this is the historical "Weather Bureau Air Force Navy" number - with WBAN being the acronym
+Column name: count_wdsp Type: TEXT Description: Number of observations used in calculating mean wind speed
+Column name: prcp Type: FLOAT Description: Total precipitation (rain and/or melted snow) reported during the day in inches and hundredths; will usually not end with the midnight observation--i.e., may include latter part of previous day. 
+.00 indicates no measurable precipitation (includes a trace).
+Missing = 99.99
+Note: Many stations do not report '0' on days with no precipitation--therefore, '99.99' will often appear on these days. Also, for example, a station may only report a 6-hour amount for the period during which rain fell. See Flag field for source of data
+Column name: mxpsd Type: TEXT Description: Maximum sustained wind speed reported for the day in knots to tenths. Missing = 999.9
+Column name: stn Type: TEXT Description: Station number (WMO/DATSAV3 number) for the location
+Column name: count_temp Type: NUMBER Description: Number of observations used in calculating mean temperature
+Column name: max Type: FLOAT Description: Maximum temperature reported during the day in Fahrenheit to tenths--time of max temp report varies by country and region, so this will sometimes not be the max for the calendar day. Missing = 9999.9
+Column name: thunder Type: TEXT Description: Indicators (1 = yes, 0 = no/not reported) for the occurrence during the day
+Column name: count_visib Type: NUMBER Description: Number of observations used in calculating mean visibility
+Column name: rain_drizzle Type: TEXT Description: Indicators (1 = yes, 0 = no/not reported) for the occurrence during the day
+Column name: count_slp Type: NUMBER Description: Number of observations used in calculating mean sea level pressure
+Column name: count_dewp Type: NUMBER Description: Number of observations used in calculating mean dew point
+Column name: gust Type: FLOAT Description: Maximum wind gust reported for the day in knots to tenths. Missing = 999.9
+Column name: temp Type: FLOAT Description: Mean temperature for the day in degrees Fahrenheit to tenths. Missing = 9999.9
+Column name: mo Type: TEXT Description: The month
+Column name: visib Type: FLOAT Description: Mean visibility for the day in miles to tenths.  Missing = 999.9
+Column name: flag_max Type: TEXT Description: Blank indicates max temp was taken from the explicit max temp report and not from the 'hourly' data.
+* indicates max temp was  derived from the hourly data (i.e., highest hourly or synoptic-reported temperature)
+Column name: flag_min Type: TEXT Description: Blank indicates min temp was taken from the explicit min temp report and not from the 'hourly' data.
+* indicates min temp was derived from the hourly data (i.e., lowest hourly or synoptic-reported temperature)
+Column name: year Type: TEXT Description: The year
+Column name: sndp Type: FLOAT Description: Snow depth in inches to tenths--last report for the day if reported more thanonce. Missing = 999.9
+Note: Most stations do not report '0' ondays with no snow on the ground--therefore, '999.9' will often appear on these days
+Some other tables have the similar structure: ['GSOD1931', 'GSOD1932', 'GSOD1936', 'GSOD1942', 'GSOD1945', 'GSOD1947', 'GSOD1975', 'GSOD1977', 'GSOD1981', 'GSOD1991', 'GSOD2012', 'GSOD1957', 'GSOD1960', 'GSOD1966', 'GSOD2001', 'GSOD2002', 'GSOD2009', 'GSOD2018', 'GSOD2019', 'GSOD2022', 'GSOD1968', 'GSOD1972', 'GSOD1976', 'GSOD2000', 'GSOD1985', 'GSOD2010', 'GSOD2017', 'GSOD1979', 'GSOD1933', 'GSOD1939', 'GSOD1941', 'GSOD1943', 'GSOD1948', 'GSOD1949', 'GSOD1955', 'GSOD1965', 'GSOD1969', 'GSOD1978', 'GSOD2006', 'GSOD2023', 'GSOD2024', 'GSOD1962', 'GSOD1987', 'GSOD2007', 'GSOD2011', 'GSOD2020', 'GSOD2015', 'GSOD1946', 'GSOD1971', 'GSOD1929', 'GSOD1934', 'GSOD1940', 'GSOD1951', 'GSOD1953', 'GSOD1954', 'GSOD1961', 'GSOD1974', 'GSOD1983', 'GSOD1986', 'GSOD1990', 'GSOD2003', 'GSOD2005', 'GSOD1952', 'GSOD1956', 'GSOD1984', 'GSOD1988', 'GSOD2016', 'GSOD1938', 'GSOD1930', 'GSOD1937', 'GSOD1950', 'GSOD1963', 'GSOD1964', 'GSOD1982', 'GSOD1989', 'GSOD1993', 'GSOD1998', 'GSOD1999', 'GSOD2013', 'GSOD2014', 'GSOD1935', 'GSOD1958', 'GSOD1959', 'GSOD1967', 'GSOD1970', 'GSOD1973', 'GSOD1992', 'GSOD1995', 'GSOD2004', 'GSOD2008', 'GSOD1997', 'GSOD1944', 'GSOD1980', 'GSOD1996', 'GSOD2021', 'GSOD1994']
+Sample rows:
+[{'stn': '030910', 'wban': '99999', 'year': '1931', 'mo': '01', 'da': '12', 'temp': 36.7, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 1001.8, 'count_slp': 4, 'stp': 9999.9, 'count_stp': 0, 'visib': 5.9, 'count_visib': 4, 'wdsp': '3.5', 'count_wdsp': '4', 'mxpsd': '8.9', 'gust': 999.9, 'max': 50.0, 'flag_max': None, 'min': 34.0, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '1', 'snow_ice_pellets': '0', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '030910', 'wban': '99999', 'year': '1931', 'mo': '08', 'da': '18', 'temp': 55.8, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 1005.0, 'count_slp': 4, 'stp': 9999.9, 'count_stp': 0, 'visib': 7.5, 'count_visib': 4, 'wdsp': '6.0', 'count_wdsp': '4', 'mxpsd': '8.9', 'gust': 999.9, 'max': 60.1, 'flag_max': None, 'min': 51.1, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '1', 'snow_ice_pellets': '0', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '030910', 'wban': '99999', 'year': '1931', 'mo': '09', 'da': '23', 'temp': 53.2, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 1030.9, 'count_slp': 4, 'stp': 9999.9, 'count_stp': 0, 'visib': 12.4, 'count_visib': 4, 'wdsp': '8.9', 'count_wdsp': '4', 'mxpsd': '8.9', 'gust': 999.9, 'max': 63.0, 'flag_max': None, 'min': 51.1, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '1', 'snow_ice_pellets': '0', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '030910', 'wban': '99999', 'year': '1931', 'mo': '11', 'da': '07', 'temp': 47.8, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 997.6, 'count_slp': 4, 'stp': 9999.9, 'count_stp': 0, 'visib': 2.5, 'count_visib': 4, 'wdsp': '5.4', 'count_wdsp': '4', 'mxpsd': '8.9', 'gust': 999.9, 'max': 51.1, 'flag_max': None, 'min': 46.0, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '1', 'snow_ice_pellets': '0', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '030910', 'wban': '99999', 'year': '1931', 'mo': '12', 'da': '25', 'temp': 44.7, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 1021.6, 'count_slp': 4, 'stp': 9999.9, 'count_stp': 0, 'visib': 7.8, 'count_visib': 4, 'wdsp': '7.0', 'count_wdsp': '4', 'mxpsd': '8.9', 'gust': 999.9, 'max': 61.0, 'flag_max': None, 'min': 37.0, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '1', 'snow_ice_pellets': '0', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.NOAA_GSOD.STATIONS
+Column name: elev Type: TEXT
+Column name: country Type: TEXT
+Column name: usaf Type: TEXT
+Column name: lon Type: FLOAT
+Column name: call Type: TEXT
+Column name: wban Type: TEXT
+Column name: name Type: TEXT
+Column name: begin Type: TEXT
+Column name: state Type: TEXT
+Column name: lat Type: FLOAT
+Column name: end Type: TEXT
+Sample rows:
+[{'usaf': '007018', 'wban': '99999', 'name': 'WXPOD 7018                   ', 'country': None, 'state': None, 'call': None, 'lat': 0.0, 'lon': 0.0, 'elev': '+7018.0', 'begin': '20110309', 'end': '20130730'}, {'usaf': '008307', 'wban': '99999', 'name': 'WXPOD 8318                   ', 'country': 'AF', 'state': None, 'call': None, 'lat': 0.0, 'lon': 0.0, 'elev': '+8318.0', 'begin': '20100421', 'end': '20100421'}, {'usaf': '010017', 'wban': '99999', 'name': 'FRIGG', 'country': 'NO', 'state': None, 'call': 'ENFR', 'lat': 59.98, 'lon': 2.25, 'elev': '+0048.0', 'begin': '19880320', 'end': '20050228'}, {'usaf': '010071', 'wban': '99999', 'name': 'LONGYEARBYEN', 'country': 'SV', 'state': None, 'call': None, 'lat': 78.217, 'lon': 15.583, 'elev': '+0037.0', 'begin': '20050210', 'end': '20050210'}, {'usaf': '010190', 'wban': '99999', 'name': 'SVARTTANGEN', 'country': 'NO', 'state': None, 'call': None, 'lat': 77.517, 'lon': 20.817, 'elev': '+0020.0', 'begin': '20100825', 'end': '20140523'}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ADJACENT_COUNTIES
+Column name: neighbors_fips_code Type: VARIANT
+Column name: county_fips_code Type: TEXT
+Column name: neighbors Type: VARIANT
+Column name: neighbors_state Type: VARIANT
+Column name: state Type: TEXT
+Column name: county Type: TEXT
+Sample rows:
+[{'county': 'Audubon County', 'state': 'Iowa', 'county_fips_code': '19009', 'neighbors': '[\n  "Shelby",\n  "Adair",\n  "Guthrie",\n  "Crawford",\n  "Cass",\n  "Carroll"\n]', 'neighbors_state': '[\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa"\n]', 'neighbors_fips_code': '[\n  "19165",\n  "19001",\n  "19077",\n  "19047",\n  "19029",\n  "19027"\n]'}, {'county': 'Bremer County', 'state': 'Iowa', 'county_fips_code': '19017', 'neighbors': '[\n  "Floyd",\n  "Chickasaw",\n  "Buchanan",\n  "Butler",\n  "Fayette",\n  "Black Hawk"\n]', 'neighbors_state': '[\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa"\n]', 'neighbors_fips_code': '[\n  "19067",\n  "19037",\n  "19019",\n  "19023",\n  "19065",\n  "19013"\n]'}, {'county': 'Cedar County', 'state': 'Iowa', 'county_fips_code': '19031', 'neighbors': '[\n  "Scott",\n  "Jones",\n  "Clinton",\n  "Johnson",\n  "Muscatine",\n  "Linn"\n]', 'neighbors_state': '[\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa"\n]', 'neighbors_fips_code': '[\n  "19163",\n  "19105",\n  "19045",\n  "19103",\n  "19139",\n  "19113"\n]'}, {'county': 'Grundy County', 'state': 'Iowa', 'county_fips_code': '19075', 'neighbors': '[\n  "Franklin",\n  "Hardin",\n  "Butler",\n  "Marshall",\n  "Black Hawk",\n  "Tama"\n]', 'neighbors_state': '[\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa"\n]', 'neighbors_fips_code': '[\n  "19069",\n  "19083",\n  "19023",\n  "19127",\n  "19013",\n  "19171"\n]'}, {'county': 'Hamilton County', 'state': 'Iowa', 'county_fips_code': '19079', 'neighbors': '[\n  "Boone",\n  "Hardin",\n  "Story",\n  "Wright",\n  "Webster",\n  "Franklin"\n]', 'neighbors_state': '[\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa",\n  "Iowa"\n]', 'neighbors_fips_code': '[\n  "19015",\n  "19083",\n  "19169",\n  "19197",\n  "19187",\n  "19069"\n]'}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.CNECTA
+Column name: lsad Type: TEXT
+Column name: geo_id Type: TEXT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: cnecta_geom Type: BINARY
+Column name: int_point_lat Type: FLOAT
+Column name: int_point_lon Type: FLOAT
+Column name: area_water_meters Type: NUMBER
+Column name: name_lsad Type: TEXT
+Column name: name Type: TEXT
+Column name: cnecta_fips_code Type: TEXT
+Column name: area_land_meters Type: NUMBER
+Sample rows:
+[{'geo_id': '710', 'cnecta_fips_code': '710', 'name': 'Augusta-Waterville, ME', 'name_lsad': 'Augusta-Waterville, ME Combined NECTA', 'lsad': 'M4', 'mtfcc_feature_class_code': 'G3200', 'area_land_meters': 2155036649, 'area_water_meters': 183936850, 'int_point_lat': 44.4092939, 'int_point_lon': -69.6901717, 'cnecta_geom': "bytearray(b'...')"}, {'geo_id': '775', 'cnecta_fips_code': '775', 'name': 'Portland-Lewiston-South Portland, ME', 'name_lsad': 'Portland-Lewiston-South Portland, ME Combined NECTA', 'lsad': 'M4', 'mtfcc_feature_class_code': 'G3200', 'area_land_meters': 6254813062, 'area_water_meters': 1537827560, 'int_point_lat': 43.8562034, 'int_point_lon': -70.3192682, 'cnecta_geom': "bytearray(b'...')"}, {'geo_id': '770', 'cnecta_fips_code': '770', 'name': 'Pittsfield-North Adams, MA-VT', 'name_lsad': 'Pittsfield-North Adams, MA-VT Combined NECTA', 'lsad': 'M4', 'mtfcc_feature_class_code': 'G3200', 'area_land_meters': 1524389768, 'area_water_meters': 24514153, 'int_point_lat': 42.5337519, 'int_point_lon': -73.1678825, 'cnecta_geom': "bytearray(b'...')"}, {'geo_id': '790', 'cnecta_fips_code': '790', 'name': 'Springfield-Hartford-East Hartford, MA-CT', 'name_lsad': 'Springfield-Hartford-East Hartford, MA-CT Combined NECTA', 'lsad': 'M4', 'mtfcc_feature_class_code': 'G3200', 'area_land_meters': 8710006868, 'area_water_meters': 256922043, 'int_point_lat': 42.0359069, 'int_point_lon': -72.6213616, 'cnecta_geom': "bytearray(b'...')"}, {'geo_id': '725', 'cnecta_fips_code': '725', 'name': 'Lebanon-Claremont, NH-VT', 'name_lsad': 'Lebanon-Claremont, NH-VT Combined NECTA', 'lsad': 'M4', 'mtfcc_feature_class_code': 'G3200', 'area_land_meters': 3031319652, 'area_water_meters': 58476158, 'int_point_lat': 43.6727226, 'int_point_lon': -72.2484543, 'cnecta_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.CONGRESS_DISTRICT_116
+Column name: lsad_name Type: TEXT
+Column name: lsad_code Type: TEXT
+Column name: congress_session Type: TEXT
+Column name: district_geom Type: BINARY
+Column name: int_point_lon Type: FLOAT
+Column name: state_fips_code Type: TEXT
+Column name: geo_id Type: TEXT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: area_water_meters Type: NUMBER
+Column name: int_point_lat Type: FLOAT
+Column name: district_fips_code Type: TEXT
+Column name: int_point_geom Type: BINARY
+Column name: area_land_meters Type: NUMBER
+Column name: functional_status Type: BOOLEAN
+Sample rows:
+[{'geo_id': '5308', 'state_fips_code': '53', 'district_fips_code': '08', 'lsad_name': 'Congressional District 8', 'lsad_code': 'C2', 'congress_session': '116', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 19060921511, 'area_water_meters': 369956145, 'int_point_lat': 47.3623847, 'int_point_lon': -121.0393849, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '2708', 'state_fips_code': '27', 'district_fips_code': '08', 'lsad_name': 'Congressional District 8', 'lsad_code': 'C2', 'congress_session': '116', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 72282135057, 'area_water_meters': 12448157466, 'int_point_lat': 47.250337, 'int_point_lon': -92.9638699, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '3503', 'state_fips_code': '35', 'district_fips_code': '03', 'lsad_name': 'Congressional District 3', 'lsad_code': 'C2', 'congress_session': '116', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 116459869207, 'area_water_meters': 302596186, 'int_point_lat': 36.0098523, 'int_point_lon': -105.831857, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '2003', 'state_fips_code': '20', 'district_fips_code': '03', 'lsad_name': 'Congressional District 3', 'lsad_code': 'C2', 'congress_session': '116', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 1961871514, 'area_water_meters': 32773681, 'int_point_lat': 38.8950035, 'int_point_lon': -94.7906431, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '2804', 'state_fips_code': '28', 'district_fips_code': '04', 'lsad_name': 'Congressional District 4', 'lsad_code': 'C2', 'congress_session': '116', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 20834144359, 'area_water_meters': 2218354350, 'int_point_lat': 30.9941864, 'int_point_lon': -89.0903341, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.NWS_FORECAST_REGIONS
+Column name: fe_area Type: TEXT
+Column name: name Type: TEXT
+Column name: cwa Type: TEXT
+Column name: shape_geometry Type: BINARY
+Column name: shortname Type: TEXT
+Column name: lon Type: FLOAT
+Column name: state_zone Type: TEXT
+Column name: state Type: TEXT
+Column name: zone Type: TEXT
+Column name: time_zone Type: TEXT
+Column name: lat Type: FLOAT
+Sample rows:
+[{'state': 'MI', 'cwa': 'MQT', 'time_zone': 'E', 'fe_area': 'wu', 'zone': '001', 'name': 'Keweenaw', 'state_zone': 'MI001', 'lon': -88.4287, 'lat': 47.6104, 'shortname': 'Keweenaw', 'shape_geometry': "bytearray(b'...')"}, {'state': 'MI', 'cwa': 'MQT', 'time_zone': 'E', 'fe_area': 'wu', 'zone': '002', 'name': 'Ontonagon', 'state_zone': 'MI002', 'lon': -89.315, 'lat': 46.6644, 'shortname': 'Ontonagon', 'shape_geometry': "bytearray(b'...')"}, {'state': 'MI', 'cwa': 'MQT', 'time_zone': 'E', 'fe_area': 'nr', 'zone': '005', 'name': 'Marquette', 'state_zone': 'MI005', 'lon': -87.6415, 'lat': 46.4314, 'shortname': 'Marquette', 'shape_geometry': "bytearray(b'...')"}, {'state': 'MI', 'cwa': 'MQT', 'time_zone': 'E', 'fe_area': 'nr', 'zone': '006', 'name': 'Alger', 'state_zone': 'MI006', 'lon': -86.6018, 'lat': 46.4099, 'shortname': 'Alger', 'shape_geometry': "bytearray(b'...')"}, {'state': 'MI', 'cwa': 'MQT', 'time_zone': 'C', 'fe_area': 'sr', 'zone': '011', 'name': 'Dickinson', 'state_zone': 'MI011', 'lon': -87.8704, 'lat': 46.0091, 'shortname': 'Dickinson', 'shape_geometry': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.COASTLINE
+Column name: coastline_geom Type: BINARY
+Column name: name Type: TEXT
+Sample rows:
+[{'name': 'Atlantic', 'coastline_geom': "bytearray(b'...')"}, {'name': 'Atlantic', 'coastline_geom': "bytearray(b'...')"}, {'name': 'Atlantic', 'coastline_geom': "bytearray(b'...')"}, {'name': 'Atlantic', 'coastline_geom': "bytearray(b'...')"}, {'name': 'Atlantic', 'coastline_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.CSA
+Column name: internal_point_lon Type: FLOAT
+Column name: internal_point_geom Type: BINARY
+Column name: geo_id Type: TEXT
+Column name: internal_point_lat Type: FLOAT
+Column name: lsad_name Type: TEXT
+Column name: area_water_meters Type: FLOAT
+Column name: area_land_meters Type: FLOAT
+Column name: msa_lsad_code Type: TEXT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: name Type: TEXT
+Column name: csa_geom Type: BINARY
+Column name: csa_code Type: TEXT
+Sample rows:
+[{'geo_id': '108', 'csa_code': '108', 'name': 'Amarillo-Pampa-Borger, TX', 'lsad_name': 'Amarillo-Pampa-Borger, TX CSA', 'msa_lsad_code': 'M0', 'mtfcc_feature_class_code': 'G3100', 'area_land_meters': 20428899559.0, 'area_water_meters': 115547029.0, 'internal_point_lon': -101.5947616, 'internal_point_lat': 35.3963177, 'internal_point_geom': "bytearray(b'...')", 'csa_geom': "bytearray(b'...')"}, {'geo_id': '142', 'csa_code': '142', 'name': 'Birmingham-Hoover-Talladega, AL', 'lsad_name': 'Birmingham-Hoover-Talladega, AL CSA', 'msa_lsad_code': 'M0', 'mtfcc_feature_class_code': 'G3100', 'area_land_meters': 17485172162.0, 'area_water_meters': 347190038.0, 'internal_point_lon': -86.7482873, 'internal_point_lat': 33.5274555, 'internal_point_geom': "bytearray(b'...')", 'csa_geom': "bytearray(b'...')"}, {'geo_id': '160', 'csa_code': '160', 'name': 'Buffalo-Cheektowaga-Olean, NY', 'lsad_name': 'Buffalo-Cheektowaga-Olean, NY CSA', 'msa_lsad_code': 'M0', 'mtfcc_feature_class_code': 'G3100', 'area_land_meters': 7441960512.0, 'area_water_meters': 2112550760.0, 'internal_point_lon': -78.739697, 'internal_point_lat': 42.7528032, 'internal_point_geom': "bytearray(b'...')", 'csa_geom': "bytearray(b'...')"}, {'geo_id': '444', 'csa_code': '444', 'name': 'Pueblo-Cañon City, CO', 'lsad_name': 'Pueblo-Cañon City, CO CSA', 'msa_lsad_code': 'M0', 'mtfcc_feature_class_code': 'G3100', 'area_land_meters': 10150629225.0, 'area_water_meters': 32454825.0, 'internal_point_lon': -104.8591613, 'internal_point_lat': 38.2835543, 'internal_point_geom': "bytearray(b'...')", 'csa_geom': "bytearray(b'...')"}, {'geo_id': '384', 'csa_code': '384', 'name': 'Monroe-Ruston, LA', 'lsad_name': 'Monroe-Ruston, LA CSA', 'msa_lsad_code': 'M0', 'mtfcc_feature_class_code': 'G3100', 'area_land_meters': 7132860794.0, 'area_water_meters': 159703707.0, 'internal_point_lon': -92.2122365, 'internal_point_lat': 32.7100624, 'internal_point_geom': "bytearray(b'...')", 'csa_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.NATIONAL_OUTLINE
+Column name: aff_geo_id Type: TEXT
+Column name: us_outline_geom Type: BINARY
+Column name: name Type: TEXT
+Column name: geo_id Type: TEXT
+Sample rows:
+[{'us_outline_geom': "bytearray(b'...')", 'aff_geo_id': '0100000US', 'geo_id': 'US', 'name': 'United States'}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ADJACENT_STATES
+Column name: state Type: TEXT
+Column name: neighbors_fips_code Type: VARIANT
+Column name: state_fips_code Type: TEXT
+Column name: state_name Type: TEXT
+Column name: neighbors_state Type: VARIANT
+Sample rows:
+[{'state': 'AZ', 'state_name': 'Arizona', 'state_fips_code': '04', 'neighbors_state': '[\n  "Nevada",\n  "New Mexico",\n  "Colorado",\n  "California",\n  "Utah"\n]', 'neighbors_fips_code': '[\n  "32",\n  "35",\n  "08",\n  "06",\n  "49"\n]'}, {'state': 'CA', 'state_name': 'California', 'state_fips_code': '06', 'neighbors_state': '[\n  "Arizona",\n  "Nevada",\n  "Oregon"\n]', 'neighbors_fips_code': '[\n  "04",\n  "32",\n  "41"\n]'}, {'state': 'CT', 'state_name': 'Connecticut', 'state_fips_code': '09', 'neighbors_state': '[\n  "Rhode Island",\n  "New York",\n  "Massachusetts"\n]', 'neighbors_fips_code': '[\n  "44",\n  "36",\n  "25"\n]'}, {'state': 'FL', 'state_name': 'Florida', 'state_fips_code': '12', 'neighbors_state': '[\n  "Alabama",\n  "Georgia"\n]', 'neighbors_fips_code': '[\n  "01",\n  "13"\n]'}, {'state': 'KS', 'state_name': 'Kansas', 'state_fips_code': '20', 'neighbors_state': '[\n  "Missouri",\n  "Nebraska",\n  "Colorado",\n  "Oklahoma"\n]', 'neighbors_fips_code': '[\n  "29",\n  "31",\n  "08",\n  "40"\n]'}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.CONGRESS_DISTRICT_115
+Column name: congress_session Type: TEXT
+Column name: district_geom Type: BINARY
+Column name: functional_status Type: BOOLEAN
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: geo_id Type: TEXT
+Column name: lsad_code Type: TEXT
+Column name: area_water_meters Type: NUMBER
+Column name: int_point_geom Type: BINARY
+Column name: state_fips_code Type: TEXT
+Column name: lsad_name Type: TEXT
+Column name: area_land_meters Type: NUMBER
+Column name: district_fips_code Type: TEXT
+Column name: int_point_lon Type: FLOAT
+Column name: int_point_lat Type: FLOAT
+Sample rows:
+[{'geo_id': '4824', 'state_fips_code': '48', 'district_fips_code': '24', 'lsad_name': 'Congressional District 24', 'lsad_code': 'C2', 'congress_session': '115', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 680637799, 'area_water_meters': 23080473, 'int_point_lat': 32.9194727, 'int_point_lon': -97.0127238, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '3625', 'state_fips_code': '36', 'district_fips_code': '25', 'lsad_name': 'Congressional District 25', 'lsad_code': 'C2', 'congress_session': '115', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 1321389767, 'area_water_meters': 1831700038, 'int_point_lat': 43.3233952, 'int_point_lon': -77.715489, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '0626', 'state_fips_code': '06', 'district_fips_code': '26', 'lsad_name': 'Congressional District 26', 'lsad_code': 'C2', 'congress_session': '115', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 2432290793, 'area_water_meters': 807145392, 'int_point_lat': 34.1670228, 'int_point_lon': -119.1299548, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '3626', 'state_fips_code': '36', 'district_fips_code': '26', 'lsad_name': 'Congressional District 26', 'lsad_code': 'C2', 'congress_session': '115', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 567573235, 'area_water_meters': 35617896, 'int_point_lat': 42.9618255, 'int_point_lon': -78.8409831, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}, {'geo_id': '1226', 'state_fips_code': '12', 'district_fips_code': '26', 'lsad_name': 'Congressional District 26', 'lsad_code': 'C2', 'congress_session': '115', 'mtfcc_feature_class_code': 'G5200', 'functional_status': False, 'area_land_meters': 5657950451, 'area_water_meters': 7736018255, 'int_point_lat': 25.1707427, 'int_point_lon': -81.0952687, 'int_point_geom': "bytearray(b'...')", 'district_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.METROPOLITAN_DIVISIONS
+Column name: area_land_meters Type: FLOAT
+Column name: csa_code Type: TEXT
+Column name: name Type: TEXT
+Column name: internal_point_geom Type: BINARY
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: internal_point_latitude Type: FLOAT
+Column name: geo_id Type: TEXT
+Column name: area_water_meters Type: FLOAT
+Column name: lsad_code Type: TEXT
+Column name: internal_point_longitude Type: FLOAT
+Column name: metdiv_geom Type: BINARY
+Column name: cbsa_code Type: TEXT
+Column name: metdiv_code Type: TEXT
+Column name: lsad_name Type: TEXT
+Sample rows:
+[{'geo_id': '1446040484', 'csa_code': '148', 'cbsa_code': '14460', 'metdiv_code': '40484', 'name': 'Rockingham County-Strafford County, NH', 'lsad_name': 'Rockingham County-Strafford County, NH Metro Division', 'lsad_code': 'M3', 'mtfcc_feature_class_code': 'G3120', 'area_land_meters': 2752787746.0, 'area_water_meters': 297798686.0, 'internal_point_latitude': 43.0866384, 'internal_point_longitude': -71.0697777, 'internal_point_geom': "bytearray(b'...')", 'metdiv_geom': "bytearray(b'...')"}, {'geo_id': '1698029404', 'csa_code': '176', 'cbsa_code': '16980', 'metdiv_code': '29404', 'name': 'Lake County-Kenosha County, IL-WI', 'lsad_name': 'Lake County-Kenosha County, IL-WI Metro Division', 'lsad_code': 'M3', 'mtfcc_feature_class_code': 'G3120', 'area_land_meters': 1853770821.0, 'area_water_meters': 3643100055.0, 'internal_point_latitude': 42.326441, 'internal_point_longitude': -87.435976, 'internal_point_geom': "bytearray(b'...')", 'metdiv_geom': "bytearray(b'...')"}, {'geo_id': '1698016984', 'csa_code': '176', 'cbsa_code': '16980', 'metdiv_code': '16984', 'name': 'Chicago-Naperville-Evanston, IL', 'lsad_name': 'Chicago-Naperville-Evanston, IL Metro Division', 'lsad_code': 'M3', 'mtfcc_feature_class_code': 'G3120', 'area_land_meters': 8106872583.0, 'area_water_meters': 1895264519.0, 'internal_point_latitude': 41.7921868, 'internal_point_longitude': -87.9717839, 'internal_point_geom': "bytearray(b'...')", 'metdiv_geom': "bytearray(b'...')"}, {'geo_id': '1910023104', 'csa_code': '206', 'cbsa_code': '19100', 'metdiv_code': '23104', 'name': 'Fort Worth-Arlington-Grapevine, TX', 'lsad_name': 'Fort Worth-Arlington-Grapevine, TX Metro Division', 'lsad_code': 'M3', 'mtfcc_feature_class_code': 'G3120', 'area_land_meters': 8797655052.0, 'area_water_meters': 188051180.0, 'internal_point_latitude': 32.8073714, 'internal_point_longitude': -97.5371593, 'internal_point_geom': "bytearray(b'...')", 'metdiv_geom': "bytearray(b'...')"}, {'geo_id': '3108011244', 'csa_code': '348', 'cbsa_code': '31080', 'metdiv_code': '11244', 'name': 'Anaheim-Santa Ana-Irvine, CA', 'lsad_name': 'Anaheim-Santa Ana-Irvine, CA Metro Division', 'lsad_code': 'M3', 'mtfcc_feature_class_code': 'G3120', 'area_land_meters': 2053367783.0, 'area_water_meters': 401931862.0, 'internal_point_latitude': 33.6756872, 'internal_point_longitude': -117.7772068, 'internal_point_geom': "bytearray(b'...')", 'metdiv_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.RAILWAYS
+Column name: railway_geom Type: TEXT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: geo_id Type: NUMBER
+Column name: full_name Type: TEXT
+Sample rows:
+[{'geo_id': 11094844118, 'full_name': 'Louisville and Nashville RR', 'mtfcc_feature_class_code': 'R1011', 'railway_geom': '{"type":"LineString","coordinates":[[-85.756163,30.789894],[-85.749904,30.79131299999999],[-85.74871499999999,30.79155899999999],[-85.74010599999998,30.79322499999998],[-85.73695699999999,30.793934],[-85.736812,30.79396699999999],[-85.73513699999999,30.79429],[-85.73469899999999,30.79452799999998],[-85.730451,30.79541499999998],[-85.72664999999999,30.79618299999999],[-85.72593499999999,30.79632699999999],[-85.72435899999999,30.79647599999999],[-85.72298599999999,30.79634799999999],[-85.72159299999998,30.79626999999998],[-85.71938999999999,30.79606399999999],[-85.71445399999998,30.79571999999998],[-85.712805,30.79557799999998],[-85.70494399999998,30.79490399999998],[-85.70237899999999,30.794684],[-85.69897499999999,30.79436199999998],[-85.69579699999998,30.79413699999998],[-85.69317199999999,30.79394299999998],[-85.69315299999998,30.79394199999999],[-85.69268699999999,30.79390899999998],[-85.687477,30.79337899999999],[-85.687269,30.793357],[-85.68602199999999,30.79321999999999],[-85.68544699999999,30.79305399999999],[-85.68430099999999,30.79246399999999],[-85.682254,30.79156399999999],[-85.68119799999999,30.79102299999999],[-85.67966099999999,30.79060999999999],[-85.67925599999999,30.79042499999999],[-85.67851499999999,30.79003999999999],[-85.67802799999998,30.789894],[-85.67657599999998,30.78939699999999],[-85.67636199999998,30.78932399999999],[-85.67630099999999,30.78930099999999],[-85.67516999999999,30.78899699999999],[-85.67499099999999,30.788971],[-85.67383199999999,30.78895199999999],[-85.67349,30.78893499999999],[-85.6717,30.78890099999999],[-85.66587799999999,30.78866299999998],[-85.664478,30.78854299999999],[-85.66319799999999,30.78843399999999],[-85.65897599999999,30.78829299999999],[-85.65772599999998,30.78825999999999],[-85.65634599999998,30.78814599999999],[-85.65557699999998,30.78805199999999],[-85.654279,30.78769199999998],[-85.65321899999999,30.78709299999998],[-85.652529,30.78670299999999],[-85.64852299999999,30.78403699999999],[-85.64778599999999,30.78358499999999],[-85.64506,30.78218199999999],[-85.64343399999999,30.78158799999999],[-85.64301199999999,30.781485],[-85.63862499999999,30.78134799999999],[-85.633977,30.781143],[-85.63143499999998,30.78096299999998],[-85.62466499999997,30.780507],[-85.62380899999998,30.78045299999999],[-85.61868499999998,30.78008499999998],[-85.61534199999998,30.77968399999998]]}'}, {'geo_id': 110168314233, 'full_name': 'Louisville and Nashville RR', 'mtfcc_feature_class_code': 'R1011', 'railway_geom': '{"type":"LineString","coordinates":[[-86.88663299999998,41.08432899999999],[-86.886527,41.08253899999999],[-86.886476,41.08166599999999],[-86.88644599999999,41.08072599999999],[-86.886437,41.07983],[-86.88639599999999,41.07893699999999],[-86.88622399999998,41.07485499999998],[-86.88606099999998,41.07129199999998],[-86.88602699999998,41.06489099999999],[-86.88579099999998,41.056159],[-86.88535499999999,41.04620599999999],[-86.885333,41.04552899999999],[-86.88475499999999,41.02705999999999],[-86.884726,41.026021],[-86.88431199999999,41.01562399999999],[-86.884151,41.01248199999999],[-86.88374499999999,41.00551399999999],[-86.88369799999999,41.00463699999999],[-86.88366399999999,41.00250899999999],[-86.88362899999999,41.000039],[-86.88325299999999,40.99828799999999],[-86.88332599999998,40.99808499999999],[-86.88297,40.988005],[-86.882913,40.98750499999999]]}'}, {'geo_id': 110194697259, 'full_name': 'Louisville and Nashville RR', 'mtfcc_feature_class_code': 'R1011', 'railway_geom': '{"type":"LineString","coordinates":[[-89.45165399999999,38.37588099999998],[-89.45124899999999,38.375692],[-89.45003699999998,38.37512499999999],[-89.44963299999999,38.37493699999999],[-89.44701499999997,38.37370399999998],[-89.44075699999999,38.37075899999998],[-89.43915499999998,38.37002499999999],[-89.43652499999998,38.36881999999998],[-89.43456599999999,38.36792299999999],[-89.43027099999999,38.36595599999999],[-89.42869899999998,38.365217],[-89.42674999999998,38.36430199999999]]}'}, {'geo_id': 110230920977, 'full_name': 'Louisville and Nashville RR', 'mtfcc_feature_class_code': 'R1011', 'railway_geom': '{"type":"LineString","coordinates":[[-86.794476,36.165807],[-86.79449199999999,36.16579999999999],[-86.79454199999999,36.16577999999999],[-86.79455899999999,36.16577399999999],[-86.79458799999999,36.16576099999999],[-86.794674,36.16572199999999],[-86.79470399999998,36.16570999999999],[-86.79480799999998,36.165666],[-86.79512099999998,36.165537],[-86.79522599999998,36.16549499999998],[-86.79533299999998,36.16545099999999],[-86.79543699999999,36.16540899999999],[-86.79565399999998,36.16531899999999],[-86.79576199999998,36.16527599999999],[-86.79597599999998,36.165182],[-86.79661799999998,36.16490199999999],[-86.79683299999999,36.16480899999999]]}'}, {'geo_id': 110343201289, 'full_name': 'Louisville and Nashville RR', 'mtfcc_feature_class_code': 'R1011', 'railway_geom': '{"type":"LineString","coordinates":[[-87.35840199999998,41.20486899999999],[-87.35764999999999,41.20382199999999],[-87.35670199999998,41.20250199999999],[-87.35539299999999,41.200682],[-87.354641,41.19963599999999],[-87.35401299999998,41.19875899999999],[-87.35212899999999,41.196131],[-87.35150199999998,41.19525499999999],[-87.35119999999999,41.19482899999999],[-87.35029399999999,41.193553],[-87.349992,41.193128]]}'}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.STATES
+Column name: state_fips_code Type: TEXT
+Column name: division_code Type: TEXT
+Column name: area_water_meters Type: NUMBER
+Column name: int_point_lon Type: FLOAT
+Column name: functional_status Type: TEXT
+Column name: int_point_geom Type: BINARY
+Column name: geo_id Type: TEXT
+Column name: state_gnis_code Type: TEXT
+Column name: state Type: TEXT
+Column name: region_code Type: TEXT
+Column name: area_land_meters Type: NUMBER
+Column name: state_name Type: TEXT
+Column name: int_point_lat Type: FLOAT
+Column name: state_geom Type: BINARY
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: lsad_code Type: TEXT
+Sample rows:
+[{'geo_id': '66', 'region_code': '9', 'division_code': '0', 'state_fips_code': '66', 'state_gnis_code': '01802705', 'state': 'GU', 'state_name': 'Guam', 'lsad_code': '00', 'mtfcc_feature_class_code': 'G4000', 'functional_status': 'A', 'area_land_meters': 543555844, 'area_water_meters': 934337453, 'int_point_lat': 13.4417451, 'int_point_lon': 144.7719021, 'int_point_geom': "bytearray(b'...')", 'state_geom': "bytearray(b'...')"}, {'geo_id': '69', 'region_code': '9', 'division_code': '0', 'state_fips_code': '69', 'state_gnis_code': '01779809', 'state': 'MP', 'state_name': 'Commonwealth of the Northern Mariana Islands', 'lsad_code': '00', 'mtfcc_feature_class_code': 'G4000', 'functional_status': 'A', 'area_land_meters': 472292529, 'area_water_meters': 4644252458, 'int_point_lat': 14.9367835, 'int_point_lon': 145.601021, 'int_point_geom': "bytearray(b'...')", 'state_geom': "bytearray(b'...')"}, {'geo_id': '78', 'region_code': '9', 'division_code': '0', 'state_fips_code': '78', 'state_gnis_code': '01802710', 'state': 'VI', 'state_name': 'United States Virgin Islands', 'lsad_code': '00', 'mtfcc_feature_class_code': 'G4000', 'functional_status': 'A', 'area_land_meters': 348021896, 'area_water_meters': 1550236199, 'int_point_lat': 18.326748, 'int_point_lon': -64.9712508, 'int_point_geom': "bytearray(b'...')", 'state_geom': "bytearray(b'...')"}, {'geo_id': '60', 'region_code': '9', 'division_code': '0', 'state_fips_code': '60', 'state_gnis_code': '01802701', 'state': 'AS', 'state_name': 'American Samoa', 'lsad_code': '00', 'mtfcc_feature_class_code': 'G4000', 'functional_status': 'A', 'area_land_meters': 197759069, 'area_water_meters': 1307243751, 'int_point_lat': -14.267159, 'int_point_lon': -170.6682674, 'int_point_geom': "bytearray(b'...')", 'state_geom': "bytearray(b'...')"}, {'geo_id': '09', 'region_code': '1', 'division_code': '1', 'state_fips_code': '09', 'state_gnis_code': '01779780', 'state': 'CT', 'state_name': 'Connecticut', 'lsad_code': '00', 'mtfcc_feature_class_code': 'G4000', 'functional_status': 'A', 'area_land_meters': 12542497381, 'area_water_meters': 1815617293, 'int_point_lat': 41.5798637, 'int_point_lon': -72.7466572, 'int_point_geom': "bytearray(b'...')", 'state_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.URBAN_AREAS
+Column name: internal_point_lat Type: FLOAT
+Column name: internal_point_geom Type: BINARY
+Column name: internal_point_lon Type: FLOAT
+Column name: urban_area_geom Type: BINARY
+Column name: geo_id Type: TEXT
+Column name: name Type: TEXT
+Column name: functional_status Type: TEXT
+Column name: urban_area_code Type: TEXT
+Column name: area_lsad_code Type: TEXT
+Column name: lsad_name Type: TEXT
+Column name: type Type: TEXT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: area_land_meters Type: FLOAT
+Column name: area_water_meters Type: FLOAT
+Sample rows:
+[{'geo_id': '16777', 'urban_area_code': '16777', 'name': 'Christopher, IL', 'lsad_name': 'Christopher, IL Urban Cluster', 'area_lsad_code': '76', 'mtfcc_feature_class_code': 'G3500', 'type': 'C', 'functional_status': 'S', 'area_land_meters': 7398804.0, 'area_water_meters': 18197.0, 'internal_point_lon': -89.061257, 'internal_point_lat': 37.9766857, 'internal_point_geom': "bytearray(b'...')", 'urban_area_geom': "bytearray(b'...')"}, {'geo_id': '03682', 'urban_area_code': '03682', 'name': 'Athens, OH', 'lsad_name': 'Athens, OH Urban Cluster', 'area_lsad_code': '76', 'mtfcc_feature_class_code': 'G3500', 'type': 'C', 'functional_status': 'S', 'area_land_meters': 25728994.0, 'area_water_meters': 260343.0, 'internal_point_lon': -82.1115991, 'internal_point_lat': 39.3272388, 'internal_point_geom': "bytearray(b'...')", 'urban_area_geom': "bytearray(b'...')"}, {'geo_id': '86221', 'urban_area_code': '86221', 'name': 'Sylvania, GA', 'lsad_name': 'Sylvania, GA Urban Cluster', 'area_lsad_code': '76', 'mtfcc_feature_class_code': 'G3500', 'type': 'C', 'functional_status': 'S', 'area_land_meters': 9307670.0, 'area_water_meters': 157652.0, 'internal_point_lon': -81.6435471, 'internal_point_lat': 32.7441206, 'internal_point_geom': "bytearray(b'...')", 'urban_area_geom': "bytearray(b'...')"}, {'geo_id': '72073', 'urban_area_code': '72073', 'name': 'Prescott, AR', 'lsad_name': 'Prescott, AR Urban Cluster', 'area_lsad_code': '76', 'mtfcc_feature_class_code': 'G3500', 'type': 'C', 'functional_status': 'S', 'area_land_meters': 4809336.0, 'area_water_meters': 22579.0, 'internal_point_lon': -93.3814361, 'internal_point_lat': 33.8007073, 'internal_point_geom': "bytearray(b'...')", 'urban_area_geom': "bytearray(b'...')"}, {'geo_id': '37108', 'urban_area_code': '37108', 'name': 'Harrison, AR', 'lsad_name': 'Harrison, AR Urban Cluster', 'area_lsad_code': '76', 'mtfcc_feature_class_code': 'G3500', 'type': 'C', 'functional_status': 'S', 'area_land_meters': 29115139.0, 'area_water_meters': 49148.0, 'internal_point_lon': -93.1176503, 'internal_point_lat': 36.2425922, 'internal_point_geom': "bytearray(b'...')", 'urban_area_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES
+Column name: area_land_meters Type: FLOAT
+Column name: internal_point_lat Type: FLOAT
+Column name: zip_code Type: TEXT
+Column name: area_water_meters Type: FLOAT
+Column name: state_code Type: TEXT
+Column name: fips_class_code Type: TEXT
+Column name: zip_code_geom Type: BINARY
+Column name: state_fips_code Type: TEXT
+Column name: county Type: TEXT
+Column name: functional_status Type: TEXT
+Column name: state_name Type: TEXT
+Column name: internal_point_geom Type: BINARY
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: internal_point_lon Type: FLOAT
+Column name: city Type: TEXT
+Sample rows:
+[{'zip_code': '24586', 'city': 'Ringgold', 'county': 'Pittsylvania', 'state_fips_code': '51', 'state_code': 'VA', 'state_name': 'Virginia', 'fips_class_code': 'B5', 'mtfcc_feature_class_code': 'G6350', 'functional_status': 'S', 'area_land_meters': 137409956.0, 'area_water_meters': 646363.0, 'internal_point_lat': 36.6070441, 'internal_point_lon': -79.2766092, 'internal_point_geom': "bytearray(b'...')", 'zip_code_geom': "bytearray(b'...')"}, {'zip_code': '98335', 'city': 'Wollochet CDP, Rosedale CDP, Gig Harbor city, Artondale CDP, Raft Island CDP', 'county': 'Pierce County', 'state_fips_code': '53', 'state_code': 'WA', 'state_name': 'Washington', 'fips_class_code': 'B5', 'mtfcc_feature_class_code': 'G6350', 'functional_status': 'S', 'area_land_meters': 57085147.0, 'area_water_meters': 27538317.0, 'internal_point_lat': 47.2969474, 'internal_point_lon': -122.623661, 'internal_point_geom': "bytearray(b'...')", 'zip_code_geom': "bytearray(b'...')"}, {'zip_code': '14082', 'city': 'Java center', 'county': 'Wyoming', 'state_fips_code': '36', 'state_code': 'NY', 'state_name': 'New York', 'fips_class_code': 'B5', 'mtfcc_feature_class_code': 'G6350', 'functional_status': 'S', 'area_land_meters': 25716717.0, 'area_water_meters': 288258.0, 'internal_point_lat': 42.6565634, 'internal_point_lon': -78.3851836, 'internal_point_geom': "bytearray(b'...')", 'zip_code_geom': "bytearray(b'...')"}, {'zip_code': '97752', 'city': 'Post', 'county': 'Crook', 'state_fips_code': '41', 'state_code': 'OR', 'state_name': 'Oregon', 'fips_class_code': 'B5', 'mtfcc_feature_class_code': 'G6350', 'functional_status': 'S', 'area_land_meters': 394574538.0, 'area_water_meters': 451263.0, 'internal_point_lat': 44.1429198, 'internal_point_lon': -120.2543889, 'internal_point_geom': "bytearray(b'...')", 'zip_code_geom': "bytearray(b'...')"}, {'zip_code': '49834', 'city': 'Foster city', 'county': 'Dickinson', 'state_fips_code': '26', 'state_code': 'MI', 'state_name': 'Michigan', 'fips_class_code': 'B5', 'mtfcc_feature_class_code': 'G6350', 'functional_status': 'S', 'area_land_meters': 93414763.0, 'area_water_meters': 1696444.0, 'internal_point_lat': 45.9456636, 'internal_point_lon': -87.7683867, 'internal_point_geom': "bytearray(b'...')", 'zip_code_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.CBSA
+Column name: cbsa_fips_code Type: TEXT
+Column name: name Type: TEXT
+Column name: area_water_meters Type: FLOAT
+Column name: cbsa_geom Type: BINARY
+Column name: csa_geo_id Type: TEXT
+Column name: lsad_code Type: TEXT
+Column name: msa_indicator Type: TEXT
+Column name: area_land_meters Type: FLOAT
+Column name: internal_point_geom Type: BINARY
+Column name: lsad_name Type: TEXT
+Column name: internal_point_longitude Type: FLOAT
+Column name: internal_point_latitude Type: FLOAT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: geo_id Type: TEXT
+Sample rows:
+[{'geo_id': '23980', 'csa_geo_id': '150', 'cbsa_fips_code': '23980', 'name': 'Glasgow, KY', 'lsad_name': 'Glasgow, KY Micro Area', 'lsad_code': 'M2', 'msa_indicator': '2', 'mtfcc_feature_class_code': 'G3110', 'area_land_meters': 2013003235.0, 'area_water_meters': 36168371.0, 'internal_point_latitude': 36.9675705, 'internal_point_longitude': -85.8154965, 'internal_point_geom': "bytearray(b'...')", 'cbsa_geom': "bytearray(b'...')"}, {'geo_id': '47420', 'csa_geo_id': '244', 'cbsa_fips_code': '47420', 'name': 'Wahpeton, ND-MN', 'lsad_name': 'Wahpeton, ND-MN Micro Area', 'lsad_code': 'M2', 'msa_indicator': '2', 'mtfcc_feature_class_code': 'G3110', 'area_land_meters': 5663458888.0, 'area_water_meters': 25517798.0, 'internal_point_latitude': 46.2939501, 'internal_point_longitude': -96.7907012, 'internal_point_geom': "bytearray(b'...')", 'cbsa_geom': "bytearray(b'...')"}, {'geo_id': '28620', 'csa_geo_id': '545', 'cbsa_fips_code': '28620', 'name': 'Kill Devil Hills, NC', 'lsad_name': 'Kill Devil Hills, NC Micro Area', 'lsad_code': 'M2', 'msa_indicator': '2', 'mtfcc_feature_class_code': 'G3110', 'area_land_meters': 992557887.0, 'area_water_meters': 3000513932.0, 'internal_point_latitude': 35.6062688, 'internal_point_longitude': -75.7675364, 'internal_point_geom': "bytearray(b'...')", 'cbsa_geom': "bytearray(b'...')"}, {'geo_id': '30820', 'csa_geo_id': '558', 'cbsa_fips_code': '30820', 'name': 'Lock Haven, PA', 'lsad_name': 'Lock Haven, PA Micro Area', 'lsad_code': 'M2', 'msa_indicator': '2', 'mtfcc_feature_class_code': 'G3110', 'area_land_meters': 2299868389.0, 'area_water_meters': 23178644.0, 'internal_point_latitude': 41.262624, 'internal_point_longitude': -77.69636, 'internal_point_geom': "bytearray(b'...')", 'cbsa_geom': "bytearray(b'...')"}, {'geo_id': '34380', 'csa_geo_id': '394', 'cbsa_fips_code': '34380', 'name': 'Mount Pleasant, MI', 'lsad_name': 'Mount Pleasant, MI Micro Area', 'lsad_code': 'M2', 'msa_indicator': '2', 'mtfcc_feature_class_code': 'G3110', 'area_land_meters': 1483282623.0, 'area_water_meters': 12948097.0, 'internal_point_latitude': 43.6452331, 'internal_point_longitude': -84.8394245, 'internal_point_geom': "bytearray(b'...')", 'cbsa_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.COUNTIES
+Column name: county_gnis_code Type: TEXT
+Column name: cbsa_fips_code Type: TEXT
+Column name: lsad_code Type: TEXT
+Column name: mtfcc_feature_class_code Type: TEXT
+Column name: fips_class_code Type: TEXT
+Column name: int_point_lon Type: FLOAT
+Column name: county_geom Type: BINARY
+Column name: geo_id Type: TEXT
+Column name: lsad_name Type: TEXT
+Column name: int_point_geom Type: BINARY
+Column name: county_fips_code Type: TEXT
+Column name: area_water_meters Type: NUMBER
+Column name: functional_status Type: TEXT
+Column name: state_fips_code Type: TEXT
+Column name: csa_fips_code Type: TEXT
+Column name: area_land_meters Type: NUMBER
+Column name: met_div_fips_code Type: TEXT
+Column name: county_name Type: TEXT
+Column name: int_point_lat Type: FLOAT
+Sample rows:
+[{'geo_id': '55081', 'state_fips_code': '55', 'county_fips_code': '55081', 'county_gnis_code': '01581101', 'county_name': 'Monroe', 'lsad_name': 'Monroe County', 'lsad_code': '06', 'fips_class_code': 'H1', 'mtfcc_feature_class_code': 'G4020', 'csa_fips_code': None, 'cbsa_fips_code': None, 'met_div_fips_code': None, 'functional_status': 'A', 'area_land_meters': 2333329706, 'area_water_meters': 18586826, 'int_point_lat': 43.9451751, 'int_point_lon': -90.6199687, 'int_point_geom': "bytearray(b'...')", 'county_geom': "bytearray(b'...')"}, {'geo_id': '55099', 'state_fips_code': '55', 'county_fips_code': '55099', 'county_gnis_code': '01581110', 'county_name': 'Price', 'lsad_name': 'Price County', 'lsad_code': '06', 'fips_class_code': 'H1', 'mtfcc_feature_class_code': 'G4020', 'csa_fips_code': None, 'cbsa_fips_code': None, 'met_div_fips_code': None, 'functional_status': 'A', 'area_land_meters': 3247987842, 'area_water_meters': 62098964, 'int_point_lat': 45.6790725, 'int_point_lon': -90.3596497, 'int_point_geom': "bytearray(b'...')", 'county_geom': "bytearray(b'...')"}, {'geo_id': '55019', 'state_fips_code': '55', 'county_fips_code': '55019', 'county_gnis_code': '01581069', 'county_name': 'Clark', 'lsad_name': 'Clark County', 'lsad_code': '06', 'fips_class_code': 'H1', 'mtfcc_feature_class_code': 'G4020', 'csa_fips_code': None, 'cbsa_fips_code': None, 'met_div_fips_code': None, 'functional_status': 'A', 'area_land_meters': 3133097725, 'area_water_meters': 23243273, 'int_point_lat': 44.7393462, 'int_point_lon': -90.6099532, 'int_point_geom': "bytearray(b'...')", 'county_geom': "bytearray(b'...')"}, {'geo_id': '55107', 'state_fips_code': '55', 'county_fips_code': '55107', 'county_gnis_code': '01581114', 'county_name': 'Rusk', 'lsad_name': 'Rusk County', 'lsad_code': '06', 'fips_class_code': 'H1', 'mtfcc_feature_class_code': 'G4020', 'csa_fips_code': None, 'cbsa_fips_code': None, 'met_div_fips_code': None, 'functional_status': 'A', 'area_land_meters': 2366092053, 'area_water_meters': 44813690, 'int_point_lat': 45.472734, 'int_point_lon': -91.1367448, 'int_point_geom': "bytearray(b'...')", 'county_geom': "bytearray(b'...')"}, {'geo_id': '55087', 'state_fips_code': '55', 'county_fips_code': '55087', 'county_gnis_code': '01581104', 'county_name': 'Outagamie', 'lsad_name': 'Outagamie County', 'lsad_code': '06', 'fips_class_code': 'H1', 'mtfcc_feature_class_code': 'G4020', 'csa_fips_code': '118', 'cbsa_fips_code': '11540', 'met_div_fips_code': None, 'functional_status': 'A', 'area_land_meters': 1651320404, 'area_water_meters': 18206595, 'int_point_lat': 44.4182258, 'int_point_lon': -88.4649883, 'int_point_geom': "bytearray(b'...')", 'county_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.CYCLISTIC.STATE_FIPS
+Column name: state Type: TEXT
+Column name: postal_code Type: TEXT
+Column name: fips Type: NUMBER
+Sample rows:
+[{'state': 'Alabama', 'postal_code': 'AL', 'fips': 1}, {'state': 'Alaska', 'postal_code': 'AK', 'fips': 2}, {'state': 'Arkansas', 'postal_code': 'AR', 'fips': 5}, {'state': 'California', 'postal_code': 'CA', 'fips': 6}, {'state': 'Colorado', 'postal_code': 'CO', 'fips': 8}]
+--------------------------------------------------
+Table full name: NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES
+Column name: zip Type: NUMBER
+Column name: borough Type: TEXT
+Column name: neighborhood Type: TEXT
+Sample rows:
+[{'zip': 10458, 'borough': 'Bronx', 'neighborhood': 'Bronx Park and Fordham'}, {'zip': 10468, 'borough': 'Bronx', 'neighborhood': 'Bronx Park and Fordham'}, {'zip': 10453, 'borough': 'Bronx', 'neighborhood': 'Central Bronx'}, {'zip': 10457, 'borough': 'Bronx', 'neighborhood': 'Central Bronx'}, {'zip': 10456, 'borough': 'Bronx', 'neighborhood': 'High Bridge and Morrisania'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+Categories: Geospatial functions
+
+
+## ST_WITHIN
+
+Returns true if the first geospatial object is fully contained by the second geospatial object. In other words:
+
+The first GEOGRAPHY object g1 is fully contained by the second GEOGRAPHY object g2.
+The first GEOMETRY object g1 is fully contained by the second GEOMETRY object g2.
+
+Calling ST_WITHIN(g1, g2) is equivalent to calling ST_CONTAINS(g2, g1).
+Although ST_COVEREDBY and ST_WITHIN might seem similar, the two functions have subtle differences. For details on the differences between “covered by” and “within”, see the Dimensionally Extended 9-Intersection Model (DE-9IM).
+
+Note This function does not support using a GeometryCollection or FeatureCollection as input values.
+
+Tip You can use the search optimization service to improve the performance of queries that call this function.
+For details, see Search Optimization Service.
+
+See also:ST_CONTAINS , ST_COVEREDBY
+
+
+## Syntax
+
+ST_WITHIN( <geography_expression_1> , <geography_expression_2> )
+
+ST_WITHIN( <geometry_expression_1> , <geometry_expression_2> )
+
+
+## Arguments
+
+
+geography_expression_1A GEOGRAPHY object that is not a GeometryCollection or FeatureCollection.
+
+geography_expression_2A GEOGRAPHY object that is not a GeometryCollection or FeatureCollection.
+
+geometry_expression_1A GEOMETRY object that is not a GeometryCollection or FeatureCollection.
+
+geometry_expression_2A GEOMETRY object that is not a GeometryCollection or FeatureCollection.
+
+
+## Returns
+
+BOOLEAN.
+
+## Examples
+
+
+## GEOGRAPHY examples
+
+This shows a simple use of the ST_WITHIN function:
+
+create table geospatial_table_01 (g1 GEOGRAPHY, g2 GEOGRAPHY);
+insert into geospatial_table_01 (g1, g2) values 
+    ('POLYGON((0 0, 3 0, 3 3, 0 3, 0 0))', 'POLYGON((1 1, 2 1, 2 2, 1 2, 1 1))');
+
+Copy SELECT ST_WITHIN(g1, g2) 
+    FROM geospatial_table_01;
++-------------------+
+| ST_WITHIN(G1, G2) |
+|-------------------|
+| False             |
++-------------------+
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'NEW_YORK_CITIBIKE_1': {'NEW_YORK_CITIBIKE': ['CITIBIKE_TRIPS', 'CITIBIKE_STATIONS'], 'NOAA_GSOD': ['GSOD1931', 'GSOD1932', 'GSOD1936', 'GSOD1942', 'GSOD1945', 'GSOD1947', 'GSOD1975', 'GSOD1977', 'GSOD1981', 'GSOD1991', 'GSOD2012', 'GSOD1957', 'GSOD1960', 'GSOD1966', 'GSOD2001', 'GSOD2002', 'GSOD2009', 'GSOD2018', 'GSOD2019', 'GSOD2022', 'GSOD1968', 'GSOD1972', 'GSOD1976', 'GSOD2000', 'GSOD1985', 'GSOD2010', 'GSOD2017', 'GSOD1979', 'GSOD1933', 'GSOD1939', 'GSOD1941', 'GSOD1943', 'GSOD1948', 'GSOD1949', 'GSOD1955', 'GSOD1965', 'GSOD1969', 'GSOD1978', 'GSOD2006', 'GSOD2023', 'GSOD2024', 'GSOD1962', 'GSOD1987', 'GSOD2007', 'GSOD2011', 'GSOD2020', 'GSOD2015', 'GSOD1946', 'GSOD1971', 'GSOD1929', 'GSOD1934', 'GSOD1940', 'GSOD1951', 'GSOD1953', 'GSOD1954', 'GSOD1961', 'GSOD1974', 'GSOD1983', 'GSOD1986', 'GSOD1990', 'GSOD2003', 'GSOD2005', 'GSOD1952', 'GSOD1956', 'GSOD1984', 'GSOD1988', 'GSOD2016', 'GSOD1938', 'GSOD1930', 'GSOD1937', 'GSOD1950', 'GSOD1963', 'GSOD1964', 'GSOD1982', 'GSOD1989', 'GSOD1993', 'GSOD1998', 'GSOD1999', 'GSOD2013', 'GSOD2014', 'GSOD1935', 'GSOD1958', 'GSOD1959', 'GSOD1967', 'GSOD1970', 'GSOD1973', 'GSOD1992', 'GSOD1995', 'GSOD2004', 'GSOD2008', 'GSOD1997', 'GSOD1944', 'GSOD1980', 'GSOD1996', 'GSOD2021', 'GSOD1994', 'GSOD1931', 'STATIONS'], 'GEO_US_BOUNDARIES': ['ADJACENT_COUNTIES', 'CNECTA', 'CONGRESS_DISTRICT_116', 'NWS_FORECAST_REGIONS', 'COASTLINE', 'CSA', 'NATIONAL_OUTLINE', 'ADJACENT_STATES', 'CONGRESS_DISTRICT_115', 'METROPOLITAN_DIVISIONS', 'RAILWAYS', 'STATES', 'URBAN_AREAS', 'ZIP_CODES', 'CBSA', 'COUNTIES'], 'CYCLISTIC': ['STATE_FIPS', 'ZIP_CODES']}}
+
+Task: I want to analyze bike trips in New York City for 2014 by linking trip data with weather information to understand how weather conditions (temperature, wind speed, and precipitation) affect bike trips between neighborhoods. For each combination of starting and ending neighborhoods, I need the following: 1. Total number of bike trips between the neighborhoods. 2. Average trip duration in minutes (rounded to 1 decimal). 3. Average temperature at the start of the trip (rounded to 1 decimal). 4. Average wind speed at the start (in meters per second, rounded to 1 decimal). 5. Average precipitation at the start (in centimeters, rounded to 1 decimal). 6. The month with the most trips (e.g., `4` for April). The data should be grouped by the starting and ending neighborhoods, with:`zip_codes` in `geo_us_boundaries` used to map the bike trip locations based on latitude and longitude. `zip_codes` in `cyclistic` used to obtain the borough and neighborhood names. Using weather data from the Central Park station for the trip date, covering all trips in 2014.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'NEW_YORK_CITIBIKE_1': {'NEW_YORK_CITIBIKE': ['CITIBIKE_TRIPS', 'CITIBIKE_STATIONS'], 'NOAA_GSOD': ['GSOD1931', 'GSOD1932', 'GSOD1936', 'GSOD1942', 'GSOD1945', 'GSOD1947', 'GSOD1975', 'GSOD1977', 'GSOD1981', 'GSOD1991', 'GSOD2012', 'GSOD1957', 'GSOD1960', 'GSOD1966', 'GSOD2001', 'GSOD2002', 'GSOD2009', 'GSOD2018', 'GSOD2019', 'GSOD2022', 'GSOD1968', 'GSOD1972', 'GSOD1976', 'GSOD2000', 'GSOD1985', 'GSOD2010', 'GSOD2017', 'GSOD1979', 'GSOD1933', 'GSOD1939', 'GSOD1941', 'GSOD1943', 'GSOD1948', 'GSOD1949', 'GSOD1955', 'GSOD1965', 'GSOD1969', 'GSOD1978', 'GSOD2006', 'GSOD2023', 'GSOD2024', 'GSOD1962', 'GSOD1987', 'GSOD2007', 'GSOD2011', 'GSOD2020', 'GSOD2015', 'GSOD1946', 'GSOD1971', 'GSOD1929', 'GSOD1934', 'GSOD1940', 'GSOD1951', 'GSOD1953', 'GSOD1954', 'GSOD1961', 'GSOD1974', 'GSOD1983', 'GSOD1986', 'GSOD1990', 'GSOD2003', 'GSOD2005', 'GSOD1952', 'GSOD1956', 'GSOD1984', 'GSOD1988', 'GSOD2016', 'GSOD1938', 'GSOD1930', 'GSOD1937', 'GSOD1950', 'GSOD1963', 'GSOD1964', 'GSOD1982', 'GSOD1989', 'GSOD1993', 'GSOD1998', 'GSOD1999', 'GSOD2013', 'GSOD2014', 'GSOD1935', 'GSOD1958', 'GSOD1959', 'GSOD1967', 'GSOD1970', 'GSOD1973', 'GSOD1992', 'GSOD1995', 'GSOD2004', 'GSOD2008', 'GSOD1997', 'GSOD1944', 'GSOD1980', 'GSOD1996', 'GSOD2021', 'GSOD1994', 'GSOD1931', 'STATIONS'], 'GEO_US_BOUNDARIES': ['ADJACENT_COUNTIES', 'CNECTA', 'CONGRESS_DISTRICT_116', 'NWS_FORECAST_REGIONS', 'COASTLINE', 'CSA', 'NATIONAL_OUTLINE', 'ADJACENT_STATES', 'CONGRESS_DISTRICT_115', 'METROPOLITAN_DIVISIONS', 'RAILWAYS', 'STATES', 'URBAN_AREAS', 'ZIP_CODES', 'CBSA', 'COUNTIES'], 'CYCLISTIC': ['STATE_FIPS', 'ZIP_CODES']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:50:48 - Thread-490 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  ---------------------------------------------------------------
+    Bike-trip vs Weather, New-York City – Calendar Year 2014
+    ---------------------------------------------------------------
+    For every pair (start_neighborhood , end_neighborhood) return:
+      1. total_trips          – total # trips made in 2014
+      2. avg_trip_minutes     – average trip duration in minutes (1 dec)
+      3. avg_temp_f           – average air temperature (°F, 1 dec)
+      4. avg_wind_ms          – average wind speed (m s-1, 1 dec ; 1 kn = 0.51444 m s-1)
+      5. avg_prcp_cm          – average precipitation (cm, 1 dec ; 1 in = 2.54 cm)
+      6. top_month_by_trips   – month (1-12) with the most trips
+-------------------------------------------------------------------*/
+WITH
+
+-- 1) 2014 trips with timestamps & POINT geometries
+trips_2014 AS (
+    SELECT  "tripduration",
+            TO_TIMESTAMP_NTZ("starttime" / 1000000)                         AS start_ts,
+            TO_TIMESTAMP_NTZ("stoptime"  / 1000000)                         AS stop_ts,
+            "start_station_latitude"                                        AS start_lat,
+            "start_station_longitude"                                       AS start_lon,
+            "end_station_latitude"                                          AS end_lat,
+            "end_station_longitude"                                         AS end_lon
+    FROM    NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_TRIPS
+    WHERE   TO_CHAR(TO_TIMESTAMP_NTZ("starttime" / 1000000),'YYYY') = '2014'
+            AND "start_station_latitude"  IS NOT NULL
+            AND "start_station_longitude" IS NOT NULL
+            AND "end_station_latitude"    IS NOT NULL
+            AND "end_station_longitude"   IS NOT NULL
+),
+
+-- 2) attach geographies, trip date & month, trip duration (minutes)
+trips_geo AS (
+    SELECT  t.*,
+            TO_GEOGRAPHY('POINT(' || t.start_lon || ' ' || t.start_lat || ')') AS start_geom,
+            TO_GEOGRAPHY('POINT(' || t.end_lon   || ' ' || t.end_lat   || ')') AS end_geom,
+            DATE_TRUNC('day', start_ts)                                        AS trip_date,
+            MONTH(start_ts)                                                    AS trip_month,
+            t."tripduration" / 60.0                                            AS trip_minutes
+    FROM    trips_2014 t
+),
+
+-- 3) overlay start / end points with ZIP polygons to get ZIP codes
+trips_zips_start AS (
+    SELECT  g.*,
+            z1."zip_code"               AS start_zip
+    FROM    trips_geo g
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z1
+            ON ST_WITHIN(g.start_geom , TO_GEOGRAPHY(z1."zip_code_geom"))
+),
+trips_zips AS (
+    SELECT  s.*,
+            z2."zip_code"               AS end_zip
+    FROM    trips_zips_start s
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z2
+            ON ST_WITHIN(s.end_geom , TO_GEOGRAPHY(z2."zip_code_geom"))
+),
+
+-- 4) bring in borough & neighborhood names from CYCLISTIC.ZIP_CODES
+trips_neigh AS (
+    SELECT  t.*,
+            cs."borough"      AS start_borough,
+            cs."neighborhood" AS start_neighborhood,
+            ce."borough"      AS end_borough,
+            ce."neighborhood" AS end_neighborhood
+    FROM    trips_zips t
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES cs
+              ON cs."zip" = TO_NUMBER(t.start_zip)
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES ce
+              ON ce."zip" = TO_NUMBER(t.end_zip)
+),
+
+-- 5) Central Park (USAF 725033, WBAN 94728) daily weather for 2014
+weather AS (
+    SELECT  TO_DATE("year"||'-'||"mo"||'-'||"da")          AS wx_date,
+            "temp"                                         AS temp_f,
+            TRY_TO_NUMBER("wdsp")::FLOAT                  AS wdsp_knots,
+            "prcp"                                         AS prcp_in
+    FROM    NEW_YORK_CITIBIKE_1.NOAA_GSOD.GSOD2014
+    WHERE   "stn"  = '725033'
+        AND "wban" = '94728'
+        AND "temp"  <> 9999.9
+),
+
+-- 6) combine trip rows with same-day weather
+trips_weather AS (
+    SELECT  n.start_neighborhood,
+            n.end_neighborhood,
+            n.trip_month,
+            n.trip_minutes,
+            w.temp_f,
+            w.wdsp_knots,
+            w.prcp_in
+    FROM    trips_neigh n
+    JOIN    weather w
+        ON n.trip_date = w.wx_date
+        AND w.wdsp_knots <> 999.9
+        AND w.prcp_in   <> 99.99
+),
+
+-- 7) aggregate overall metrics
+agg_main AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            COUNT(*)                                                 AS total_trips,
+            ROUND(AVG(trip_minutes),1)                               AS avg_trip_minutes,
+            ROUND(AVG(temp_f),1)                                     AS avg_temp_f,
+            ROUND(AVG(wdsp_knots * 0.51444),1)                       AS avg_wind_ms,
+            ROUND(AVG(prcp_in * 2.54),1)                             AS avg_prcp_cm
+    FROM    trips_weather
+    GROUP BY start_neighborhood, end_neighborhood
+),
+
+-- 8) find month with highest trip count per pair
+month_counts AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            trip_month,
+            COUNT(*) AS month_trip_cnt
+    FROM    trips_weather
+    GROUP BY start_neighborhood, end_neighborhood, trip_month
+),
+top_month AS (
+    SELECT  mc.start_neighborhood,
+            mc.end_neighborhood,
+            ARRAY_AGG(OBJECT_CONSTRUCT('m',trip_month,'c',month_trip_cnt)
+                      ORDER BY month_trip_cnt DESC, trip_month ASC)[0] AS top_rec
+    FROM    month_counts mc
+    GROUP BY mc.start_neighborhood, mc.end_neighborhood
+)
+
+-- 9) final result
+SELECT  a.start_neighborhood,
+        a.end_neighborhood,
+        a.total_trips,
+        a.avg_trip_minutes,
+        a.avg_temp_f,
+        a.avg_wind_ms,
+        a.avg_prcp_cm,
+        top_rec:"m"::INT      AS top_month_by_trips
+FROM    agg_main      a
+JOIN    top_month     t
+  ON    a.start_neighborhood = t.start_neighborhood
+ AND    a.end_neighborhood   = t.end_neighborhood
+ORDER BY a.total_trips DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:50:50 - Thread-490 (execute) - INFO - itercount: 1
+2025-11-14 22:50:50 - Thread-490 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##001003 (42000): SQL compilation error:\nsyntax error line 115 at position 22 unexpected 'ORDER'.\nsyntax error line 115 at position 67 unexpected '['."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:51:21 - Thread-490 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* --------------------------------------------------------------------
+   Bike Trips vs. Weather (NYC – 2014)
+   --------------------------------------------------------------------
+   Output, per (start_neighborhood , end_neighborhood):
+     • total_trips
+     • avg_trip_minutes      (1 decimal)
+     • avg_temp_f            (1 decimal)
+     • avg_wind_ms           (1 decimal, knots→m s⁻¹ by 0.51444)
+     • avg_prcp_cm           (1 decimal, inches→cm by 2.54)
+     • top_month_by_trips    (1-12) month with highest trip count
+------------------------------------------------------------------------ */
+WITH
+
+-- 1) 2014 trips with required coordinates and timestamps
+trips_2014 AS (
+    SELECT  "tripduration",
+            TO_TIMESTAMP_NTZ("starttime" / 1000000)  AS start_ts,
+            TO_TIMESTAMP_NTZ("stoptime"  / 1000000)  AS stop_ts,
+            "start_station_latitude"  AS start_lat,
+            "start_station_longitude" AS start_lon,
+            "end_station_latitude"    AS end_lat,
+            "end_station_longitude"   AS end_lon
+    FROM    NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_TRIPS
+    WHERE   TO_CHAR(TO_TIMESTAMP_NTZ("starttime" / 1000000), 'YYYY') = '2014'
+      AND   "start_station_latitude"  IS NOT NULL
+      AND   "start_station_longitude" IS NOT NULL
+      AND   "end_station_latitude"    IS NOT NULL
+      AND   "end_station_longitude"   IS NOT NULL
+),
+
+-- 2) add geographies, trip_date & month, trip duration in minutes
+trips_geo AS (
+    SELECT  t.*,
+            TO_GEOGRAPHY('POINT(' || t.start_lon || ' ' || t.start_lat || ')') AS start_geom,
+            TO_GEOGRAPHY('POINT(' || t.end_lon   || ' ' || t.end_lat   || ')') AS end_geom,
+            CAST(DATE_TRUNC('day', start_ts) AS DATE)                           AS trip_date,
+            MONTH(start_ts)                                                     AS trip_month,
+            t."tripduration" / 60.0                                             AS trip_minutes
+    FROM    trips_2014 t
+),
+
+-- 3) map start & end points to ZIP codes (Geo US Boundaries)
+start_zip AS (
+    SELECT  g.*,
+            z."zip_code" AS start_zip
+    FROM    trips_geo g
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+      ON    ST_WITHIN(g.start_geom , TO_GEOGRAPHY(z."zip_code_geom"))
+),
+start_end_zip AS (
+    SELECT  s.*,
+            z."zip_code" AS end_zip
+    FROM    start_zip s
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+      ON    ST_WITHIN(s.end_geom , TO_GEOGRAPHY(z."zip_code_geom"))
+),
+
+-- 4) attach borough & neighborhood via CYCLISTIC.ZIP_CODES
+trips_neigh AS (
+    SELECT  se.*,
+            cs."borough"      AS start_borough,
+            cs."neighborhood" AS start_neighborhood,
+            ce."borough"      AS end_borough,
+            ce."neighborhood" AS end_neighborhood
+    FROM    start_end_zip se
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES cs
+         ON cs."zip" = TO_NUMBER(se.start_zip)
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES ce
+         ON ce."zip" = TO_NUMBER(se.end_zip)
+),
+
+-- 5) Central Park GSOD daily weather for 2014 (USAF 725033 / WBAN 94728)
+weather AS (
+    SELECT  TO_DATE("year" || '-' || "mo" || '-' || "da")                          AS wx_date,
+            "temp"                                                                AS temp_f,
+            CAST("wdsp" AS FLOAT)                                                 AS wdsp_knots,
+            "prcp"                                                                AS prcp_in
+    FROM    NEW_YORK_CITIBIKE_1.NOAA_GSOD.GSOD2014
+    WHERE   "stn"  = '725033'
+      AND   "wban" = '94728'
+      AND   "temp"        <> 9999.9
+      AND   CAST("wdsp" AS FLOAT) <> 999.9
+      AND   "prcp"        <> 99.99
+),
+
+-- 6) combine trips with weather of the same date
+trips_wx AS (
+    SELECT  n.start_neighborhood,
+            n.end_neighborhood,
+            n.trip_month,
+            n.trip_minutes,
+            w.temp_f,
+            w.wdsp_knots,
+            w.prcp_in
+    FROM    trips_neigh n
+    JOIN    weather w
+      ON    n.trip_date = w.wx_date
+),
+
+-- 7) main aggregates
+agg_main AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            COUNT(*)                                   AS total_trips,
+            ROUND(AVG(trip_minutes), 1)                AS avg_trip_minutes,
+            ROUND(AVG(temp_f), 1)                      AS avg_temp_f,
+            ROUND(AVG(wdsp_knots * 0.51444), 1)        AS avg_wind_ms,
+            ROUND(AVG(prcp_in * 2.54), 1)              AS avg_prcp_cm
+    FROM    trips_wx
+    GROUP BY start_neighborhood, end_neighborhood
+),
+
+-- 8) determine peak month per neighborhood pair
+top_month AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            -- first element of array sorted by trip count desc, month asc
+            (ARRAY_AGG(trip_month ORDER BY COUNT(*) DESC, trip_month ASC))[0] AS peak_month
+    FROM    trips_wx
+    GROUP BY start_neighborhood, end_neighborhood
+)
+
+-- 9) final result
+SELECT  a.start_neighborhood,
+        a.end_neighborhood,
+        a.total_trips,
+        a.avg_trip_minutes,
+        a.avg_temp_f,
+        a.avg_wind_ms,
+        a.avg_prcp_cm,
+        t.peak_month          AS top_month_by_trips
+FROM    agg_main a
+JOIN    top_month t
+  ON    a.start_neighborhood = t.start_neighborhood
+ AND    a.end_neighborhood   = t.end_neighborhood
+ORDER BY a.total_trips DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:51:21 - Thread-490 (execute) - INFO - itercount: 2
+2025-11-14 22:51:21 - Thread-490 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##001003 (42000): SQL compilation error:\nsyntax error line 107 at position 34 unexpected 'ORDER'.\nsyntax error line 107 at position 73 unexpected ')'."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:51:52 - Thread-490 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* -----------------------------------------------------------------
+   NYC Bike Trips (2014)  │  Weather Impact (Central Park GSOD)
+   -----------------------------------------------------------------
+   Metrics (per start_neighborhood → end_neighborhood pair):
+     • total_trips
+     • avg_trip_minutes  (1 decimal)
+     • avg_temp_f        (°F, 1 decimal)
+     • avg_wind_ms       (m s⁻¹, 1 decimal)   – knots × 0.51444
+     • avg_prcp_cm       (cm, 1 decimal)      – inches × 2.54
+     • top_month_by_trips (integer 1-12)
+-------------------------------------------------------------------*/
+WITH
+/* 1 ── Filter 2014 trips & keep coords */
+trips_14 AS (
+    SELECT "tripduration",
+           TO_TIMESTAMP_NTZ("starttime"/1000000)                    AS start_ts,
+           "start_station_latitude"  AS start_lat,
+           "start_station_longitude" AS start_lon,
+           "end_station_latitude"    AS end_lat,
+           "end_station_longitude"   AS end_lon
+    FROM   NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_TRIPS
+    WHERE  TO_CHAR(TO_TIMESTAMP_NTZ("starttime"/1000000),'YYYY')='2014'
+      AND  "start_station_latitude"  IS NOT NULL
+      AND  "start_station_longitude" IS NOT NULL
+      AND  "end_station_latitude"    IS NOT NULL
+      AND  "end_station_longitude"   IS NOT NULL
+),
+/* 2 ── Add geometries, date parts, duration-min */
+trips_geo AS (
+    SELECT t.*,
+           TO_GEOGRAPHY('POINT('||start_lon||' '||start_lat||')') AS start_g,
+           TO_GEOGRAPHY('POINT('||end_lon  ||' '||end_lat  ||')') AS end_g,
+           CAST(DATE_TRUNC('DAY',start_ts) AS DATE)               AS trip_date,
+           MONTH(start_ts)                                        AS trip_month,
+           "tripduration"/60.0                                    AS trip_min
+    FROM   trips_14 t
+),
+/* 3 ── Spatial join → start ZIP */
+start_zip AS (
+    SELECT g.*, z."zip_code" AS start_zip
+    FROM   trips_geo g
+    JOIN   NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+           ON ST_WITHIN(g.start_g , TO_GEOGRAPHY(z."zip_code_geom"))
+),
+/* 4 ── Spatial join → end ZIP */
+both_zips AS (
+    SELECT s.*, z."zip_code" AS end_zip
+    FROM   start_zip s
+    JOIN   NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+           ON ST_WITHIN(s.end_g , TO_GEOGRAPHY(z."zip_code_geom"))
+),
+/* 5 ── Map ZIP ➜ borough / neighborhood (Cyclistic) */
+trips_neigh AS (
+    SELECT bz.*,
+           cs."borough"      AS start_borough,
+           cs."neighborhood" AS start_neighborhood,
+           ce."borough"      AS end_borough,
+           ce."neighborhood" AS end_neighborhood
+    FROM   both_zips bz
+    JOIN   NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES cs
+           ON cs."zip" = TO_NUMBER(bz.start_zip)
+    JOIN   NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES ce
+           ON ce."zip" = TO_NUMBER(bz.end_zip)
+),
+/* 6 ── Daily weather (Central Park station: USAF 725033 WBAN 94728) */
+wx AS (
+    SELECT TO_DATE("year"||'-'||LPAD("mo",2,'0')||'-'||LPAD("da",2,'0')) AS wx_date,
+           "temp"                                AS temp_f,
+           TRY_TO_NUMBER("wdsp")                AS wdsp_kn,
+           "prcp"                               AS prcp_in
+    FROM   NEW_YORK_CITIBIKE_1.NOAA_GSOD.GSOD2014
+    WHERE  "stn" ='725033'  AND "wban"='94728'
+      AND  "temp" <> 9999.9
+      AND  TRY_TO_NUMBER("wdsp") <> 999.9
+      AND  "prcp" <> 99.99
+),
+/* 7 ── Attach weather to each trip by date */
+trips_wx AS (
+    SELECT n.start_neighborhood,
+           n.end_neighborhood,
+           n.trip_month,
+           n.trip_min,
+           w.temp_f,
+           w.wdsp_kn,
+           w.prcp_in
+    FROM   trips_neigh n
+    JOIN   wx w
+      ON   n.trip_date = w.wx_date
+),
+/* 8 ── Aggregate main metrics */
+agg AS (
+    SELECT start_neighborhood,
+           end_neighborhood,
+           COUNT(*)                          AS total_trips,
+           ROUND(AVG(trip_min)        ,1)    AS avg_trip_minutes,
+           ROUND(AVG(temp_f)          ,1)    AS avg_temp_f,
+           ROUND(AVG(wdsp_kn*0.51444) ,1)    AS avg_wind_ms,
+           ROUND(AVG(prcp_in*2.54)    ,1)    AS avg_prcp_cm
+    FROM   trips_wx
+    GROUP  BY start_neighborhood, end_neighborhood
+),
+/* 9 ── Trip counts per month for tie-broken max month */
+month_ct AS (
+    SELECT start_neighborhood,
+           end_neighborhood,
+           trip_month,
+           COUNT(*) AS cnt
+    FROM   trips_wx
+    GROUP  BY start_neighborhood, end_neighborhood, trip_month
+),
+top_month AS (
+    SELECT start_neighborhood,
+           end_neighborhood,
+           trip_month AS top_month_by_trips
+    FROM  (
+        SELECT mc.*,
+               ROW_NUMBER() OVER (PARTITION BY start_neighborhood,
+                                              end_neighborhood
+                                  ORDER BY cnt DESC, trip_month ASC) AS rn
+        FROM   month_ct mc
+    )
+    WHERE  rn = 1
+)
+/* 10 ── Final result */
+SELECT a.start_neighborhood,
+       a.end_neighborhood,
+       a.total_trips,
+       a.avg_trip_minutes,
+       a.avg_temp_f,
+       a.avg_wind_ms,
+       a.avg_prcp_cm,
+       t.top_month_by_trips
+FROM   agg a
+JOIN   top_month t
+  ON   a.start_neighborhood = t.start_neighborhood
+ AND   a.end_neighborhood   = t.end_neighborhood
+ORDER BY a.total_trips DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:54:42 - Thread-490 (execute) - INFO - itercount: 3
+2025-11-14 22:54:42 - Thread-490 (execute) - INFO - [Self-refine]
+The error information is:
+No data found for the specified query.
+
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:55:13 - Thread-490 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* ===================================================================
+   NYC Citi Bike Trips (2014) × Weather (Central Park GSOD)
+   ===================================================================
+   For every (start_neighborhood , end_neighborhood) pair:
+     1) total_trips
+     2) avg_trip_minutes   – average duration (min, 1 dec)
+     3) avg_temp_f         – average daily mean air temperature (°F, 1 dec)
+     4) avg_wind_ms        – average daily mean wind speed (m s⁻¹, 1 dec)
+     5) avg_prcp_cm        – average daily precipitation (cm, 1 dec)
+     6) top_month_by_trips – month (1-12) with most trips
+---------------------------------------------------------------------*/
+WITH
+/* ------------------------------------------------------------------ */
+/* 1. 2014 trip data with coordinates and timestamps                   */
+trips_2014 AS (
+    SELECT  "tripduration",
+            TO_TIMESTAMP_NTZ("starttime" / 1000000)            AS start_ts,
+            "start_station_latitude"                           AS start_lat,
+            "start_station_longitude"                          AS start_lon,
+            "end_station_latitude"                             AS end_lat,
+            "end_station_longitude"                            AS end_lon
+    FROM    NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_TRIPS
+    WHERE   TO_CHAR(TO_TIMESTAMP_NTZ("starttime" / 1000000),'YYYY') = '2014'
+            AND "start_station_latitude"  IS NOT NULL
+            AND "start_station_longitude" IS NOT NULL
+            AND "end_station_latitude"    IS NOT NULL
+            AND "end_station_longitude"   IS NOT NULL
+),
+/* ------------------------------------------------------------------ */
+/* 2.  Add spatial objects + date parts                                */
+trips_geo AS (
+    SELECT  t.*,
+            TO_GEOGRAPHY('POINT(' || t.start_lon || ' ' || t.start_lat || ')') AS start_geom,
+            TO_GEOGRAPHY('POINT(' || t.end_lon   || ' ' || t.end_lat   || ')') AS end_geom,
+            CAST(DATE_TRUNC('DAY', start_ts) AS DATE)                           AS trip_date,
+            MONTH(start_ts)                                                     AS trip_month,
+            t."tripduration" / 60.0                                             AS trip_min
+    FROM    trips_2014 t
+),
+/* ------------------------------------------------------------------ */
+/* 3.  Spatial join to ZIP polygons for START points                   */
+trip_with_start_zip AS (
+    SELECT  g.*,
+            z."zip_code" AS start_zip
+    FROM    trips_geo g
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+           ON ST_WITHIN(g.start_geom , z."zip_code_geom"::GEOGRAPHY)
+),
+/* ------------------------------------------------------------------ */
+/* 4.  Spatial join to ZIP polygons for END points                     */
+trip_with_both_zips AS (
+    SELECT  s.*,
+            z."zip_code" AS end_zip
+    FROM    trip_with_start_zip s
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+           ON ST_WITHIN(s.end_geom , z."zip_code_geom"::GEOGRAPHY)
+),
+/* ------------------------------------------------------------------ */
+/* 5.  Map ZIP ⇒ neighborhood / borough (Cyclistic reference)          */
+trips_neigh AS (
+    SELECT  tbz.*,
+            cs."borough"      AS start_borough,
+            cs."neighborhood" AS start_neighborhood,
+            ce."borough"      AS end_borough,
+            ce."neighborhood" AS end_neighborhood
+    FROM    trip_with_both_zips tbz
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES cs
+           ON cs."zip" = TO_NUMBER(tbz.start_zip)
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES ce
+           ON ce."zip" = TO_NUMBER(tbz.end_zip)
+    -- keep only rows where both ZIPs exist in Cyclistic table
+    WHERE   cs."neighborhood" IS NOT NULL
+      AND   ce."neighborhood" IS NOT NULL
+),
+/* ------------------------------------------------------------------ */
+/* 6.  Identify Central Park GSOD station (by name & NY state)         */
+central_park_station AS (
+    SELECT DISTINCT "usaf", "wban"
+    FROM   NEW_YORK_CITIBIKE_1.NOAA_GSOD.STATIONS
+    WHERE  UPPER(TRIM("name")) LIKE '%CENTRAL PARK%'
+       OR  UPPER(TRIM("name")) LIKE '%NYC CENTRAL PARK%'
+),
+/* ------------------------------------------------------------------ */
+/* 7.  Extract daily weather for 2014 from Central Park                */
+wx_raw AS (
+    SELECT g.*,
+           TO_DATE(g."year"||'-'||LPAD(g."mo",2,'0')||'-'||LPAD(g."da",2,'0')) AS wx_date
+    FROM   NEW_YORK_CITIBIKE_1.NOAA_GSOD.GSOD2014 g
+    JOIN   central_park_station s
+           ON g."stn" = s."usaf" AND g."wban" = s."wban"
+),
+weather AS (
+    SELECT  wx_date,
+            "temp"                                             AS temp_f,
+            TRY_TO_NUMBER("wdsp")::FLOAT                      AS wdsp_kn,
+            "prcp"                                             AS prcp_in
+    FROM    wx_raw
+    WHERE   "temp" <> 9999.9
+      AND   TRY_TO_NUMBER("wdsp")::FLOAT <> 999.9
+      AND   "prcp" <> 99.99
+),
+/* ------------------------------------------------------------------ */
+/* 8.  Combine trips with weather (date match)                         */
+trips_wx AS (
+    SELECT  n.start_neighborhood,
+            n.end_neighborhood,
+            n.trip_month,
+            n.trip_min,
+            w.temp_f,
+            w.wdsp_kn,
+            w.prcp_in
+    FROM    trips_neigh n
+    JOIN    weather w
+      ON    n.trip_date = w.wx_date
+),
+/* ------------------------------------------------------------------ */
+/* 9.  Aggregate metrics                                               */
+agg_metrics AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            COUNT(*)                               AS total_trips,
+            ROUND(AVG(trip_min)           ,1)      AS avg_trip_minutes,
+            ROUND(AVG(temp_f)             ,1)      AS avg_temp_f,
+            ROUND(AVG(wdsp_kn*0.51444)    ,1)      AS avg_wind_ms,
+            ROUND(AVG(prcp_in*2.54)       ,1)      AS avg_prcp_cm
+    FROM    trips_wx
+    GROUP BY start_neighborhood, end_neighborhood
+),
+/* ------------------------------------------------------------------ */
+/*10.  Determine peak month per pair                                  */
+peak_month AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            FIRST_VALUE(trip_month) OVER (
+                PARTITION BY start_neighborhood, end_neighborhood
+                ORDER BY cnt DESC, trip_month ASC
+            ) AS top_month_by_trips
+    FROM (
+        SELECT  start_neighborhood,
+                end_neighborhood,
+                trip_month,
+                COUNT(*) AS cnt
+        FROM    trips_wx
+        GROUP BY start_neighborhood, end_neighborhood, trip_month
+    )
+    QUALIFY ROW_NUMBER() OVER (
+                PARTITION BY start_neighborhood, end_neighborhood
+                ORDER BY cnt DESC, trip_month ASC) = 1
+)
+/* ------------------------------------------------------------------ */
+/*11.  Final join                                                     */
+SELECT  a.start_neighborhood,
+        a.end_neighborhood,
+        a.total_trips,
+        a.avg_trip_minutes,
+        a.avg_temp_f,
+        a.avg_wind_ms,
+        a.avg_prcp_cm,
+        p.top_month_by_trips
+FROM    agg_metrics a
+JOIN    peak_month  p
+  ON    a.start_neighborhood = p.start_neighborhood
+ AND    a.end_neighborhood   = p.end_neighborhood
+ORDER  BY a.total_trips DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:55:13 - Thread-490 (execute) - INFO - itercount: 4
+2025-11-14 22:55:13 - Thread-490 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##001007 (22023): SQL compilation error:\ninvalid type [CAST(Z."zip_code_geom" AS GEOGRAPHY)] for parameter \'TO_GEOGRAPHY\''}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:55:42 - Thread-490 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*=====================================================================
+  NYC Citi Bike Trips (2014)  ×  Central Park Weather
+  -------------------------------------------------------------------
+  For each (start_neighborhood , end_neighborhood) pair, return:
+    • total_trips
+    • avg_trip_minutes   (1 decimal)
+    • avg_temp_f         (°F, 1 decimal)
+    • avg_wind_ms        (m s⁻¹, 1 decimal)   – knots × 0.51444
+    • avg_prcp_cm        (cm, 1 decimal)     – inches × 2.54
+    • top_month_by_trips (1-12)              – month with most trips
+=====================================================================*/
+WITH
+/* 1 ── 2014 trips with required coords & timestamps */
+trips_2014 AS (
+    SELECT  "tripduration",
+            TO_TIMESTAMP_NTZ("starttime" / 1000000)            AS start_ts,
+            "start_station_latitude"                           AS start_lat,
+            "start_station_longitude"                          AS start_lon,
+            "end_station_latitude"                             AS end_lat,
+            "end_station_longitude"                            AS end_lon
+    FROM    NEW_YORK_CITIBIKE_1.NEW_YORK_CITIBIKE.CITIBIKE_TRIPS
+    WHERE   TO_CHAR(TO_TIMESTAMP_NTZ("starttime" / 1000000), 'YYYY') = '2014'
+      AND   "start_station_latitude"  IS NOT NULL
+      AND   "start_station_longitude" IS NOT NULL
+      AND   "end_station_latitude"    IS NOT NULL
+      AND   "end_station_longitude"   IS NOT NULL
+),
+/* 2 ── Add GEOGRAPHY points, date pieces, trip duration (minutes) */
+trips_geo AS (
+    SELECT  t.*,
+            ST_POINT(t.start_lon, t.start_lat)                 AS start_geom,
+            ST_POINT(t.end_lon  , t.end_lat  )                 AS end_geom,
+            CAST(DATE_TRUNC('DAY', start_ts) AS DATE)          AS trip_date,
+            MONTH(start_ts)                                    AS trip_month,
+            t."tripduration" / 60.0                            AS trip_min
+    FROM    trips_2014 t
+),
+/* 3 ── Spatial join: START point → ZIP */
+with_start_zip AS (
+    SELECT  g.*,
+            z."zip_code" AS start_zip
+    FROM    trips_geo g
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+          ON ST_WITHIN(g.start_geom , TO_GEOGRAPHY(z."zip_code_geom"))
+),
+/* 4 ── Spatial join: END point → ZIP */
+with_both_zips AS (
+    SELECT  s.*,
+            z."zip_code" AS end_zip
+    FROM    with_start_zip s
+    JOIN    NEW_YORK_CITIBIKE_1.GEO_US_BOUNDARIES.ZIP_CODES z
+          ON ST_WITHIN(s.end_geom , TO_GEOGRAPHY(z."zip_code_geom"))
+),
+/* 5 ── Map ZIPs to neighborhoods / boroughs (Cyclistic) */
+trips_neigh AS (
+    SELECT  b.*,
+            cs."borough"      AS start_borough,
+            cs."neighborhood" AS start_neighborhood,
+            ce."borough"      AS end_borough,
+            ce."neighborhood" AS end_neighborhood
+    FROM    with_both_zips b
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES cs
+            ON cs."zip" = TO_NUMBER(b.start_zip)
+    JOIN    NEW_YORK_CITIBIKE_1.CYCLISTIC.ZIP_CODES ce
+            ON ce."zip" = TO_NUMBER(b.end_zip)
+    WHERE   cs."neighborhood" IS NOT NULL
+      AND   ce."neighborhood" IS NOT NULL
+),
+/* 6 ── Central Park GSOD (USAF 725033, WBAN 94728) for 2014           */
+weather AS (
+    SELECT  TO_DATE("year"||'-'||LPAD("mo",2,'0')||'-'||LPAD("da",2,'0')) AS wx_date,
+            "temp"                       AS temp_f,
+            TRY_TO_NUMBER("wdsp")::FLOAT AS wdsp_kn,
+            "prcp"                       AS prcp_in
+    FROM    NEW_YORK_CITIBIKE_1.NOAA_GSOD.GSOD2014
+    WHERE   "stn"  = '725033'
+      AND   "wban" = '94728'
+      AND   "temp" <> 9999.9
+      AND   TRY_TO_NUMBER("wdsp")::FLOAT <> 999.9
+      AND   "prcp" <> 99.99
+),
+/* 7 ── Attach weather to trips */
+trips_wx AS (
+    SELECT  n.start_neighborhood,
+            n.end_neighborhood,
+            n.trip_month,
+            n.trip_min,
+            w.temp_f,
+            w.wdsp_kn,
+            w.prcp_in
+    FROM    trips_neigh n
+    JOIN    weather w
+      ON    n.trip_date = w.wx_date
+),
+/* 8 ── Main aggregates */
+agg AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            COUNT(*)                             AS total_trips,
+            ROUND(AVG(trip_min)         ,1)      AS avg_trip_minutes,
+            ROUND(AVG(temp_f)           ,1)      AS avg_temp_f,
+            ROUND(AVG(wdsp_kn*0.51444)  ,1)      AS avg_wind_ms,
+            ROUND(AVG(prcp_in*2.54)     ,1)      AS avg_prcp_cm
+    FROM    trips_wx
+    GROUP   BY start_neighborhood, end_neighborhood
+),
+/* 9 ── Identify top month for each pair */
+month_counts AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            trip_month,
+            COUNT(*) AS trip_cnt,
+            ROW_NUMBER() OVER (
+                PARTITION BY start_neighborhood, end_neighborhood
+                ORDER BY COUNT(*) DESC, trip_month ASC
+            ) AS rn
+    FROM    trips_wx
+    GROUP   BY start_neighborhood, end_neighborhood, trip_month
+),
+top_month AS (
+    SELECT  start_neighborhood,
+            end_neighborhood,
+            trip_month AS top_month_by_trips
+    FROM    month_counts
+    WHERE   rn = 1
+)
+/* ------------------------------------------------------------------ */
+/* 10. Final result                                                    */
+SELECT  a.start_neighborhood,
+        a.end_neighborhood,
+        a.total_trips,
+        a.avg_trip_minutes,
+        a.avg_temp_f,
+        a.avg_wind_ms,
+        a.avg_prcp_cm,
+        t.top_month_by_trips
+FROM    agg a
+JOIN    top_month t
+  ON    a.start_neighborhood = t.start_neighborhood
+ AND    a.end_neighborhood   = t.end_neighborhood
+ORDER BY a.total_trips DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:58:20 - Thread-490 (execute) - INFO - Total iteration counts: 5
+2025-11-14 22:58:20 - Thread-490 (execute) - INFO - Max Iter, remove file

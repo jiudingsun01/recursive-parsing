@@ -1,0 +1,684 @@
+2025-11-14 22:50:18 - Thread-502 (execute) - INFO - itercount: 0
+2025-11-14 22:50:18 - Thread-502 (execute) - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: circuits
+Column name: circuit_id Type: INT(11)
+Column name: circuit_ref Type: VARCHAR(255)
+Column name: name Type: VARCHAR(255)
+Column name: location Type: VARCHAR(255)
+Column name: country Type: VARCHAR(255)
+Column name: lat Type: FLOAT
+Column name: lng Type: FLOAT
+Column name: alt Type: INT(11)
+Column name: url Type: VARCHAR(255)
+Sample rows:
+[(1, 'albert_park', 'Albert Park Grand Prix Circuit', 'Melbourne', 'Australia', -37.8497, 144.968, 10, 'http://en.wikipedia.org/wiki/Melbourne_Grand_Prix_Circuit'), (2, 'sepang', 'Sepang International Circuit', 'Kuala Lumpur', 'Malaysia', 2.76083, 101.738, 18, 'http://en.wikipedia.org/wiki/Sepang_International_Circuit'), (3, 'bahrain', 'Bahrain International Circuit', 'Sakhir', 'Bahrain', 26.0325, 50.5106, 7, 'http://en.wikipedia.org/wiki/Bahrain_International_Circuit')]
+--------------------------------------------------
+Table full name: constructor_results
+Column name: constructor_results_id Type: INT(11)
+Column name: race_id Type: INT(11)
+Column name: constructor_id Type: INT(11)
+Column name: points Type: FLOAT
+Column name: status Type: VARCHAR(255)
+Sample rows:
+[(1, 18, 1, 14.0, None), (2, 18, 2, 8.0, None), (3, 18, 3, 9.0, None)]
+--------------------------------------------------
+Table full name: constructor_standings
+Column name: constructor_standings_id Type: INT(11)
+Column name: race_id Type: INT(11)
+Column name: constructor_id Type: INT(11)
+Column name: points Type: FLOAT
+Column name: position Type: INT(11)
+Column name: position_text Type: VARCHAR(255)
+Column name: wins Type: INT(11)
+Sample rows:
+[(1, 18, 1, 14.0, 1, '1', 1), (2, 18, 2, 8.0, 3, '3', 0), (3, 18, 3, 9.0, 2, '2', 0)]
+--------------------------------------------------
+Table full name: constructors
+Column name: constructor_id Type: INT(11)
+Column name: constructor_ref Type: VARCHAR(255)
+Column name: name Type: VARCHAR(255)
+Column name: nationality Type: VARCHAR(255)
+Column name: url Type: VARCHAR(255)
+Sample rows:
+[(1, 'mclaren', 'McLaren', 'British', 'http://en.wikipedia.org/wiki/McLaren'), (2, 'bmw_sauber', 'BMW Sauber', 'German', 'http://en.wikipedia.org/wiki/BMW_Sauber'), (3, 'williams', 'Williams', 'British', 'http://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering')]
+--------------------------------------------------
+Table full name: driver_standings
+Column name: driver_standings_id Type: INT(11)
+Column name: race_id Type: INT(11)
+Column name: driver_id Type: INT(11)
+Column name: points Type: FLOAT
+Column name: position Type: INT(11)
+Column name: position_text Type: VARCHAR(255)
+Column name: wins Type: INT(11)
+Sample rows:
+[(1, 18, 1, 10.0, 1, '1', 1), (2, 18, 2, 8.0, 2, '2', 0), (3, 18, 3, 6.0, 3, '3', 0)]
+--------------------------------------------------
+Table full name: drivers
+Column name: driver_id Type: INT(11)
+Column name: driver_ref Type: VARCHAR(255)
+Column name: number Type: INT(11)
+Column name: code Type: VARCHAR(3)
+Column name: forename Type: VARCHAR(255)
+Column name: surname Type: VARCHAR(255)
+Column name: dob Type: DATE
+Column name: nationality Type: VARCHAR(255)
+Column name: url Type: VARCHAR(255)
+Sample rows:
+[(1, 'hamilton', 44, 'HAM', 'Lewis', 'Hamilton', 'Lewis Hamilton', '1985-01-07', 'British', 'http://en.wikipedia.org/wiki/Lewis_Hamilton'), (2, 'heidfeld', None, 'HEI', 'Nick', 'Heidfeld', 'Nick Heidfeld', '1977-05-10', 'German', 'http://en.wikipedia.org/wiki/Nick_Heidfeld'), (3, 'rosberg', 6, 'ROS', 'Nico', 'Rosberg', 'Nico Rosberg', '1985-06-27', 'German', 'http://en.wikipedia.org/wiki/Nico_Rosberg')]
+--------------------------------------------------
+Table full name: lap_times
+Column name: race_id Type: INT(11)
+Column name: driver_id Type: INT(11)
+Column name: lap Type: INT(11)
+Column name: position Type: INT(11)
+Column name: time Type: VARCHAR(255)
+Column name: milliseconds Type: INT(11)
+Sample rows:
+[(841, 20, 1, 1, '1:38.109', 98109, 98.109), (841, 20, 2, 1, '1:33.006', 93006, 93.006), (841, 20, 3, 1, '1:32.713', 92713, 92.713)]
+--------------------------------------------------
+Table full name: pit_stops
+Column name: race_id Type: INT(11)
+Column name: driver_id Type: INT(11)
+Column name: stop Type: INT(11)
+Column name: lap Type: INT(11)
+Column name: time Type: TIME
+Column name: duration Type: VARCHAR(255)
+Column name: milliseconds Type: INT(11)
+Sample rows:
+[(841, 153, 1, 1, '17:05:23', '26.898', 26898, 26.898), (841, 30, 1, 1, '17:05:52', '25.021', 25021, 25.021), (841, 17, 1, 11, '17:20:48', '23.426', 23426, 23.426)]
+--------------------------------------------------
+Table full name: qualifying
+Column name: qualify_id Type: INT(11)
+Column name: race_id Type: INT(11)
+Column name: driver_id Type: INT(11)
+Column name: constructor_id Type: INT(11)
+Column name: number Type: INT(11)
+Column name: position Type: INT(11)
+Column name: q1 Type: VARCHAR(255)
+Column name: q2 Type: VARCHAR(255)
+Column name: q3 Type: VARCHAR(255)
+Sample rows:
+[(1, 18, 1, 1, 22, 1, '1:26.572', '1:25.187', '1:26.714'), (2, 18, 9, 2, 4, 2, '1:26.103', '1:25.315', '1:26.869'), (3, 18, 5, 1, 23, 3, '1:25.664', '1:25.452', '1:27.079')]
+--------------------------------------------------
+Table full name: races
+Column name: race_id Type: INT(11)
+Column name: year Type: INT(11)
+Column name: round Type: INT(11)
+Column name: circuit_id Type: INT(11)
+Column name: name Type: VARCHAR(255)
+Column name: date Type: DATE
+Column name: time Type: TIME
+Column name: url Type: VARCHAR(255)
+Column name: fp1_date Type: VARCHAR(255)
+Column name: fp1_time Type: VARCHAR(255)
+Column name: fp2_date Type: VARCHAR(255)
+Column name: fp2_time Type: VARCHAR(255)
+Column name: fp3_date Type: VARCHAR(255)
+Column name: fp3_time Type: VARCHAR(255)
+Column name: quali_date Type: VARCHAR(255)
+Column name: quali_time Type: VARCHAR(255)
+Column name: sprint_date Type: VARCHAR(255)
+Column name: sprint_time Type: VARCHAR(255)
+Sample rows:
+[(1, 2009, 1, 1, 'Australian Grand Prix', '2009-03-29', '06:00:00', 'http://en.wikipedia.org/wiki/2009_Australian_Grand_Prix', None, None, None, None, None, None, None, None, None, None), (2, 2009, 2, 2, 'Malaysian Grand Prix', '2009-04-05', '09:00:00', 'http://en.wikipedia.org/wiki/2009_Malaysian_Grand_Prix', None, None, None, None, None, None, None, None, None, None), (3, 2009, 3, 17, 'Chinese Grand Prix', '2009-04-19', '07:00:00', 'http://en.wikipedia.org/wiki/2009_Chinese_Grand_Prix', None, None, None, None, None, None, None, None, None, None)]
+--------------------------------------------------
+Table full name: results
+Column name: result_id Type: INT(11)
+Column name: race_id Type: INT(11)
+Column name: driver_id Type: INT(11)
+Column name: constructor_id Type: INT(11)
+Column name: number Type: INT(11)
+Column name: grid Type: INT(11)
+Column name: position Type: INT(11)
+Column name: position_text Type: VARCHAR(255)
+Column name: position_order Type: INT(11)
+Column name: points Type: FLOAT
+Column name: laps Type: INT(11)
+Column name: time Type: VARCHAR(255)
+Column name: milliseconds Type: INT(11)
+Column name: fastest_lap Type: INT(11)
+Column name: rank Type: INT(11)
+Column name: fastest_lap_time Type: VARCHAR(255)
+Column name: fastest_lap_speed Type: VARCHAR(255)
+Column name: status_id Type: INT(11)
+Sample rows:
+[(1, 18, 1, 1, 22, 1, 1, '1', 1, 10.0, 58, '1:34:50.616', 5690616, 39, 2, '1:27.452', '218.300', 1), (2, 18, 2, 2, 3, 5, 2, '2', 2, 8.0, 58, '+5.478', 5696094, 41, 3, '1:27.739', '217.586', 1), (3, 18, 3, 3, 7, 7, 3, '3', 3, 6.0, 58, '+8.163', 5698779, 41, 5, '1:28.090', '216.719', 1)]
+--------------------------------------------------
+Table full name: seasons
+Column name: year Type: INT(11)
+Column name: url Type: VARCHAR(255)
+Sample rows:
+[(2009, 'http://en.wikipedia.org/wiki/2009_Formula_One_season'), (2008, 'http://en.wikipedia.org/wiki/2008_Formula_One_season'), (2007, 'http://en.wikipedia.org/wiki/2007_Formula_One_season')]
+--------------------------------------------------
+Table full name: status
+Column name: status_id Type: INT(11)
+Column name: status Type: VARCHAR(255)
+Sample rows:
+[(1, 'Finished'), (2, 'Disqualified'), (3, 'Accident')]
+--------------------------------------------------
+Table full name: sprint_results
+Column name: result_id Type: INT(11)
+Column name: race_id Type: INT(11)
+Column name: driver_id Type: INT(11)
+Column name: constructor_id Type: INT(11)
+Column name: number Type: INT(11)
+Column name: grid Type: INT(11)
+Column name: position Type: INT(11)
+Column name: position_text Type: VARCHAR(255)
+Column name: position_order Type: INT(11)
+Column name: points Type: FLOAT
+Column name: laps Type: INT(11)
+Column name: time Type: VARCHAR(255)
+Column name: milliseconds Type: INT(11)
+Column name: fastest_lap Type: INT(11)
+Column name: fastest_lap_time Type: VARCHAR(255)
+Column name: fastest_lap_speed Type: VARCHAR(255)
+Column name: status_id Type: INT(11)
+Sample rows:
+[(1, 1061, 830, 9, 33, 2, 1, '1', 1, 3.0, 17, '25:38.426', 1538426, 14, '1:30.013', None, 1), (2, 1061, 1, 131, 44, 1, 2, '2', 2, 2.0, 17, '+1.430', 1539856, 17, '1:29.937', None, 1), (3, 1061, 822, 131, 77, 3, 3, '3', 3, 1.0, 17, '+7.502', 1545928, 17, '1:29.958', None, 1)]
+--------------------------------------------------
+Table full name: short_grand_prix_names
+Column name: full_name Type: VARCHAR(255)
+Column name: short_name Type: VARCHAR(255)
+Sample rows:
+[('Australian Grand Prix', 'Australia'), ('Malaysian Grand Prix', 'Malaysia'), ('Chinese Grand Prix', 'China')]
+--------------------------------------------------
+Table full name: short_constructor_names
+Column name: constructor_ref Type: VARCHAR(255)
+Column name: short_name Type: VARCHAR(255)
+Sample rows:
+[('alphatauri', 'Alpha Tauri'), ('alpine', 'Alpine'), ('brabham-alfa_romeo', 'Brabham')]
+--------------------------------------------------
+Table full name: liveries
+Column name: constructor_ref Type: VARCHAR(255)
+Column name: start_year Type: INT(11)
+Column name: end_year Type: INT(11)
+Column name: primary_hex_code Type: VARCHAR(255)
+Sample rows:
+[('alfa', 2019, None, '#900000'), ('alphatauri', 2020, None, '#000000'), ('alpine', 2021, None, '#F7A7D1')]
+--------------------------------------------------
+Table full name: tdr_overrides
+Column name: year Type: INT(11)
+Column name: constructor_ref Type: VARCHAR(255)
+Column name: driver_ref Type: VARCHAR(255)
+Column name: team_driver_rank Type: INT(11)
+Sample rows:
+[(2004, 'toyota', 'matta', 1), (2004, 'toyota', 'panis', 2), (2004, 'toyota', 'trulli', 3)]
+--------------------------------------------------
+Table full name: circuits_ext
+Column name: circuit_id Type: INT
+Column name: circuit_ref Type: TEXT
+Column name: name Type: TEXT
+Column name: location Type: TEXT
+Column name: country Type: TEXT
+Column name: lat Type: REAL
+Column name: lng Type: REAL
+Column name: alt Type: INT
+Column name: url Type: TEXT
+Column name: last_race_year Type: 
+Column name: number_of_races Type: 
+Sample rows:
+[(1, 'albert_park', 'Albert Park Grand Prix Circuit', 'Melbourne', 'Australia', -37.8497, 144.968, 10, 'http://en.wikipedia.org/wiki/Melbourne_Grand_Prix_Circuit', 2024, 27), (2, 'sepang', 'Sepang International Circuit', 'Kuala Lumpur', 'Malaysia', 2.76083, 101.738, 18, 'http://en.wikipedia.org/wiki/Sepang_International_Circuit', 2017, 19), (3, 'bahrain', 'Bahrain International Circuit', 'Sakhir', 'Bahrain', 26.0325, 50.5106, 7, 'http://en.wikipedia.org/wiki/Bahrain_International_Circuit', 2024, 21)]
+--------------------------------------------------
+Table full name: constructors_ext
+Column name: constructor_id Type: INT
+Column name: constructor_ref Type: TEXT
+Column name: name Type: TEXT
+Column name: nationality Type: TEXT
+Column name: url Type: TEXT
+Column name: short_name Type: 
+Sample rows:
+[(1, 'mclaren', 'McLaren', 'British', 'http://en.wikipedia.org/wiki/McLaren', 'McLaren'), (2, 'bmw_sauber', 'BMW Sauber', 'German', 'http://en.wikipedia.org/wiki/BMW_Sauber', 'BMW Sauber'), (3, 'williams', 'Williams', 'British', 'http://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering', 'Williams')]
+--------------------------------------------------
+Table full name: drivers_ext
+Column name: driver_id Type: INT
+Column name: driver_ref Type: TEXT
+Column name: number Type: INT
+Column name: code Type: 
+Column name: forename Type: TEXT
+Column name: surname Type: TEXT
+Column name: full_name Type: TEXT
+Column name: dob Type: NUM
+Column name: nationality Type: TEXT
+Column name: url Type: TEXT
+Sample rows:
+[(1, 'hamilton', 44, 'HAM', 'Lewis', 'Hamilton', 'Lewis Hamilton', '1985-01-07', 'British', 'http://en.wikipedia.org/wiki/Lewis_Hamilton'), (2, 'heidfeld', None, 'HEI', 'Nick', 'Heidfeld', 'Nick Heidfeld', '1977-05-10', 'German', 'http://en.wikipedia.org/wiki/Nick_Heidfeld'), (3, 'rosberg', 6, 'ROS', 'Nico', 'Rosberg', 'Nico Rosberg', '1985-06-27', 'German', 'http://en.wikipedia.org/wiki/Nico_Rosberg')]
+--------------------------------------------------
+Table full name: driver_standings_ext
+Column name: driver_standings_id Type: INT
+Column name: race_id Type: INT
+Column name: driver_id Type: INT
+Column name: points Type: REAL
+Column name: position Type: INT
+Column name: position_text Type: TEXT
+Column name: wins Type: INT
+Sample rows:
+[(1, 18, 1, 10.0, 1, '1', 1), (2, 18, 2, 8.0, 2, '2', 0), (3, 18, 3, 6.0, 3, '3', 0)]
+--------------------------------------------------
+Table full name: lap_times_ext
+Column name: race_id Type: INT
+Column name: driver_id Type: INT
+Column name: lap Type: INT
+Column name: position Type: INT
+Column name: time Type: TEXT
+Column name: milliseconds Type: INT
+Column name: seconds Type: REAL
+Column name: running_milliseconds Type: 
+Sample rows:
+[(1, 1, 1, 13, '1:49.088', 109088, 109.088, 109088), (1, 1, 2, 12, '1:33.740', 93740, 93.74, 202828), (1, 1, 3, 11, '1:31.600', 91600, 91.6, 294428)]
+--------------------------------------------------
+Table full name: lap_time_stats
+Column name: race_id Type: INT
+Column name: driver_id Type: INT
+Column name: avg_milliseconds Type: 
+Column name: avg_seconds Type: 
+Column name: stdev_milliseconds Type: 
+Column name: stdev_seconds Type: 
+Sample rows:
+[(1, 1, 97563.75862068965, 97.56375862068965, 15927.054702406851, 15.927054702406851), (1, 2, 97635.6724137931, 97.63567241379309, 14152.06249911631, 14.152062499116306), (1, 3, 97612.1724137931, 97.61217241379309, 16170.377456130136, 16.170377456130137)]
+--------------------------------------------------
+Table full name: races_ext
+Column name: race_id Type: INT
+Column name: year Type: INT
+Column name: round Type: INT
+Column name: circuit_id Type: INT
+Column name: name Type: TEXT
+Column name: date Type: NUM
+Column name: time Type: NUM
+Column name: url Type: TEXT
+Column name: fp1_date Type: TEXT
+Column name: fp1_time Type: TEXT
+Column name: fp2_date Type: TEXT
+Column name: fp2_time Type: TEXT
+Column name: fp3_date Type: TEXT
+Column name: fp3_time Type: TEXT
+Column name: quali_date Type: TEXT
+Column name: quali_time Type: TEXT
+Column name: sprint_date Type: TEXT
+Column name: sprint_time Type: TEXT
+Column name: is_pit_data_available Type: 
+Column name: short_name Type: 
+Column name: has_sprint Type: 
+Column name: max_points Type: 
+Sample rows:
+[(1, 2009, 1, 1, 'Australian Grand Prix', '2009-03-29', '06:00:00', 'http://en.wikipedia.org/wiki/2009_Australian_Grand_Prix', None, None, None, None, None, None, None, None, None, None, 0, 'Australia', 0, 10), (2, 2009, 2, 2, 'Malaysian Grand Prix', '2009-04-05', '09:00:00', 'http://en.wikipedia.org/wiki/2009_Malaysian_Grand_Prix', None, None, None, None, None, None, None, None, None, None, 0, 'Malaysia', 0, 10), (3, 2009, 3, 17, 'Chinese Grand Prix', '2009-04-19', '07:00:00', 'http://en.wikipedia.org/wiki/2009_Chinese_Grand_Prix', None, None, None, None, None, None, None, None, None, None, 0, 'China', 0, 10)]
+--------------------------------------------------
+Table full name: team_driver_ranks
+Column name: year Type: INT
+Column name: constructor_id Type: INT
+Column name: constructor_ref Type: TEXT
+Column name: driver_id Type: INT
+Column name: driver_ref Type: TEXT
+Column name: team_driver_rank Type: 
+Sample rows:
+[(1950, 6, 'ferrari', 647, 'ascari', 1), (1950, 6, 'ferrari', 687, 'whitehead', 2), (1950, 6, 'ferrari', 802, 'serafini', 3)]
+--------------------------------------------------
+Table full name: drives
+Column name: year Type: INT
+Column name: driver_id Type: INT
+Column name: drive_id Type: 
+Column name: constructor_id Type: INT
+Column name: first_round Type: INT
+Column name: last_round Type: INT
+Column name: is_first_drive_of_season Type: 
+Column name: is_final_drive_of_season Type: 
+Sample rows:
+[(1950, 427, 1, 141, 2, 7, 1, 1), (1950, 498, 1, 105, 2, 6, 1, 1), (1950, 501, 1, 87, 2, 2, 1, 0)]
+--------------------------------------------------
+Table full name: retirements
+Column name: race_id Type: INT
+Column name: driver_id Type: INT
+Column name: lap Type: 
+Column name: position_order Type: INT
+Column name: status_id Type: INT
+Column name: retirement_type Type: 
+Sample rows:
+[(18, 7, 56, 7, 5, 'Retirement (Mechanical Problem)'), (18, 8, 54, 8, 5, 'Retirement (Mechanical Problem)'), (18, 9, 48, 9, 4, 'Retirement (Driver Error)')]
+--------------------------------------------------
+Table full name: lap_positions
+Column name: race_id Type: INT
+Column name: driver_id Type: INT
+Column name: lap Type: INT
+Column name: position Type: INT
+Column name: lap_type Type: 
+Sample rows:
+[(1, 1, 0, 18, 'Starting Position - Grid Drop'), (1, 1, 1, 13, 'Race'), (1, 1, 2, 12, 'Race')]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['circuits', 'constructor_results', 'constructor_standings', 'constructors', 'driver_standings', 'drivers', 'lap_times', 'pit_stops', 'qualifying', 'races', 'results', 'seasons', 'status', 'sprint_results', 'short_grand_prix_names', 'short_constructor_names', 'liveries', 'tdr_overrides', 'circuits_ext', 'constructors_ext', 'drivers_ext', 'driver_standings_ext', 'lap_times_ext', 'lap_time_stats', 'races_ext', 'team_driver_ranks', 'drives', 'retirements', 'lap_positions']
+
+Task: Provide the full names of drivers who have been overtaken on track more times than they have overtaken others on track during race laps, excluding position changes due to pit stops (both at pit entry and exit), retirements, or position changes that occurred during the first lap of a race (considered as start movements).
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:50:54 - Thread-502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH race_positions AS (
+    /* 1.  Keep only the normal race-lap positions (no grid, pit or retirement laps) */
+    SELECT
+        lp."race_id",
+        lp."driver_id",
+        lp."lap",
+        lp."position"
+    FROM "lap_positions" lp
+    WHERE lp."lap_type" = 'Race'
+),
+
+lap_pairs AS (
+    /* 2.  Pair every race lap (n) with that same driver’s previous lap (n-1)       */
+    SELECT
+        cur."race_id",
+        cur."driver_id",
+        cur."lap",
+        prv."position"  AS prev_pos,
+        cur."position"  AS curr_pos
+    FROM race_positions cur
+    JOIN race_positions prv
+         ON  prv."race_id"  = cur."race_id"
+         AND prv."driver_id"= cur."driver_id"
+         AND prv."lap"      = cur."lap" - 1
+    WHERE cur."lap" > 1            -- ignore first-lap (start) movements
+),
+
+filtered_changes AS (
+    /* 3.  Remove laps in which the driver was entering/exiting the pits
+            or had already retired                                   */
+    SELECT lp.*
+    FROM lap_pairs lp
+    WHERE NOT EXISTS (                 -- exclude if driver pitted on either lap
+            SELECT 1
+            FROM "pit_stops" ps
+            WHERE ps."race_id" = lp."race_id"
+              AND ps."driver_id" = lp."driver_id"
+              AND ps."lap" IN (lp."lap", lp."lap" - 1)
+          )
+      AND NOT EXISTS (                 -- exclude laps on/after driver’s retirement
+            SELECT 1
+            FROM "retirements" r
+            WHERE r."race_id" = lp."race_id"
+              AND r."driver_id" = lp."driver_id"
+              AND r."lap" <= lp."lap"
+          )
+),
+
+driver_overtake_totals AS (
+    /* 4.  Count gained (overtakes) and lost (being overtaken) places */
+    SELECT
+        driver_id,
+        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,
+        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken
+    FROM filtered_changes
+    GROUP BY driver_id
+)
+
+-- 5.  Return full names of drivers overtaken more times than they overtook others
+SELECT DISTINCT d."forename" || ' ' || d."surname" AS full_name
+FROM driver_overtake_totals t
+JOIN "drivers" d ON d."driver_id" = t."driver_id"
+WHERE t."overtaken" > t."overtakes"
+ORDER BY full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:55:54 - Thread-502 (execute) - INFO - itercount: 1
+2025-11-14 22:55:54 - Thread-502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '{\'status\': \'error\', \'error_msg\': \'##ERROR## WITH race_positions AS (\\n    /* 1.  Keep only the normal race-lap positions (no grid, pit or retirement laps) */\\n    SELECT\\n        lp."race_id",\\n        lp."driver_id",\\n        lp."lap",\\n        lp."position"\\n    FROM "lap_positions" lp\\n    WHERE lp."lap_type" = \\\'Race\\\'\\n),\\n\\nlap_pairs AS (\\n    /* 2.  Pair every race lap (n) with that same driver’s previous lap (n-1)       */\\n    SELECT\\n        cur."race_id",\\n        cur."driver_id",\\n        cur."lap",\\n        prv."position"  AS prev_pos,\\n        cur."position"  AS curr_pos\\n    FROM race_positions cur\\n    JOIN race_positions prv\\n         ON  prv."race_id"  = cur."race_id"\\n         AND prv."driver_id"= cur."driver_id"\\n         AND prv."lap"      = cur."lap" - 1\\n    WHERE cur."lap" > 1            -- ignore first-lap (start) movements\\n),\\n\\nfiltered_changes AS (\\n    /* 3.  Remove laps in which the driver was entering/exiting the pits\\n            or had already retired                                   */\\n    SELECT lp.*\\n    FROM lap_pairs lp\\n    WHERE NOT EXISTS (                 -- exclude if driver pitted on either lap\\n            SELECT 1\\n            FROM "pit_stops" ps\\n            WHERE ps."race_id" = lp."race_id"\\n              AND ps."driver_id" = lp."driver_id"\\n              AND ps."lap" IN (lp."lap", lp."lap" - 1)\\n          )\\n      AND NOT EXISTS (                 -- exclude laps on/after driver’s retirement\\n            SELECT 1\\n            FROM "retirements" r\\n            WHERE r."race_id" = lp."race_id"\\n              AND r."driver_id" = lp."driver_id"\\n              AND r."lap" <= lp."lap"\\n          )\\n),\\n\\ndriver_overtake_totals AS (\\n    /* 4.  Count gained (overtakes) and lost (being overtaken) places */\\n    SELECT\\n        driver_id,\\n        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,\\n        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken\\n    FROM filtered_changes\\n    GROUP BY driver_id\\n)\\n\\n-- 5.  Return full names of drivers overtaken more times than they overtook others\\nSELECT DISTINCT d."forename" || \\\' \\\' || d."surname" AS full_name\\nFROM driver_overtake_totals t\\nJOIN "drivers" d ON d."driver_id" = t."driver_id"\\nWHERE t."overtaken" > t."overtakes"\\nORDER BY full_name; Timed out\\n\'}'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:56:08 - Thread-502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH race_laps AS (
+    /* Keep only normal race laps (exclude grid, pit-in/-out etc.)            */
+    SELECT
+        lp."race_id",
+        lp."driver_id",
+        lp."lap",
+        lp."position"
+    FROM "lap_positions" lp
+    WHERE lp."lap_type" = 'Race'
+),
+lap_changes AS (
+    /* Compare each driver’s position with the previous lap (use window LAG)  */
+    SELECT
+        rl."race_id",
+        rl."driver_id",
+        rl."lap",
+        LAG(rl."position") OVER (
+            PARTITION BY rl."race_id", rl."driver_id"
+            ORDER BY rl."lap"
+        ) AS prev_pos,
+        rl."position"                   AS curr_pos
+    FROM race_laps rl
+),
+filtered AS (
+    /* Exclude: first-lap changes, pit-stop laps, and laps after retirement   */
+    SELECT lc.*
+    FROM lap_changes lc
+    WHERE lc."prev_pos" IS NOT NULL          -- need a previous lap
+      AND lc."lap" > 1                       -- ignore start (lap 1) movements
+      AND NOT EXISTS (                       -- exclude if pitted on lap or lap-1
+            SELECT 1
+            FROM "pit_stops" ps
+            WHERE ps."race_id"  = lc."race_id"
+              AND ps."driver_id"= lc."driver_id"
+              AND ps."lap" IN (lc."lap", lc."lap" - 1)
+      )
+      AND NOT EXISTS (                       -- exclude laps on/after retirement
+            SELECT 1
+            FROM "retirements" r
+            WHERE r."race_id"  = lc."race_id"
+              AND r."driver_id"= lc."driver_id"
+              AND r."lap"      <= lc."lap"
+      )
+),
+driver_totals AS (
+    /* Sum positions gained (overtakes) and lost (being overtaken)            */
+    SELECT
+        "driver_id",
+        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,
+        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken
+    FROM filtered
+    GROUP BY "driver_id"
+)
+
+SELECT
+    d."forename" || ' ' || d."surname" AS full_name
+FROM driver_totals dt
+JOIN "drivers" d ON d."driver_id" = dt."driver_id"
+WHERE dt."overtaken" > dt."overtakes"
+ORDER BY full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:01:08 - Thread-502 (execute) - INFO - itercount: 2
+2025-11-14 23:01:08 - Thread-502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '{\'status\': \'error\', \'error_msg\': \'##ERROR## WITH race_laps AS (\\n    /* Keep only normal race laps (exclude grid, pit-in/-out etc.)            */\\n    SELECT\\n        lp."race_id",\\n        lp."driver_id",\\n        lp."lap",\\n        lp."position"\\n    FROM "lap_positions" lp\\n    WHERE lp."lap_type" = \\\'Race\\\'\\n),\\nlap_changes AS (\\n    /* Compare each driver’s position with the previous lap (use window LAG)  */\\n    SELECT\\n        rl."race_id",\\n        rl."driver_id",\\n        rl."lap",\\n        LAG(rl."position") OVER (\\n            PARTITION BY rl."race_id", rl."driver_id"\\n            ORDER BY rl."lap"\\n        ) AS prev_pos,\\n        rl."position"                   AS curr_pos\\n    FROM race_laps rl\\n),\\nfiltered AS (\\n    /* Exclude: first-lap changes, pit-stop laps, and laps after retirement   */\\n    SELECT lc.*\\n    FROM lap_changes lc\\n    WHERE lc."prev_pos" IS NOT NULL          -- need a previous lap\\n      AND lc."lap" > 1                       -- ignore start (lap 1) movements\\n      AND NOT EXISTS (                       -- exclude if pitted on lap or lap-1\\n            SELECT 1\\n            FROM "pit_stops" ps\\n            WHERE ps."race_id"  = lc."race_id"\\n              AND ps."driver_id"= lc."driver_id"\\n              AND ps."lap" IN (lc."lap", lc."lap" - 1)\\n      )\\n      AND NOT EXISTS (                       -- exclude laps on/after retirement\\n            SELECT 1\\n            FROM "retirements" r\\n            WHERE r."race_id"  = lc."race_id"\\n              AND r."driver_id"= lc."driver_id"\\n              AND r."lap"      <= lc."lap"\\n      )\\n),\\ndriver_totals AS (\\n    /* Sum positions gained (overtakes) and lost (being overtaken)            */\\n    SELECT\\n        "driver_id",\\n        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,\\n        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken\\n    FROM filtered\\n    GROUP BY "driver_id"\\n)\\n\\nSELECT\\n    d."forename" || \\\' \\\' || d."surname" AS full_name\\nFROM driver_totals dt\\nJOIN "drivers" d ON d."driver_id" = dt."driver_id"\\nWHERE dt."overtaken" > dt."overtakes"\\nORDER BY full_name; Timed out\\n\'}'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:01:27 - Thread-502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  -----------------------------------------------------------
+    Drivers who, across all races, have been passed on-track
+    more times than they have passed others (ignoring
+    • first-lap start changes
+    • laps in which the driver entered / left the pits
+    • laps after the driver had already retired)
+    ----------------------------------------------------------- */
+WITH
+/* 1.  Laps in which a driver is in pit-lane (either entering or exiting)  */
+pit_laps AS (
+    SELECT DISTINCT ps."race_id", ps."driver_id", ps."lap"
+    FROM "pit_stops" ps
+),
+/* 2.  Lap on which a driver retired                                       */
+retired_on AS (
+    SELECT r."race_id", r."driver_id", MIN(r."lap") AS retire_lap
+    FROM "retirements" r
+    GROUP BY r."race_id", r."driver_id"
+),
+/* 3.  Race laps only (ignore grid / safety-car etc. – keep lap_type = Race) */
+race_laps AS (
+    SELECT
+        lp."race_id",
+        lp."driver_id",
+        lp."lap",
+        lp."position"
+    FROM "lap_positions" lp
+    WHERE lp."lap_type" = 'Race'
+),
+/* 4.  For every driver lap, take the previous-lap position                */
+lap_deltas AS (
+    SELECT
+        rl."race_id",
+        rl."driver_id",
+        rl."lap",
+        LAG(rl."position") OVER (
+            PARTITION BY rl."race_id", rl."driver_id"
+            ORDER BY rl."lap"
+        ) AS prev_pos,
+        rl."position" AS curr_pos
+    FROM race_laps rl
+),
+/* 5.  Keep only genuine on-track position changes                         */
+clean_changes AS (
+    SELECT ld.*
+    FROM lap_deltas ld
+    /* need a previous lap and an actual change */
+    WHERE ld."prev_pos" IS NOT NULL
+      AND ld."prev_pos" <> ld."curr_pos"
+      /* ignore first-lap (start) movements           */
+      AND ld."lap" > 1
+      /* ignore if pit-stop occurred on lap or lap-1  */
+      AND NOT EXISTS (
+            SELECT 1
+            FROM pit_laps p
+            WHERE p."race_id"  = ld."race_id"
+              AND p."driver_id"= ld."driver_id"
+              AND p."lap" IN (ld."lap", ld."lap" - 1)
+      )
+      /* ignore laps on / after driver’s retirement   */
+      AND NOT EXISTS (
+            SELECT 1
+            FROM retired_on ro
+            WHERE ro."race_id"   = ld."race_id"
+              AND ro."driver_id" = ld."driver_id"
+              AND ro."retire_lap" <= ld."lap"
+      )
+),
+/* 6.  Aggregate overtakes vs. being overtaken                             */
+driver_totals AS (
+    SELECT
+        "driver_id",
+        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,
+        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken
+    FROM clean_changes
+    GROUP BY "driver_id"
+)
+/* 7.  Drivers passed more often than they passed others                   */
+SELECT
+    d."forename" || ' ' || d."surname" AS full_name
+FROM driver_totals dt
+JOIN "drivers" d ON d."driver_id" = dt."driver_id"
+WHERE dt."overtaken" > dt."overtakes"
+ORDER BY full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:06:27 - Thread-502 (execute) - INFO - itercount: 3
+2025-11-14 23:06:27 - Thread-502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '{\'status\': \'error\', \'error_msg\': \'##ERROR## /*  -----------------------------------------------------------\\n    Drivers who, across all races, have been passed on-track\\n    more times than they have passed others (ignoring\\n    • first-lap start changes\\n    • laps in which the driver entered / left the pits\\n    • laps after the driver had already retired)\\n    ----------------------------------------------------------- */\\nWITH\\n/* 1.  Laps in which a driver is in pit-lane (either entering or exiting)  */\\npit_laps AS (\\n    SELECT DISTINCT ps."race_id", ps."driver_id", ps."lap"\\n    FROM "pit_stops" ps\\n),\\n/* 2.  Lap on which a driver retired                                       */\\nretired_on AS (\\n    SELECT r."race_id", r."driver_id", MIN(r."lap") AS retire_lap\\n    FROM "retirements" r\\n    GROUP BY r."race_id", r."driver_id"\\n),\\n/* 3.  Race laps only (ignore grid / safety-car etc. – keep lap_type = Race) */\\nrace_laps AS (\\n    SELECT\\n        lp."race_id",\\n        lp."driver_id",\\n        lp."lap",\\n        lp."position"\\n    FROM "lap_positions" lp\\n    WHERE lp."lap_type" = \\\'Race\\\'\\n),\\n/* 4.  For every driver lap, take the previous-lap position                */\\nlap_deltas AS (\\n    SELECT\\n        rl."race_id",\\n        rl."driver_id",\\n        rl."lap",\\n        LAG(rl."position") OVER (\\n            PARTITION BY rl."race_id", rl."driver_id"\\n            ORDER BY rl."lap"\\n        ) AS prev_pos,\\n        rl."position" AS curr_pos\\n    FROM race_laps rl\\n),\\n/* 5.  Keep only genuine on-track position changes                         */\\nclean_changes AS (\\n    SELECT ld.*\\n    FROM lap_deltas ld\\n    /* need a previous lap and an actual change */\\n    WHERE ld."prev_pos" IS NOT NULL\\n      AND ld."prev_pos" <> ld."curr_pos"\\n      /* ignore first-lap (start) movements           */\\n      AND ld."lap" > 1\\n      /* ignore if pit-stop occurred on lap or lap-1  */\\n      AND NOT EXISTS (\\n            SELECT 1\\n            FROM pit_laps p\\n            WHERE p."race_id"  = ld."race_id"\\n              AND p."driver_id"= ld."driver_id"\\n              AND p."lap" IN (ld."lap", ld."lap" - 1)\\n      )\\n      /* ignore laps on / after driver’s retirement   */\\n      AND NOT EXISTS (\\n            SELECT 1\\n            FROM retired_on ro\\n            WHERE ro."race_id"   = ld."race_id"\\n              AND ro."driver_id" = ld."driver_id"\\n              AND ro."retire_lap" <= ld."lap"\\n      )\\n),\\n/* 6.  Aggregate overtakes vs. being overtaken                             */\\ndriver_totals AS (\\n    SELECT\\n        "driver_id",\\n        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,\\n        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken\\n    FROM clean_changes\\n    GROUP BY "driver_id"\\n)\\n/* 7.  Drivers passed more often than they passed others                   */\\nSELECT\\n    d."forename" || \\\' \\\' || d."surname" AS full_name\\nFROM driver_totals dt\\nJOIN "drivers" d ON d."driver_id" = dt."driver_id"\\nWHERE dt."overtaken" > dt."overtakes"\\nORDER BY full_name; Timed out\\n\'}'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:06:54 - Thread-502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+-- laps in which a driver is in the pit-lane (either entering or exiting)
+pit_laps AS (
+    SELECT DISTINCT
+           ps."race_id",
+           ps."driver_id",
+           ps."lap"
+    FROM "pit_stops" ps
+),
+-- first lap on which each driver retired in every race
+retired_on AS (
+    SELECT
+        r."race_id",
+        r."driver_id",
+        MIN(r."lap") AS retire_lap
+    FROM "retirements" r
+    GROUP BY r."race_id",
+             r."driver_id"
+),
+-- keep only normal race-type laps
+race_laps AS (
+    SELECT
+        lp."race_id",
+        lp."driver_id",
+        lp."lap",
+        lp."position"
+    FROM "lap_positions" lp
+    WHERE lp."lap_type" = 'Race'
+),
+-- compare each lap with the previous lap for the same driver & race
+lap_changes AS (
+    SELECT
+        cur."race_id",
+        cur."driver_id",
+        cur."lap",
+        prev."position"                AS prev_pos,
+        cur."position"                 AS curr_pos
+    FROM race_laps cur
+    JOIN race_laps prev
+         ON  prev."race_id"   = cur."race_id"
+         AND prev."driver_id" = cur."driver_id"
+         AND prev."lap"       = cur."lap" - 1
+    WHERE cur."lap" > 1                      -- exclude first-lap (start) moves
+      AND cur."position" <> prev."position"  -- keep only actual changes
+),
+-- remove laps influenced by pit stops or by retirements
+clean_changes AS (
+    SELECT lc.*
+    FROM   lap_changes lc
+    LEFT JOIN pit_laps p_now
+           ON p_now."race_id"   = lc."race_id"
+          AND p_now."driver_id" = lc."driver_id"
+          AND p_now."lap"       = lc."lap"
+    LEFT JOIN pit_laps p_prev
+           ON p_prev."race_id"   = lc."race_id"
+          AND p_prev."driver_id" = lc."driver_id"
+          AND p_prev."lap"       = lc."lap" - 1
+    LEFT JOIN retired_on ro
+           ON ro."race_id"   = lc."race_id"
+          AND ro."driver_id" = lc."driver_id"
+    WHERE p_now."race_id"  IS NULL            -- no pit on current lap
+      AND p_prev."race_id" IS NULL            -- no pit on previous lap
+      AND (ro."retire_lap" IS NULL OR ro."retire_lap" > lc."lap")  -- not after retirement
+),
+-- count positions gained (overtakes) and lost (being overtaken)
+driver_totals AS (
+    SELECT
+        "driver_id",
+        SUM(CASE WHEN prev_pos > curr_pos THEN prev_pos - curr_pos ELSE 0 END) AS overtakes,
+        SUM(CASE WHEN prev_pos < curr_pos THEN curr_pos - prev_pos ELSE 0 END) AS overtaken
+    FROM clean_changes
+    GROUP BY "driver_id"
+)
+-- return drivers who were overtaken more than they overtook
+SELECT
+    d."forename" || ' ' || d."surname" AS full_name
+FROM   driver_totals dt
+JOIN   "drivers" d ON d."driver_id" = dt."driver_id"
+WHERE  dt."overtaken" > dt."overtakes"
+ORDER BY full_name;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:06:56 - Thread-502 (execute) - INFO - Total iteration counts: 3

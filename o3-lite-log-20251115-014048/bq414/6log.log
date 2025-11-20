@@ -1,0 +1,183 @@
+2025-11-15 06:59:29 - MainThread - INFO - [Exploration]
+```sql
+-- Description: 1) Preview distinct departments available in `objects`.
+SELECT DISTINCT `department`
+FROM `bigquery-public-data.the_met.objects`
+LIMIT 50;
+```
+
+```sql
+-- Description: 2) Inspect a few rows from `objects` that belong to "The Libraries".
+SELECT `object_id`, `title`, `metadata_date`
+FROM `bigquery-public-data.the_met.objects`
+WHERE LOWER(`department`) = 'the libraries'
+LIMIT 20;
+```
+
+```sql
+-- Description: 3) Look at titles from "The Libraries" that contain the word "book".
+SELECT `object_id`, `title`
+FROM `bigquery-public-data.the_met.objects`
+WHERE LOWER(`department`) = 'the libraries'
+  AND LOWER(`title`) LIKE '%book%'
+LIMIT 20;
+```
+
+```sql
+-- Description: 4) Check the raw structure of `cropHintsAnnotation` for a few objects in `vision_api_data`.
+SELECT `object_id`, `cropHintsAnnotation`
+FROM `bigquery-public-data.the_met.vision_api_data`
+WHERE `cropHintsAnnotation` IS NOT NULL
+LIMIT 10;
+```
+
+```sql
+-- Description: 5) Unnest `cropHintsAnnotation.cropHints` and view confidence values.
+SELECT v.`object_id`,
+       ch.`confidence`
+FROM `bigquery-public-data.the_met.vision_api_data` AS v,
+     UNNEST(v.`cropHintsAnnotation`.cropHints) AS ch
+LIMIT 20;
+```
+
+```sql
+-- Description: 6) Find the distribution of `confidence` values (bucketed) in `vision_api_data`.
+SELECT
+  ROUND(ch.`confidence`, 1) AS confidence_bucket,
+  COUNT(*) AS cnt
+FROM `bigquery-public-data.the_met.vision_api_data` AS v,
+     UNNEST(v.`cropHintsAnnotation`.cropHints) AS ch
+GROUP BY confidence_bucket
+ORDER BY confidence_bucket DESC;
+```
+
+```sql
+-- Description: 7) List object IDs in "The Libraries" having at least one cropHint with confidence > 0.5.
+SELECT DISTINCT o.`object_id`
+FROM `bigquery-public-data.the_met.objects` AS o
+JOIN `bigquery-public-data.the_met.vision_api_data` AS v
+  ON o.`object_id` = v.`object_id`,
+     UNNEST(v.`cropHintsAnnotation`.cropHints) AS ch
+WHERE LOWER(o.`department`) = 'the libraries'
+  AND ch.`confidence` > 0.5
+LIMIT 20;
+```
+
+```sql
+-- Description: 8) Retrieve titles & formatted metadata dates for high-confidence Library objects (sample).
+SELECT o.`object_id`,
+       o.`title`,
+       FORMAT_DATE('%Y-%m-%d', DATE(o.`metadata_date`)) AS metadata_date_fmt
+FROM `bigquery-public-data.the_met.objects` AS o
+JOIN `bigquery-public-data.the_met.vision_api_data` AS v
+  ON o.`object_id` = v.`object_id`,
+     UNNEST(v.`cropHintsAnnotation`.cropHints) AS ch
+WHERE LOWER(o.`department`) = 'the libraries'
+  AND ch.`confidence` > 0.5
+  AND LOWER(o.`title`) LIKE '%book%'
+LIMIT 20;
+```
+
+```sql
+-- Description: 9) Count how many "The Libraries" objects with titles containing "book" lack any cropHints information.
+SELECT COUNT(*) AS missing_crop_hints
+FROM `bigquery-public-data.the_met.objects` AS o
+LEFT JOIN `bigquery-public-data.the_met.vision_api_data` AS v
+ON o.`object_id` = v.`object_id`
+WHERE LOWER(o.`department`) = 'the libraries'
+  AND LOWER(o.`title`) LIKE '%book%'
+  AND (v.`cropHintsAnnotation` IS NULL OR ARRAY_LENGTH(v.`cropHintsAnnotation`.cropHints) = 0);
+```
+
+```sql
+-- Description: 10) Obtain min, avg, max cropHint confidence for "The Libraries" objects whose titles include "book".
+SELECT
+  MIN(ch.`confidence`) AS min_conf,
+  AVG(ch.`confidence`) AS avg_conf,
+  MAX(ch.`confidence`) AS max_conf
+FROM `bigquery-public-data.the_met.objects` AS o
+JOIN `bigquery-public-data.the_met.vision_api_data` AS v
+  ON o.`object_id` = v.`object_id`,
+     UNNEST(v.`cropHintsAnnotation`.cropHints) AS ch
+WHERE LOWER(o.`department`) = 'the libraries'
+  AND LOWER(o.`title`) LIKE '%book%';
+```
+
+[Exploration]
+2025-11-15 06:59:29 - MainThread - INFO - [Try to execute]
+-- Description: 1) Preview distinct departments available in `objects`.
+SELECT DISTINCT `department`
+FROM `bigquery-public-data.the_met.objects`
+LIMIT 50;
+[Try to execute]
+2025-11-15 06:59:30 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 30b0b946-6d97-4076-bfed-e32a5c2e0541\n'}
+[Error occurred]
+2025-11-15 07:00:09 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:
+-- Goal: Return object_id, title, and metadata_date (YYYY-MM-DD) for objects that
+--  • are in the “The Libraries” department,
+--  • whose title contains the word “book” (case-insensitive),
+--  • have at least one Vision API crop-hint with confidence > 0.5.
+-- Approach:
+-- 1. Start with `objects`, apply early filters on department (“the libraries”) and
+--    title LIKE '%book%' to reduce scanned data.
+-- 2. Join to `vision_api_data` on object_id.
+-- 3. UNNEST the array `cropHintsAnnotation.cropHints` to access each hint.
+-- 4. Keep rows where hint confidence > 0.5.
+-- 5. Select distinct results and format metadata_date to YYYY-MM-DD.
+SELECT DISTINCT
+  o.object_id,
+  o.title,
+  FORMAT_DATE('%Y-%m-%d', DATE(o.metadata_date)) AS metadata_date
+FROM `bigquery-public-data.the_met.objects` AS o
+JOIN `bigquery-public-data.the_met.vision_api_data` AS v
+  ON o.object_id = v.object_id
+CROSS JOIN UNNEST(v.cropHintsAnnotation.cropHints) AS ch
+WHERE LOWER(o.department) = 'the libraries'
+  AND o.title IS NOT NULL
+  AND LOWER(o.title) LIKE '%book%'
+  AND ch.confidence > 0.5;
+```
+[Corrected SQL]
+2025-11-15 07:00:10 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: dfc351da-f5dc-4560-be67-635c88145a8f\n'}
+[Results for corrected sql]
+2025-11-15 07:00:33 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Need to list departments without exceeding BigQuery free-tier scan limits that caused
+--             earlier 403 quota errors. Strategy: sample a tiny fraction of the table to shrink
+--             bytes read while still capturing representative department values. Use
+--             TABLESAMPLE SYSTEM (1 PERCENT) on bigquery-public-data.the_met.objects, select only
+--             the single needed column (department), filter out NULLs, and return up to 50 distinct
+--             results. This single query both satisfies the requirement and minimizes cost.
+SELECT DISTINCT department
+FROM `bigquery-public-data.the_met.objects`
+TABLESAMPLE SYSTEM (1 PERCENT)
+WHERE department IS NOT NULL
+LIMIT 50;
+```
+[Corrected SQL]
+2025-11-15 07:00:34 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 68eddd67-b925-48ec-9266-422f29d55720\n'}
+[Results for corrected sql]
+2025-11-15 07:00:59 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Earlier attempts to query all rows exceeded the free-tier scan quota.
+--             To prevent that, we dramatically shrink the amount of data read:
+--             1) Project only the needed column (`department`) so no extra bytes are scanned.
+--             2) Use TABLESAMPLE SYSTEM (0.05 PERCENT) to read just 0.05 % of rows—
+--                small enough to stay within quota yet large enough to capture
+--                most department names.
+--             3) Remove NULLs and cap the output at 50 distinct values.
+SELECT DISTINCT department
+FROM `bigquery-public-data.the_met.objects`
+TABLESAMPLE SYSTEM (0.05 PERCENT)
+WHERE department IS NOT NULL
+LIMIT 50;
+```
+[Corrected SQL]
+2025-11-15 07:01:00 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 0324ae3f-8fb8-41d7-b957-6110956921ff\n'}
+[Results for corrected sql]

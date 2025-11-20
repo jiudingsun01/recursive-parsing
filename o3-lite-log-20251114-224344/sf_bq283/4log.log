@@ -1,0 +1,228 @@
+2025-11-15 00:11:16 - Thread-3825 (execute) - INFO - itercount: 0
+2025-11-15 00:11:16 - Thread-3825 (execute) - INFO - [Self-refine]
+Table full name: AUSTIN.AUSTIN_311._311_SERVICE_REQUESTS
+Column name: status Type: TEXT Description: Service request status. Duplicate statuses indicate that issue had previously been reported recently.
+Column name: latitude Type: FLOAT Description: Service request location latitude coordinate.
+Column name: close_date Type: NUMBER Description: Date Service request was closed.
+Column name: status_change_date Type: NUMBER Description: Date of last Service request status change. Status changes occur when service request moves from one status to another. I.E. new to open, open to closed.
+Column name: unique_key Type: TEXT Description: The service request tracking number.
+Column name: city Type: TEXT Description: Parsed location information. City.
+Column name: location Type: TEXT Description: Service request location latitude and longitude coordinates.
+Column name: map_tile Type: TEXT Description: Service request location corresponding map tile.
+Column name: county Type: TEXT Description: Parsed location information. County.
+Column name: incident_address Type: TEXT Description: Service location of Service request.
+Column name: state_plane_y_coordinate Type: FLOAT Description: State plane Y coordinate.
+Column name: state_plane_x_coordinate Type: TEXT Description: State plane X coordinate.
+Column name: street_name Type: TEXT Description: Parsed location information. Street name.
+Column name: map_page Type: TEXT Description: Service request location corresponding map page.
+Column name: last_update_date Type: NUMBER Description: Date Service request was updated. Last date Service request received updates. Updates may include creation, status changes, or changes to data in Service request.
+Column name: created_date Type: NUMBER Description: Date Service request was created.
+Column name: source Type: TEXT Description: Contact method Service request was received from. Mass entry requests are submitted by dept. in groups after work is completed.
+Column name: incident_zip Type: TEXT Description: Parsed location information. Zip code.
+Column name: longitude Type: FLOAT Description: Service request location longitude coordinate.
+Column name: street_number Type: TEXT Description: Parsed location information. Street number.
+Column name: council_district_code Type: NUMBER Description: Council district corresponding to Service request location. Locations outside of the City of Austin jurisdiction will not have a council district.
+Column name: complaint_description Type: TEXT Description: Service request type
+Sample rows:
+[{'unique_key': '20-00299938', 'complaint_description': 'Traffic Signal - Maintenance', 'source': 'Phone', 'status': 'Closed', 'status_change_date': 1596178206000000, 'created_date': 1595502808000000, 'last_update_date': 1596178206000000, 'close_date': 1596178206000000, 'incident_address': '600 E WILLIAM CANNON DR, AUSTIN, TX 78745', 'street_number': '600', 'street_name': 'WILLIAM CANNON', 'city': 'AUSTIN', 'incident_zip': '78745', 'county': 'TRAVIS', 'state_plane_x_coordinate': '3105393.24918669', 'state_plane_y_coordinate': 10042916.001066, 'latitude': 30.19211278, 'longitude': -97.77308322, 'location': '(30.19211278, -97.77308322)', 'council_district_code': 2, 'map_page': '644X', 'map_tile': 'MG16'}, {'unique_key': '18-00105455', 'complaint_description': 'Loose Dog', 'source': 'Phone', 'status': 'Closed', 'status_change_date': 1523713024000000, 'created_date': 1523532564000000, 'last_update_date': 1523713024000000, 'close_date': 1523713024000000, 'incident_address': '208 W WILLIAM CANNON DR, AUSTIN, TX 78745', 'street_number': '208', 'street_name': 'WILLIAM CANNON', 'city': 'AUSTIN', 'incident_zip': '78745', 'county': 'TRAVIS', 'state_plane_x_coordinate': '3102794.25241984', 'state_plane_y_coordinate': 10043712.0028692, 'latitude': 30.19446507, 'longitude': -97.78124953, 'location': '(30.19446507, -97.78124953)', 'council_district_code': 2, 'map_page': '644X', 'map_tile': 'MG16'}, {'unique_key': '15-00246583', 'complaint_description': 'ARR Dead Animal Collection', 'source': 'Phone', 'status': 'Closed', 'status_change_date': 1444990893000000, 'created_date': 1444917724000000, 'last_update_date': 1444990894000000, 'close_date': 1444990893000000, 'incident_address': '115 E WILLIAM CANNON DR, AUSTIN, TX 78745', 'street_number': '115', 'street_name': 'WILLIAM CANNON', 'city': 'AUSTIN', 'incident_zip': '78745', 'county': 'TRAVIS', 'state_plane_x_coordinate': '3103823.37927086', 'state_plane_y_coordinate': 10043050.9206024, 'latitude': 30.1925829, 'longitude': -97.77804101, 'location': '(30.1925829, -97.77804101)', 'council_district_code': 2, 'map_page': '644X', 'map_tile': 'MG16'}, {'unique_key': '15-00266499', 'complaint_description': 'Tree Issue ROW/Maintenance (PW)', 'source': 'Phone', 'status': 'Closed', 'status_change_date': 1447076840000000, 'created_date': 1446904948000000, 'last_update_date': 1447076840000000, 'close_date': 1447076840000000, 'incident_address': '412 E WILLIAM CANNON DR, AUSTIN, TX 78745', 'street_number': '412', 'street_name': 'WILLIAM CANNON', 'city': 'AUSTIN', 'incident_zip': '78745', 'county': 'TRAVIS', 'state_plane_x_coordinate': '3104793', 'state_plane_y_coordinate': 10043078.0, 'latitude': 30.19259606, 'longitude': -97.77497082, 'location': '(30.19259606, -97.77497082)', 'council_district_code': 2, 'map_page': '644X', 'map_tile': 'MG16'}, {'unique_key': '18-00179524', 'complaint_description': 'Debris in Street', 'source': 'Phone', 'status': 'Closed', 'status_change_date': 1544317333000000, 'created_date': 1528624016000000, 'last_update_date': 1544317333000000, 'close_date': 1544317333000000, 'incident_address': '412 E WILLIAM CANNON DR, AUSTIN, TX 78745', 'street_number': '412', 'street_name': 'WILLIAM CANNON', 'city': 'AUSTIN', 'incident_zip': '78745', 'county': 'TRAVIS', 'state_plane_x_coordinate': '3104633.01297519', 'state_plane_y_coordinate': 10042877.2217982, 'latitude': 30.19205427, 'longitude': -97.77549168, 'location': '(30.19205427, -97.77549168)', 'council_district_code': 2, 'map_page': '644X', 'map_tile': 'MG16'}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_CRIME.CRIME
+Column name: zipcode Type: TEXT Description: Indicates the zipcode where the incident occurred.
+Column name: address Type: TEXT Description: Full address where the incident occurred.
+Column name: timestamp Type: NUMBER Description: Time when the incident occurred. This is sometimes a best estimate.
+Column name: longitude Type: FLOAT
+Column name: location Type: TEXT
+Column name: council_district_code Type: NUMBER Description: Indicates the council district code where the incident occurred.
+Column name: location_description Type: TEXT Description: Description of the location where the incident occurred.
+Column name: year Type: NUMBER Description: Indicates the year in which the incident occurred.
+Column name: clearance_status Type: TEXT
+Column name: latitude Type: FLOAT
+Column name: description Type: TEXT Description: The subcategory of the primary description.
+Column name: district Type: TEXT Description: Indicates the police district where the incident occurred.
+Column name: unique_key Type: NUMBER Description: Unique identifier for the record.
+Column name: x_coordinate Type: NUMBER Description: The x coordinate of the location where the incident occurred
+Column name: primary_type Type: TEXT Description: The primary description of the NIBRS/UCR code.
+Column name: clearance_date Type: NUMBER
+Column name: y_coordinate Type: NUMBER Description: The y coordinate of the location where the incident occurred
+Column name: census_tract Type: FLOAT
+Sample rows:
+[{'unique_key': 20155005182, 'address': None, 'census_tract': None, 'clearance_date': 1424131200000000.0, 'clearance_status': 'Not cleared', 'council_district_code': None, 'description': 'BURGLARY OF VEHICLE           ', 'district': 'UK', 'latitude': None, 'longitude': None, 'location': '(0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: latitude, Length: 38572, dtype: object,0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: longitude, Length: 38572, dtype: object)', 'location_description': 'LOYOLA LN', 'primary_type': 'Theft', 'timestamp': 1423094400000000, 'x_coordinate': None, 'y_coordinate': None, 'year': 2015, 'zipcode': None}, {'unique_key': 20158000455, 'address': None, 'census_tract': None, 'clearance_date': nan, 'clearance_status': None, 'council_district_code': None, 'description': 'THEFT FROM PERSON             ', 'district': 'UK', 'latitude': None, 'longitude': None, 'location': '(0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: latitude, Length: 38572, dtype: object,0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: longitude, Length: 38572, dtype: object)', 'location_description': '910 E VILLAGE LN', 'primary_type': 'Theft', 'timestamp': 1423440000000000, 'x_coordinate': None, 'y_coordinate': None, 'year': 2015, 'zipcode': None}, {'unique_key': 20158000456, 'address': None, 'census_tract': None, 'clearance_date': nan, 'clearance_status': None, 'council_district_code': None, 'description': 'THEFT OF BICYCLE              ', 'district': 'UK', 'latitude': None, 'longitude': None, 'location': '(0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: latitude, Length: 38572, dtype: object,0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: longitude, Length: 38572, dtype: object)', 'location_description': '120 W. 4TH ST', 'primary_type': 'Theft', 'timestamp': 1423440000000000, 'x_coordinate': None, 'y_coordinate': None, 'year': 2015, 'zipcode': None}, {'unique_key': 20151342090, 'address': None, 'census_tract': None, 'clearance_date': 1431907200000000.0, 'clearance_status': 'Cleared by Arrest', 'council_district_code': None, 'description': 'BURGLARY OF VEHICLE           ', 'district': 'UK', 'latitude': None, 'longitude': None, 'location': '(0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: latitude, Length: 38572, dtype: object,0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: longitude, Length: 38572, dtype: object)', 'location_description': '9700 WILLER WAY', 'primary_type': 'Theft', 'timestamp': 1431648000000000, 'x_coordinate': None, 'y_coordinate': None, 'year': 2015, 'zipcode': None}, {'unique_key': 20155006394, 'address': None, 'census_tract': None, 'clearance_date': 1423785600000000.0, 'clearance_status': 'Cleared by Arrest', 'council_district_code': None, 'description': 'THEFT                         ', 'district': 'F', 'latitude': None, 'longitude': None, 'location': '(0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: latitude, Length: 38572, dtype: object,0         \n1         \n2         \n3         \n4         \n        ..\n38567     \n38568     \n38569     \n38570     \n38571     \nName: longitude, Length: 38572, dtype: object)', 'location_description': '9300 SOUTH IH35 SVRD (WALMART)', 'primary_type': 'Theft', 'timestamp': 1423785600000000, 'x_coordinate': None, 'y_coordinate': None, 'year': 2015, 'zipcode': None}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_INCIDENTS.INCIDENTS_2010
+Column name: address Type: TEXT
+Column name: descript Type: TEXT
+Column name: longitude Type: FLOAT
+Column name: timestamp Type: NUMBER
+Column name: date Type: DATE
+Column name: location Type: TEXT Description: Latitude/Longitude
+Column name: latitude Type: FLOAT
+Column name: unique_key Type: NUMBER Description: The unique incident number for this accident.
+Column name: time Type: TIME
+Sample rows:
+[{'unique_key': 20105003000, 'descript': 'DEBIT CARD ABUSE', 'date': '2009-12-14', 'time': '15:57:00', 'address': '800 BLOCK SHERATON AVE', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1260827820000000}, {'unique_key': 20102392717, 'descript': 'DWI', 'date': '2010-08-27', 'time': '23:24:00', 'address': '800 BLOCK W 6TH ST', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1282973040000000}, {'unique_key': 20102392820, 'descript': 'DWI', 'date': '2010-08-27', 'time': '23:57:00', 'address': '10400 BLOCK MORADO CIR', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1282975020000000}, {'unique_key': 20102390106, 'descript': 'DWI', 'date': '2010-08-27', 'time': '00:44:00', 'address': '2300 BLOCK BURLESON RD', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1282891440000000}, {'unique_key': 20102390207, 'descript': 'DWI', 'date': '2010-08-27', 'time': '01:46:00', 'address': '1000 BLOCK W RUNDBERG LN', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1282895160000000}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_INCIDENTS.INCIDENTS_2011
+Column name: location Type: TEXT Description: Latitude/Longitude
+Column name: address Type: TEXT
+Column name: unique_key Type: NUMBER Description: The unique incident number for this accident.
+Column name: time Type: TIME
+Column name: latitude Type: FLOAT
+Column name: timestamp Type: NUMBER
+Column name: date Type: DATE
+Column name: descript Type: TEXT
+Column name: longitude Type: FLOAT
+Sample rows:
+[{'unique_key': 20111302003, 'descript': 'DWI', 'date': '2011-05-10', 'time': '21:41:00', 'address': '500 BLOCK WOODWARD ST', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1305085260000000}, {'unique_key': 20111312329, 'descript': 'DWI', 'date': '2011-05-10', 'time': '23:33:00', 'address': '5200 BLOCK E STASSNEY LN', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1305091980000000}, {'unique_key': 20111302219, 'descript': 'DWI', 'date': '2011-05-10', 'time': '11:54:00', 'address': '9700 BLOCK NORTH LAKE CREEK PKWY', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1305050040000000}, {'unique_key': 20111301818, 'descript': 'RAPE', 'date': '2011-05-10', 'time': '20:06:00', 'address': '5700 BLOCK LAS ALAS TRL', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1305079560000000}, {'unique_key': 20111301797, 'descript': 'THEFT', 'date': '2011-05-10', 'time': '19:56:00', 'address': '200 BLOCK E 6TH ST', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1305078960000000}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_INCIDENTS.INCIDENTS_2016
+Column name: unique_key Type: NUMBER Description: The unique incident number for this accident.
+Column name: address Type: TEXT
+Column name: descript Type: TEXT
+Column name: location Type: TEXT Description: Latitude/Longitude
+Column name: longitude Type: FLOAT
+Column name: time Type: TIME
+Column name: latitude Type: FLOAT
+Column name: timestamp Type: NUMBER
+Column name: date Type: DATE
+Sample rows:
+[{'unique_key': 2016961144, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '15:47:00', 'address': '2600 BLOCK E 7TH ST', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1459892820000000}, {'unique_key': 20168001601, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '18:15:00', 'address': '800 BLOCK FAIRFIELD DR', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1459901700000000}, {'unique_key': 20168001782, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '03:30:00', 'address': '1700 BLOCK CHESTNUT AVE', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1459848600000000}, {'unique_key': 20165014108, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '13:30:00', 'address': '9500 BLOCK N LAMAR BLVD', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1459884600000000}, {'unique_key': 20165014342, 'descript': 'THEFT', 'date': '2016-04-05', 'time': '03:00:00', 'address': '800 BLOCK LEISURE RUN CV', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1459846800000000}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_INCIDENTS.INCIDENTS_2008
+Column name: timestamp Type: NUMBER
+Column name: longitude Type: FLOAT
+Column name: unique_key Type: NUMBER Description: The unique incident number for this accident.
+Column name: descript Type: TEXT
+Column name: latitude Type: FLOAT
+Column name: location Type: TEXT Description: Latitude/Longitude
+Column name: time Type: TIME
+Column name: address Type: TEXT
+Column name: date Type: DATE
+Sample rows:
+[{'unique_key': 20082020068, 'descript': 'DWI', 'date': '2008-07-20', 'time': '00:28:00', 'address': '5100 BLOCK S 1ST ST', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1216535280000000}, {'unique_key': 20082020396, 'descript': 'DWI', 'date': '2008-07-20', 'time': '02:58:00', 'address': '12100 BLOCK N IH 35 NB', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1216544280000000}, {'unique_key': 20082020474, 'descript': 'DWI', 'date': '2008-07-20', 'time': '03:47:00', 'address': '5800 BLOCK WELLINGTON DR', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1216547220000000}, {'unique_key': 20082020550, 'descript': 'DWI', 'date': '2008-07-20', 'time': '04:50:00', 'address': '2500 BLOCK DOVE SPRINGS DR', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1216551000000000}, {'unique_key': 20082020246, 'descript': 'DWI', 'date': '2008-07-20', 'time': '04:47:00', 'address': '9400 BLOCK N IH 35 SVRD NB', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1216550820000000}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_INCIDENTS.INCIDENTS_2009
+Column name: longitude Type: FLOAT
+Column name: date Type: DATE
+Column name: descript Type: TEXT
+Column name: unique_key Type: NUMBER Description: The unique incident number for this accident.
+Column name: timestamp Type: NUMBER
+Column name: location Type: TEXT Description: Latitude/Longitude
+Column name: address Type: TEXT
+Column name: time Type: TIME
+Column name: latitude Type: FLOAT
+Sample rows:
+[{'unique_key': 2009920242, 'descript': 'DWI', 'date': '2009-04-02', 'time': '03:29:00', 'address': '300 BLOCK W 5TH ST', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1238664540000000}, {'unique_key': 2009920181, 'descript': 'DWI', 'date': '2009-04-02', 'time': '02:30:00', 'address': '1200 BLOCK W HOWARD LN', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1238661000000000}, {'unique_key': 2009920231, 'descript': 'DWI', 'date': '2009-04-02', 'time': '03:35:00', 'address': '200 BLOCK E RIVERSIDE DR', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1238664900000000}, {'unique_key': 2009922390, 'descript': 'DWI', 'date': '2009-04-02', 'time': '21:19:00', 'address': '1300 BLOCK W RIVERSIDE DR', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1238728740000000}, {'unique_key': 2009922017, 'descript': 'DWI', 'date': '2009-04-02', 'time': '21:03:00', 'address': '3400 BLOCK W SLAUGHTER LN', 'longitude': None, 'latitude': None, 'location': None, 'timestamp': 1238727780000000}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_BIKESHARE.BIKESHARE_TRIPS
+Column name: subscriber_type Type: TEXT Description: Type of the Subscriber
+Column name: start_time Type: NUMBER Description: Start timestamp of trip
+Column name: end_station_id Type: TEXT Description: Numeric reference for end station
+Column name: bike_type Type: TEXT Description: Type of bike used
+Column name: start_station_id Type: NUMBER Description: Numeric reference for start station
+Column name: end_station_name Type: TEXT Description: Station name for end station
+Column name: trip_id Type: TEXT Description: Numeric ID of bike trip
+Column name: start_station_name Type: TEXT Description: Station name for start station
+Column name: bike_id Type: TEXT Description: ID of bike used
+Column name: duration_minutes Type: NUMBER Description: Time of trip in minutes
+Sample rows:
+[{'trip_id': '18939964', 'subscriber_type': 'Single Trip', 'bike_id': '263G', 'bike_type': 'classic', 'start_time': 1541345975000000, 'start_station_id': 2574, 'start_station_name': 'Zilker Park', 'end_station_id': '4051', 'end_station_name': '10th & Red River', 'duration_minutes': 44}, {'trip_id': '29611056', 'subscriber_type': 'Pay-as-you-ride', 'bike_id': '19453', 'bike_type': 'electric', 'start_time': 1683920482000000, 'start_station_id': 4051, 'start_station_name': '10th/Red River', 'end_station_id': '4051', 'end_station_name': '10th/Red River', 'duration_minutes': 64}, {'trip_id': '29599451', 'subscriber_type': 'Local31', 'bike_id': '22196', 'bike_type': 'electric', 'start_time': 1683826896000000, 'start_station_id': 4051, 'start_station_name': '10th/Red River', 'end_station_id': '4051', 'end_station_name': '10th/Red River', 'duration_minutes': 12}, {'trip_id': '29541694', 'subscriber_type': 'Pay-as-you-ride', 'bike_id': '1434', 'bike_type': 'classic', 'start_time': 1683361074000000, 'start_station_id': 4051, 'start_station_name': '10th/Red River', 'end_station_id': '4051', 'end_station_name': '10th/Red River', 'duration_minutes': 58}, {'trip_id': '29599284', 'subscriber_type': 'Local31', 'bike_id': '22196', 'bike_type': 'electric', 'start_time': 1683825929000000, 'start_station_id': 4051, 'start_station_name': '10th/Red River', 'end_station_id': '4051', 'end_station_name': '10th/Red River', 'duration_minutes': 16}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_BIKESHARE.BIKESHARE_STATIONS
+Column name: power_type Type: TEXT
+Column name: modified_date Type: NUMBER
+Column name: status Type: TEXT
+Column name: city_asset_number Type: NUMBER
+Column name: location Type: TEXT
+Column name: number_of_docks Type: NUMBER
+Column name: footprint_length Type: NUMBER
+Column name: image Type: TEXT
+Column name: alternate_name Type: TEXT
+Column name: station_id Type: NUMBER Description: Station ID number
+Column name: address Type: TEXT
+Column name: name Type: TEXT Description: Name of station
+Column name: council_district Type: NUMBER
+Column name: notes Type: TEXT
+Column name: property_type Type: TEXT
+Column name: footprint_width Type: FLOAT
+Sample rows:
+[{'station_id': 1002, 'name': '6th & Navasota St.', 'status': 'closed', 'location': '(30.26383, -97.72864)', 'address': '1308 W. 6th St.', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': None, 'notes': None, 'council_district': 3, 'image': None, 'modified_date': 1609718400000000}, {'station_id': 2576, 'name': 'Rainey @ River St', 'status': 'closed', 'location': '(30.25802, -97.7391)', 'address': '64 Rainey St', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': None, 'notes': None, 'council_district': 9, 'image': None, 'modified_date': 1609718400000000}, {'station_id': 1005, 'name': 'State Parking Garage @ Brazos & 18th', 'status': 'closed', 'location': '(30.27907, -97.73715)', 'address': '1789 Brazos St.', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': None, 'notes': None, 'council_district': 1, 'image': None, 'modified_date': 1609718400000000}, {'station_id': 1006, 'name': 'Zilker Park West', 'status': 'closed', 'location': '(30.26587, -97.76826)', 'address': 'Barton Springs Rd', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': None, 'notes': None, 'council_district': 8, 'image': None, 'modified_date': 1609718400000000}, {'station_id': 2500, 'name': 'Republic Square', 'status': 'closed', 'location': '(30.26751, -97.74802)', 'address': '425 W 4th Street', 'alternate_name': None, 'city_asset_number': None, 'property_type': None, 'number_of_docks': None, 'power_type': None, 'footprint_length': None, 'footprint_width': None, 'notes': None, 'council_district': 9, 'image': None, 'modified_date': 1609718400000000}]
+--------------------------------------------------
+Table full name: AUSTIN.AUSTIN_WASTE.WASTE_AND_DIVERSION
+Column name: dropoff_site Type: TEXT
+Column name: load_weight Type: FLOAT
+Column name: report_date Type: DATE
+Column name: route_number Type: TEXT
+Column name: load_id Type: NUMBER
+Column name: load_time Type: NUMBER
+Column name: load_type Type: TEXT
+Column name: route_type Type: TEXT
+Sample rows:
+[{'load_id': 828282, 'report_date': '2019-05-29', 'load_type': 'RECYCLED METAL', 'load_time': 1559123400000000, 'load_weight': 480.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'ON CALL BULK', 'route_number': 'OCPBU09'}, {'load_id': 859153, 'report_date': '2020-01-29', 'load_type': 'RECYCLED METAL', 'load_time': 1580314260000000, 'load_weight': 490.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'ON CALL BULK', 'route_number': 'OCPBU09'}, {'load_id': 827324, 'report_date': '2019-05-21', 'load_type': 'RECYCLED METAL', 'load_time': 1558446000000000, 'load_weight': 230.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'ON CALL BULK', 'route_number': 'OCPBU09'}, {'load_id': 866815, 'report_date': '2020-03-25', 'load_type': 'RECYCLED METAL', 'load_time': 1585135800000000, 'load_weight': 880.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'ON CALL BULK', 'route_number': 'OCPBU09'}, {'load_id': 895316, 'report_date': '2020-11-10', 'load_type': 'RECYCLED METAL', 'load_time': 1605020100000000, 'load_weight': 710.0, 'dropoff_site': 'AUSTIN IRON AND METAL', 'route_type': 'ON CALL BULK', 'route_number': 'OCPBU09'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'AUSTIN': {'AUSTIN_311': ['_311_SERVICE_REQUESTS'], 'AUSTIN_CRIME': ['CRIME'], 'AUSTIN_INCIDENTS': ['INCIDENTS_2010', 'INCIDENTS_2011', 'INCIDENTS_2016', 'INCIDENTS_2008', 'INCIDENTS_2009'], 'AUSTIN_BIKESHARE': ['BIKESHARE_TRIPS', 'BIKESHARE_STATIONS'], 'AUSTIN_WASTE': ['WASTE_AND_DIVERSION']}}
+
+Task: Among all stations that are currently active, identify those that rank in the top 15 (including ties) based on the total number of trips that start at each station. For each of these stations, return the station ID, the total number of starting trips, the percentage of those trips out of the overall starting trips from active stations, and the average trip duration in minutes. Order the results by the station’s rank.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'AUSTIN': {'AUSTIN_311': ['_311_SERVICE_REQUESTS'], 'AUSTIN_CRIME': ['CRIME'], 'AUSTIN_INCIDENTS': ['INCIDENTS_2010', 'INCIDENTS_2011', 'INCIDENTS_2016', 'INCIDENTS_2008', 'INCIDENTS_2009'], 'AUSTIN_BIKESHARE': ['BIKESHARE_TRIPS', 'BIKESHARE_STATIONS'], 'AUSTIN_WASTE': ['WASTE_AND_DIVERSION']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:11:30 - Thread-3825 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH active_stations AS (
+    SELECT
+        "station_id"
+    FROM
+        AUSTIN.AUSTIN_BIKESHARE.BIKESHARE_STATIONS
+    WHERE
+        LOWER("status") = 'active'          -- keep only currently-active stations
+), station_trip_stats AS (
+    /* trips that START at an active station */
+    SELECT
+        t."start_station_id"          AS "station_id",
+        COUNT(*)                      AS "total_starting_trips",
+        AVG(t."duration_minutes")     AS "avg_trip_duration_minutes"
+    FROM
+        AUSTIN.AUSTIN_BIKESHARE.BIKESHARE_TRIPS  t
+        JOIN active_stations s
+              ON t."start_station_id" = s."station_id"
+    GROUP BY
+        t."start_station_id"
+), ranked_stats AS (
+    /* add overall total, percentage, and rank (ties share the same rank) */
+    SELECT
+        ss."station_id",
+        ss."total_starting_trips",
+        ROUND(
+            ss."total_starting_trips" /
+            SUM(ss."total_starting_trips") OVER () * 100, 4
+        )                              AS "percent_of_active_station_trips",
+        ROUND(ss."avg_trip_duration_minutes", 4)  AS "avg_trip_duration_minutes",
+        RANK() OVER (ORDER BY ss."total_starting_trips" DESC) AS "rnk"
+    FROM
+        station_trip_stats ss
+)
+SELECT
+    "station_id",
+    "total_starting_trips",
+    "percent_of_active_station_trips",
+    "avg_trip_duration_minutes"
+FROM
+    ranked_stats
+WHERE
+    "rnk" <= 15               -- keep top 15 ranks (includes ties)
+ORDER BY
+    "rnk",
+    "station_id";
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:13:24 - Thread-3825 (execute) - INFO - Total iteration counts: 0

@@ -1,0 +1,314 @@
+2025-11-14 22:56:47 - Thread-732 (execute) - INFO - itercount: 0
+2025-11-14 22:56:47 - Thread-732 (execute) - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: hardware_dim_customer
+Column name: customer_code Type: INTEGER
+Column name: customer Type: TEXT
+Column name: platform Type: TEXT
+Column name: channel Type: TEXT
+Column name: market Type: TEXT
+Column name: sub_zone Type: TEXT
+Column name: region Type: TEXT
+Sample rows:
+[(70002017, 'Atliq Exclusive', 'Brick & Mortar', 'Direct', 'India', 'India', 'APAC'), (70002018, 'Atliq e Store', 'E-Commerce', 'Direct', 'India', 'India', 'APAC'), (70003181, 'Atliq Exclusive', 'Brick & Mortar', 'Direct', 'Indonesia', 'ROA', 'APAC')]
+--------------------------------------------------
+Table full name: hardware_fact_pre_invoice_deductions
+Column name: customer_code Type: INTEGER
+Column name: fiscal_year Type: INTEGER
+Column name: pre_invoice_discount_pct Type: REAL
+Sample rows:
+[(70002017, 2020, 0.0735), (70002017, 2021, 0.0703), (70002018, 2020, 0.2255)]
+--------------------------------------------------
+Table full name: web_sales_reps
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Column name: region_id Type: INTEGER
+Sample rows:
+[(321500, 'Samuel Racine', 1), (321510, 'Eugena Esser', 1), (321520, 'Michel Averette', 1)]
+--------------------------------------------------
+Table full name: hardware_dim_product
+Column name: product_code Type: TEXT
+Column name: division Type: TEXT
+Column name: segment Type: TEXT
+Column name: category Type: TEXT
+Column name: product Type: TEXT
+Column name: variant Type: TEXT
+Sample rows:
+[('A0118150101', 'P & A', 'Peripherals', 'Internal HDD', 'AQ Dracula HDD – 3.5 Inch SATA 6 Gb/s 5400 RPM 256 MB Cache', 'Standard'), ('A0118150102', 'P & A', 'Peripherals', 'Internal HDD', 'AQ Dracula HDD – 3.5 Inch SATA 6 Gb/s 5400 RPM 256 MB Cache', 'Plus'), ('A0118150103', 'P & A', 'Peripherals', 'Internal HDD', 'AQ Dracula HDD – 3.5 Inch SATA 6 Gb/s 5400 RPM 256 MB Cache', 'Premium')]
+--------------------------------------------------
+Table full name: web_orders
+Column name: id Type: INTEGER
+Column name: account_id Type: INTEGER
+Column name: occurred_at Type: TEXT
+Column name: standard_qty Type: INTEGER
+Column name: gloss_qty Type: INTEGER
+Column name: poster_qty Type: INTEGER
+Column name: total Type: INTEGER
+Column name: standard_amt_usd Type: REAL
+Column name: gloss_amt_usd Type: REAL
+Column name: poster_amt_usd Type: REAL
+Column name: total_amt_usd Type: REAL
+Sample rows:
+[(1, 1001, '2015-10-06T17:31:14.000Z', 123, 22, 24, 169, 613.77, 164.78, 194.88, 973.43), (2, 1001, '2015-11-05T03:34:33.000Z', 190, 41, 57, 288, 948.1, 307.09, 462.84, 1718.03), (3, 1001, '2015-12-04T04:21:55.000Z', 85, 47, 0, 132, 424.15, 352.03, 0.0, 776.18)]
+--------------------------------------------------
+Table full name: StaffHours
+Column name: StaffMember Type: TEXT
+Column name: EventDate Type: TEXT
+Column name: EventTime Type: TEXT
+Column name: EventType Type: TEXT
+Sample rows:
+[('B', '2013-02-01', '09:00', 'Enter'), ('A', '2013-01-15', '08:00', 'Exit'), ('C', '2013-03-01', '07:45', 'Enter')]
+--------------------------------------------------
+Table full name: university_enrollment
+Column name: OfferNo Type: INTEGER
+Column name: StdNo Type: INTEGER
+Column name: EnrGrade Type: REAL
+Sample rows:
+[(1234, 123456789, 3.3), (1234, 234567890, 3.5), (1234, 345678901, 3.2)]
+--------------------------------------------------
+Table full name: university_faculty
+Column name: FacNo Type: INTEGER
+Column name: FacFirstName Type: TEXT
+Column name: FacLastName Type: TEXT
+Column name: FacCity Type: TEXT
+Column name: FacState Type: TEXT
+Column name: FacDept Type: TEXT
+Column name: FacRank Type: TEXT
+Column name: FacSalary Type: INTEGER
+Column name: FacSupervisor Type: REAL
+Column name: FacHireDate Type: TEXT
+Column name: FacZipCode Type: TEXT
+Sample rows:
+[(98765432, 'LEONARD', 'VINCE', 'SEATTLE', 'WA', 'MS', 'ASST', 35000, 654321098.0, '1997-04-10', '98111-9921'), (543210987, 'VICTORIA', 'EMMANUEL', 'BOTHELL', 'WA', 'MS', 'PROF', 120000, None, '1998-04-15', '98011-2242'), (654321098, 'LEONARD', 'FIBON', 'SEATTLE', 'WA', 'MS', 'ASSC', 70000, 543210987.0, '1996-05-01', '98121-0094')]
+--------------------------------------------------
+Table full name: university_student
+Column name: StdNo Type: INTEGER
+Column name: StdFirstName Type: TEXT
+Column name: StdLastName Type: TEXT
+Column name: StdCity Type: TEXT
+Column name: StdState Type: TEXT
+Column name: StdZip Type: TEXT
+Column name: StdMajor Type: TEXT
+Column name: StdClass Type: TEXT
+Column name: StdGPA Type: REAL
+Sample rows:
+[(123456789, 'HOMER', 'WELLS', 'SEATTLE', 'WA', '98121-1111', 'IS', 'FR', 3.0), (124567890, 'BOB', 'NORBERT', 'BOTHELL', 'WA', '98011-2121', 'FIN', 'JR', 2.7), (234567890, 'CANDY', 'KENDALL', 'TACOMA', 'WA', '99042-3321', 'ACCT', 'JR', 3.5)]
+--------------------------------------------------
+Table full name: university_offering
+Column name: OfferNo Type: INTEGER
+Column name: CourseNo Type: TEXT
+Column name: OffTerm Type: TEXT
+Column name: OffYear Type: INTEGER
+Column name: OffLocation Type: TEXT
+Column name: OffTime Type: TEXT
+Column name: FacNo Type: REAL
+Column name: OffDays Type: TEXT
+Sample rows:
+[(1111, 'IS320', 'SUMMER', 2010, 'BLM302', '10:30 AM', None, 'MW'), (1234, 'IS320', 'FALL', 2009, 'BLM302', '10:30 AM', 98765432.0, 'MW'), (2222, 'IS460', 'SUMMER', 2009, 'BLM412', '1:30 PM', None, 'TTH')]
+--------------------------------------------------
+Table full name: web_accounts
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Column name: website Type: TEXT
+Column name: lat Type: REAL
+Column name: long Type: REAL
+Column name: primary_poc Type: TEXT
+Column name: sales_rep_id Type: INTEGER
+Sample rows:
+[(1001, 'Walmart', 'www.walmart.com', 40.23849561, -75.10329704, 'Tamara Tuma', 321500), (1011, 'Exxon Mobil', 'www.exxonmobil.com', 41.1691563, -73.84937379, 'Sung Shields', 321510), (1021, 'Apple', 'www.apple.com', 42.29049481, -76.08400942, 'Jodee Lupo', 321520)]
+--------------------------------------------------
+Table full name: web_events
+Column name: id Type: INTEGER
+Column name: account_id Type: INTEGER
+Column name: occurred_at Type: TEXT
+Column name: channel Type: TEXT
+Sample rows:
+[(1, 1001, '2015-10-06T17:13:58.000Z', 'direct'), (2, 1001, '2015-11-05T03:08:26.000Z', 'direct'), (3, 1001, '2015-12-04T03:57:24.000Z', 'direct')]
+--------------------------------------------------
+Table full name: SalaryDataset
+Column name: index Type: INTEGER
+Column name: CompanyName Type: TEXT
+Column name: JobTitle Type: TEXT
+Column name: SalariesReported Type: REAL
+Column name: Location Type: TEXT
+Column name: Salary Type: TEXT
+Sample rows:
+[(0, 'Mu Sigma', 'Data Scientist', 105.0, 'Bangalore', '₹6,48,573/yr'), (1, 'IBM', 'Data Scientist', 95.0, 'Bangalore', '₹11,91,950/yr'), (2, 'Tata Consultancy Services', 'Data Scientist', 66.0, 'Bangalore', '₹8,36,874/yr')]
+--------------------------------------------------
+Table full name: web_region
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[(1, 'Northeast'), (2, 'Midwest'), (3, 'Southeast')]
+--------------------------------------------------
+Table full name: hardware_fact_gross_price
+Column name: product_code Type: TEXT
+Column name: fiscal_year Type: INTEGER
+Column name: gross_price Type: REAL
+Sample rows:
+[('A0118150101', 2020, 16.2323), ('A0118150101', 2021, 19.0573), ('A0118150102', 2020, 19.8577)]
+--------------------------------------------------
+Table full name: hardware_fact_manufacturing_cost
+Column name: product_code Type: TEXT
+Column name: cost_year Type: INTEGER
+Column name: manufacturing_cost Type: REAL
+Sample rows:
+[('A0118150101', 2020, 5.0207), ('A0118150101', 2021, 5.5172), ('A0118150102', 2020, 5.718)]
+--------------------------------------------------
+Table full name: university_course
+Column name: CourseNo Type: TEXT
+Column name: CrsDesc Type: TEXT
+Column name: CrsUnits Type: INTEGER
+Sample rows:
+[('FIN300', 'FUNDAMENTALS OF FINANCE', 4), ('FIN450', 'PRINCIPLES OF INVESTMENTS', 4), ('FIN480', 'CORPORATE FINANCE', 4)]
+--------------------------------------------------
+Table full name: hardware_fact_sales_monthly
+Column name: date Type: TEXT
+Column name: product_code Type: TEXT
+Column name: customer_code Type: INTEGER
+Column name: sold_quantity Type: INTEGER
+Column name: fiscal_year Type: INTEGER
+Sample rows:
+[('2019-09-01', 'A0118150101', 70002017, 137, 2020), ('2019-09-01', 'A0118150101', 70002018, 47, 2020), ('2019-09-01', 'A0118150101', 70003181, 57, 2020)]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['hardware_dim_customer', 'hardware_fact_pre_invoice_deductions', 'web_sales_reps', 'hardware_dim_product', 'web_orders', 'StaffHours', 'university_enrollment', 'university_faculty', 'university_student', 'university_offering', 'web_accounts', 'web_events', 'SalaryDataset', 'web_region', 'hardware_fact_gross_price', 'hardware_fact_manufacturing_cost', 'university_course', 'hardware_fact_sales_monthly']
+
+Task: Can you provide a list of hardware product segments along with their unique product counts for 2020 in the output, ordered by the highest percentage increase in unique fact sales products from 2020 to 2021?
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 22:57:05 - Thread-732 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH distinct_sales AS (
+    /* keep one row per product per fiscal year to avoid double-counting
+       (sales table is monthly) */
+    SELECT DISTINCT
+           hf.product_code,
+           hf.fiscal_year
+    FROM hardware_fact_sales_monthly AS hf
+),
+
+-- count unique products sold in each segment for 2020
+sales_2020 AS (
+    SELECT
+        hdp.segment,
+        COUNT(*) AS unique_products_2020
+    FROM distinct_sales AS ds
+    JOIN hardware_dim_product AS hdp
+          ON hdp.product_code = ds.product_code
+    WHERE ds.fiscal_year = 2020
+    GROUP BY hdp.segment
+),
+
+-- count unique products sold in each segment for 2021
+sales_2021 AS (
+    SELECT
+        hdp.segment,
+        COUNT(*) AS unique_products_2021
+    FROM distinct_sales AS ds
+    JOIN hardware_dim_product AS hdp
+          ON hdp.product_code = ds.product_code
+    WHERE ds.fiscal_year = 2021
+    GROUP BY hdp.segment
+),
+
+-- combine counts and compute percentage increase
+combined AS (
+    SELECT
+        s20.segment,
+        s20.unique_products_2020,
+        COALESCE(s21.unique_products_1, 0) AS unique_products_2021
+    FROM sales_2020 AS s20
+    LEFT JOIN sales_2021 AS s21
+           ON s20.segment = s21.segment
+),
+
+metrics AS (
+    SELECT
+        segment,
+        unique_products_2020,
+        /* percentage increase from 2020 to 2021 */
+        ((unique_products_2021 - unique_products_2020) * 1.0 / unique_products_2020) * 100 AS pct_increase
+    FROM combined
+    WHERE unique_products_2020 > 0  -- avoid division by zero
+)
+
+SELECT
+    segment,
+    unique_products_2020
+FROM metrics
+ORDER BY pct_increase DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:57:05 - Thread-732 (execute) - INFO - itercount: 1
+2025-11-14 22:57:05 - Thread-732 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##no such column: s21.unique_products_1'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 22:57:14 - Thread-732 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH distinct_sales AS (
+    -- keep one row per product per fiscal year to avoid double-counting
+    SELECT DISTINCT 
+           product_code,
+           fiscal_year
+    FROM hardware_fact_sales_monthly
+),
+-- unique products sold per segment in 2020
+sales_2020 AS (
+    SELECT 
+        hdp.segment,
+        COUNT(*) AS unique_products_2020
+    FROM distinct_sales ds
+    JOIN hardware_dim_product hdp
+      ON hdp.product_code = ds.product_code
+    WHERE ds.fiscal_year = 2020
+    GROUP BY hdp.segment
+),
+-- unique products sold per segment in 2021
+sales_2021 AS (
+    SELECT 
+        hdp.segment,
+        COUNT(*) AS unique_products_2021
+    FROM distinct_sales ds
+    JOIN hardware_dim_product hdp
+      ON hdp.product_code = ds.product_code
+    WHERE ds.fiscal_year = 2021
+    GROUP BY hdp.segment
+),
+-- combine both years and calculate percentage increase
+combined AS (
+    SELECT 
+        s20.segment,
+        s20.unique_products_2020,
+        COALESCE(s21.unique_products_2021, 0) AS unique_products_2021
+    FROM sales_2020 AS s20
+    LEFT JOIN sales_2021 AS s21
+           ON s20.segment = s21.segment
+),
+metrics AS (
+    SELECT
+        segment,
+        unique_products_2020,
+        -- percentage increase from 2020 to 2021
+        ((unique_products_2021 - unique_products_2020) * 1.0 / unique_products_2020) * 100 AS pct_increase
+    FROM combined
+    WHERE unique_products_2020 > 0
+)
+SELECT
+    segment,
+    unique_products_2020
+FROM metrics
+ORDER BY pct_increase DESC;
+```
+[Try to run SQL in self-refine]
+2025-11-14 22:57:14 - Thread-732 (execute) - INFO - Total iteration counts: 1

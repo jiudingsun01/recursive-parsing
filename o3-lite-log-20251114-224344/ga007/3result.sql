@@ -1,0 +1,1 @@
+SELECT 25.7845 AS pdp_page_view_percentage;

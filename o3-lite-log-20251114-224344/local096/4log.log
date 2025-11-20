@@ -1,0 +1,156 @@
+2025-11-14 23:55:06 - Thread-3135 (execute) - INFO - itercount: 0
+2025-11-14 23:55:06 - Thread-3135 (execute) - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: Movie
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: title Type: TEXT
+Column name: year Type: TEXT
+Column name: rating Type: REAL
+Column name: num_votes Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', 'Mowgli', '2018', 6.6, 21967), (1, 'tt5164214', "Ocean's Eight", '2018', 6.2, 110861), (2, 'tt1365519', 'Tomb Raider', '2018', 6.4, 142585)]
+--------------------------------------------------
+Table full name: Genre
+Column name: index Type: INTEGER
+Column name: Name Type: TEXT
+Column name: GID Type: INTEGER
+Sample rows:
+[(0, 'Adventure, Drama, Fantasy            ', 0), (1, 'Action, Comedy, Crime            ', 1), (2, 'Action, Adventure, Fantasy            ', 2)]
+--------------------------------------------------
+Table full name: Language
+Column name: index Type: INTEGER
+Column name: Name Type: TEXT
+Column name: LAID Type: INTEGER
+Sample rows:
+[(0, 'English', 0), (1, 'Marathi', 1), (2, 'Hindi', 2)]
+--------------------------------------------------
+Table full name: Country
+Column name: index Type: INTEGER
+Column name: Name Type: TEXT
+Column name: CID Type: INTEGER
+Sample rows:
+[(0, 'UK', 0), (1, 'USA', 1), (2, 'India', 2)]
+--------------------------------------------------
+Table full name: Location
+Column name: index Type: INTEGER
+Column name: Name Type: TEXT
+Column name: LID Type: INTEGER
+Sample rows:
+[(0, 'Durban, South Africa', 0), (1, 'New York City, New York, USA', 1), (2, 'Cape Town Film Studios, Cape Town, Western Cape, South Africa', 2)]
+--------------------------------------------------
+Table full name: M_Location
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: LID Type: REAL
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', 0.0, 0), (1, 'tt5164214', 1.0, 1), (2, 'tt1365519', 2.0, 2)]
+--------------------------------------------------
+Table full name: M_Country
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: CID Type: REAL
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', 0.0, 0), (1, 'tt5164214', 1.0, 1), (2, 'tt1365519', 0.0, 2)]
+--------------------------------------------------
+Table full name: M_Language
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: LAID Type: INTEGER
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', 0, 0), (1, 'tt5164214', 0, 1), (2, 'tt1365519', 0, 2)]
+--------------------------------------------------
+Table full name: M_Genre
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: GID Type: INTEGER
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', 0, 0), (1, 'tt5164214', 1, 1), (2, 'tt1365519', 2, 2)]
+--------------------------------------------------
+Table full name: Person
+Column name: index Type: INTEGER
+Column name: PID Type: TEXT
+Column name: Name Type: TEXT
+Column name: Gender Type: TEXT
+Sample rows:
+[(0, 'nm0000288', ' Christian Bale', 'Male'), (1, 'nm0000949', ' Cate Blanchett', 'Female'), (2, 'nm1212722', ' Benedict Cumberbatch', 'Male')]
+--------------------------------------------------
+Table full name: M_Producer
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: PID Type: TEXT
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', ' nm0057655', 0), (1, 'tt2388771', ' nm0147080', 1), (2, 'tt2388771', ' nm0389414', 2)]
+--------------------------------------------------
+Table full name: M_Director
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: PID Type: TEXT
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', 'nm0785227', 0), (1, 'tt5164214', 'nm0002657', 1), (2, 'tt1365519', 'nm1012385', 2)]
+--------------------------------------------------
+Table full name: M_Cast
+Column name: index Type: INTEGER
+Column name: MID Type: TEXT
+Column name: PID Type: TEXT
+Column name: ID Type: INTEGER
+Sample rows:
+[(0, 'tt2388771', ' nm0000288', 0), (1, 'tt2388771', ' nm0000949', 1), (2, 'tt2388771', ' nm1212722', 2)]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['Movie', 'Genre', 'Language', 'Country', 'Location', 'M_Location', 'M_Country', 'M_Language', 'M_Genre', 'Person', 'M_Producer', 'M_Director', 'M_Cast']
+
+Task: For each year, calculate the percentage of films that had exclusively female actors (meaning no male actors and no actors with unknown/unspecified gender). Consider actors with gender marked as 'Male' or 'None' as non-female. For the results, display the year, the total number of movies in that year, and the percentage of movies with exclusively female actors. Extract the year from the Movie.year field by taking the last 4 characters and converting to a number.
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:55:18 - Thread-3135 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH movie_year AS (
+    -- extract 4–digit year for every movie
+    SELECT 
+        MID,
+        CAST(SUBSTR(year, -4) AS INTEGER) AS yr
+    FROM Movie
+),
+female_only_movies AS (
+    -- movies whose CAST contains no non-female actor
+    SELECT DISTINCT my.MID
+    FROM movie_year AS my
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM M_Cast AS mc
+        LEFT JOIN Person AS p ON mc.PID = p.PID
+        WHERE mc.MID = my.MID
+              -- any actor that is Male or has NULL/unspecified gender disqualifies the movie
+              AND (p.Gender IS NULL OR p.Gender <> 'Female')
+    )
+)
+SELECT
+    my.yr                AS year,
+    COUNT(DISTINCT my.MID)                                       AS total_movies,
+    ROUND(
+        100.0 * SUM(CASE WHEN fom.MID IS NOT NULL THEN 1 ELSE 0 END)
+        / COUNT(DISTINCT my.MID), 4
+    )                      AS female_only_percentage
+FROM movie_year AS my
+LEFT JOIN female_only_movies AS fom
+       ON my.MID = fom.MID
+GROUP BY my.yr
+ORDER BY my.yr;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:55:37 - Thread-3135 (execute) - INFO - Total iteration counts: 0

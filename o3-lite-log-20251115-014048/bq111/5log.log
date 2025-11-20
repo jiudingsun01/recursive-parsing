@@ -1,0 +1,161 @@
+2025-11-15 09:04:44 - MainThread - INFO - [Exploration]
+```sql
+-- Description: Review which copy-number aberration categories (“Type”) exist in CytoConverted.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+ORDER BY `Type`;
+```
+
+```sql
+-- Description: Show five Cytogen cases having Morph = '3111' and Topo = '0401' (breast adenocarcinoma) to verify coding.
+SELECT `RefNo`, `CaseNo`, `Morph`, `Topo`, `Series`
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo` = '0401'
+LIMIT 5;
+```
+
+```sql
+-- Description: Count how many distinct Mitelman cases meet Morph = 3111 and Topo = 0401.
+SELECT COUNT(DISTINCT CONCAT(`RefNo`, '-', `CaseNo`)) AS breast_case_cnt
+FROM `mitelman-db.prod.Cytogen`
+WHERE `Morph` = '3111'
+  AND `Topo` = '0401`;
+```
+
+```sql
+-- Description: List distinct chromosomes recorded in CytoConverted for the breast cases identified above.
+SELECT DISTINCT ccv.`Chr`
+FROM `mitelman-db.prod.CytoConverted` AS ccv
+JOIN `mitelman-db.prod.Cytogen` AS cg
+  ON ccv.`RefNo` = cg.`RefNo` AND ccv.`CaseNo` = cg.`CaseNo`
+WHERE cg.`Morph` = '3111'
+  AND cg.`Topo` = '0401'
+ORDER BY ccv.`Chr`;
+```
+
+```sql
+-- Description: Retrieve sample CytoConverted rows (10) for breast cases to inspect coordinate and type fields.
+SELECT ccv.*
+FROM `mitelman-db.prod.CytoConverted` AS ccv
+JOIN `mitelman-db.prod.Cytogen` AS cg
+  ON ccv.`RefNo` = cg.`RefNo` AND ccv.`CaseNo` = cg.`CaseNo`
+WHERE cg.`Morph` = '3111'
+  AND cg.`Topo` = '0401'
+LIMIT 10;
+```
+
+```sql
+-- Description: Summarize counts of aberrations by chromosome and Type for breast cases (first 20 rows).
+SELECT ccv.`Chr`, ccv.`Type`, COUNT(*) AS num_events
+FROM `mitelman-db.prod.CytoConverted` AS ccv
+JOIN `mitelman-db.prod.Cytogen` AS cg
+  ON ccv.`RefNo` = cg.`RefNo` AND ccv.`CaseNo` = cg.`CaseNo`
+WHERE cg.`Morph` = '3111'
+  AND cg.`Topo` = '0401'
+GROUP BY ccv.`Chr`, ccv.`Type`
+ORDER BY ccv.`Chr`, ccv.`Type`
+LIMIT 20;
+```
+
+```sql
+-- Description: Inspect distinct abnormality strings in RecurrentNumData to understand possible CNV representations.
+SELECT DISTINCT `Abnormality`
+FROM `mitelman-db.prod.RecurrentNumData`
+ORDER BY `Abnormality`
+LIMIT 50;
+```
+
+```sql
+-- Description: Pull RecurrentNumData rows restricted to Morph = 3111 and Topo = 0401 for comparison with TCGA.
+SELECT `Chromosome`, `Abnormality`, `TotalCases`
+FROM `mitelman-db.prod.RecurrentNumData`
+WHERE `Morph` = '3111'
+  AND `Topo` = '0401'
+LIMIT 20;
+```
+
+```sql
+-- Description: Identify which TCGA CNV table (public) contains breast cancer (BRCA) copy-number segments (inspect table names).
+SELECT DISTINCT table_name
+FROM `bigquery-public-data.`
+WHERE table_name LIKE '%copy_number%' OR table_name LIKE '%cnv%'
+LIMIT 20;
+```
+
+```sql
+-- Description: Display sample copy-number segment data for TCGA BRCA cases from the identified CNV table (adjust table name if needed).
+SELECT *
+FROM `bigquery-public-data.tcga_data_v2.hg38_copy_number_segments`
+WHERE project_short_name = 'TCGA-BRCA'
+LIMIT 10;
+```
+
+
+[Exploration]
+2025-11-15 09:04:44 - MainThread - INFO - [Try to execute]
+-- Description: Review which copy-number aberration categories (“Type”) exist in CytoConverted.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+ORDER BY `Type`;
+[Try to execute]
+2025-11-15 09:04:44 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: cfed10b4-b852-408c-80f7-f787b8275921\n'}
+[Error occurred]
+2025-11-15 09:05:05 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Need distinct values of copy-number aberration “Type” in mitelman-db.prod.CytoConverted,
+--             but a full scan exceeds free-tier quota. Use TABLESAMPLE SYSTEM (1 PERCENT) to read only
+--             ~1% of the table, which greatly reduces bytes scanned while still revealing the set of
+--             existing Type categories for subsequent focused analyses.
+SELECT DISTINCT `Type`
+FROM `mitelman-db.prod.CytoConverted`
+TABLESAMPLE SYSTEM (1 PERCENT)
+ORDER BY `Type`;
+```
+[Corrected SQL]
+2025-11-15 09:05:06 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##400 TABLESAMPLE SYSTEM can only be applied directly to base tables.; reason: invalidQuery, location: query, message: TABLESAMPLE SYSTEM can only be applied directly to base tables.\n\nLocation: US\nJob ID: 6d90f6e9-5500-44fc-8799-a7c372c7395c\n'}
+[Results for corrected sql]
+2025-11-15 09:05:24 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To find all distinct values present in the `Type` column of `mitelman-db.prod.CytoConverted`
+--             without scanning the entire (large) table and breaching free-tier limits, take an
+--             approximate 1 % sample.  Because `TABLESAMPLE` cannot be used on this (view-backed) table,
+--             emulate sampling by hashing key columns (`RefNo`, `CaseNo`, `Clone`) with `FARM_FINGERPRINT`
+--             and selecting only rows whose hash modulo 100 equals 0.  From this smaller subset we
+--             extract the unique Type categories and sort them alphabetically.
+WITH sample AS (
+  SELECT `Type`
+  FROM `mitelman-db.prod.CytoConverted`
+  WHERE MOD(ABS(FARM_FINGERPRINT(CONCAT(CAST(`RefNo` AS STRING), '-', `CaseNo`, '-', CAST(`Clone` AS STRING)))), 100) = 0
+)
+SELECT DISTINCT `Type`
+FROM sample
+ORDER BY `Type`;
+```
+[Corrected SQL]
+2025-11-15 09:05:25 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 1027dc82-1df5-4c9e-895f-5cbca285e983\n'}
+[Results for corrected sql]
+2025-11-15 09:05:49 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: A full DISTINCT scan of `mitelman-db.prod.CytoConverted` breaches the free-tier byte quota, and
+--             `TABLESAMPLE` is disallowed because the object is a view.  To limit bytes scanned while still
+--             uncovering (almost) all existing values of the `Type` column, we emulate a ~1 % random sample:
+--             hash stable identifiers (RefNo, CaseNo, Clone) with FARM_FINGERPRINT and keep only rows whose
+--             hash mod 100 = 0.  The sampled subset is then used to list the distinct copy-number aberration
+--             categories, ordered alphabetically.
+WITH sampled AS (
+  SELECT `Type`
+  FROM `mitelman-db.prod.CytoConverted`
+  WHERE MOD(ABS(FARM_FINGERPRINT(CONCAT(CAST(`RefNo` AS STRING), '-', `CaseNo`, '-', CAST(`Clone` AS STRING)))), 100) = 0
+)
+SELECT DISTINCT `Type`
+FROM sampled
+ORDER BY `Type`;
+```
+[Corrected SQL]
+2025-11-15 09:05:50 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: af46d816-9fe5-4d12-aa25-2b68453687d9\n'}
+[Results for corrected sql]

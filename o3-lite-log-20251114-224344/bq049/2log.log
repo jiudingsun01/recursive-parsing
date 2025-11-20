@@ -1,0 +1,428 @@
+2025-11-14 23:21:48 - Thread-1986 (execute) - INFO - itercount: 0
+2025-11-14 23:21:48 - Thread-1986 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.iowa_liquor_sales.sales
+Column name: invoice_and_item_number Type: STRING Description: Concatenated invoice and line number associated with the liquor order. This provides a unique identifier for the individual liquor products included in the store order.
+Column name: date Type: DATE Description: Date of order
+Column name: store_number Type: STRING Description: Unique number assigned to the store who ordered the liquor.
+Column name: store_name Type: STRING Description: Name of store who ordered the liquor.
+Column name: address Type: STRING Description: Address of store who ordered the liquor.
+Column name: city Type: STRING Description: City where the store who ordered the liquor is located
+Column name: zip_code Type: STRING Description: Zip code where the store who ordered the liquor is located
+Column name: store_location Type: GEOGRAPHY Description: Location of store who ordered the liquor. The Address, City, State and Zip Code are geocoded to provide geographic coordinates. Accuracy of geocoding is dependent on how well the address is interpreted and the completeness of the reference data used.
+Column name: county_number Type: STRING Description: Iowa county number for the county where store who ordered the liquor is located
+Column name: county Type: STRING Description: County where the store who ordered the liquor is located
+Column name: category Type: STRING Description: Category code associated with the liquor ordered
+Column name: category_name Type: STRING Description: Category of the liquor ordered.
+Column name: vendor_number Type: STRING Description: The vendor number of the company for the brand of liquor ordered
+Column name: vendor_name Type: STRING Description: The vendor name of the company for the brand of liquor ordered
+Column name: item_number Type: STRING Description: Item number for the individual liquor product ordered.
+Column name: item_description Type: STRING Description: Description of the individual liquor product ordered.
+Column name: pack Type: INT64 Description: The number of bottles in a case for the liquor ordered
+Column name: bottle_volume_ml Type: INT64 Description: Volume of each liquor bottle ordered in milliliters.
+Column name: state_bottle_cost Type: FLOAT64 Description: The amount that Alcoholic Beverages Division paid for each bottle of liquor ordered
+Column name: state_bottle_retail Type: FLOAT64 Description: The amount the store paid for each bottle of liquor ordered
+Column name: bottles_sold Type: INT64 Description: The number of bottles of liquor ordered by the store
+Column name: sale_dollars Type: FLOAT64 Description: Total cost of liquor order (number of bottles multiplied by the state bottle retail)
+Column name: volume_sold_liters Type: FLOAT64 Description: Total volume of liquor ordered in liters. (i.e. (Bottle Volume (ml) x Bottles Sold)/1,000)"
+Column name: volume_sold_gallons Type: FLOAT64 Description: Total volume of liquor ordered in gallons. (i.e. (Bottle Volume (ml) x Bottles Sold)/3785.411784)"
+Sample rows:
+[{'invoice_and_item_number': 'RINV-04809400053', 'date': '2023-08-18', 'store_number': '3525', 'store_name': 'WINES AND SPIRITS / WASHINGTON', 'address': '106 W 2ND ST', 'city': 'WASHINGTON', 'zip_code': '52353.0', 'store_location': 'POINT(-91.692147959 41.300652)', 'county_number': None, 'county': 'WASHINGTON', 'category': '1081500.0', 'category_name': 'TRIPLE SEC', 'vendor_number': '421', 'vendor_name': 'SAZERAC COMPANY  INC', 'item_number': '86390', 'item_description': 'MONTEZUMA TRIPLE SEC', 'pack': 12, 'bottle_volume_ml': 1000, 'state_bottle_cost': 2.13, 'state_bottle_retail': 3.2, 'bottles_sold': -60, 'sale_dollars': -192.0, 'volume_sold_liters': -60.0, 'volume_sold_gallons': -15.85}, {'invoice_and_item_number': 'RINV-04944900248', 'date': '2023-11-07', 'store_number': '2603', 'store_name': 'HY-VEE WINE AND SPIRITS / BETTENDORF', 'address': '2890 DEVILS GLEN ROAD', 'city': 'BETTENDORF', 'zip_code': '52722.0', 'store_location': 'POINT(-90.483805647 41.55235808)', 'county_number': None, 'county': 'SCOTT', 'category': '1031100', 'category_name': 'AMERICAN VODKAS', 'vendor_number': '301', 'vendor_name': 'FIFTH GENERATION INC', 'item_number': '38176', 'item_description': 'TITOS HANDMADE VODKA', 'pack': 12, 'bottle_volume_ml': 750, 'state_bottle_cost': 10.0, 'state_bottle_retail': 15.0, 'bottles_sold': -36, 'sale_dollars': -540.0, 'volume_sold_liters': -27.0, 'volume_sold_gallons': -7.13}, {'invoice_and_item_number': 'RINV-05252100041', 'date': '2024-05-09', 'store_number': '3494', 'store_name': "SAM'S CLUB 6514 / WATERLOO", 'address': '210 EAST TOWER PARK DR', 'city': 'WATERLOO', 'zip_code': '50702.0', 'store_location': 'POINT(-92.352287039 42.454405004)', 'county_number': None, 'county': 'BLACK HAWK', 'category': '1011200.0', 'category_name': 'STRAIGHT BOURBON WHISKIES', 'vendor_number': '259', 'vendor_name': 'HEAVEN HILL BRANDS', 'item_number': '17958', 'item_description': 'EVAN WILLIAMS BLACK', 'pack': 6, 'bottle_volume_ml': 1750, 'state_bottle_cost': 17.0, 'state_bottle_retail': 25.5, 'bottles_sold': -12, 'sale_dollars': -306.0, 'volume_sold_liters': -21.0, 'volume_sold_gallons': -5.54}, {'invoice_and_item_number': 'RINV-04746700044', 'date': '2023-07-12', 'store_number': '3830', 'store_name': 'WAL-MART 1435 / CRESTON', 'address': '806 LAUREL ST', 'city': 'CRESTON', 'zip_code': '50801.0', 'store_location': 'POINT(-94.372769023 41.045432981)', 'county_number': None, 'county': 'UNION', 'category': '1031100.0', 'category_name': 'AMERICAN VODKAS', 'vendor_number': '301', 'vendor_name': 'FIFTH GENERATION INC', 'item_number': '38178', 'item_description': 'TITOS HANDMADE VODKA', 'pack': 6, 'bottle_volume_ml': 1750, 'state_bottle_cost': 19.0, 'state_bottle_retail': 28.5, 'bottles_sold': -12, 'sale_dollars': -342.0, 'volume_sold_liters': -21.0, 'volume_sold_gallons': -5.54}, {'invoice_and_item_number': 'RINV-04758800043', 'date': '2023-07-19', 'store_number': '3712', 'store_name': 'MONTE SPIRITS', 'address': '109 N 4TH ST', 'city': 'MONTEZUMA', 'zip_code': '50171.0', 'store_location': 'POINT(-92.523602876 41.585489221)', 'county_number': None, 'county': 'POWESHIEK', 'category': '1901000.0', 'category_name': 'SPECIAL ORDER ITEMS', 'vendor_number': '421', 'vendor_name': 'SAZERAC COMPANY  INC', 'item_number': '903707', 'item_description': 'SOOH WISERS DELUXE', 'pack': 6, 'bottle_volume_ml': 1750, 'state_bottle_cost': 14.99, 'state_bottle_retail': 22.49, 'bottles_sold': -12, 'sale_dollars': -269.88, 'volume_sold_liters': -21.0, 'volume_sold_gallons': -5.54}]
+--------------------------------------------------
+Table full name: bigquery-public-data.census_bureau_usa.population_by_zip_2010
+Column name: geo_id Type: STRING Description: Geo code
+Column name: zipcode Type: STRING Description: Five digit ZIP Code Tabulation Area Census Code
+Column name: population Type: INT64 Description: The total count of the population for this segment.
+Column name: minimum_age Type: INT64 Description: The minimum age in the age range. If null, this indicates the row as a total for male, female, or overall population.
+Column name: maximum_age Type: INT64 Description: The maximum age in the age range. If null, this indicates the row as having no maximum (such as 85 and over) or the row is a total of the male, female, or overall population.
+Column name: gender Type: STRING Description: male or female. If empty, the row is a total population summary.
+Sample rows:
+[{'geo_id': '8600000US25647', 'zipcode': '25647', 'population': 768, 'minimum_age': None, 'maximum_age': None, 'gender': None}, {'geo_id': '8600000US49336', 'zipcode': '49336', 'population': 4352, 'minimum_age': None, 'maximum_age': None, 'gender': None}, {'geo_id': '8600000US72106', 'zipcode': '72106', 'population': 5376, 'minimum_age': None, 'maximum_age': None, 'gender': None}, {'geo_id': '8600000US74074', 'zipcode': '74074', 'population': 29184, 'minimum_age': None, 'maximum_age': None, 'gender': None}, {'geo_id': '8600000US01960', 'zipcode': '1960', 'population': 50944, 'minimum_age': None, 'maximum_age': None, 'gender': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.census_bureau_usa.population_by_zip_2000
+Column name: zipcode Type: STRING Description: Five digit ZIP Code Tabulation Area Census Code
+Column name: geo_id Type: STRING Description: Geo code
+Column name: minimum_age Type: INT64 Description: The minimum age in the age range. If null, this indicates the row as a total for male, female, or overall population.
+Column name: maximum_age Type: INT64 Description: The maximum age in the age range. If null, this indicates the row as having no maximum (such as 85 and over) or the row is a total of the male, female, or overall population.
+Column name: gender Type: STRING Description: male or female. If empty, the row is a total population summary.
+Column name: population Type: INT64 Description: The total count of the population for this segment.
+Sample rows:
+[{'zipcode': '62908', 'geo_id': '8600000US62908', 'minimum_age': None, 'maximum_age': None, 'gender': '', 'population': 512}, {'zipcode': '50146', 'geo_id': '8600000US50146', 'minimum_age': None, 'maximum_age': None, 'gender': '', 'population': 512}, {'zipcode': '25214', 'geo_id': '8600000US25214', 'minimum_age': None, 'maximum_age': None, 'gender': '', 'population': 768}, {'zipcode': '58577', 'geo_id': '8600000US58577', 'minimum_age': None, 'maximum_age': None, 'gender': '', 'population': 1792}, {'zipcode': '03447', 'geo_id': '8600000US03447', 'minimum_age': None, 'maximum_age': None, 'gender': '', 'population': 2048}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'iowa_liquor_sales': ['sales'], 'census_bureau_usa': ['population_by_zip_2010', 'population_by_zip_2000']}}
+
+Task: Please show the monthly per capita Bourbon Whiskey sales during 2022 in Dubuque County for the zip code that ranks third in total Bourbon Whiskey sales, using only the population aged 21 and older.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:22:12 - Thread-1986 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Monthly per–capita Bourbon-whiskey sales (in dollars) during 2022  
+-- for the Dubuque-County ZIP code that ranks 3rd in total 2022 Bourbon sales.
+WITH bourbon_2022 AS (
+  -- 1.  All 2022 Bourbon-whiskey sales in Dubuque County
+  SELECT
+    DATE_TRUNC(`date`, MONTH)              AS sales_month,              -- first day of month
+    LPAD(CAST(SAFE_CAST(zip_code AS INT64) AS STRING), 5, '0') AS zip,  -- 5-digit ZIP
+    sale_dollars
+  FROM `bigquery-public-data.iowa_liquor_sales.sales`
+  WHERE EXTRACT(YEAR FROM `date`) = 2022
+        AND LOWER(category_name) LIKE '%bourbon%'        -- Bourbon-whiskey categories
+        AND county = 'DUBUQUE'                           -- Dubuque County only
+        AND sale_dollars > 0                             -- ignore returns / negative sales
+),
+zip_ranking AS (
+  -- 2.  Rank ZIP codes by total Bourbon sales
+  SELECT
+    zip,
+    SUM(sale_dollars) AS total_sales,
+    RANK() OVER (ORDER BY SUM(sale_dollars) DESC) AS sales_rank
+  FROM bourbon_2022
+  GROUP BY zip
+),
+third_zip AS (
+  -- 3.  Keep the ZIP code that ranks 3rd
+  SELECT zip
+  FROM zip_ranking
+  WHERE sales_rank = 3
+),
+monthly_sales AS (
+  -- 4.  Monthly Bourbon sales for the 3rd-ranked ZIP code
+  SELECT
+    b.sales_month,
+    b.zip,
+    SUM(b.sale_dollars) AS monthly_sales
+  FROM bourbon_2022 b
+  JOIN third_zip t
+    ON b.zip = t.zip
+  GROUP BY b.sales_month, b.zip
+),
+population_21plus AS (
+  -- 5.  2010 Census population aged 21+ for that ZIP code (total, both sexes)
+  SELECT
+    LPAD(zipcode, 5, '0') AS zip,
+    SUM(population)       AS pop_21_plus
+  FROM `bigquery-public-data.census_bureau_usa.population_by_zip_2010`
+  WHERE (gender IS NULL OR gender = '')      -- total population (not male/female rows)
+        AND minimum_age >= 21                -- age 21 and older
+  GROUP BY zip
+)
+-- 6.  Final per-capita figures
+SELECT
+  FORMAT_DATE('%Y-%m', ms.sales_month)          AS year_month,
+  ms.monthly_sales,
+  ms.monthly_sales / pop.pop_21_plus            AS per_capita_sales
+FROM monthly_sales ms
+JOIN population_21plus pop
+  ON ms.zip = pop.zip
+ORDER BY ms.sales_month;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:22:13 - Thread-1986 (execute) - INFO - itercount: 1
+2025-11-14 23:22:13 - Thread-1986 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 4c876831-9e77-4051-8683-a2f6a17c0fc3\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:22:23 - Thread-1986 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Monthly per–capita Bourbon-whiskey sales (dollars) in 2022
+    for the Dubuque-County ZIP code that ranks 3rd in total 2022 Bourbon sales.
+    The Iowa liquor-sales table is partitioned on the `date` column; therefore
+    `_PARTITIONDATE` is used so the query only reads 2022 partitions and stays
+    within the free-tier scan quota.
+*/
+WITH bourbon_2022 AS (
+  SELECT
+    DATE_TRUNC(`date`, MONTH) AS sales_month,                    -- month (DATE, 1st of month)
+    LPAD(CAST(SAFE_CAST(zip_code AS INT64) AS STRING), 5, '0') 
+      AS zip,                                                   -- 5-digit ZIP
+    sale_dollars
+  FROM `bigquery-public-data.iowa_liquor_sales.sales`
+  WHERE
+      _PARTITIONDATE BETWEEN '2022-01-01' AND '2022-12-31'      -- partition prune
+      AND county = 'DUBUQUE'                                    -- Dubuque County
+      AND LOWER(category_name) LIKE '%bourbon%'                 -- Bourbon whiskey
+      AND sale_dollars > 0                                      -- ignore returns
+),
+zip_rank AS (
+  -- total Bourbon sales per ZIP, rank them
+  SELECT
+    zip,
+    SUM(sale_dollars) AS total_sales,
+    RANK() OVER (ORDER BY SUM(sale_dollars) DESC) AS rnk
+  FROM bourbon_2022
+  GROUP BY zip
+),
+third_zip AS (
+  SELECT zip
+  FROM zip_rank
+  WHERE rnk = 3
+),
+monthly_sales AS (
+  -- monthly Bourbon sales for the 3rd-ranked ZIP
+  SELECT
+    sales_month,
+    SUM(sale_dollars) AS monthly_sales
+  FROM bourbon_2022
+  WHERE zip IN (SELECT zip FROM third_zip)
+  GROUP BY sales_month
+),
+population_21plus AS (
+  -- 2010 Census population aged 21+ for that ZIP
+  SELECT
+    LPAD(zipcode, 5, '0') AS zip,
+    SUM(population) AS pop_21_plus
+  FROM `bigquery-public-data.census_bureau_usa.population_by_zip_2010`
+  WHERE
+        (gender IS NULL OR gender = '')      -- total population rows
+        AND minimum_age >= 21                -- 21 and over
+        AND LPAD(zipcode, 5, '0') IN (SELECT zip FROM third_zip)
+  GROUP BY zip
+)
+SELECT
+  FORMAT_DATE('%Y-%m', ms.sales_month)            AS year_month,
+  ms.monthly_sales,
+  ms.monthly_sales / pop.pop_21_plus              AS per_capita_sales
+FROM monthly_sales ms
+CROSS JOIN population_21plus pop
+ORDER BY ms.sales_month;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:22:24 - Thread-1986 (execute) - INFO - itercount: 2
+2025-11-14 23:22:24 - Thread-1986 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: _PARTITIONDATE at [15:7]; reason: invalidQuery, location: query, message: Unrecognized name: _PARTITIONDATE at [15:7]\n\nLocation: US\nJob ID: 34a5a86b-9e2d-45ad-ab63-5ed0037175ea\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:22:37 - Thread-1986 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Monthly per–capita Bourbon-whiskey sales (dollars) in 2022
+    for the Dubuque-County ZIP code that ranks 3rd in total 2022 Bourbon sales.
+*/
+WITH bourbon_2022 AS (
+  -- All 2022 Bourbon-whiskey sales in Dubuque County
+  SELECT
+    DATE_TRUNC(`date`, MONTH) AS sales_month,                 -- first day of month
+    LPAD(CAST(SAFE_CAST(zip_code AS INT64) AS STRING), 5, '0') AS zip,   -- 5-digit ZIP
+    sale_dollars
+  FROM `bigquery-public-data.iowa_liquor_sales.sales`
+  WHERE
+        `date` BETWEEN '2022-01-01' AND '2022-12-31'          -- restrict to 2022
+    AND county = 'DUBUQUE'                                    -- Dubuque County
+    AND LOWER(category_name) LIKE '%bourbon%'                 -- Bourbon whiskey
+    AND sale_dollars > 0                                      -- ignore returns
+),
+zip_rank AS (
+  -- Rank ZIP codes by total Bourbon sales
+  SELECT
+    zip,
+    SUM(sale_dollars) AS total_sales,
+    RANK() OVER (ORDER BY SUM(sale_dollars) DESC) AS rnk
+  FROM bourbon_2022
+  GROUP BY zip
+),
+third_zip AS (
+  -- Keep the ZIP code that ranks 3rd
+  SELECT zip
+  FROM zip_rank
+  WHERE rnk = 3
+),
+monthly_sales AS (
+  -- Monthly Bourbon sales for that ZIP code
+  SELECT
+    sales_month,
+    SUM(sale_dollars) AS monthly_sales
+  FROM bourbon_2022
+  WHERE zip IN (SELECT zip FROM third_zip)
+  GROUP BY sales_month
+),
+population_21plus AS (
+  -- 2010 Census population aged 21+ for that ZIP code
+  SELECT
+    LPAD(zipcode, 5, '0') AS zip,
+    SUM(population) AS pop_21_plus
+  FROM `bigquery-public-data.census_bureau_usa.population_by_zip_2010`
+  WHERE
+        (gender IS NULL OR gender = '')        -- total population rows
+    AND minimum_age IS NOT NULL
+    AND minimum_age >= 21                      -- age 21 and over
+    AND LPAD(zipcode, 5, '0') IN (SELECT zip FROM third_zip)
+  GROUP BY zip
+)
+-- Final per-capita monthly figures
+SELECT
+  FORMAT_DATE('%Y-%m', ms.sales_month)             AS year_month,
+  ms.monthly_sales,
+  ms.monthly_sales / pop.pop_21_plus               AS per_capita_sales
+FROM monthly_sales ms
+CROSS JOIN population_21plus pop                   -- only one ZIP row
+ORDER BY ms.sales_month;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:22:38 - Thread-1986 (execute) - INFO - itercount: 3
+2025-11-14 23:22:38 - Thread-1986 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 4efd5a8c-4299-4746-a297-0126f9f8018f\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:23:07 - Thread-1986 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Monthly per–capita Bourbon-whiskey sales (in dollars) during 2022
+    for the Dubuque-County ZIP code that ranks 3rd in total 2022 Bourbon sales,
+    using only population aged 21+ from the 2010 Census.
+
+    The Iowa liquor-sales table is ingestion-time partitioned, so we prune the
+    scan with _PARTITIONTIME to stay within quota.
+*/
+
+WITH bourbon_2022 AS (          -- 1. 2022 Bourbon sales limited via partition filter
+  SELECT
+    DATE_TRUNC(`date`, MONTH) AS sales_month,                           -- first day of month
+    LPAD(CAST(SAFE_CAST(zip_code AS INT64) AS STRING), 5, '0') AS zip,  -- 5-digit ZIP
+    sale_dollars
+  FROM `bigquery-public-data.iowa_liquor_sales.sales`
+  WHERE
+        _PARTITIONTIME BETWEEN TIMESTAMP('2022-01-01') 
+                            AND TIMESTAMP('2022-12-31')      -- partition pruning
+    AND county = 'DUBUQUE'                                   -- Dubuque County
+    AND LOWER(category_name) LIKE '%bourbon%'                -- Bourbon whiskey
+    AND sale_dollars > 0                                     -- exclude returns
+),
+
+zip_totals AS (            -- 2. total 2022 Bourbon sales per ZIP in Dubuque Co.
+  SELECT
+    zip,
+    SUM(sale_dollars) AS total_sales,
+    RANK() OVER (ORDER BY SUM(sale_dollars) DESC) AS rnk
+  FROM bourbon_2022
+  GROUP BY zip
+),
+
+third_zip AS (             -- 3. ZIP that ranks 3rd
+  SELECT zip
+  FROM zip_totals
+  WHERE rnk = 3
+),
+
+monthly_sales AS (         -- 4. Monthly sales for that ZIP
+  SELECT
+    sales_month,
+    SUM(sale_dollars) AS monthly_sales
+  FROM bourbon_2022
+  WHERE zip IN (SELECT zip FROM third_zip)
+  GROUP BY sales_month
+),
+
+pop_21plus AS (            -- 5. 2010 population aged 21+ for that ZIP
+  SELECT
+    LPAD(zipcode, 5, '0') AS zip,
+    SUM(population)       AS population_21_plus
+  FROM `bigquery-public-data.census_bureau_usa.population_by_zip_2010`
+  WHERE
+        (gender IS NULL OR gender = '')   -- total population rows
+    AND minimum_age IS NOT NULL
+    AND minimum_age >= 21                 -- age 21 and older
+    AND LPAD(zipcode, 5, '0') IN (SELECT zip FROM third_zip)
+  GROUP BY zip
+)
+
+-- 6.  Final result: per-capita monthly sales
+SELECT
+  FORMAT_DATE('%Y-%m', ms.sales_month)                AS year_month,
+  ms.monthly_sales,
+  ROUND(ms.monthly_sales / p.population_21_plus, 4)   AS per_capita_sales
+FROM monthly_sales AS ms
+JOIN pop_21plus  AS p
+  ON TRUE    -- only one ZIP row, safe to cross join
+ORDER BY ms.sales_month;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:23:08 - Thread-1986 (execute) - INFO - itercount: 4
+2025-11-14 23:23:08 - Thread-1986 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: _PARTITIONTIME at [16:9]; reason: invalidQuery, location: query, message: Unrecognized name: _PARTITIONTIME at [16:9]\n\nLocation: US\nJob ID: 78ad4f88-f1a9-479d-9014-fb2912e3b80c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:23:50 - Thread-1986 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Monthly per–capita Bourbon-whiskey sales (in dollars) during 2022
+    for the Dubuque-County ZIP code that ranks 3rd in total Bourbon sales,
+    using only population aged 21 + (2010 Census).
+
+    The query keeps the scanned data to a minimum by:
+      • Selecting only the needed columns.
+      • Restricting rows to 2022 dates, Dubuque County, and Bourbon categories
+        before any other processing.
+*/
+WITH bourbon_2022 AS (            -- 1. 2022 Bourbon-whiskey sales in Dubuque Co.
+  SELECT
+    DATE_TRUNC(`date`, MONTH) AS sales_month,                          -- YYYY-MM-01
+    LPAD(CAST(SAFE_CAST(zip_code AS INT64) AS STRING), 5, '0') AS zip, -- 5-digit ZIP
+    sale_dollars
+  FROM `bigquery-public-data.iowa_liquor_sales.sales`
+  WHERE
+        `date` >= '2022-01-01' AND `date` < '2023-01-01'   -- only 2022 partitions
+    AND county = 'DUBUQUE'                                 -- Dubuque County
+    AND LOWER(category_name) LIKE '%bourbon%'              -- Bourbon whiskey
+    AND sale_dollars > 0                                   -- exclude returns
+),
+
+zip_totals AS (                 -- 2.  Rank ZIP codes by total 2022 Bourbon sales
+  SELECT
+    zip,
+    SUM(sale_dollars) AS total_sales,
+    RANK() OVER (ORDER BY SUM(sale_dollars) DESC) AS rnk
+  FROM bourbon_2022
+  GROUP BY zip
+),
+
+third_zip AS (                  -- 3.  Get the ZIP code ranked 3rd
+  SELECT zip
+  FROM zip_totals
+  WHERE rnk = 3
+),
+
+monthly_sales AS (              -- 4.  Monthly Bourbon sales for that ZIP
+  SELECT
+    sales_month,
+    SUM(sale_dollars) AS monthly_sales
+  FROM bourbon_2022
+  WHERE zip IN (SELECT zip FROM third_zip)
+  GROUP BY sales_month
+),
+
+pop_21plus AS (                 -- 5.  2010 Census population age 21 + for that ZIP
+  SELECT
+    LPAD(zipcode, 5, '0') AS zip,
+    SUM(population)       AS pop_21_plus
+  FROM `bigquery-public-data.census_bureau_usa.population_by_zip_2010`
+  WHERE
+        (gender IS NULL OR gender = '')      -- total population rows
+    AND minimum_age IS NOT NULL
+    AND minimum_age >= 21                    -- age ≥ 21
+    AND LPAD(zipcode, 5, '0') IN (SELECT zip FROM third_zip)
+  GROUP BY zip
+)
+
+-- 6.  Final per-capita monthly sales (dollars per resident aged 21 +)
+SELECT
+  FORMAT_DATE('%Y-%m', ms.sales_month)        AS year_month,
+  ms.monthly_sales,
+  ROUND(ms.monthly_sales / pop.pop_21_plus, 4) AS per_capita_sales
+FROM monthly_sales AS ms
+JOIN pop_21plus AS pop
+  ON TRUE   -- only one ZIP row; safe to cross-join
+ORDER BY ms.sales_month;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:23:50 - Thread-1986 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:23:50 - Thread-1986 (execute) - INFO - Max Iter, remove file

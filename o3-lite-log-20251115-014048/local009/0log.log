@@ -1,0 +1,129 @@
+2025-11-15 05:04:03 - MainThread - INFO - itercount: 0
+2025-11-15 05:04:03 - MainThread - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: aircrafts_data
+Column name: aircraft_code Type: character(3)
+Column name: model Type: jsonb
+Column name: range Type: INTEGER
+Sample rows:
+[('773', '{"en": "Boeing 777-300", "ru": "Боинг 777-300"}', 11100), ('763', '{"en": "Boeing 767-300", "ru": "Боинг 767-300"}', 7900), ('SU9', '{"en": "Sukhoi Superjet-100", "ru": "Сухой Суперджет-100"}', 3000)]
+--------------------------------------------------
+Table full name: airports_data
+Column name: airport_code Type: character(3)
+Column name: airport_name Type: jsonb
+Column name: city Type: jsonb
+Column name: coordinates Type: point
+Column name: timezone Type: TEXT
+Sample rows:
+[('YKS', '{"en": "Yakutsk Airport", "ru": "Якутск"}', '{"en": "Yakutsk", "ru": "Якутск"}', '(129.77099609375,62.0932998657226562)', 'Asia/Yakutsk'), ('MJZ', '{"en": "Mirny Airport", "ru": "Мирный"}', '{"en": "Mirnyj", "ru": "Мирный"}', '(114.03900146484375,62.534698486328125)', 'Asia/Yakutsk'), ('KHV', '{"en": "Khabarovsk-Novy Airport", "ru": "Хабаровск-Новый"}', '{"en": "Khabarovsk", "ru": "Хабаровск"}', '(135.18800354004,48.5279998779300001)', 'Asia/Vladivostok')]
+--------------------------------------------------
+Table full name: boarding_passes
+Column name: ticket_no Type: character(13)
+Column name: flight_id Type: INTEGER
+Column name: boarding_no Type: INTEGER
+Column name: seat_no Type: character varying(4)
+Sample rows:
+[('0005435212351', 30625, 1, '2D'), ('0005435212386', 30625, 2, '3G'), ('0005435212381', 30625, 3, '4H')]
+--------------------------------------------------
+Table full name: bookings
+Column name: book_ref Type: character(6)
+Column name: book_date Type: timestamp with time zone
+Column name: total_amount Type: numeric(10,2)
+Sample rows:
+[('00000F', '2017-07-05 03:12:00+03', 265700), ('000012', '2017-07-14 09:02:00+03', 37900), ('000068', '2017-08-15 14:27:00+03', 18100)]
+--------------------------------------------------
+Table full name: flights
+Column name: flight_id Type: INTEGER
+Column name: flight_no Type: character(6)
+Column name: scheduled_departure Type: timestamp with time zone
+Column name: scheduled_arrival Type: timestamp with time zone
+Column name: departure_airport Type: character(3)
+Column name: arrival_airport Type: character(3)
+Column name: status Type: character varying(20)
+Column name: aircraft_code Type: character(3)
+Column name: actual_departure Type: timestamp with time zone
+Column name: actual_arrival Type: timestamp with time zone
+Sample rows:
+[(1185, 'PG0134', '2017-09-10 09:50:00+03', '2017-09-10 14:55:00+03', 'DME', 'BTK', 'Scheduled', '319', '\\N', '\\N'), (3979, 'PG0052', '2017-08-25 14:50:00+03', '2017-08-25 17:35:00+03', 'VKO', 'HMA', 'Scheduled', 'CR2', '\\N', '\\N'), (4739, 'PG0561', '2017-09-05 12:30:00+03', '2017-09-05 14:15:00+03', 'VKO', 'AER', 'Scheduled', '763', '\\N', '\\N')]
+--------------------------------------------------
+Table full name: seats
+Column name: aircraft_code Type: character(3)
+Column name: seat_no Type: character varying(4)
+Column name: fare_conditions Type: character varying(10)
+Sample rows:
+[('319', '2A', 'Business'), ('319', '2C', 'Business'), ('319', '2D', 'Business')]
+--------------------------------------------------
+Table full name: ticket_flights
+Column name: ticket_no Type: character(13)
+Column name: flight_id Type: INTEGER
+Column name: fare_conditions Type: character varying(10)
+Column name: amount Type: numeric(10,2)
+Sample rows:
+[('0005432159776', 30625, 'Business', 42100), ('0005435212351', 30625, 'Business', 42100), ('0005435212386', 30625, 'Business', 42100)]
+--------------------------------------------------
+Table full name: tickets
+Column name: ticket_no Type: character(13)
+Column name: book_ref Type: character(6)
+Column name: passenger_id Type: character varying(20)
+Sample rows:
+[('0005432000987', '06B046', '8149 604011'), ('0005432000988', '06B046', '8499 420203'), ('0005432000989', 'E170C3', '1011 752484')]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['aircrafts_data', 'airports_data', 'boarding_passes', 'bookings', 'flights', 'seats', 'ticket_flights', 'tickets']
+
+Task: What is the distance of the longest route where Abakan is either the departure or destination city (in kilometers)?
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 05:04:38 - MainThread - INFO - [Try to run SQL in self-refine]
+```sql
+WITH abakan_airport AS (       -- 1. find airport code(s) of Abakan
+    SELECT airport_code
+    FROM airports_data
+    WHERE LOWER(city ->> 'en') = 'abakan'
+),
+flights_abakan AS (            -- 2. pick every flight that departs from or arrives to Abakan
+    SELECT flight_id,
+           departure_airport,
+           arrival_airport
+    FROM flights
+    WHERE departure_airport IN (SELECT airport_code FROM abakan_airport)
+       OR arrival_airport   IN (SELECT airport_code FROM abakan_airport)
+),
+coords AS (                    -- 3. turn the “(lon,lat)” text into separate numeric columns
+    SELECT airport_code,
+           CAST(SUBSTR(coordinates, 2, INSTR(coordinates, ',') - 2) AS REAL)   AS lon,
+           CAST(SUBSTR(coordinates,
+                        INSTR(coordinates, ',') + 1,
+                        LENGTH(coordinates) - INSTR(coordinates, ',') - 1) AS REAL) AS lat
+    FROM airports_data
+),
+distances AS (                 -- 4. Haversine formula (Earth radius ≈ 6 371 km)
+    SELECT
+        2 * 6371 *
+        ASIN(
+            SQRT(
+                  SIN(((a.lat - d.lat) * 3.141592653589793 / 180.0) / 2.0)
+                * SIN(((a.lat - d.lat) * 3.141592653589793 / 180.0) / 2.0)
+              + COS(d.lat * 3.141592653589793 / 180.0)
+                * COS(a.lat * 3.141592653589793 / 180.0)
+                * SIN(((a.lon - d.lon) * 3.141592653589793 / 180.0) / 2.0)
+                * SIN(((a.lon - d.lon) * 3.141592653589793 / 180.0) / 2.0)
+            )
+        ) AS distance_km
+    FROM flights_abakan  f
+    JOIN coords          d ON d.airport_code = f.departure_airport
+    JOIN coords          a ON a.airport_code = f.arrival_airport
+)
+SELECT MAX(distance_km) AS longest_route_distance_km   -- 5. result
+FROM distances;
+```
+[Try to run SQL in self-refine]
+2025-11-15 05:04:38 - MainThread - INFO - Total iteration counts: 0

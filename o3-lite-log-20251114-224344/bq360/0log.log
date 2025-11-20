@@ -1,0 +1,1278 @@
+2025-11-15 00:56:56 - Thread-5502 (execute) - INFO - itercount: 0
+2025-11-15 00:56:56 - Thread-5502 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.nppes.healthcare_provider_taxonomy_code_set_170
+Column name: code Type: STRING
+Column name: grouping Type: STRING
+Column name: classification Type: STRING
+Column name: specialization Type: STRING
+Column name: definition Type: STRING
+Column name: notes Type: STRING
+Some other tables have the similar structure: ['healthcare_provider_taxonomy_code_set_170', 'healthcare_provider_taxonomy_code_set_161', 'healthcare_provider_taxonomy_code_set_141', 'healthcare_provider_taxonomy_code_set_101', 'healthcare_provider_taxonomy_code_set_131', 'healthcare_provider_taxonomy_code_set_151', 'healthcare_provider_taxonomy_code_set_120', 'healthcare_provider_taxonomy_code_set_100', 'healthcare_provider_taxonomy_code_set_090', 'healthcare_provider_taxonomy_code_set_110', 'healthcare_provider_taxonomy_code_set_121', 'healthcare_provider_taxonomy_code_set_091', 'healthcare_provider_taxonomy_code_set_140', 'healthcare_provider_taxonomy_code_set_130', 'healthcare_provider_taxonomy_code_set_150', 'healthcare_provider_taxonomy_code_set_111', 'healthcare_provider_taxonomy_code_set_160']
+Sample rows:
+[{'code': '193200000X', 'grouping': 'Group', 'classification': 'Multi-Specialty', 'specialization': '', 'definition': 'A business group of one or more individual practitioners, who practice with different areas of specialization.', 'notes': '[7/1/2003: new]'}, {'code': '193400000X', 'grouping': 'Group', 'classification': 'Single Specialty', 'specialization': '', 'definition': 'A business group of one or more individual practitioners, all of who practice with the same area of specialization.', 'notes': '[7/1/2003: new]'}, {'code': '251300000X', 'grouping': 'Agencies', 'classification': 'Local Education Agency (LEA)', 'specialization': '', 'definition': 'The term local education agency means a public board of education or other public authority legally constituted within a State to either provide administrative control or direction of, or perform a service function for public schools serving individuals ages 0 – 21 in a state, city, county, township, school district, or other political subdivision including a combination of school districts or counties recognized in a State as an administrative agency for its public schools.  An LEA may provide, or employ professional who provide, services to children included in the Individuals with Disabilities Education Act (IDEA), such services may include, but are not limited to, such medical services as physical, occupational, and speech therapy.', 'notes': 'Source: Portions of IDEA Regulations Part B (34 CFR Part 300.18, Assistance to States for the Education of Children with Disabilities)  [1/1/2006: new]'}, {'code': '251B00000X', 'grouping': 'Agencies', 'classification': 'Case Management', 'specialization': '', 'definition': 'An organization that is responsible for providing case management services.  The agency provides services which assist an individual in gaining access to needed medical, social, educational, and/or other services.  Case management services may be used to locate, coordinate, and monitor necessary appropriate services.  It may be used to encourage the use of cost-effective medical care by referrals to appropriate providers and to discourage over utilization of costly services.  Case management may also serve to provide necessary coordination of non-medical services such as vocational rehabilitation, education, employment, when the services provided enable the individual to function at the highest level.', 'notes': 'Source:  CMS State Medicaid Manual Section 4442.3 [7/1/2006: definition modified]'}, {'code': '251E00000X', 'grouping': 'Agencies', 'classification': 'Home Health', 'specialization': '', 'definition': 'A public agency or private organization, or a subdivision of such an agency or organization, that is primarily engaged in providing skilled nursing services and other therapeutic services, such as physical therapy, speech-language pathology services, or occupational therapy, medical social services, and home health aide services. It has policies established by a professional group associated with the agency or organization (including at least one physician and one registered nurse) to govern the services and provides for supervision of such services by a physician or a registered nurse; maintains clinical records on all patients; is licensed in accordance with State or local law or is approved by the State or local licensing agency as meeting the licensing standards, where applicable; and meets other conditions found by the Secretary of Health and Human Services to be necessary for health and safety.', 'notes': 'Source:  CFR42 Chapter IV Part 484,  http://www.access.gpo.gov/nara/cfr/waisidx_99/42cfr484_99.html [7/1/2007: definition added, source added]'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.nppes.npi_raw
+Column name: npi Type: STRING
+Column name: entity_type_code Type: INT64
+Column name: replacement_npi Type: STRING
+Column name: employer_identification_number_ein Type: STRING
+Column name: provider_organization_name_legal_business_name Type: STRING
+Column name: provider_last_name_legal_name Type: STRING
+Column name: provider_first_name Type: STRING
+Column name: provider_middle_name Type: STRING
+Column name: provider_name_prefix_text Type: STRING
+Column name: provider_name_suffix_text Type: STRING
+Column name: provider_credential_text Type: STRING
+Column name: provider_other_organization_name Type: STRING
+Column name: provider_other_organization_name_type_code Type: INT64
+Column name: provider_other_last_name Type: STRING
+Column name: provider_other_first_name Type: STRING
+Column name: provider_other_middle_name Type: STRING
+Column name: provider_other_name_prefix_text Type: STRING
+Column name: provider_other_name_suffix_text Type: STRING
+Column name: provider_other_credential_text Type: STRING
+Column name: provider_other_last_name_type_code Type: INT64
+Column name: provider_first_line_business_mailing_address Type: STRING
+Column name: provider_second_line_business_mailing_address Type: STRING
+Column name: provider_business_mailing_address_city_name Type: STRING
+Column name: provider_business_mailing_address_state_name Type: STRING
+Column name: provider_business_mailing_address_postal_code Type: STRING
+Column name: provider_business_mailing_address_country_code_if_outside_us Type: STRING
+Column name: provider_business_mailing_address_telephone_number Type: STRING
+Column name: provider_business_mailing_address_fax_number Type: STRING
+Column name: provider_first_line_business_practice_location_address Type: STRING
+Column name: provider_second_line_business_practice_location_address Type: STRING
+Column name: provider_business_practice_location_address_city_name Type: STRING
+Column name: provider_business_practice_location_address_state_name Type: STRING
+Column name: provider_business_practice_location_address_postal_code Type: STRING
+Column name: provider_business_practice_location_address_country_code_if_outside_us Type: STRING
+Column name: provider_business_practice_location_address_telephone_number Type: STRING
+Column name: provider_business_practice_location_address_fax_number Type: STRING
+Column name: provider_enumeration_date Type: DATE
+Column name: last_update_date Type: DATE
+Column name: npi_deactivation_reason_code Type: STRING
+Column name: npi_deactivation_date Type: DATE
+Column name: npi_reactivation_date Type: DATE
+Column name: provider_gender_code Type: STRING
+Column name: authorized_official_last_name Type: STRING
+Column name: authorized_official_first_name Type: STRING
+Column name: authorized_official_middle_name Type: STRING
+Column name: authorized_official_title_or_position Type: STRING
+Column name: authorized_official_telephone_number Type: STRING
+Column name: healthcare_provider_taxonomy_code_1 Type: STRING
+Column name: provider_license_number_1 Type: STRING
+Column name: provider_license_number_state_code_1 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_1 Type: STRING
+Column name: healthcare_provider_taxonomy_code_2 Type: STRING
+Column name: provider_license_number_2 Type: STRING
+Column name: provider_license_number_state_code_2 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_2 Type: STRING
+Column name: healthcare_provider_taxonomy_code_3 Type: STRING
+Column name: provider_license_number_3 Type: STRING
+Column name: provider_license_number_state_code_3 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_3 Type: STRING
+Column name: healthcare_provider_taxonomy_code_4 Type: STRING
+Column name: provider_license_number_4 Type: STRING
+Column name: provider_license_number_state_code_4 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_4 Type: STRING
+Column name: healthcare_provider_taxonomy_code_5 Type: STRING
+Column name: provider_license_number_5 Type: STRING
+Column name: provider_license_number_state_code_5 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_5 Type: STRING
+Column name: healthcare_provider_taxonomy_code_6 Type: STRING
+Column name: provider_license_number_6 Type: STRING
+Column name: provider_license_number_state_code_6 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_6 Type: STRING
+Column name: healthcare_provider_taxonomy_code_7 Type: STRING
+Column name: provider_license_number_7 Type: STRING
+Column name: provider_license_number_state_code_7 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_7 Type: STRING
+Column name: healthcare_provider_taxonomy_code_8 Type: STRING
+Column name: provider_license_number_8 Type: STRING
+Column name: provider_license_number_state_code_8 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_8 Type: STRING
+Column name: healthcare_provider_taxonomy_code_9 Type: STRING
+Column name: provider_license_number_9 Type: STRING
+Column name: provider_license_number_state_code_9 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_9 Type: STRING
+Column name: healthcare_provider_taxonomy_code_10 Type: STRING
+Column name: provider_license_number_10 Type: STRING
+Column name: provider_license_number_state_code_10 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_10 Type: STRING
+Column name: healthcare_provider_taxonomy_code_11 Type: STRING
+Column name: provider_license_number_11 Type: STRING
+Column name: provider_license_number_state_code_11 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_11 Type: STRING
+Column name: healthcare_provider_taxonomy_code_12 Type: STRING
+Column name: provider_license_number_12 Type: STRING
+Column name: provider_license_number_state_code_12 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_12 Type: STRING
+Column name: healthcare_provider_taxonomy_code_13 Type: STRING
+Column name: provider_license_number_13 Type: STRING
+Column name: provider_license_number_state_code_13 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_13 Type: STRING
+Column name: healthcare_provider_taxonomy_code_14 Type: STRING
+Column name: provider_license_number_14 Type: STRING
+Column name: provider_license_number_state_code_14 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_14 Type: STRING
+Column name: healthcare_provider_taxonomy_code_15 Type: STRING
+Column name: provider_license_number_15 Type: STRING
+Column name: provider_license_number_state_code_15 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_15 Type: STRING
+Column name: other_provider_identifier_1 Type: STRING
+Column name: other_provider_identifier_type_code_1 Type: STRING
+Column name: other_provider_identifier_state_1 Type: STRING
+Column name: other_provider_identifier_issuer_1 Type: STRING
+Column name: other_provider_identifier_2 Type: STRING
+Column name: other_provider_identifier_type_code_2 Type: STRING
+Column name: other_provider_identifier_state_2 Type: STRING
+Column name: other_provider_identifier_issuer_2 Type: STRING
+Column name: other_provider_identifier_3 Type: STRING
+Column name: other_provider_identifier_type_code_3 Type: STRING
+Column name: other_provider_identifier_state_3 Type: STRING
+Column name: other_provider_identifier_issuer_3 Type: STRING
+Column name: other_provider_identifier_4 Type: STRING
+Column name: other_provider_identifier_type_code_4 Type: STRING
+Column name: other_provider_identifier_state_4 Type: STRING
+Column name: other_provider_identifier_issuer_4 Type: STRING
+Column name: other_provider_identifier_5 Type: STRING
+Column name: other_provider_identifier_type_code_5 Type: STRING
+Column name: other_provider_identifier_state_5 Type: STRING
+Column name: other_provider_identifier_issuer_5 Type: STRING
+Column name: other_provider_identifier_6 Type: STRING
+Column name: other_provider_identifier_type_code_6 Type: STRING
+Column name: other_provider_identifier_state_6 Type: STRING
+Column name: other_provider_identifier_issuer_6 Type: STRING
+Column name: other_provider_identifier_7 Type: STRING
+Column name: other_provider_identifier_type_code_7 Type: STRING
+Column name: other_provider_identifier_state_7 Type: STRING
+Column name: other_provider_identifier_issuer_7 Type: STRING
+Column name: other_provider_identifier_8 Type: STRING
+Column name: other_provider_identifier_type_code_8 Type: STRING
+Column name: other_provider_identifier_state_8 Type: STRING
+Column name: other_provider_identifier_issuer_8 Type: STRING
+Column name: other_provider_identifier_9 Type: STRING
+Column name: other_provider_identifier_type_code_9 Type: STRING
+Column name: other_provider_identifier_state_9 Type: STRING
+Column name: other_provider_identifier_issuer_9 Type: STRING
+Column name: other_provider_identifier_10 Type: STRING
+Column name: other_provider_identifier_type_code_10 Type: STRING
+Column name: other_provider_identifier_state_10 Type: STRING
+Column name: other_provider_identifier_issuer_10 Type: STRING
+Column name: other_provider_identifier_11 Type: STRING
+Column name: other_provider_identifier_type_code_11 Type: STRING
+Column name: other_provider_identifier_state_11 Type: STRING
+Column name: other_provider_identifier_issuer_11 Type: STRING
+Column name: other_provider_identifier_12 Type: STRING
+Column name: other_provider_identifier_type_code_12 Type: STRING
+Column name: other_provider_identifier_state_12 Type: STRING
+Column name: other_provider_identifier_issuer_12 Type: STRING
+Column name: other_provider_identifier_13 Type: STRING
+Column name: other_provider_identifier_type_code_13 Type: STRING
+Column name: other_provider_identifier_state_13 Type: STRING
+Column name: other_provider_identifier_issuer_13 Type: STRING
+Column name: other_provider_identifier_14 Type: STRING
+Column name: other_provider_identifier_type_code_14 Type: STRING
+Column name: other_provider_identifier_state_14 Type: STRING
+Column name: other_provider_identifier_issuer_14 Type: STRING
+Column name: other_provider_identifier_15 Type: STRING
+Column name: other_provider_identifier_type_code_15 Type: STRING
+Column name: other_provider_identifier_state_15 Type: STRING
+Column name: other_provider_identifier_issuer_15 Type: STRING
+Column name: other_provider_identifier_16 Type: STRING
+Column name: other_provider_identifier_type_code_16 Type: STRING
+Column name: other_provider_identifier_state_16 Type: STRING
+Column name: other_provider_identifier_issuer_16 Type: STRING
+Column name: other_provider_identifier_17 Type: STRING
+Column name: other_provider_identifier_type_code_17 Type: STRING
+Column name: other_provider_identifier_state_17 Type: STRING
+Column name: other_provider_identifier_issuer_17 Type: STRING
+Column name: other_provider_identifier_18 Type: STRING
+Column name: other_provider_identifier_type_code_18 Type: STRING
+Column name: other_provider_identifier_state_18 Type: STRING
+Column name: other_provider_identifier_issuer_18 Type: STRING
+Column name: other_provider_identifier_19 Type: STRING
+Column name: other_provider_identifier_type_code_19 Type: STRING
+Column name: other_provider_identifier_state_19 Type: STRING
+Column name: other_provider_identifier_issuer_19 Type: STRING
+Column name: other_provider_identifier_20 Type: STRING
+Column name: other_provider_identifier_type_code_20 Type: STRING
+Column name: other_provider_identifier_state_20 Type: STRING
+Column name: other_provider_identifier_issuer_20 Type: STRING
+Column name: other_provider_identifier_21 Type: STRING
+Column name: other_provider_identifier_type_code_21 Type: STRING
+Column name: other_provider_identifier_state_21 Type: STRING
+Column name: other_provider_identifier_issuer_21 Type: STRING
+Column name: other_provider_identifier_22 Type: STRING
+Column name: other_provider_identifier_type_code_22 Type: STRING
+Column name: other_provider_identifier_state_22 Type: STRING
+Column name: other_provider_identifier_issuer_22 Type: STRING
+Column name: other_provider_identifier_23 Type: STRING
+Column name: other_provider_identifier_type_code_23 Type: STRING
+Column name: other_provider_identifier_state_23 Type: STRING
+Column name: other_provider_identifier_issuer_23 Type: STRING
+Column name: other_provider_identifier_24 Type: STRING
+Column name: other_provider_identifier_type_code_24 Type: STRING
+Column name: other_provider_identifier_state_24 Type: STRING
+Column name: other_provider_identifier_issuer_24 Type: STRING
+Column name: other_provider_identifier_25 Type: STRING
+Column name: other_provider_identifier_type_code_25 Type: STRING
+Column name: other_provider_identifier_state_25 Type: STRING
+Column name: other_provider_identifier_issuer_25 Type: STRING
+Column name: other_provider_identifier_26 Type: STRING
+Column name: other_provider_identifier_type_code_26 Type: STRING
+Column name: other_provider_identifier_state_26 Type: STRING
+Column name: other_provider_identifier_issuer_26 Type: STRING
+Column name: other_provider_identifier_27 Type: STRING
+Column name: other_provider_identifier_type_code_27 Type: STRING
+Column name: other_provider_identifier_state_27 Type: STRING
+Column name: other_provider_identifier_issuer_27 Type: STRING
+Column name: other_provider_identifier_28 Type: STRING
+Column name: other_provider_identifier_type_code_28 Type: STRING
+Column name: other_provider_identifier_state_28 Type: STRING
+Column name: other_provider_identifier_issuer_28 Type: STRING
+Column name: other_provider_identifier_29 Type: STRING
+Column name: other_provider_identifier_type_code_29 Type: STRING
+Column name: other_provider_identifier_state_29 Type: STRING
+Column name: other_provider_identifier_issuer_29 Type: STRING
+Column name: other_provider_identifier_30 Type: STRING
+Column name: other_provider_identifier_type_code_30 Type: STRING
+Column name: other_provider_identifier_state_30 Type: STRING
+Column name: other_provider_identifier_issuer_30 Type: STRING
+Column name: other_provider_identifier_31 Type: STRING
+Column name: other_provider_identifier_type_code_31 Type: STRING
+Column name: other_provider_identifier_state_31 Type: STRING
+Column name: other_provider_identifier_issuer_31 Type: STRING
+Column name: other_provider_identifier_32 Type: STRING
+Column name: other_provider_identifier_type_code_32 Type: STRING
+Column name: other_provider_identifier_state_32 Type: STRING
+Column name: other_provider_identifier_issuer_32 Type: STRING
+Column name: other_provider_identifier_33 Type: STRING
+Column name: other_provider_identifier_type_code_33 Type: STRING
+Column name: other_provider_identifier_state_33 Type: STRING
+Column name: other_provider_identifier_issuer_33 Type: STRING
+Column name: other_provider_identifier_34 Type: STRING
+Column name: other_provider_identifier_type_code_34 Type: STRING
+Column name: other_provider_identifier_state_34 Type: STRING
+Column name: other_provider_identifier_issuer_34 Type: STRING
+Column name: other_provider_identifier_35 Type: STRING
+Column name: other_provider_identifier_type_code_35 Type: STRING
+Column name: other_provider_identifier_state_35 Type: STRING
+Column name: other_provider_identifier_issuer_35 Type: STRING
+Column name: other_provider_identifier_36 Type: STRING
+Column name: other_provider_identifier_type_code_36 Type: STRING
+Column name: other_provider_identifier_state_36 Type: STRING
+Column name: other_provider_identifier_issuer_36 Type: STRING
+Column name: other_provider_identifier_37 Type: STRING
+Column name: other_provider_identifier_type_code_37 Type: STRING
+Column name: other_provider_identifier_state_37 Type: STRING
+Column name: other_provider_identifier_issuer_37 Type: STRING
+Column name: other_provider_identifier_38 Type: STRING
+Column name: other_provider_identifier_type_code_38 Type: STRING
+Column name: other_provider_identifier_state_38 Type: STRING
+Column name: other_provider_identifier_issuer_38 Type: STRING
+Column name: other_provider_identifier_39 Type: STRING
+Column name: other_provider_identifier_type_code_39 Type: STRING
+Column name: other_provider_identifier_state_39 Type: STRING
+Column name: other_provider_identifier_issuer_39 Type: STRING
+Column name: other_provider_identifier_40 Type: STRING
+Column name: other_provider_identifier_type_code_40 Type: STRING
+Column name: other_provider_identifier_state_40 Type: STRING
+Column name: other_provider_identifier_issuer_40 Type: STRING
+Column name: other_provider_identifier_41 Type: STRING
+Column name: other_provider_identifier_type_code_41 Type: STRING
+Column name: other_provider_identifier_state_41 Type: STRING
+Column name: other_provider_identifier_issuer_41 Type: STRING
+Column name: other_provider_identifier_42 Type: STRING
+Column name: other_provider_identifier_type_code_42 Type: STRING
+Column name: other_provider_identifier_state_42 Type: STRING
+Column name: other_provider_identifier_issuer_42 Type: STRING
+Column name: other_provider_identifier_43 Type: STRING
+Column name: other_provider_identifier_type_code_43 Type: STRING
+Column name: other_provider_identifier_state_43 Type: STRING
+Column name: other_provider_identifier_issuer_43 Type: STRING
+Column name: other_provider_identifier_44 Type: STRING
+Column name: other_provider_identifier_type_code_44 Type: STRING
+Column name: other_provider_identifier_state_44 Type: STRING
+Column name: other_provider_identifier_issuer_44 Type: STRING
+Column name: other_provider_identifier_45 Type: STRING
+Column name: other_provider_identifier_type_code_45 Type: STRING
+Column name: other_provider_identifier_state_45 Type: STRING
+Column name: other_provider_identifier_issuer_45 Type: STRING
+Column name: other_provider_identifier_46 Type: STRING
+Column name: other_provider_identifier_type_code_46 Type: STRING
+Column name: other_provider_identifier_state_46 Type: STRING
+Column name: other_provider_identifier_issuer_46 Type: STRING
+Column name: other_provider_identifier_47 Type: STRING
+Column name: other_provider_identifier_type_code_47 Type: STRING
+Column name: other_provider_identifier_state_47 Type: STRING
+Column name: other_provider_identifier_issuer_47 Type: STRING
+Column name: other_provider_identifier_48 Type: STRING
+Column name: other_provider_identifier_type_code_48 Type: STRING
+Column name: other_provider_identifier_state_48 Type: STRING
+Column name: other_provider_identifier_issuer_48 Type: STRING
+Column name: other_provider_identifier_49 Type: STRING
+Column name: other_provider_identifier_type_code_49 Type: STRING
+Column name: other_provider_identifier_state_49 Type: STRING
+Column name: other_provider_identifier_issuer_49 Type: STRING
+Column name: other_provider_identifier_50 Type: STRING
+Column name: other_provider_identifier_type_code_50 Type: STRING
+Column name: other_provider_identifier_state_50 Type: STRING
+Column name: other_provider_identifier_issuer_50 Type: STRING
+Column name: is_sole_proprietor Type: STRING
+Column name: is_organization_subpart Type: STRING
+Column name: parent_organization_lbn Type: STRING
+Column name: parent_organization_tin Type: STRING
+Column name: authorized_official_name_prefix_text Type: STRING
+Column name: authorized_official_name_suffix_text Type: STRING
+Column name: authorized_official_credential_text Type: STRING
+Column name: healthcare_provider_taxonomy_group_1 Type: STRING
+Column name: healthcare_provider_taxonomy_group_2 Type: STRING
+Column name: healthcare_provider_taxonomy_group_3 Type: STRING
+Column name: healthcare_provider_taxonomy_group_4 Type: STRING
+Column name: healthcare_provider_taxonomy_group_5 Type: STRING
+Column name: healthcare_provider_taxonomy_group_6 Type: STRING
+Column name: healthcare_provider_taxonomy_group_7 Type: STRING
+Column name: healthcare_provider_taxonomy_group_8 Type: STRING
+Column name: healthcare_provider_taxonomy_group_9 Type: STRING
+Column name: healthcare_provider_taxonomy_group_10 Type: STRING
+Column name: healthcare_provider_taxonomy_group_11 Type: STRING
+Column name: healthcare_provider_taxonomy_group_12 Type: STRING
+Column name: healthcare_provider_taxonomy_group_13 Type: STRING
+Column name: healthcare_provider_taxonomy_group_14 Type: STRING
+Column name: healthcare_provider_taxonomy_group_15 Type: STRING
+Column name: certification_date Type: DATE
+Sample rows:
+[{'npi': '1932948726', 'entity_type_code': 1, 'replacement_npi': None, 'employer_identification_number_ein': None, 'provider_organization_name_legal_business_name': None, 'provider_last_name_legal_name': 'BANI SALEM', 'provider_first_name': "MO'ATH", 'provider_middle_name': 'ISSAM ABDELLATIF', 'provider_name_prefix_text': 'MR.', 'provider_name_suffix_text': None, 'provider_credential_text': 'M.D', 'provider_other_organization_name': None, 'provider_other_organization_name_type_code': None, 'provider_other_last_name': None, 'provider_other_first_name': None, 'provider_other_middle_name': None, 'provider_other_name_prefix_text': None, 'provider_other_name_suffix_text': None, 'provider_other_credential_text': None, 'provider_other_last_name_type_code': None, 'provider_first_line_business_mailing_address': '1600 SW ARCHER ROAD', 'provider_second_line_business_mailing_address': None, 'provider_business_mailing_address_city_name': 'GAINESVILLE', 'provider_business_mailing_address_state_name': 'FL', 'provider_business_mailing_address_postal_code': '32610', 'provider_business_mailing_address_country_code_if_outside_us': 'US', 'provider_business_mailing_address_telephone_number': None, 'provider_business_mailing_address_fax_number': None, 'provider_first_line_business_practice_location_address': '1600 SW ARCHER ROAD', 'provider_second_line_business_practice_location_address': None, 'provider_business_practice_location_address_city_name': 'GAINESVILLE', 'provider_business_practice_location_address_state_name': 'FL', 'provider_business_practice_location_address_postal_code': '32610', 'provider_business_practice_location_address_country_code_if_outside_us': 'US', 'provider_business_practice_location_address_telephone_number': '3522650239', 'provider_business_practice_location_address_fax_number': None, 'provider_enumeration_date': '2024-05-21', 'last_update_date': '2024-05-21', 'npi_deactivation_reason_code': None, 'npi_deactivation_date': 'NaT', 'npi_reactivation_date': 'NaT', 'provider_gender_code': 'M', 'authorized_official_last_name': None, 'authorized_official_first_name': None, 'authorized_official_middle_name': None, 'authorized_official_title_or_position': None, 'authorized_official_telephone_number': None, 'healthcare_provider_taxonomy_code_1': '390200000X', 'provider_license_number_1': None, 'provider_license_number_state_code_1': None, 'healthcare_provider_primary_taxonomy_switch_1': 'Y', 'healthcare_provider_taxonomy_code_2': None, 'provider_license_number_2': None, 'provider_license_number_state_code_2': None, 'healthcare_provider_primary_taxonomy_switch_2': None, 'healthcare_provider_taxonomy_code_3': None, 'provider_license_number_3': None, 'provider_license_number_state_code_3': None, 'healthcare_provider_primary_taxonomy_switch_3': None, 'healthcare_provider_taxonomy_code_4': None, 'provider_license_number_4': None, 'provider_license_number_state_code_4': None, 'healthcare_provider_primary_taxonomy_switch_4': None, 'healthcare_provider_taxonomy_code_5': None, 'provider_license_number_5': None, 'provider_license_number_state_code_5': None, 'healthcare_provider_primary_taxonomy_switch_5': None, 'healthcare_provider_taxonomy_code_6': None, 'provider_license_number_6': None, 'provider_license_number_state_code_6': None, 'healthcare_provider_primary_taxonomy_switch_6': None, 'healthcare_provider_taxonomy_code_7': None, 'provider_license_number_7': None, 'provider_license_number_state_code_7': None, 'healthcare_provider_primary_taxonomy_switch_7': None, 'healthcare_provider_taxonomy_code_8': None, 'provider_license_number_8': None, 'provider_license_number_state_code_8': None, 'healthcare_provider_primary_taxonomy_switch_8': None, 'healthcare_provider_taxonomy_code_9': None, 'provider_license_number_9': None, 'provider_license_number_state_code_9': None, 'healthcare_provider_primary_taxonomy_switch_9': None, 'healthcare_provider_taxonomy_code_10': None, 'provider_license_number_10': None, 'provider_license_number_state_code_10': None, 'healthcare_provider_primary_taxonomy_switch_10': None, 'healthcare_provider_taxonomy_code_11': None, 'provider_license_number_11': None, 'provider_license_number_state_code_11': None, 'healthcare_provider_primary_taxonomy_switch_11': None, 'healthcare_provider_taxonomy_code_12': None, 'provider_license_number_12': None, 'provider_license_number_state_code_12': None, 'healthcare_provider_primary_taxonomy_switch_12': None, 'healthcare_provider_taxonomy_code_13': None, 'provider_license_number_13': None, 'provider_license_number_state_code_13': None, 'healthcare_provider_primary_taxonomy_switch_13': None, 'healthcare_provider_taxonomy_code_14': None, 'provider_license_number_14': None, 'provider_license_number_state_code_14': None, 'healthcare_provider_primary_taxonomy_switch_14': None, 'healthcare_provider_taxonomy_code_15': None, 'provider_license_number_15': None, 'provider_license_number_state_code_15': None, 'healthcare_provider_primary_taxonomy_switch_15': None, 'other_provider_identifier_1': None, 'other_provider_identifier_type_code_1': None, 'other_provider_identifier_state_1': None, 'other_provider_identifier_issuer_1': None, 'other_provider_identifier_2': None, 'other_provider_identifier_type_code_2': None, 'other_provider_identifier_state_2': None, 'other_provider_identifier_issuer_2': None, 'other_provider_identifier_3': None, 'other_provider_identifier_type_code_3': None, 'other_provider_identifier_state_3': None, 'other_provider_identifier_issuer_3': None, 'other_provider_identifier_4': None, 'other_provider_identifier_type_code_4': None, 'other_provider_identifier_state_4': None, 'other_provider_identifier_issuer_4': None, 'other_provider_identifier_5': None, 'other_provider_identifier_type_code_5': None, 'other_provider_identifier_state_5': None, 'other_provider_identifier_issuer_5': None, 'other_provider_identifier_6': None, 'other_provider_identifier_type_code_6': None, 'other_provider_identifier_state_6': None, 'other_provider_identifier_issuer_6': None, 'other_provider_identifier_7': None, 'other_provider_identifier_type_code_7': None, 'other_provider_identifier_state_7': None, 'other_provider_identifier_issuer_7': None, 'other_provider_identifier_8': None, 'other_provider_identifier_type_code_8': None, 'other_provider_identifier_state_8': None, 'other_provider_identifier_issuer_8': None, 'other_provider_identifier_9': None, 'other_provider_identifier_type_code_9': None, 'other_provider_identifier_state_9': None, 'other_provider_identifier_issuer_9': None, 'other_provider_identifier_10': None, 'other_provider_identifier_type_code_10': None, 'other_provider_identifier_state_10': None, 'other_provider_identifier_issuer_10': None, 'other_provider_identifier_11': None, 'other_provider_identifier_type_code_11': None, 'other_provider_identifier_state_11': None, 'other_provider_identifier_issuer_11': None, 'other_provider_identifier_12': None, 'other_provider_identifier_type_code_12': None, 'other_provider_identifier_state_12': None, 'other_provider_identifier_issuer_12': None, 'other_provider_identifier_13': None, 'other_provider_identifier_type_code_13': None, 'other_provider_identifier_state_13': None, 'other_provider_identifier_issuer_13': None, 'other_provider_identifier_14': None, 'other_provider_identifier_type_code_14': None, 'other_provider_identifier_state_14': None, 'other_provider_identifier_issuer_14': None, 'other_provider_identifier_15': None, 'other_provider_identifier_type_code_15': None, 'other_provider_identifier_state_15': None, 'other_provider_identifier_issuer_15': None, 'other_provider_identifier_16': None, 'other_provider_identifier_type_code_16': None, 'other_provider_identifier_state_16': None, 'other_provider_identifier_issuer_16': None, 'other_provider_identifier_17': None, 'other_provider_identifier_type_code_17': None, 'other_provider_identifier_state_17': None, 'other_provider_identifier_issuer_17': None, 'other_provider_identifier_18': None, 'other_provider_identifier_type_code_18': None, 'other_provider_identifier_state_18': None, 'other_provider_identifier_issuer_18': None, 'other_provider_identifier_19': None, 'other_provider_identifier_type_code_19': None, 'other_provider_identifier_state_19': None, 'other_provider_identifier_issuer_19': None, 'other_provider_identifier_20': None, 'other_provider_identifier_type_code_20': None, 'other_provider_identifier_state_20': None, 'other_provider_identifier_issuer_20': None, 'other_provider_identifier_21': None, 'other_provider_identifier_type_code_21': None, 'other_provider_identifier_state_21': None, 'other_provider_identifier_issuer_21': None, 'other_provider_identifier_22': None, 'other_provider_identifier_type_code_22': None, 'other_provider_identifier_state_22': None, 'other_provider_identifier_issuer_22': None, 'other_provider_identifier_23': None, 'other_provider_identifier_type_code_23': None, 'other_provider_identifier_state_23': None, 'other_provider_identifier_issuer_23': None, 'other_provider_identifier_24': None, 'other_provider_identifier_type_code_24': None, 'other_provider_identifier_state_24': None, 'other_provider_identifier_issuer_24': None, 'other_provider_identifier_25': None, 'other_provider_identifier_type_code_25': None, 'other_provider_identifier_state_25': None, 'other_provider_identifier_issuer_25': None, 'other_provider_identifier_26': None, 'other_provider_identifier_type_code_26': None, 'other_provider_identifier_state_26': None, 'other_provider_identifier_issuer_26': None, 'other_provider_identifier_27': None, 'other_provider_identifier_type_code_27': None, 'other_provider_identifier_state_27': None, 'other_provider_identifier_issuer_27': None, 'other_provider_identifier_28': None, 'other_provider_identifier_type_code_28': None, 'other_provider_identifier_state_28': None, 'other_provider_identifier_issuer_28': None, 'other_provider_identifier_29': None, 'other_provider_identifier_type_code_29': None, 'other_provider_identifier_state_29': None, 'other_provider_i
+--------------------------------------------------
+Table full name: bigquery-public-data.nppes.healthcare_provider_taxonomy_code_set
+Column name: code Type: STRING
+Column name: grouping Type: STRING
+Column name: classification Type: STRING
+Column name: specialization Type: STRING
+Column name: definition Type: STRING
+Column name: notes Type: STRING
+Sample rows:
+[{'code': '193200000X', 'grouping': 'Group', 'classification': 'Multi-Specialty', 'specialization': None, 'definition': 'A business group of one or more individual practitioners, who practice with different areas of specialization.', 'notes': '[7/1/2003: new]'}, {'code': '193400000X', 'grouping': 'Group', 'classification': 'Single Specialty', 'specialization': None, 'definition': 'A business group of one or more individual practitioners, all of who practice with the same area of specialization.', 'notes': '[7/1/2003: new]'}, {'code': '251300000X', 'grouping': 'Agencies', 'classification': 'Local Education Agency (LEA)', 'specialization': None, 'definition': 'The term local education agency means a public board of education or other public authority legally constituted within a State to either provide administrative control or direction of, or perform a service function for public schools serving individuals ages 0 – 21 in a state, city, county, township, school district, or other political subdivision including a combination of school districts or counties recognized in a State as an administrative agency for its public schools.  An LEA may provide, or employ professional who provide, services to children included in the Individuals with Disabilities Education Act (IDEA), such services may include, but are not limited to, such medical services as physical, occupational, and speech therapy.', 'notes': 'Source: Portions of IDEA Regulations Part B (34 CFR Part 300.18, Assistance to States for the Education of Children with Disabilities)  [1/1/2006: new]'}, {'code': '251B00000X', 'grouping': 'Agencies', 'classification': 'Case Management', 'specialization': None, 'definition': 'An organization that is responsible for providing case management services.  The agency provides services which assist an individual in gaining access to needed medical, social, educational, and/or other services.  Case management services may be used to locate, coordinate, and monitor necessary appropriate services.  It may be used to encourage the use of cost-effective medical care by referrals to appropriate providers and to discourage over utilization of costly services.  Case management may also serve to provide necessary coordination of non-medical services such as vocational rehabilitation, education, employment, when the services provided enable the individual to function at the highest level.', 'notes': 'Source:  CMS State Medicaid Manual Section 4442.3 [7/1/2006: definition modified]'}, {'code': '251E00000X', 'grouping': 'Agencies', 'classification': 'Home Health', 'specialization': None, 'definition': 'A public agency or private organization, or a subdivision of such an agency or organization, that is primarily engaged in providing skilled nursing services and other therapeutic services, such as physical therapy, speech-language pathology services, or occupational therapy, medical social services, and home health aide services. It has policies established by a professional group associated with the agency or organization (including at least one physician and one registered nurse) to govern the services and provides for supervision of such services by a physician or a registered nurse; maintains clinical records on all patients; is licensed in accordance with State or local law or is approved by the State or local licensing agency as meeting the licensing standards, where applicable; and meets other conditions found by the Secretary of Health and Human Services to be necessary for health and safety.', 'notes': 'Source:  CFR42 Chapter IV Part 484,  http://www.access.gpo.gov/nara/cfr/waisidx_99/42cfr484_99.html [7/1/2007: definition added, source added]'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.nppes.npi_optimized
+Column name: npi Type: STRING
+Column name: entity_type_code Type: INT64
+Column name: entity_type_code_name Type: STRING
+Column name: replacement_npi Type: STRING
+Column name: employer_identification_number_ein Type: STRING
+Column name: provider_organization_name_legal_business_name Type: STRING
+Column name: provider_last_name_legal_name Type: STRING
+Column name: provider_first_name Type: STRING
+Column name: provider_middle_name Type: STRING
+Column name: provider_name_prefix_text Type: STRING
+Column name: provider_name_suffix_text Type: STRING
+Column name: provider_credential_text Type: STRING
+Column name: provider_other_organization_name Type: STRING
+Column name: provider_other_organization_name_type_code Type: INT64
+Column name: provider_other_organization_name_type_code_name Type: STRING
+Column name: provider_other_last_name Type: STRING
+Column name: provider_other_first_name Type: STRING
+Column name: provider_other_middle_name Type: STRING
+Column name: provider_other_name_prefix_text Type: STRING
+Column name: provider_other_name_suffix_text Type: STRING
+Column name: provider_other_credential_text Type: STRING
+Column name: provider_other_last_name_type_code Type: INT64
+Column name: provider_other_last_name_type_code_name Type: STRING
+Column name: provider_first_line_business_mailing_address Type: STRING
+Column name: provider_second_line_business_mailing_address Type: STRING
+Column name: provider_business_mailing_address_city_name Type: STRING
+Column name: provider_business_mailing_address_state_name Type: STRING
+Column name: provider_business_mailing_address_state_name_name Type: STRING
+Column name: provider_business_mailing_address_postal_code Type: STRING
+Column name: provider_business_mailing_address_country_code_if_outside_us Type: STRING
+Column name: provider_business_mailing_address_country_code_if_outside_us_name Type: STRING
+Column name: provider_business_mailing_address_telephone_number Type: STRING
+Column name: provider_business_mailing_address_fax_number Type: STRING
+Column name: provider_first_line_business_practice_location_address Type: STRING
+Column name: provider_second_line_business_practice_location_address Type: STRING
+Column name: provider_business_practice_location_address_city_name Type: STRING
+Column name: provider_business_practice_location_address_state_name Type: STRING
+Column name: provider_business_practice_location_address_state_name_name Type: STRING
+Column name: provider_business_practice_location_address_postal_code Type: STRING
+Column name: provider_business_practice_location_address_country_code_if_outside_us Type: STRING
+Column name: provider_business_practice_location_address_country_code_if_outside_us_name Type: STRING
+Column name: provider_business_practice_location_address_telephone_number Type: STRING
+Column name: provider_business_practice_location_address_fax_number Type: STRING
+Column name: provider_enumeration_date Type: DATE
+Column name: last_update_date Type: DATE
+Column name: npi_deactivation_reason_code Type: STRING
+Column name: npi_deactivation_reason_code_name Type: STRING
+Column name: npi_deactivation_date Type: DATE
+Column name: npi_reactivation_date Type: DATE
+Column name: provider_gender_code Type: STRING
+Column name: provider_gender_code_name Type: STRING
+Column name: authorized_official_last_name Type: STRING
+Column name: authorized_official_first_name Type: STRING
+Column name: authorized_official_middle_name Type: STRING
+Column name: authorized_official_title_or_position Type: STRING
+Column name: authorized_official_telephone_number Type: STRING
+Column name: healthcare_provider_taxonomy_code_1 Type: STRING
+Column name: provider_license_number_1 Type: STRING
+Column name: provider_license_number_state_code_1 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_1 Type: STRING
+Column name: healthcare_provider_taxonomy_code_2 Type: STRING
+Column name: provider_license_number_2 Type: STRING
+Column name: provider_license_number_state_code_2 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_2 Type: STRING
+Column name: healthcare_provider_taxonomy_code_3 Type: STRING
+Column name: provider_license_number_3 Type: STRING
+Column name: provider_license_number_state_code_3 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_3 Type: STRING
+Column name: healthcare_provider_taxonomy_code_4 Type: STRING
+Column name: provider_license_number_4 Type: STRING
+Column name: provider_license_number_state_code_4 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_4 Type: STRING
+Column name: healthcare_provider_taxonomy_code_5 Type: STRING
+Column name: provider_license_number_5 Type: STRING
+Column name: provider_license_number_state_code_5 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_5 Type: STRING
+Column name: healthcare_provider_taxonomy_code_6 Type: STRING
+Column name: provider_license_number_6 Type: STRING
+Column name: provider_license_number_state_code_6 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_6 Type: STRING
+Column name: healthcare_provider_taxonomy_code_7 Type: STRING
+Column name: provider_license_number_7 Type: STRING
+Column name: provider_license_number_state_code_7 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_7 Type: STRING
+Column name: healthcare_provider_taxonomy_code_8 Type: STRING
+Column name: provider_license_number_8 Type: STRING
+Column name: provider_license_number_state_code_8 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_8 Type: STRING
+Column name: healthcare_provider_taxonomy_code_9 Type: STRING
+Column name: provider_license_number_9 Type: STRING
+Column name: provider_license_number_state_code_9 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_9 Type: STRING
+Column name: healthcare_provider_taxonomy_code_10 Type: STRING
+Column name: provider_license_number_10 Type: STRING
+Column name: provider_license_number_state_code_10 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_10 Type: STRING
+Column name: healthcare_provider_taxonomy_code_11 Type: STRING
+Column name: provider_license_number_11 Type: STRING
+Column name: provider_license_number_state_code_11 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_11 Type: STRING
+Column name: healthcare_provider_taxonomy_code_12 Type: STRING
+Column name: provider_license_number_12 Type: STRING
+Column name: provider_license_number_state_code_12 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_12 Type: STRING
+Column name: healthcare_provider_taxonomy_code_13 Type: STRING
+Column name: provider_license_number_13 Type: STRING
+Column name: provider_license_number_state_code_13 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_13 Type: STRING
+Column name: healthcare_provider_taxonomy_code_14 Type: STRING
+Column name: provider_license_number_14 Type: STRING
+Column name: provider_license_number_state_code_14 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_14 Type: STRING
+Column name: healthcare_provider_taxonomy_code_15 Type: STRING
+Column name: provider_license_number_15 Type: STRING
+Column name: provider_license_number_state_code_15 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_15 Type: STRING
+Column name: other_provider_identifier_1 Type: STRING
+Column name: other_provider_identifier_type_code_1 Type: STRING
+Column name: other_provider_identifier_state_1 Type: STRING
+Column name: other_provider_identifier_issuer_1 Type: STRING
+Column name: other_provider_identifier_2 Type: STRING
+Column name: other_provider_identifier_type_code_2 Type: STRING
+Column name: other_provider_identifier_state_2 Type: STRING
+Column name: other_provider_identifier_issuer_2 Type: STRING
+Column name: other_provider_identifier_3 Type: STRING
+Column name: other_provider_identifier_type_code_3 Type: STRING
+Column name: other_provider_identifier_state_3 Type: STRING
+Column name: other_provider_identifier_issuer_3 Type: STRING
+Column name: other_provider_identifier_4 Type: STRING
+Column name: other_provider_identifier_type_code_4 Type: STRING
+Column name: other_provider_identifier_state_4 Type: STRING
+Column name: other_provider_identifier_issuer_4 Type: STRING
+Column name: other_provider_identifier_5 Type: STRING
+Column name: other_provider_identifier_type_code_5 Type: STRING
+Column name: other_provider_identifier_state_5 Type: STRING
+Column name: other_provider_identifier_issuer_5 Type: STRING
+Column name: other_provider_identifier_6 Type: STRING
+Column name: other_provider_identifier_type_code_6 Type: STRING
+Column name: other_provider_identifier_state_6 Type: STRING
+Column name: other_provider_identifier_issuer_6 Type: STRING
+Column name: other_provider_identifier_7 Type: STRING
+Column name: other_provider_identifier_type_code_7 Type: STRING
+Column name: other_provider_identifier_state_7 Type: STRING
+Column name: other_provider_identifier_issuer_7 Type: STRING
+Column name: other_provider_identifier_8 Type: STRING
+Column name: other_provider_identifier_type_code_8 Type: STRING
+Column name: other_provider_identifier_state_8 Type: STRING
+Column name: other_provider_identifier_issuer_8 Type: STRING
+Column name: other_provider_identifier_9 Type: STRING
+Column name: other_provider_identifier_type_code_9 Type: STRING
+Column name: other_provider_identifier_state_9 Type: STRING
+Column name: other_provider_identifier_issuer_9 Type: STRING
+Column name: other_provider_identifier_10 Type: STRING
+Column name: other_provider_identifier_type_code_10 Type: STRING
+Column name: other_provider_identifier_state_10 Type: STRING
+Column name: other_provider_identifier_issuer_10 Type: STRING
+Column name: other_provider_identifier_11 Type: STRING
+Column name: other_provider_identifier_type_code_11 Type: STRING
+Column name: other_provider_identifier_state_11 Type: STRING
+Column name: other_provider_identifier_issuer_11 Type: STRING
+Column name: other_provider_identifier_12 Type: STRING
+Column name: other_provider_identifier_type_code_12 Type: STRING
+Column name: other_provider_identifier_state_12 Type: STRING
+Column name: other_provider_identifier_issuer_12 Type: STRING
+Column name: other_provider_identifier_13 Type: STRING
+Column name: other_provider_identifier_type_code_13 Type: STRING
+Column name: other_provider_identifier_state_13 Type: STRING
+Column name: other_provider_identifier_issuer_13 Type: STRING
+Column name: other_provider_identifier_14 Type: STRING
+Column name: other_provider_identifier_type_code_14 Type: STRING
+Column name: other_provider_identifier_state_14 Type: STRING
+Column name: other_provider_identifier_issuer_14 Type: STRING
+Column name: other_provider_identifier_15 Type: STRING
+Column name: other_provider_identifier_type_code_15 Type: STRING
+Column name: other_provider_identifier_state_15 Type: STRING
+Column name: other_provider_identifier_issuer_15 Type: STRING
+Column name: other_provider_identifier_16 Type: STRING
+Column name: other_provider_identifier_type_code_16 Type: STRING
+Column name: other_provider_identifier_state_16 Type: STRING
+Column name: other_provider_identifier_issuer_16 Type: STRING
+Column name: other_provider_identifier_17 Type: STRING
+Column name: other_provider_identifier_type_code_17 Type: STRING
+Column name: other_provider_identifier_state_17 Type: STRING
+Column name: other_provider_identifier_issuer_17 Type: STRING
+Column name: other_provider_identifier_18 Type: STRING
+Column name: other_provider_identifier_type_code_18 Type: STRING
+Column name: other_provider_identifier_state_18 Type: STRING
+Column name: other_provider_identifier_issuer_18 Type: STRING
+Column name: other_provider_identifier_19 Type: STRING
+Column name: other_provider_identifier_type_code_19 Type: STRING
+Column name: other_provider_identifier_state_19 Type: STRING
+Column name: other_provider_identifier_issuer_19 Type: STRING
+Column name: other_provider_identifier_20 Type: STRING
+Column name: other_provider_identifier_type_code_20 Type: STRING
+Column name: other_provider_identifier_state_20 Type: STRING
+Column name: other_provider_identifier_issuer_20 Type: STRING
+Column name: other_provider_identifier_21 Type: STRING
+Column name: other_provider_identifier_type_code_21 Type: STRING
+Column name: other_provider_identifier_state_21 Type: STRING
+Column name: other_provider_identifier_issuer_21 Type: STRING
+Column name: other_provider_identifier_22 Type: STRING
+Column name: other_provider_identifier_type_code_22 Type: STRING
+Column name: other_provider_identifier_state_22 Type: STRING
+Column name: other_provider_identifier_issuer_22 Type: STRING
+Column name: other_provider_identifier_23 Type: STRING
+Column name: other_provider_identifier_type_code_23 Type: STRING
+Column name: other_provider_identifier_state_23 Type: STRING
+Column name: other_provider_identifier_issuer_23 Type: STRING
+Column name: other_provider_identifier_24 Type: STRING
+Column name: other_provider_identifier_type_code_24 Type: STRING
+Column name: other_provider_identifier_state_24 Type: STRING
+Column name: other_provider_identifier_issuer_24 Type: STRING
+Column name: other_provider_identifier_25 Type: STRING
+Column name: other_provider_identifier_type_code_25 Type: STRING
+Column name: other_provider_identifier_state_25 Type: STRING
+Column name: other_provider_identifier_issuer_25 Type: STRING
+Column name: other_provider_identifier_26 Type: STRING
+Column name: other_provider_identifier_type_code_26 Type: STRING
+Column name: other_provider_identifier_state_26 Type: STRING
+Column name: other_provider_identifier_issuer_26 Type: STRING
+Column name: other_provider_identifier_27 Type: STRING
+Column name: other_provider_identifier_type_code_27 Type: STRING
+Column name: other_provider_identifier_state_27 Type: STRING
+Column name: other_provider_identifier_issuer_27 Type: STRING
+Column name: other_provider_identifier_28 Type: STRING
+Column name: other_provider_identifier_type_code_28 Type: STRING
+Column name: other_provider_identifier_state_28 Type: STRING
+Column name: other_provider_identifier_issuer_28 Type: STRING
+Column name: other_provider_identifier_29 Type: STRING
+Column name: other_provider_identifier_type_code_29 Type: STRING
+Column name: other_provider_identifier_state_29 Type: STRING
+Column name: other_provider_identifier_issuer_29 Type: STRING
+Column name: other_provider_identifier_30 Type: STRING
+Column name: other_provider_identifier_type_code_30 Type: STRING
+Column name: other_provider_identifier_state_30 Type: STRING
+Column name: other_provider_identifier_issuer_30 Type: STRING
+Column name: other_provider_identifier_31 Type: STRING
+Column name: other_provider_identifier_type_code_31 Type: STRING
+Column name: other_provider_identifier_state_31 Type: STRING
+Column name: other_provider_identifier_issuer_31 Type: STRING
+Column name: other_provider_identifier_32 Type: STRING
+Column name: other_provider_identifier_type_code_32 Type: STRING
+Column name: other_provider_identifier_state_32 Type: STRING
+Column name: other_provider_identifier_issuer_32 Type: STRING
+Column name: other_provider_identifier_33 Type: STRING
+Column name: other_provider_identifier_type_code_33 Type: STRING
+Column name: other_provider_identifier_state_33 Type: STRING
+Column name: other_provider_identifier_issuer_33 Type: STRING
+Column name: other_provider_identifier_34 Type: STRING
+Column name: other_provider_identifier_type_code_34 Type: STRING
+Column name: other_provider_identifier_state_34 Type: STRING
+Column name: other_provider_identifier_issuer_34 Type: STRING
+Column name: other_provider_identifier_35 Type: STRING
+Column name: other_provider_identifier_type_code_35 Type: STRING
+Column name: other_provider_identifier_state_35 Type: STRING
+Column name: other_provider_identifier_issuer_35 Type: STRING
+Column name: other_provider_identifier_36 Type: STRING
+Column name: other_provider_identifier_type_code_36 Type: STRING
+Column name: other_provider_identifier_state_36 Type: STRING
+Column name: other_provider_identifier_issuer_36 Type: STRING
+Column name: other_provider_identifier_37 Type: STRING
+Column name: other_provider_identifier_type_code_37 Type: STRING
+Column name: other_provider_identifier_state_37 Type: STRING
+Column name: other_provider_identifier_issuer_37 Type: STRING
+Column name: other_provider_identifier_38 Type: STRING
+Column name: other_provider_identifier_type_code_38 Type: STRING
+Column name: other_provider_identifier_state_38 Type: STRING
+Column name: other_provider_identifier_issuer_38 Type: STRING
+Column name: other_provider_identifier_39 Type: STRING
+Column name: other_provider_identifier_type_code_39 Type: STRING
+Column name: other_provider_identifier_state_39 Type: STRING
+Column name: other_provider_identifier_issuer_39 Type: STRING
+Column name: other_provider_identifier_40 Type: STRING
+Column name: other_provider_identifier_type_code_40 Type: STRING
+Column name: other_provider_identifier_state_40 Type: STRING
+Column name: other_provider_identifier_issuer_40 Type: STRING
+Column name: other_provider_identifier_41 Type: STRING
+Column name: other_provider_identifier_type_code_41 Type: STRING
+Column name: other_provider_identifier_state_41 Type: STRING
+Column name: other_provider_identifier_issuer_41 Type: STRING
+Column name: other_provider_identifier_42 Type: STRING
+Column name: other_provider_identifier_type_code_42 Type: STRING
+Column name: other_provider_identifier_state_42 Type: STRING
+Column name: other_provider_identifier_issuer_42 Type: STRING
+Column name: other_provider_identifier_43 Type: STRING
+Column name: other_provider_identifier_type_code_43 Type: STRING
+Column name: other_provider_identifier_state_43 Type: STRING
+Column name: other_provider_identifier_issuer_43 Type: STRING
+Column name: other_provider_identifier_44 Type: STRING
+Column name: other_provider_identifier_type_code_44 Type: STRING
+Column name: other_provider_identifier_state_44 Type: STRING
+Column name: other_provider_identifier_issuer_44 Type: STRING
+Column name: other_provider_identifier_45 Type: STRING
+Column name: other_provider_identifier_type_code_45 Type: STRING
+Column name: other_provider_identifier_state_45 Type: STRING
+Column name: other_provider_identifier_issuer_45 Type: STRING
+Column name: other_provider_identifier_46 Type: STRING
+Column name: other_provider_identifier_type_code_46 Type: STRING
+Column name: other_provider_identifier_state_46 Type: STRING
+Column name: other_provider_identifier_issuer_46 Type: STRING
+Column name: other_provider_identifier_47 Type: STRING
+Column name: other_provider_identifier_type_code_47 Type: STRING
+Column name: other_provider_identifier_state_47 Type: STRING
+Column name: other_provider_identifier_issuer_47 Type: STRING
+Column name: other_provider_identifier_48 Type: STRING
+Column name: other_provider_identifier_type_code_48 Type: STRING
+Column name: other_provider_identifier_state_48 Type: STRING
+Column name: other_provider_identifier_issuer_48 Type: STRING
+Column name: other_provider_identifier_49 Type: STRING
+Column name: other_provider_identifier_type_code_49 Type: STRING
+Column name: other_provider_identifier_state_49 Type: STRING
+Column name: other_provider_identifier_issuer_49 Type: STRING
+Column name: other_provider_identifier_50 Type: STRING
+Column name: other_provider_identifier_type_code_50 Type: STRING
+Column name: other_provider_identifier_state_50 Type: STRING
+Column name: other_provider_identifier_issuer_50 Type: STRING
+Column name: is_sole_proprietor Type: STRING
+Column name: is_sole_proprietor_name Type: STRING
+Column name: is_organization_subpart Type: STRING
+Column name: is_organization_subpart_name Type: STRING
+Column name: parent_organization_lbn Type: STRING
+Column name: parent_organization_tin Type: STRING
+Column name: authorized_official_name_prefix_text Type: STRING
+Column name: authorized_official_name_suffix_text Type: STRING
+Column name: authorized_official_credential_text Type: STRING
+Column name: healthcare_provider_taxonomy_group_1 Type: STRING
+Column name: healthcare_provider_taxonomy_group_2 Type: STRING
+Column name: healthcare_provider_taxonomy_group_3 Type: STRING
+Column name: healthcare_provider_taxonomy_group_4 Type: STRING
+Column name: healthcare_provider_taxonomy_group_5 Type: STRING
+Column name: healthcare_provider_taxonomy_group_6 Type: STRING
+Column name: healthcare_provider_taxonomy_group_7 Type: STRING
+Column name: healthcare_provider_taxonomy_group_8 Type: STRING
+Column name: healthcare_provider_taxonomy_group_9 Type: STRING
+Column name: healthcare_provider_taxonomy_group_10 Type: STRING
+Column name: healthcare_provider_taxonomy_group_11 Type: STRING
+Column name: healthcare_provider_taxonomy_group_12 Type: STRING
+Column name: healthcare_provider_taxonomy_group_13 Type: STRING
+Column name: healthcare_provider_taxonomy_group_14 Type: STRING
+Column name: healthcare_provider_taxonomy_group_15 Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_1_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_2_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_3_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_4_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_5_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_6_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_7_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_8_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_9_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_10_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_11_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_12_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_13_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_14_name Type: STRING
+Column name: healthcare_provider_primary_taxonomy_switch_15_name Type: STRING
+Column name: other_provider_identifier_type_code_1_name Type: STRING
+Column name: other_provider_identifier_type_code_2_name Type: STRING
+Column name: other_provider_identifier_type_code_3_name Type: STRING
+Column name: other_provider_identifier_type_code_4_name Type: STRING
+Column name: other_provider_identifier_type_code_5_name Type: STRING
+Column name: other_provider_identifier_type_code_6_name Type: STRING
+Column name: other_provider_identifier_type_code_7_name Type: STRING
+Column name: other_provider_identifier_type_code_8_name Type: STRING
+Column name: other_provider_identifier_type_code_9_name Type: STRING
+Column name: other_provider_identifier_type_code_10_name Type: STRING
+Column name: other_provider_identifier_type_code_11_name Type: STRING
+Column name: other_provider_identifier_type_code_12_name Type: STRING
+Column name: other_provider_identifier_type_code_13_name Type: STRING
+Column name: other_provider_identifier_type_code_14_name Type: STRING
+Column name: other_provider_identifier_type_code_15_name Type: STRING
+Column name: other_provider_identifier_type_code_16_name Type: STRING
+Column name: other_provider_identifier_type_code_17_name Type: STRING
+Column name: other_provider_identifier_type_code_18_name Type: STRING
+Column name: other_provider_identifier_type_code_19_name Type: STRING
+Column name: other_provider_identifier_type_code_20_name Type: STRING
+Column name: other_provider_identifier_type_code_21_name Type: STRING
+Column name: other_provider_identifier_type_code_22_name Type: STRING
+Column name: other_provider_identifier_type_code_23_name Type: STRING
+Column name: other_provider_identifier_type_code_24_name Type: STRING
+Column name: other_provider_identifier_type_code_25_name Type: STRING
+Column name: other_provider_identifier_type_code_26_name Type: STRING
+Column name: other_provider_identifier_type_code_27_name Type: STRING
+Column name: other_provider_identifier_type_code_28_name Type: STRING
+Column name: other_provider_identifier_type_code_29_name Type: STRING
+Column name: other_provider_identifier_type_code_30_name Type: STRING
+Column name: other_provider_identifier_type_code_31_name Type: STRING
+Column name: other_provider_identifier_type_code_32_name Type: STRING
+Column name: other_provider_identifier_type_code_33_name Type: STRING
+Column name: other_provider_identifier_type_code_34_name Type: STRING
+Column name: other_provider_identifier_type_code_35_name Type: STRING
+Column name: other_provider_identifier_type_code_36_name Type: STRING
+Column name: other_provider_identifier_type_code_37_name Type: STRING
+Column name: other_provider_identifier_type_code_38_name Type: STRING
+Column name: other_provider_identifier_type_code_39_name Type: STRING
+Column name: other_provider_identifier_type_code_40_name Type: STRING
+Column name: other_provider_identifier_type_code_41_name Type: STRING
+Column name: other_provider_identifier_type_code_42_name Type: STRING
+Column name: other_provider_identifier_type_code_43_name Type: STRING
+Column name: other_provider_identifier_type_code_44_name Type: STRING
+Column name: other_provider_identifier_type_code_45_name Type: STRING
+Column name: other_provider_identifier_type_code_46_name Type: STRING
+Column name: other_provider_identifier_type_code_47_name Type: STRING
+Column name: other_provider_identifier_type_code_48_name Type: STRING
+Column name: other_provider_identifier_type_code_49_name Type: STRING
+Column name: other_provider_identifier_type_code_50_name Type: STRING
+Column name: healthcare_provider_taxonomy_10_classification Type: STRING
+Column name: healthcare_provider_taxonomy_10_definition Type: STRING
+Column name: healthcare_provider_taxonomy_10_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_10_notes Type: STRING
+Column name: healthcare_provider_taxonomy_10_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_11_classification Type: STRING
+Column name: healthcare_provider_taxonomy_11_definition Type: STRING
+Column name: healthcare_provider_taxonomy_11_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_11_notes Type: STRING
+Column name: healthcare_provider_taxonomy_11_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_12_classification Type: STRING
+Column name: healthcare_provider_taxonomy_12_definition Type: STRING
+Column name: healthcare_provider_taxonomy_12_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_12_notes Type: STRING
+Column name: healthcare_provider_taxonomy_12_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_13_classification Type: STRING
+Column name: healthcare_provider_taxonomy_13_definition Type: STRING
+Column name: healthcare_provider_taxonomy_13_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_13_notes Type: STRING
+Column name: healthcare_provider_taxonomy_13_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_14_classification Type: STRING
+Column name: healthcare_provider_taxonomy_14_definition Type: STRING
+Column name: healthcare_provider_taxonomy_14_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_14_notes Type: STRING
+Column name: healthcare_provider_taxonomy_14_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_15_classification Type: STRING
+Column name: healthcare_provider_taxonomy_15_definition Type: STRING
+Column name: healthcare_provider_taxonomy_15_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_15_notes Type: STRING
+Column name: healthcare_provider_taxonomy_15_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_1_classification Type: STRING
+Column name: healthcare_provider_taxonomy_1_definition Type: STRING
+Column name: healthcare_provider_taxonomy_1_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_1_notes Type: STRING
+Column name: healthcare_provider_taxonomy_1_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_2_classification Type: STRING
+Column name: healthcare_provider_taxonomy_2_definition Type: STRING
+Column name: healthcare_provider_taxonomy_2_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_2_notes Type: STRING
+Column name: healthcare_provider_taxonomy_2_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_3_classification Type: STRING
+Column name: healthcare_provider_taxonomy_3_definition Type: STRING
+Column name: healthcare_provider_taxonomy_3_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_3_notes Type: STRING
+Column name: healthcare_provider_taxonomy_3_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_4_classification Type: STRING
+Column name: healthcare_provider_taxonomy_4_definition Type: STRING
+Column name: healthcare_provider_taxonomy_4_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_4_notes Type: STRING
+Column name: healthcare_provider_taxonomy_4_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_5_classification Type: STRING
+Column name: healthcare_provider_taxonomy_5_definition Type: STRING
+Column name: healthcare_provider_taxonomy_5_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_5_notes Type: STRING
+Column name: healthcare_provider_taxonomy_5_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_6_classification Type: STRING
+Column name: healthcare_provider_taxonomy_6_definition Type: STRING
+Column name: healthcare_provider_taxonomy_6_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_6_notes Type: STRING
+Column name: healthcare_provider_taxonomy_6_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_7_classification Type: STRING
+Column name: healthcare_provider_taxonomy_7_definition Type: STRING
+Column name: healthcare_provider_taxonomy_7_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_7_notes Type: STRING
+Column name: healthcare_provider_taxonomy_7_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_8_classification Type: STRING
+Column name: healthcare_provider_taxonomy_8_definition Type: STRING
+Column name: healthcare_provider_taxonomy_8_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_8_notes Type: STRING
+Column name: healthcare_provider_taxonomy_8_specialization Type: STRING
+Column name: healthcare_provider_taxonomy_9_classification Type: STRING
+Column name: healthcare_provider_taxonomy_9_definition Type: STRING
+Column name: healthcare_provider_taxonomy_9_grouping Type: STRING
+Column name: healthcare_provider_taxonomy_9_notes Type: STRING
+Column name: healthcare_provider_taxonomy_9_specialization Type: STRING
+Sample rows:
+[{'npi': '1891105870', 'entity_type_code': None, 'entity_type_code_name': '', 'replacement_npi': '', 'employer_identification_number_ein': '', 'provider_organization_name_legal_business_name': '', 'provider_last_name_legal_name': '', 'provider_first_name': '', 'provider_middle_name': '', 'provider_name_prefix_text': '', 'provider_name_suffix_text': '', 'provider_credential_text': '', 'provider_other_organization_name': '', 'provider_other_organization_name_type_code': None, 'provider_other_organization_name_type_code_name': '', 'provider_other_last_name': '', 'provider_other_first_name': '', 'provider_other_middle_name': '', 'provider_other_name_prefix_text': '', 'provider_other_name_suffix_text': '', 'provider_other_credential_text': '', 'provider_other_last_name_type_code': None, 'provider_other_last_name_type_code_name': '', 'provider_first_line_business_mailing_address': '', 'provider_second_line_business_mailing_address': '', 'provider_business_mailing_address_city_name': '', 'provider_business_mailing_address_state_name': '', 'provider_business_mailing_address_state_name_name': '', 'provider_business_mailing_address_postal_code': '', 'provider_business_mailing_address_country_code_if_outside_us': '', 'provider_business_mailing_address_country_code_if_outside_us_name': '', 'provider_business_mailing_address_telephone_number': '', 'provider_business_mailing_address_fax_number': '', 'provider_first_line_business_practice_location_address': '', 'provider_second_line_business_practice_location_address': '', 'provider_business_practice_location_address_city_name': '', 'provider_business_practice_location_address_state_name': '', 'provider_business_practice_location_address_state_name_name': '', 'provider_business_practice_location_address_postal_code': '', 'provider_business_practice_location_address_country_code_if_outside_us': '', 'provider_business_practice_location_address_country_code_if_outside_us_name': '', 'provider_business_practice_location_address_telephone_number': '', 'provider_business_practice_location_address_fax_number': '', 'provider_enumeration_date': 'NaT', 'last_update_date': 'NaT', 'npi_deactivation_reason_code': '', 'npi_deactivation_reason_code_name': '', 'npi_deactivation_date': '2018-06-20', 'npi_reactivation_date': 'NaT', 'provider_gender_code': '', 'provider_gender_code_name': '', 'authorized_official_last_name': '', 'authorized_official_first_name': '', 'authorized_official_middle_name': '', 'authorized_official_title_or_position': '', 'authorized_official_telephone_number': '', 'healthcare_provider_taxonomy_code_1': '', 'provider_license_number_1': '', 'provider_license_number_state_code_1': '', 'healthcare_provider_primary_taxonomy_switch_1': '', 'healthcare_provider_taxonomy_code_2': '', 'provider_license_number_2': '', 'provider_license_number_state_code_2': '', 'healthcare_provider_primary_taxonomy_switch_2': '', 'healthcare_provider_taxonomy_code_3': '', 'provider_license_number_3': '', 'provider_license_number_state_code_3': '', 'healthcare_provider_primary_taxonomy_switch_3': '', 'healthcare_provider_taxonomy_code_4': '', 'provider_license_number_4': '', 'provider_license_number_state_code_4': '', 'healthcare_provider_primary_taxonomy_switch_4': '', 'healthcare_provider_taxonomy_code_5': '', 'provider_license_number_5': '', 'provider_license_number_state_code_5': '', 'healthcare_provider_primary_taxonomy_switch_5': '', 'healthcare_provider_taxonomy_code_6': '', 'provider_license_number_6': '', 'provider_license_number_state_code_6': '', 'healthcare_provider_primary_taxonomy_switch_6': '', 'healthcare_provider_taxonomy_code_7': '', 'provider_license_number_7': '', 'provider_license_number_state_code_7': '', 'healthcare_provider_primary_taxonomy_switch_7': '', 'healthcare_provider_taxonomy_code_8': '', 'provider_license_number_8': '', 'provider_license_number_state_code_8': '', 'healthcare_provider_primary_taxonomy_switch_8': '', 'healthcare_provider_taxonomy_code_9': '', 'provider_license_number_9': '', 'provider_license_number_state_code_9': '', 'healthcare_provider_primary_taxonomy_switch_9': '', 'healthcare_provider_taxonomy_code_10': '', 'provider_license_number_10': '', 'provider_license_number_state_code_10': '', 'healthcare_provider_primary_taxonomy_switch_10': '', 'healthcare_provider_taxonomy_code_11': '', 'provider_license_number_11': '', 'provider_license_number_state_code_11': '', 'healthcare_provider_primary_taxonomy_switch_11': '', 'healthcare_provider_taxonomy_code_12': '', 'provider_license_number_12': '', 'provider_license_number_state_code_12': '', 'healthcare_provider_primary_taxonomy_switch_12': '', 'healthcare_provider_taxonomy_code_13': '', 'provider_license_number_13': '', 'provider_license_number_state_code_13': '', 'healthcare_provider_primary_taxonomy_switch_13': '', 'healthcare_provider_taxonomy_code_14': '', 'provider_license_number_14': '', 'provider_license_number_state_code_14': '', 'healthcare_provider_primary_taxonomy_switch_14': '', 'healthcare_provider_taxonomy_code_15': '', 'provider_license_number_15': '', 'provider_license_number_state_code_15': '', 'healthcare_provider_primary_taxonomy_switch_15': '', 'other_provider_identifier_1': '', 'other_provider_identifier_type_code_1': '', 'other_provider_identifier_state_1': '', 'other_provider_identifier_issuer_1': '', 'other_provider_identifier_2': '', 'other_provider_identifier_type_code_2': '', 'other_provider_identifier_state_2': '', 'other_provider_identifier_issuer_2': '', 'other_provider_identifier_3': '', 'other_provider_identifier_type_code_3': '', 'other_provider_identifier_state_3': '', 'other_provider_identifier_issuer_3': '', 'other_provider_identifier_4': '', 'other_provider_identifier_type_code_4': '', 'other_provider_identifier_state_4': '', 'other_provider_identifier_issuer_4': '', 'other_provider_identifier_5': '', 'other_provider_identifier_type_code_5': '', 'other_provider_identifier_state_5': '', 'other_provider_identifier_issuer_5': '', 'other_provider_identifier_6': '', 'other_provider_identifier_type_code_6': '', 'other_provider_identifier_state_6': '', 'other_provider_identifier_issuer_6': '', 'other_provider_identifier_7': '', 'other_provider_identifier_type_code_7': '', 'other_provider_identifier_state_7': '', 'other_provider_identifier_issuer_7': '', 'other_provider_identifier_8': '', 'other_provider_identifier_type_code_8': '', 'other_provider_identifier_state_8': '', 'other_provider_identifier_issuer_8': '', 'other_provider_identifier_9': '', 'other_provider_identifier_type_code_9': '', 'other_provider_identifier_state_9': '', 'other_provider_identifier_issuer_9': '', 'other_provider_identifier_10': '', 'other_provider_identifier_type_code_10': '', 'other_provider_identifier_state_10': '', 'other_provider_identifier_issuer_10': '', 'other_provider_identifier_11': '', 'other_provider_identifier_type_code_11': '', 'other_provider_identifier_state_11': '', 'other_provider_identifier_issuer_11': '', 'other_provider_identifier_12': '', 'other_provider_identifier_type_code_12': '', 'other_provider_identifier_state_12': '', 'other_provider_identifier_issuer_12': '', 'other_provider_identifier_13': '', 'other_provider_identifier_type_code_13': '', 'other_provider_identifier_state_13': '', 'other_provider_identifier_issuer_13': '', 'other_provider_identifier_14': '', 'other_provider_identifier_type_code_14': '', 'other_provider_identifier_state_14': '', 'other_provider_identifier_issuer_14': '', 'other_provider_identifier_15': '', 'other_provider_identifier_type_code_15': '', 'other_provider_identifier_state_15': '', 'other_provider_identifier_issuer_15': '', 'other_provider_identifier_16': '', 'other_provider_identifier_type_code_16': '', 'other_provider_identifier_state_16': '', 'other_provider_identifier_issuer_16': '', 'other_provider_identifier_17': '', 'other_provider_identifier_type_code_17': '', 'other_provider_identifier_state_17': '', 'other_provider_identifier_issuer_17': '', 'other_provider_identifier_18': '', 'other_provider_identifier_type_code_18': '', 'other_provider_identifier_state_18': '', 'other_provider_identifier_issuer_18': '', 'other_provider_identifier_19': '', 'other_provider_identifier_type_code_19': '', 'other_provider_identifier_state_19': '', 'other_provider_identifier_issuer_19': '', 'other_provider_identifier_20': '', 'other_provider_identifier_type_code_20': '', 'other_provider_identifier_state_20': '', 'other_provider_identifier_issuer_20': '', 'other_provider_identifier_21': '', 'other_provider_identifier_type_code_21': '', 'other_provider_identifier_state_21': '', 'other_provider_identifier_issuer_21': '', 'other_provider_identifier_22': '', 'other_provider_identifier_type_code_22': '', 'other_provider_identifier_state_22': '', 'other_provider_identifier_issuer_22': '', 'other_provider_identifier_23': '', 'other_provider_identifier_type_code_23': '', 'other_provider_identifier_state_23': '', 'other_provider_identifier_issuer_23': '', 'other_provider_identifier_24': '', 'other_provider_identifier_type_code_24': '', 'other_provider_identifier_state_24': '', 'other_provider_identifier_issuer_24': '', 'other_provider_identifier_25': '', 'other_provider_identifier_type_code_25': '', 'other_provider_identifier_state_25': '', 'other_provider_identifier_issuer_25': '', 'other_provider_identifier_26': '', 'other_provider_identifier_type_code_26': '', 'other_provider_identifier_state_26': '', 'other_provider_identifier_issuer_26': '', 'other_provider_identifier_27': '', 'other_provider_identifier_type_code_27': '', 'other_provider_identifier_state_27': '', 'other_provider_identifier_issuer_27': '', 'other_provider_identifier_28': '', 'other_provider_identifier_type_code_28': '', 'other_provider_identifier_state_28': '', 'other_provider_identifier_issuer_28': '', 'other_provider_identifier_29': '', 'other_provider_identifier_type_code_29': '', 'other_provider_identifier_state_29': '', 'other_provider_identifier_issuer_29': '', 'other_provider_ident
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'nppes': ['healthcare_provider_taxonomy_code_set_170', 'healthcare_provider_taxonomy_code_set_161', 'healthcare_provider_taxonomy_code_set_141', 'healthcare_provider_taxonomy_code_set_101', 'healthcare_provider_taxonomy_code_set_131', 'healthcare_provider_taxonomy_code_set_151', 'healthcare_provider_taxonomy_code_set_120', 'healthcare_provider_taxonomy_code_set_100', 'healthcare_provider_taxonomy_code_set_090', 'healthcare_provider_taxonomy_code_set_110', 'healthcare_provider_taxonomy_code_set_121', 'healthcare_provider_taxonomy_code_set_091', 'healthcare_provider_taxonomy_code_set_140', 'healthcare_provider_taxonomy_code_set_130', 'healthcare_provider_taxonomy_code_set_150', 'healthcare_provider_taxonomy_code_set_111', 'healthcare_provider_taxonomy_code_set_160', 'healthcare_provider_taxonomy_code_set_170', 'npi_raw', 'healthcare_provider_taxonomy_code_set', 'npi_optimized']}}
+
+Task: Among healthcare providers whose practice location is in Mountain View, CA, and who have a specified specialization in the field healthcare provider taxonomy, identify the top 10 most common specializations based on the count of distinct NPIs. Then determine which of those top 10 has a count of distinct NPIs closest to the average count across those 10 specializations.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:57:27 - Thread-5502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Top 10 most common specializations among providers whose practice
+-- location is in Mountain View, CA, together with the one that is
+-- closest to the average NPI count across those 10 specializations.
+WITH mv_specs AS (
+  -- 1.  Keep Mountain View, CA providers and UNNEST the 15 specialization columns
+  SELECT DISTINCT
+         npi,
+         spec AS specialization
+  FROM `bigquery-public-data.nppes.npi_optimized`,
+       UNNEST([
+         healthcare_provider_taxonomy_1_specialization ,
+         healthcare_provider_taxonomy_2_specialization ,
+         healthcare_provider_taxonomy_3_specialization ,
+         healthcare_provider_taxonomy_4_specialization ,
+         healthcare_provider_taxonomy_5_specialization ,
+         healthcare_provider_taxonomy_6_specialization ,
+         healthcare_provider_taxonomy_7_specialization ,
+         healthcare_provider_taxonomy_8_specialization ,
+         healthcare_provider_taxonomy_9_specialization ,
+         healthcare_provider_taxonomy_10_specialization ,
+         healthcare_provider_taxonomy_11_specialization ,
+         healthcare_provider_taxonomy_12_specialization ,
+         healthcare_provider_taxonomy_13_specialization ,
+         healthcare_provider_taxonomy_14_specialization ,
+         healthcare_provider_taxonomy_15_specialization
+       ]) AS spec
+  WHERE UPPER(provider_business_practice_location_address_city_name) = 'MOUNTAIN VIEW'
+    AND provider_business_practice_location_address_state_name = 'CA'
+    AND spec IS NOT NULL
+    AND TRIM(spec) <> ''
+),
+top10 AS (
+  -- 2.  Top-10 specializations by distinct NPI count
+  SELECT
+    specialization,
+    COUNT(DISTINCT npi) AS npi_count
+  FROM mv_specs
+  GROUP BY specialization
+  ORDER BY npi_count DESC
+  LIMIT 10
+),
+stats AS (
+  -- 3.  Average NPI count across the top-10 specializations
+  SELECT AVG(npi_count) AS avg_npi_count
+  FROM top10
+),
+with_diff AS (
+  -- 4.  Difference of each top-10 specialization’s count from the average
+  SELECT
+    t.specialization,
+    t.npi_count,
+    s.avg_npi_count,
+    ABS(t.npi_count - s.avg_npi_count) AS diff_from_avg
+  FROM top10 AS t
+  CROSS JOIN stats AS s
+),
+min_diff AS (
+  -- 5.  The minimum difference (closest to average)
+  SELECT MIN(diff_from_avg) AS min_diff FROM with_diff
+)
+-- 6.  Final result: top-10 specializations, their counts,
+--    the overall average, and an indicator for the one(s) closest to average
+SELECT
+  w.specialization,
+  w.npi_count,
+  ROUND(w.avg_npi_count, 4) AS avg_top10_npi_count,
+  w.diff_from_avg,
+  CASE WHEN w.diff_from_avg = m.min_diff THEN TRUE ELSE FALSE END AS is_closest_to_average
+FROM with_diff AS w
+CROSS JOIN min_diff AS m
+ORDER BY w.npi_count DESC, w.specialization;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:57:28 - Thread-5502 (execute) - INFO - itercount: 1
+2025-11-15 00:57:28 - Thread-5502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 151e4369-eca3-4e58-b749-2df56da19a42\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:57:56 - Thread-5502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Find the 10 most common specializations (by distinct NPI count) among
+    providers whose practice location city = 'Mountain View' and state = 'CA'.
+    Then pick the specialization(s) whose NPI count is closest to the average
+    across those top-10 specializations.                                              */
+WITH mv_providers AS (
+  -- Keep only Mountain View, CA rows and gather the 15 taxonomy codes
+  SELECT
+    npi,
+    ARRAY(
+      SELECT code FROM UNNEST([
+        healthcare_provider_taxonomy_code_1 ,
+        healthcare_provider_taxonomy_code_2 ,
+        healthcare_provider_taxonomy_code_3 ,
+        healthcare_provider_taxonomy_code_4 ,
+        healthcare_provider_taxonomy_code_5 ,
+        healthcare_provider_taxonomy_code_6 ,
+        healthcare_provider_taxonomy_code_7 ,
+        healthcare_provider_taxonomy_code_8 ,
+        healthcare_provider_taxonomy_code_9 ,
+        healthcare_provider_taxonomy_code_10,
+        healthcare_provider_taxonomy_code_11,
+        healthcare_provider_taxonomy_code_12,
+        healthcare_provider_taxonomy_code_13,
+        healthcare_provider_taxonomy_code_14,
+        healthcare_provider_taxonomy_code_15
+      ]) AS code
+      WHERE code IS NOT NULL AND code <> ''
+    ) AS codes
+  FROM `bigquery-public-data.nppes.npi_raw`
+  WHERE UPPER(provider_business_practice_location_address_city_name) = 'MOUNTAIN VIEW'
+    AND provider_business_practice_location_address_state_name = 'CA'
+),
+mv_codes AS (
+  -- One row per (npi, taxonomy_code)
+  SELECT
+    npi,
+    code
+  FROM mv_providers, UNNEST(codes) AS code
+),
+mv_specs AS (
+  -- Attach specialization text via the (small) taxonomy lookup table
+  SELECT
+    mc.npi,
+    t.specialization
+  FROM mv_codes AS mc
+  JOIN `bigquery-public-data.nppes.healthcare_provider_taxonomy_code_set` AS t
+    ON mc.code = t.code
+  WHERE t.specialization IS NOT NULL
+    AND TRIM(t.specialization) <> ''
+),
+top10 AS (
+  -- Top-10 specializations by distinct NPI count
+  SELECT
+    specialization,
+    COUNT(DISTINCT npi) AS npi_count
+  FROM mv_specs
+  GROUP BY specialization
+  ORDER BY npi_count DESC
+  LIMIT 10
+),
+avg_cnt AS (
+  -- Average NPI count across those top-10 specializations
+  SELECT AVG(npi_count) AS avg_npi_count FROM top10
+),
+with_diff AS (
+  SELECT
+    t.specialization,
+    t.npi_count,
+    a.avg_npi_count,
+    ABS(t.npi_count - a.avg_npi_count) AS diff_from_avg
+  FROM top10 AS t
+  CROSS JOIN avg_cnt AS a
+),
+closest AS (
+  SELECT MIN(diff_from_avg) AS min_diff FROM with_diff
+)
+-- Final output
+SELECT
+  w.specialization,
+  w.npi_count,
+  ROUND(w.avg_npi_count, 4) AS avg_top10_npi_count,
+  w.diff_from_avg,
+  w.diff_from_avg = c.min_diff AS is_closest_to_average
+FROM with_diff AS w
+CROSS JOIN closest AS c
+ORDER BY w.npi_count DESC, w.specialization;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:57:56 - Thread-5502 (execute) - INFO - itercount: 2
+2025-11-15 00:57:56 - Thread-5502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: c5e25e16-953b-4167-8471-3bab4809f8e8\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:58:17 - Thread-5502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Top-10 most common specializations among providers whose
+    practice location is Mountain View, CA, and the specialization(s)
+    whose count is closest to the average count of those top-10.            */
+WITH mv_specs AS (
+  -- Pull Mountain View, CA providers and unnest the 15 specialization columns
+  SELECT DISTINCT
+         npi,
+         spec AS specialization
+  FROM `bigquery-public-data.nppes.npi_optimized`,
+       UNNEST([
+         healthcare_provider_taxonomy_1_specialization ,
+         healthcare_provider_taxonomy_2_specialization ,
+         healthcare_provider_taxonomy_3_specialization ,
+         healthcare_provider_taxonomy_4_specialization ,
+         healthcare_provider_taxonomy_5_specialization ,
+         healthcare_provider_taxonomy_6_specialization ,
+         healthcare_provider_taxonomy_7_specialization ,
+         healthcare_provider_taxonomy_8_specialization ,
+         healthcare_provider_taxonomy_9_specialization ,
+         healthcare_provider_taxonomy_10_specialization ,
+         healthcare_provider_taxonomy_11_specialization ,
+         healthcare_provider_taxonomy_12_specialization ,
+         healthcare_provider_taxonomy_13_specialization ,
+         healthcare_provider_taxonomy_14_specialization ,
+         healthcare_provider_taxonomy_15_specialization
+       ]) AS spec
+  WHERE provider_business_practice_location_address_state_name = 'CA'
+    AND UPPER(provider_business_practice_location_address_city_name) = 'MOUNTAIN VIEW'
+    AND spec IS NOT NULL
+    AND TRIM(spec) <> ''
+),
+top10 AS (
+  -- 10 most common specializations (by distinct NPI count)
+  SELECT
+    specialization,
+    COUNT(DISTINCT npi) AS npi_count
+  FROM mv_specs
+  GROUP BY specialization
+  ORDER BY npi_count DESC
+  LIMIT 10
+),
+avg_cnt AS (
+  -- Average NPI count across those 10
+  SELECT AVG(npi_count) AS avg_npi_count FROM top10
+),
+with_diff AS (
+  SELECT
+    t.specialization,
+    t.npi_count,
+    a.avg_npi_count,
+    ABS(t.npi_count - a.avg_npi_count) AS diff_from_avg
+  FROM top10 AS t
+  CROSS JOIN avg_cnt AS a
+),
+closest AS (
+  SELECT MIN(diff_from_avg) AS min_diff FROM with_diff
+)
+SELECT
+  w.specialization,
+  w.npi_count,
+  ROUND(w.avg_npi_count, 4) AS avg_top10_npi_count,
+  w.diff_from_avg,
+  w.diff_from_avg = c.min_diff AS is_closest_to_average
+FROM with_diff AS w
+CROSS JOIN closest AS c
+ORDER BY w.npi_count DESC, w.specialization;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:58:18 - Thread-5502 (execute) - INFO - itercount: 3
+2025-11-15 00:58:18 - Thread-5502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: df08218b-7d38-47e0-828b-063e2a1ee576\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:58:46 - Thread-5502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Top-10 most common specializations among providers whose
+    practice location is Mountain View, CA, and the specialization(s)
+    whose NPI count is closest to the average across those 10.            */
+
+WITH base AS (
+  -- 1.  Select only the few columns we really need and filter to Mountain View, CA.
+  SELECT
+    npi,
+    ARRAY<STRING>[
+      healthcare_provider_taxonomy_code_1 ,  healthcare_provider_taxonomy_code_2 ,
+      healthcare_provider_taxonomy_code_3 ,  healthcare_provider_taxonomy_code_4 ,
+      healthcare_provider_taxonomy_code_5 ,  healthcare_provider_taxonomy_code_6 ,
+      healthcare_provider_taxonomy_code_7 ,  healthcare_provider_taxonomy_code_8 ,
+      healthcare_provider_taxonomy_code_9 ,  healthcare_provider_taxonomy_code_10,
+      healthcare_provider_taxonomy_code_11,  healthcare_provider_taxonomy_code_12,
+      healthcare_provider_taxonomy_code_13,  healthcare_provider_taxonomy_code_14,
+      healthcare_provider_taxonomy_code_15
+    ] AS codes
+  FROM `bigquery-public-data.nppes.npi_raw`
+  WHERE UPPER(provider_business_practice_location_address_city_name) = 'MOUNTAIN VIEW'
+    AND provider_business_practice_location_address_state_name = 'CA'
+),
+mv_codes AS (
+  -- 2.  One row per (npi, taxonomy_code)
+  SELECT
+    npi,
+    code
+  FROM base, UNNEST(base.codes) AS code
+  WHERE code IS NOT NULL AND code <> ''
+),
+mv_specs AS (
+  -- 3.  Attach specialization text via the (small) taxonomy lookup table
+  SELECT
+    mc.npi,
+    t.specialization
+  FROM mv_codes AS mc
+  JOIN `bigquery-public-data.nppes.healthcare_provider_taxonomy_code_set` AS t
+    ON mc.code = t.code
+  WHERE t.specialization IS NOT NULL
+    AND TRIM(t.specialization) <> ''
+),
+top10 AS (
+  -- 4.  Top-10 specializations by distinct NPI count
+  SELECT
+    specialization,
+    COUNT(DISTINCT npi) AS npi_count
+  FROM mv_specs
+  GROUP BY specialization
+  ORDER BY npi_count DESC
+  LIMIT 10
+),
+avg_cnt AS (SELECT AVG(npi_count) AS avg_npi_count FROM top10),
+with_diff AS (
+  -- 5.  Compute distance from the average
+  SELECT
+    t.specialization,
+    t.npi_count,
+    a.avg_npi_count,
+    ABS(t.npi_count - a.avg_npi_count) AS diff_from_avg
+  FROM top10 AS t
+  CROSS JOIN avg_cnt AS a
+),
+closest AS (SELECT MIN(diff_from_avg) AS min_diff FROM with_diff)
+
+-- 6.  Final result
+SELECT
+  w.specialization,
+  w.npi_count,
+  ROUND(w.avg_npi_count, 4) AS avg_top10_npi_count,
+  w.diff_from_avg,
+  w.diff_from_avg = c.min_diff AS is_closest_to_average
+FROM with_diff AS w
+CROSS JOIN closest AS c
+ORDER BY w.npi_count DESC, w.specialization;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:58:46 - Thread-5502 (execute) - INFO - itercount: 4
+2025-11-15 00:58:46 - Thread-5502 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: cd0fc497-3a17-44ba-afdd-5a63dc8cfe43\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:59:36 - Thread-5502 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* 1) Count distinct NPIs for every stated specialization held
+      by providers whose practice-location city is exactly
+      'MOUNTAIN VIEW' (as stored in the table) and state = 'CA'.
+   2) Keep the ten specializations with the largest distinct-NPI counts.
+   3) Compute the average of those ten counts.
+   4) Show the ten specializations, their counts, the average, the absolute
+      difference from the average, and flag the specialization(s) whose
+      count is nearest to that average.                                              */
+
+WITH mountain_view AS (
+  -- Read only the columns needed and filter early to cut scan size.
+  SELECT
+    npi,
+    ARRAY<STRING>[
+      healthcare_provider_taxonomy_1_specialization ,
+      healthcare_provider_taxonomy_2_specialization ,
+      healthcare_provider_taxonomy_3_specialization ,
+      healthcare_provider_taxonomy_4_specialization ,
+      healthcare_provider_taxonomy_5_specialization ,
+      healthcare_provider_taxonomy_6_specialization ,
+      healthcare_provider_taxonomy_7_specialization ,
+      healthcare_provider_taxonomy_8_specialization ,
+      healthcare_provider_taxonomy_9_specialization ,
+      healthcare_provider_taxonomy_10_specialization,
+      healthcare_provider_taxonomy_11_specialization,
+      healthcare_provider_taxonomy_12_specialization,
+      healthcare_provider_taxonomy_13_specialization,
+      healthcare_provider_taxonomy_14_specialization,
+      healthcare_provider_taxonomy_15_specialization
+    ] AS specs
+  FROM `bigquery-public-data.nppes.npi_optimized`
+  WHERE provider_business_practice_location_address_state_name = 'CA'
+    AND provider_business_practice_location_address_city_name = 'MOUNTAIN VIEW'
+),
+spec_rows AS (
+  -- Unnest the array into one row per (npi, specialization)
+  SELECT DISTINCT
+         npi,
+         spec AS specialization
+  FROM mountain_view, UNNEST(specs) AS spec
+  WHERE spec IS NOT NULL AND spec <> ''
+),
+top10 AS (
+  -- Ten most common specializations by distinct NPI count
+  SELECT
+    specialization,
+    COUNT(DISTINCT npi) AS npi_count
+  FROM spec_rows
+  GROUP BY specialization
+  ORDER BY npi_count DESC
+  LIMIT 10
+),
+avg_stats AS (
+  -- Average NPI count across the top-10
+  SELECT AVG(npi_count) AS avg_npi_count FROM top10
+),
+with_diff AS (
+  -- Distance of each top-10 specialization’s count from the average
+  SELECT
+    t.specialization,
+    t.npi_count,
+    a.avg_npi_count,
+    ABS(t.npi_count - a.avg_npi_count) AS diff_from_avg
+  FROM top10 AS t
+  CROSS JOIN avg_stats AS a
+),
+min_diff AS (
+  SELECT MIN(diff_from_avg) AS min_diff FROM with_diff
+)
+-- Final output
+SELECT
+  w.specialization,
+  w.npi_count,
+  ROUND(w.avg_npi_count, 4) AS avg_top10_npi_count,
+  w.diff_from_avg,
+  w.diff_from_avg = m.min_diff AS is_closest_to_average
+FROM with_diff AS w
+CROSS JOIN min_diff AS m
+ORDER BY w.npi_count DESC, w.specialization;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:59:37 - Thread-5502 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:59:37 - Thread-5502 (execute) - INFO - Max Iter, remove file

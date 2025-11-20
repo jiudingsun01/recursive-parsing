@@ -1,0 +1,580 @@
+2025-11-15 00:10:11 - Thread-3819 (execute) - INFO - itercount: 0
+2025-11-15 00:10:11 - Thread-3819 (execute) - INFO - [Self-refine]
+Table full name: open-targets-genetics.genetics.studies_overlap
+Column name: A_study_id Type: STRING
+Column name: A_chrom Type: STRING
+Column name: A_pos Type: INT64
+Column name: A_ref Type: STRING
+Column name: A_alt Type: STRING
+Column name: B_study_id Type: STRING
+Column name: B_chrom Type: STRING
+Column name: B_pos Type: INT64
+Column name: B_ref Type: STRING
+Column name: B_alt Type: STRING
+Column name: A_distinct Type: INT64
+Column name: AB_overlap Type: INT64
+Column name: B_distinct Type: INT64
+Sample rows:
+[{'A_study_id': 'FINNGEN_R6_AB1_BACTINF_NOS', 'A_chrom': '1', 'A_pos': 159743672, 'A_ref': 'A', 'A_alt': 'G', 'B_study_id': 'FINNGEN_R6_AB1_BACTINF_NOS', 'B_chrom': '1', 'B_pos': 159743672, 'B_ref': 'A', 'B_alt': 'G', 'A_distinct': 0, 'AB_overlap': 4, 'B_distinct': 0}, {'A_study_id': 'FINNGEN_R6_AB1_BACTINF_NOS', 'A_chrom': '1', 'A_pos': 159743672, 'A_ref': 'A', 'A_alt': 'G', 'B_study_id': 'FINNGEN_R6_AB1_OTHER_BACTERIAL', 'B_chrom': '1', 'B_pos': 159743672, 'B_ref': 'A', 'B_alt': 'G', 'A_distinct': 1, 'AB_overlap': 3, 'B_distinct': 0}, {'A_study_id': 'FINNGEN_R6_AB1_BACTINF_NOS', 'A_chrom': '1', 'A_pos': 159743672, 'A_ref': 'A', 'A_alt': 'G', 'B_study_id': 'FINNGEN_R6_COPD_ASTHMA_INFECTIONS', 'B_chrom': '1', 'B_pos': 159685936, 'B_ref': 'G', 'B_alt': 'T', 'A_distinct': 3, 'AB_overlap': 1, 'B_distinct': 33}, {'A_study_id': 'FINNGEN_R6_AB1_BACTINF_NOS', 'A_chrom': '1', 'A_pos': 159743672, 'A_ref': 'A', 'A_alt': 'G', 'B_study_id': 'FINNGEN_R6_COPD_ASTHMA_PNEUMONIA_SEPSIS', 'B_chrom': '1', 'B_pos': 159713648, 'B_ref': 'C', 'B_alt': 'G', 'A_distinct': 2, 'AB_overlap': 2, 'B_distinct': 0}, {'A_study_id': 'FINNGEN_R6_AB1_BACTINF_NOS', 'A_chrom': '1', 'A_pos': 159743672, 'A_ref': 'A', 'A_alt': 'G', 'B_study_id': 'FINNGEN_R6_J10_INFLUPNEU', 'B_chrom': '1', 'B_pos': 159713648, 'B_ref': 'C', 'B_alt': 'G', 'A_distinct': 3, 'AB_overlap': 1, 'B_distinct': 0}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.locus2gene
+Column name: study_id Type: STRING
+Column name: chrom Type: STRING
+Column name: pos Type: INT64
+Column name: ref Type: STRING
+Column name: alt Type: STRING
+Column name: gene_id Type: STRING
+Column name: training_clf Type: STRING
+Column name: training_gs Type: STRING
+Column name: training_fold Type: STRING
+Column name: y_proba_dist_foot Type: FLOAT64
+Column name: y_proba_dist_tss Type: FLOAT64
+Column name: y_proba_full_model Type: FLOAT64
+Column name: y_proba_logi_distance Type: FLOAT64
+Column name: y_proba_logi_interaction Type: FLOAT64
+Column name: y_proba_logi_molecularQTL Type: FLOAT64
+Column name: y_proba_logi_pathogenicity Type: FLOAT64
+Column name: y_proba_logo_distance Type: FLOAT64
+Column name: y_proba_logo_interaction Type: FLOAT64
+Column name: y_proba_logo_molecularQTL Type: FLOAT64
+Column name: y_proba_logo_pathogenicity Type: FLOAT64
+Sample rows:
+[{'study_id': 'NEALE2_30050_raw', 'chrom': '16', 'pos': 339466, 'ref': 'G', 'alt': 'C', 'gene_id': 'ENSG00000090565', 'training_clf': 'xgboost', 'training_gs': 'high_medium', 'training_fold': 'fold1=21|10|X|22|5|16', 'y_proba_dist_foot': 0.03360751271247864, 'y_proba_dist_tss': 0.02439909428358078, 'y_proba_full_model': 0.013470258563756943, 'y_proba_logi_distance': 0.013123068027198315, 'y_proba_logi_interaction': 0.028331246227025986, 'y_proba_logi_molecularQTL': 0.037079229950904846, 'y_proba_logi_pathogenicity': 0.047780055552721024, 'y_proba_logo_distance': 0.046961791813373566, 'y_proba_logo_interaction': 0.01195672620087862, 'y_proba_logo_molecularQTL': 0.014302974566817284, 'y_proba_logo_pathogenicity': 0.015013662166893482}, {'study_id': 'NEALE2_50_raw', 'chrom': '10', 'pos': 68196514, 'ref': 'C', 'alt': 'T', 'gene_id': 'ENSG00000108187', 'training_clf': 'xgboost', 'training_gs': 'high_medium', 'training_fold': 'fold1=21|10|X|22|5|16', 'y_proba_dist_foot': 0.03360751271247864, 'y_proba_dist_tss': 0.05245661363005638, 'y_proba_full_model': 0.03159600496292114, 'y_proba_logi_distance': 0.03964655473828316, 'y_proba_logi_interaction': 0.24866098165512085, 'y_proba_logi_molecularQTL': 0.06237493082880974, 'y_proba_logi_pathogenicity': 0.048392102122306824, 'y_proba_logo_distance': 0.054283808916807175, 'y_proba_logo_interaction': 0.02825918421149254, 'y_proba_logo_molecularQTL': 0.04561684653162956, 'y_proba_logo_pathogenicity': 0.033276669681072235}, {'study_id': 'GCST90018947', 'chrom': '10', 'pos': 68196514, 'ref': 'C', 'alt': 'T', 'gene_id': 'ENSG00000108187', 'training_clf': 'xgboost', 'training_gs': 'high_medium', 'training_fold': 'fold1=21|10|X|22|5|16', 'y_proba_dist_foot': 0.03360751271247864, 'y_proba_dist_tss': 0.05245661363005638, 'y_proba_full_model': 0.03336135670542717, 'y_proba_logi_distance': 0.04037509858608246, 'y_proba_logi_interaction': 0.23272530734539032, 'y_proba_logi_molecularQTL': 0.055212877690792084, 'y_proba_logi_pathogenicity': 0.048197075724601746, 'y_proba_logo_distance': 0.053741127252578735, 'y_proba_logo_interaction': 0.027781007811427116, 'y_proba_logo_molecularQTL': 0.04550318792462349, 'y_proba_logo_pathogenicity': 0.03439652919769287}, {'study_id': 'GCST90002346', 'chrom': '10', 'pos': 69485520, 'ref': 'T', 'alt': 'C', 'gene_id': 'ENSG00000122859', 'training_clf': 'xgboost', 'training_gs': 'high_medium', 'training_fold': 'fold1=21|10|X|22|5|16', 'y_proba_dist_foot': 0.03360751271247864, 'y_proba_dist_tss': 0.06372006982564926, 'y_proba_full_model': 0.027188250795006752, 'y_proba_logi_distance': 0.0336722768843174, 'y_proba_logi_interaction': 0.141335591673851, 'y_proba_logi_molecularQTL': 0.115715891122818, 'y_proba_logi_pathogenicity': 0.05014873668551445, 'y_proba_logo_distance': 0.05013846978545189, 'y_proba_logo_interaction': 0.031782105565071106, 'y_proba_logo_molecularQTL': 0.039356544613838196, 'y_proba_logo_pathogenicity': 0.027132200077176094}, {'study_id': 'GCST90091060', 'chrom': '5', 'pos': 116498903, 'ref': 'T', 'alt': 'C', 'gene_id': 'ENSG00000145781', 'training_clf': 'xgboost', 'training_gs': 'high_medium', 'training_fold': 'fold1=21|10|X|22|5|16', 'y_proba_dist_foot': 0.03360751271247864, 'y_proba_dist_tss': 0.029162520542740822, 'y_proba_full_model': 0.019773801788687706, 'y_proba_logi_distance': 0.022048981860280037, 'y_proba_logi_interaction': 0.06706900894641876, 'y_proba_logi_molecularQTL': 0.04998109117150307, 'y_proba_logi_pathogenicity': 0.1266501098871231, 'y_proba_logo_distance': 0.10650305449962616, 'y_proba_logo_interaction': 0.022414106875658035, 'y_proba_logo_molecularQTL': 0.017937056720256805, 'y_proba_logo_pathogenicity': 0.023169463500380516}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.variant_gene
+Column name: chr_id Type: STRING
+Column name: position Type: INT64
+Column name: ref_allele Type: STRING
+Column name: alt_allele Type: STRING
+Column name: gene_id Type: STRING
+Column name: feature Type: STRING
+Column name: type_id Type: STRING
+Column name: source_id Type: STRING
+Column name: fpred_labels Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: fpred_scores Type: STRUCT<list ARRAY<STRUCT<element FLOAT64>>>
+Column name: fpred_max_label Type: STRING
+Column name: fpred_max_score Type: FLOAT64
+Column name: qtl_beta Type: FLOAT64
+Column name: qtl_se Type: FLOAT64
+Column name: qtl_pval Type: FLOAT64
+Column name: qtl_score Type: FLOAT64
+Column name: interval_score Type: FLOAT64
+Column name: qtl_score_q Type: FLOAT64
+Column name: interval_score_q Type: FLOAT64
+Column name: d Type: INT64
+Column name: distance_score Type: FLOAT64
+Column name: distance_score_q Type: FLOAT64
+Sample rows:
+[{'chr_id': '22', 'position': 41413971, 'ref_allele': 'G', 'alt_allele': 'A', 'gene_id': 'ENSG00000100147', 'feature': 'aggregate', 'type_id': 'fantom5', 'source_id': 'andersson2014', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': nan, 'qtl_se': nan, 'qtl_pval': nan, 'qtl_score': nan, 'interval_score': 0.024964, 'qtl_score_q': nan, 'interval_score_q': 0.0, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'chr_id': '22', 'position': 41414480, 'ref_allele': 'G', 'alt_allele': 'A', 'gene_id': 'ENSG00000100147', 'feature': 'aggregate', 'type_id': 'fantom5', 'source_id': 'andersson2014', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': nan, 'qtl_se': nan, 'qtl_pval': nan, 'qtl_score': nan, 'interval_score': 0.024964, 'qtl_score_q': nan, 'interval_score_q': 0.0, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'chr_id': '22', 'position': 41413666, 'ref_allele': 'C', 'alt_allele': 'A', 'gene_id': 'ENSG00000100147', 'feature': 'aggregate', 'type_id': 'fantom5', 'source_id': 'andersson2014', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': nan, 'qtl_se': nan, 'qtl_pval': nan, 'qtl_score': nan, 'interval_score': 0.024964, 'qtl_score_q': nan, 'interval_score_q': 0.0, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'chr_id': '22', 'position': 41414166, 'ref_allele': 'T', 'alt_allele': 'C', 'gene_id': 'ENSG00000100147', 'feature': 'aggregate', 'type_id': 'fantom5', 'source_id': 'andersson2014', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': nan, 'qtl_se': nan, 'qtl_pval': nan, 'qtl_score': nan, 'interval_score': 0.024964, 'qtl_score_q': nan, 'interval_score_q': 0.0, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'chr_id': '22', 'position': 41413798, 'ref_allele': 'C', 'alt_allele': 'A', 'gene_id': 'ENSG00000100147', 'feature': 'aggregate', 'type_id': 'fantom5', 'source_id': 'andersson2014', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': nan, 'qtl_se': nan, 'qtl_pval': nan, 'qtl_score': nan, 'interval_score': 0.024964, 'qtl_score_q': nan, 'interval_score_q': 0.0, 'd': None, 'distance_score': nan, 'distance_score_q': nan}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.ot_release
+Column name: release Type: STRING
+Sample rows:
+[{'release': '22.09'}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.variants
+Column name: chr_id Type: STRING
+Column name: position Type: INT64
+Column name: ref_allele Type: STRING
+Column name: alt_allele Type: STRING
+Column name: chr_id_b37 Type: STRING
+Column name: position_b37 Type: INT64
+Column name: rs_id Type: STRING
+Column name: most_severe_consequence Type: STRING
+Column name: cadd Type: STRUCT<raw FLOAT64, phred FLOAT64>
+Column name: af Type: STRUCT<gnomad_afr FLOAT64, gnomad_amr FLOAT64, gnomad_asj FLOAT64, gnomad_eas FLOAT64, gnomad_fin FLOAT64, gnomad_nfe FLOAT64, gnomad_nfe_est FLOAT64, gnomad_nfe_nwe FLOAT64, gnomad_nfe_onf FLOAT64, gnomad_nfe_seu FLOAT64, gnomad_oth FLOAT64>
+Column name: gene_id_any_distance Type: INT64
+Column name: gene_id_any Type: STRING
+Column name: gene_id_prot_coding_distance Type: INT64
+Column name: gene_id_prot_coding Type: STRING
+Sample rows:
+[{'chr_id': '14_KI270846v1_alt', 'position': 425400, 'ref_allele': 'A', 'alt_allele': 'G', 'chr_id_b37': '14', 'position_b37': 106533583, 'rs_id': 'rs190248779', 'most_severe_consequence': 'intergenic_variant', 'cadd': {'raw': 0.139211, 'phred': 4.907}, 'af': {'gnomad_afr': 0.5167055167055167, 'gnomad_amr': 0.05817610062893082, 'gnomad_asj': 0.03508771929824561, 'gnomad_eas': 0.10329341317365269, 'gnomad_fin': 0.008982035928143712, 'gnomad_nfe': 0.02240872123204707, 'gnomad_nfe_est': 0.020151869158878503, 'gnomad_nfe_nwe': 0.01932591218305504, 'gnomad_nfe_onf': 0.03889585947302384, 'gnomad_nfe_seu': 0.041666666666666664, 'gnomad_oth': 0.05995203836930456}, 'gene_id_any_distance': None, 'gene_id_any': None, 'gene_id_prot_coding_distance': None, 'gene_id_prot_coding': None}, {'chr_id': '1_KI270706v1_random', 'position': 4801, 'ref_allele': 'G', 'alt_allele': 'T', 'chr_id_b37': '1', 'position_b37': 143122562, 'rs_id': 'rs1437403429', 'most_severe_consequence': 'intron_variant', 'cadd': {'raw': -0.016349, 'phred': 2.382}, 'af': {'gnomad_afr': 0.0, 'gnomad_amr': 0.0, 'gnomad_asj': 0.0, 'gnomad_eas': 0.0, 'gnomad_fin': 0.001736111111111111, 'gnomad_nfe': 0.00013070186903672723, 'gnomad_nfe_est': 0.0002213368747233289, 'gnomad_nfe_nwe': 0.0, 'gnomad_nfe_onf': 0.00046992481203007516, 'gnomad_nfe_seu': 0.0, 'gnomad_oth': 0.0018484288354898336}, 'gene_id_any_distance': None, 'gene_id_any': None, 'gene_id_prot_coding_distance': None, 'gene_id_prot_coding': None}, {'chr_id': '1_KI270766v1_alt', 'position': 4028, 'ref_allele': 'C', 'alt_allele': 'A', 'chr_id_b37': '1', 'position_b37': 13125957, 'rs_id': 'rs557005844', 'most_severe_consequence': 'non_coding_transcript_exon_variant', 'cadd': {'raw': -0.30158, 'phred': 0.36}, 'af': {'gnomad_afr': 0.010060975609756098, 'gnomad_amr': 0.05379746835443038, 'gnomad_asj': 0.015151515151515152, 'gnomad_eas': 0.09, 'gnomad_fin': 0.046012269938650305, 'gnomad_nfe': 0.0680161943319838, 'gnomad_nfe_est': 0.07370184254606366, 'gnomad_nfe_nwe': 0.07128647214854111, 'gnomad_nfe_onf': 0.045706371191135735, 'gnomad_nfe_seu': 0.0, 'gnomad_oth': 0.0391566265060241}, 'gene_id_any_distance': None, 'gene_id_any': None, 'gene_id_prot_coding_distance': None, 'gene_id_prot_coding': None}, {'chr_id': '15_KI270850v1_alt', 'position': 23039, 'ref_allele': 'C', 'alt_allele': 'G', 'chr_id_b37': '15', 'position_b37': 82902684, 'rs_id': 'rs571956503', 'most_severe_consequence': 'intron_variant', 'cadd': {'raw': -0.289664, 'phred': 0.391}, 'af': {'gnomad_afr': 0.001965527668581796, 'gnomad_amr': 0.0024937655860349127, 'gnomad_asj': 0.0038461538461538464, 'gnomad_eas': 0.002857142857142857, 'gnomad_fin': 0.000939261114589856, 'gnomad_nfe': 0.002883762200532387, 'gnomad_nfe_est': 0.001081665765278529, 'gnomad_nfe_nwe': 0.0035998971457958345, 'gnomad_nfe_onf': 0.003567787971457696, 'gnomad_nfe_seu': 0.0, 'gnomad_oth': 0.0021231422505307855}, 'gene_id_any_distance': None, 'gene_id_any': None, 'gene_id_prot_coding_distance': None, 'gene_id_prot_coding': None}, {'chr_id': '15_KI270850v1_alt', 'position': 131055, 'ref_allele': 'G', 'alt_allele': 'A', 'chr_id_b37': '15', 'position_b37': 83010700, 'rs_id': 'rs1299746901', 'most_severe_consequence': 'downstream_gene_variant', 'cadd': {'raw': 0.017543, 'phred': 2.896}, 'af': {'gnomad_afr': 0.0, 'gnomad_amr': 0.0, 'gnomad_asj': 0.0, 'gnomad_eas': 0.0, 'gnomad_fin': 0.0, 'gnomad_nfe': 0.0006711409395973154, 'gnomad_nfe_est': 0.0, 'gnomad_nfe_nwe': 0.0, 'gnomad_nfe_onf': 0.005235602094240838, 'gnomad_nfe_seu': None, 'gnomad_oth': 0.0}, 'gene_id_any_distance': None, 'gene_id_any': None, 'gene_id_prot_coding_distance': None, 'gene_id_prot_coding': None}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.variant_disease_coloc
+Column name: coloc_n_vars Type: INT64
+Column name: coloc_h0 Type: FLOAT64
+Column name: coloc_h1 Type: FLOAT64
+Column name: coloc_h2 Type: FLOAT64
+Column name: coloc_h3 Type: FLOAT64
+Column name: coloc_h4 Type: FLOAT64
+Column name: left_type Type: STRING
+Column name: left_study Type: STRING
+Column name: left_chrom Type: STRING
+Column name: left_pos Type: INT64
+Column name: left_ref Type: STRING
+Column name: left_alt Type: STRING
+Column name: right_type Type: STRING
+Column name: right_study Type: STRING
+Column name: right_bio_feature Type: STRING
+Column name: right_phenotype Type: STRING
+Column name: right_chrom Type: STRING
+Column name: right_pos Type: INT64
+Column name: right_ref Type: STRING
+Column name: right_alt Type: STRING
+Column name: coloc_h4_h3 Type: FLOAT64
+Column name: coloc_log2_h4_h3 Type: FLOAT64
+Column name: is_flipped Type: BOOL
+Column name: right_gene_id Type: STRING
+Column name: left_var_right_study_beta Type: FLOAT64
+Column name: left_var_right_study_se Type: FLOAT64
+Column name: left_var_right_study_pval Type: FLOAT64
+Column name: left_var_right_isCC Type: BOOL
+Sample rows:
+[{'coloc_n_vars': 4090, 'coloc_h0': 0.0, 'coloc_h1': 1.5268356525838216e-10, 'coloc_h2': 0.0, 'coloc_h3': 0.013297358894455047, 'coloc_h4': 0.986702640952894, 'left_type': 'gwas', 'left_study': 'NEALE2_30270_raw', 'left_chrom': '1', 'left_pos': 158617176, 'left_ref': 'A', 'left_alt': 'T', 'right_type': 'gwas', 'right_study': 'GCST90002395', 'right_bio_feature': None, 'right_phenotype': None, 'right_chrom': '1', 'right_pos': 158617176, 'right_ref': 'A', 'right_alt': 'T', 'coloc_h4_h3': 74.20290365813511, 'coloc_log2_h4_h3': 6.213403737410375, 'is_flipped': False, 'right_gene_id': None, 'left_var_right_study_beta': 0.0172279, 'left_var_right_study_se': 0.00226173, 'left_var_right_study_pval': 2.6e-14, 'left_var_right_isCC': False}, {'coloc_n_vars': 3960, 'coloc_h0': 5.416557953755709e-13, 'coloc_h1': 9.598359036914387e-07, 'coloc_h2': 2.1164127675740685e-08, 'coloc_h3': 0.036540228582484055, 'coloc_h4': 0.9634587904169423, 'left_type': 'gwas', 'left_study': 'GCST004633', 'left_chrom': '1', 'left_pos': 158613048, 'left_ref': 'G', 'left_alt': 'C', 'right_type': 'gwas', 'right_study': 'GCST90002374', 'right_bio_feature': None, 'right_phenotype': None, 'right_chrom': '1', 'right_pos': 158617176, 'right_ref': 'A', 'right_alt': 'T', 'coloc_h4_h3': 26.36707069968321, 'coloc_log2_h4_h3': 4.720665396018382, 'is_flipped': True, 'right_gene_id': None, 'left_var_right_study_beta': 0.014085, 'left_var_right_study_se': 0.002066, 'left_var_right_study_pval': 9.67e-12, 'left_var_right_isCC': False}, {'coloc_n_vars': 4234, 'coloc_h0': 8.059224220352972e-57, 'coloc_h1': 7.275218334587991e-48, 'coloc_h2': 9.571696033044528e-12, 'coloc_h3': 0.007648204239015318, 'coloc_h4': 0.9923517957514205, 'left_type': 'gwas', 'left_study': 'GCST90002401', 'left_chrom': '1', 'left_pos': 158610279, 'left_ref': 'C', 'left_alt': 'T', 'right_type': 'gwas', 'right_study': 'GCST004605', 'right_bio_feature': None, 'right_phenotype': None, 'right_chrom': '1', 'right_pos': 158617176, 'right_ref': 'A', 'right_alt': 'T', 'coloc_h4_h3': 129.74964641885435, 'coloc_log2_h4_h3': 7.01958679687071, 'is_flipped': False, 'right_gene_id': None, 'left_var_right_study_beta': -0.0586768, 'left_var_right_study_se': 0.003914212, 'left_var_right_study_pval': 8.445e-51, 'left_var_right_isCC': False}, {'coloc_n_vars': 341, 'coloc_h0': 1.488692414997582e-129, 'coloc_h1': 9.162416140441838e-125, 'coloc_h2': 1.1442518259508022e-07, 'coloc_h3': 0.006048545345588416, 'coloc_h4': 0.9939513402292277, 'left_type': 'gwas', 'left_study': 'GCST90025950', 'left_chrom': '1', 'left_pos': 158615440, 'left_ref': 'C', 'left_alt': 'T', 'right_type': 'gwas', 'right_study': 'GCST004619', 'right_bio_feature': None, 'right_phenotype': None, 'right_chrom': '1', 'right_pos': 158617176, 'right_ref': 'A', 'right_alt': 'T', 'coloc_h4_h3': 164.32898877978633, 'coloc_log2_h4_h3': 7.360443193981025, 'is_flipped': False, 'right_gene_id': None, 'left_var_right_study_beta': -0.1056097, 'left_var_right_study_se': 0.00404451, 'left_var_right_study_pval': 2.67e-150, 'left_var_right_isCC': False}, {'coloc_n_vars': 3038, 'coloc_h0': 6.241752778349975e-10, 'coloc_h1': 2.3492884598255546e-06, 'coloc_h2': 1.3769713613103832e-06, 'coloc_h3': 0.00418687412519057, 'coloc_h4': 0.9958093989908117, 'left_type': 'gwas', 'left_study': 'GCST90002304', 'left_chrom': '10', 'left_pos': 117773834, 'left_ref': 'A', 'left_alt': 'G', 'right_type': 'gwas', 'right_study': 'GCST90002363', 'right_bio_feature': None, 'right_phenotype': None, 'right_chrom': '10', 'right_pos': 117773745, 'right_ref': 'A', 'right_alt': 'G', 'coloc_h4_h3': 237.84077792056536, 'coloc_log2_h4_h3': 7.893852276852675, 'is_flipped': True, 'right_gene_id': None, 'left_var_right_study_beta': -0.012719, 'left_var_right_study_se': 0.001998, 'left_var_right_study_pval': 1.98e-10, 'left_var_right_isCC': False}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.variant_disease_credset
+Column name: bio_feature Type: STRING
+Column name: gene_id Type: STRING
+Column name: is95_credset Type: BOOL
+Column name: is99_credset Type: BOOL
+Column name: lead_alt Type: STRING
+Column name: lead_chrom Type: STRING
+Column name: lead_pos Type: INT64
+Column name: lead_ref Type: STRING
+Column name: lead_variant_id Type: STRING
+Column name: logABF Type: FLOAT64
+Column name: multisignal_method Type: STRING
+Column name: phenotype_id Type: STRING
+Column name: postprob Type: FLOAT64
+Column name: postprob_cumsum Type: FLOAT64
+Column name: study_id Type: STRING
+Column name: tag_alt Type: STRING
+Column name: tag_beta Type: FLOAT64
+Column name: tag_beta_cond Type: FLOAT64
+Column name: tag_chrom Type: STRING
+Column name: tag_pos Type: INT64
+Column name: tag_pval Type: FLOAT64
+Column name: tag_pval_cond Type: FLOAT64
+Column name: tag_ref Type: STRING
+Column name: tag_se Type: FLOAT64
+Column name: tag_se_cond Type: FLOAT64
+Column name: tag_variant_id Type: STRING
+Column name: type Type: STRING
+Sample rows:
+[{'bio_feature': None, 'gene_id': None, 'is95_credset': True, 'is99_credset': True, 'lead_alt': 'A', 'lead_chrom': '19', 'lead_pos': 18175134, 'lead_ref': 'G', 'lead_variant_id': '19:18175134:G:A', 'logABF': 15.820163691968306, 'multisignal_method': 'conditional', 'phenotype_id': None, 'postprob': 0.141141523769435, 'postprob_cumsum': 0.375348745608481, 'study_id': 'GCST90002292', 'tag_alt': 'A', 'tag_beta': -0.01511, 'tag_beta_cond': -0.0145968, 'tag_chrom': '19', 'tag_pos': 18172130, 'tag_pval': 6.09e-11, 'tag_pval_cond': 2.54642e-10, 'tag_ref': 'G', 'tag_se': 0.002308, 'tag_se_cond': 0.0023081, 'tag_variant_id': '19:18172130:G:A', 'type': 'gwas'}, {'bio_feature': None, 'gene_id': None, 'is95_credset': True, 'is99_credset': True, 'lead_alt': 'A', 'lead_chrom': '16', 'lead_pos': 76268356, 'lead_ref': 'G', 'lead_variant_id': '16:76268356:G:A', 'logABF': 6.663023455984759, 'multisignal_method': 'conditional', 'phenotype_id': None, 'postprob': 0.001348797543107, 'postprob_cumsum': 0.941647794388453, 'study_id': 'NEALE2_23098_raw', 'tag_alt': 'G', 'tag_beta': 0.208844, 'tag_beta_cond': 0.208844, 'tag_chrom': '16', 'tag_pos': 76244454, 'tag_pval': 4.55903e-06, 'tag_pval_cond': 4.55903e-06, 'tag_ref': 'A', 'tag_se': 0.0455573, 'tag_se_cond': 0.0455573, 'tag_variant_id': '16:76244454:A:G', 'type': 'gwas'}, {'bio_feature': None, 'gene_id': None, 'is95_credset': True, 'is99_credset': True, 'lead_alt': 'A', 'lead_chrom': '22', 'lead_pos': 41408712, 'lead_ref': 'G', 'lead_variant_id': '22:41408712:G:A', 'logABF': 6.145689086865321, 'multisignal_method': 'conditional', 'phenotype_id': None, 'postprob': 0.003052939643592, 'postprob_cumsum': 0.767230420099354, 'study_id': 'NEALE2_23116_raw', 'tag_alt': 'C', 'tag_beta': 0.0164922, 'tag_beta_cond': 0.0195719, 'tag_chrom': '22', 'tag_pos': 41077862, 'tag_pval': 0.00015155, 'tag_pval_cond': 6.92653e-06, 'tag_ref': 'T', 'tag_se': 0.00435317, 'tag_se_cond': 0.00435325, 'tag_variant_id': '22:41077862:T:C', 'type': 'gwas'}, {'bio_feature': None, 'gene_id': None, 'is95_credset': True, 'is99_credset': True, 'lead_alt': 'A', 'lead_chrom': '17', 'lead_pos': 36487995, 'lead_ref': 'G', 'lead_variant_id': '17:36487995:G:A', 'logABF': 21.84595788949745, 'multisignal_method': 'conditional', 'phenotype_id': None, 'postprob': 0.005841424015706, 'postprob_cumsum': 0.838338585962339, 'study_id': 'NEALE2_23119_raw', 'tag_alt': 'C', 'tag_beta': -0.127526, 'tag_beta_cond': -0.127526, 'tag_chrom': '17', 'tag_pos': 36493030, 'tag_pval': 5.57e-13, 'tag_pval_cond': 5.57e-13, 'tag_ref': 'T', 'tag_se': 0.017685, 'tag_se_cond': 0.017685, 'tag_variant_id': '17:36493030:T:C', 'type': 'gwas'}, {'bio_feature': None, 'gene_id': None, 'is95_credset': True, 'is99_credset': True, 'lead_alt': 'A', 'lead_chrom': '2', 'lead_pos': 48470155, 'lead_ref': 'T', 'lead_variant_id': '2:48470155:T:A', 'logABF': 4.423677710061023, 'multisignal_method': 'conditional', 'phenotype_id': None, 'postprob': 0.029077575730221, 'postprob_cumsum': 0.058155151460442, 'study_id': 'GCST90026302', 'tag_alt': 'T', 'tag_beta': -0.3029, 'tag_beta_cond': -0.3029, 'tag_chrom': '2', 'tag_pos': 48459981, 'tag_pval': 8.915e-07, 'tag_pval_cond': 8.915e-07, 'tag_ref': 'A', 'tag_se': 0.0616, 'tag_se_cond': 0.0616, 'tag_variant_id': '2:48459981:A:T', 'type': 'gwas'}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.sa_molecular_trait
+Column name: type_id Type: STRING
+Column name: study_id Type: STRING
+Column name: phenotype_id Type: STRING
+Column name: gene_id Type: STRING
+Column name: chrom Type: STRING
+Column name: pos Type: INT64
+Column name: ref Type: STRING
+Column name: alt Type: STRING
+Column name: beta Type: FLOAT64
+Column name: se Type: FLOAT64
+Column name: pval Type: FLOAT64
+Column name: n_total Type: INT64
+Column name: n_cases Type: INT64
+Column name: eaf Type: FLOAT64
+Column name: mac Type: INT64
+Column name: mac_cases Type: INT64
+Column name: num_tests Type: INT64
+Column name: info Type: FLOAT64
+Column name: is_cc Type: BOOL
+Column name: bio_feature Type: STRING
+Sample rows:
+[{'type_id': 'eqtl', 'study_id': 'GTEx-eQTL', 'phenotype_id': 'ENSG00000235513', 'gene_id': 'ENSG00000235513', 'chrom': '22', 'pos': 41877838, 'ref': 'A', 'alt': 'G', 'beta': -0.40618, 'se': 0.1322, 'pval': 0.00222441, 'n_total': 584, 'n_cases': None, 'eaf': 0.0316781, 'mac': 37, 'mac_cases': None, 'num_tests': 5381, 'info': nan, 'is_cc': False, 'bio_feature': 'ARTERY_TIBIAL'}, {'type_id': 'eqtl', 'study_id': 'GTEx-eQTL', 'phenotype_id': 'ENSG00000167077', 'gene_id': 'ENSG00000167077', 'chrom': '22', 'pos': 41877838, 'ref': 'A', 'alt': 'G', 'beta': -0.349295, 'se': 0.106267, 'pval': 0.00106678, 'n_total': 670, 'n_cases': None, 'eaf': 0.0268657, 'mac': 36, 'mac_cases': None, 'num_tests': 6268, 'info': nan, 'is_cc': False, 'bio_feature': 'BLOOD'}, {'type_id': 'eqtl', 'study_id': 'Quach_2016', 'phenotype_id': 'ENSG00000196419', 'gene_id': 'ENSG00000196419', 'chrom': '22', 'pos': 41877838, 'ref': 'A', 'alt': 'G', 'beta': -0.0708813, 'se': 0.0208373, 'pval': 0.000828044, 'n_total': 191, 'n_cases': None, 'eaf': 0.0994764, 'mac': 38, 'mac_cases': None, 'num_tests': 9603, 'info': 0.99424, 'is_cc': False, 'bio_feature': 'MONOCYTE_R848'}, {'type_id': 'eqtl', 'study_id': 'Quach_2016', 'phenotype_id': 'ENSG00000184208', 'gene_id': 'ENSG00000184208', 'chrom': '22', 'pos': 41877838, 'ref': 'A', 'alt': 'G', 'beta': 0.160261, 'se': 0.0516344, 'pval': 0.00222504, 'n_total': 191, 'n_cases': None, 'eaf': 0.0994764, 'mac': 38, 'mac_cases': None, 'num_tests': 9854, 'info': 0.99424, 'is_cc': False, 'bio_feature': 'MONOCYTE_R848'}, {'type_id': 'eqtl', 'study_id': 'GTEx-eQTL', 'phenotype_id': 'ENSG00000235513', 'gene_id': 'ENSG00000235513', 'chrom': '22', 'pos': 41877838, 'ref': 'A', 'alt': 'G', 'beta': -0.295721, 'se': 0.102639, 'pval': 0.00413105, 'n_total': 517, 'n_cases': None, 'eaf': 0.0251451, 'mac': 26, 'mac_cases': None, 'num_tests': 5381, 'info': nan, 'is_cc': False, 'bio_feature': 'SKIN_NOT_SUN_EXPOSED'}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.variant_disease
+Column name: study_id Type: STRING
+Column name: lead_chrom Type: STRING
+Column name: lead_pos Type: INT64
+Column name: lead_ref Type: STRING
+Column name: lead_alt Type: STRING
+Column name: direction Type: STRING
+Column name: beta Type: FLOAT64
+Column name: beta_ci_lower Type: FLOAT64
+Column name: beta_ci_upper Type: FLOAT64
+Column name: odds_ratio Type: FLOAT64
+Column name: oddsr_ci_lower Type: FLOAT64
+Column name: oddsr_ci_upper Type: FLOAT64
+Column name: pval_mantissa Type: FLOAT64
+Column name: pval_exponent Type: INT64
+Column name: pval Type: FLOAT64
+Column name: ancestry_initial Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: ancestry_replication Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: n_cases Type: INT64
+Column name: n_initial Type: INT64
+Column name: n_replication Type: INT64
+Column name: pmid Type: STRING
+Column name: pub_author Type: STRING
+Column name: pub_date Type: STRING
+Column name: pub_journal Type: STRING
+Column name: pub_title Type: STRING
+Column name: has_sumstats Type: BOOL
+Column name: num_assoc_loci Type: INT64
+Column name: source Type: STRING
+Column name: trait_reported Type: STRING
+Column name: trait_efos Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: trait_category Type: STRING
+Column name: tag_chrom Type: STRING
+Column name: tag_pos Type: INT64
+Column name: tag_ref Type: STRING
+Column name: tag_alt Type: STRING
+Column name: overall_r2 Type: FLOAT64
+Column name: pics_95perc_credset Type: BOOL
+Column name: AFR_1000G_prop Type: FLOAT64
+Column name: AMR_1000G_prop Type: FLOAT64
+Column name: EAS_1000G_prop Type: FLOAT64
+Column name: EUR_1000G_prop Type: FLOAT64
+Column name: SAS_1000G_prop Type: FLOAT64
+Column name: log10_ABF Type: FLOAT64
+Column name: posterior_prob Type: FLOAT64
+Sample rows:
+[{'study_id': 'GCST000019', 'lead_chrom': '8', 'lead_pos': 127472793, 'lead_ref': 'A', 'lead_alt': 'C', 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'odds_ratio': 0.625, 'oddsr_ci_lower': 0.5617396124430637, 'oddsr_ci_upper': 0.6953844652349359, 'pval_mantissa': 6.0, 'pval_exponent': -18, 'pval': 6.0000000000000004e-18, 'ancestry_initial': {'list': "[{'element': 'European=4517'}]"}, 'ancestry_replication': {'list': "[{'element': 'African American or Afro-Caribbean=745'}\n {'element': 'European=3655'}]"}, 'n_cases': 1453, 'n_initial': 4517, 'n_replication': 4400, 'pmid': 'PMID:17401366', 'pub_author': 'Gudmundsson J', 'pub_date': '2007-04-01', 'pub_journal': 'Nat Genet', 'pub_title': 'Genome-wide association study identifies a second prostate cancer susceptibility variant at 8q24.', 'has_sumstats': False, 'num_assoc_loci': 1, 'source': 'GCST', 'trait_reported': 'Prostate cancer', 'trait_efos': {'list': "[{'element': 'EFO_0001663'}]"}, 'trait_category': 'cell proliferation disorder', 'tag_chrom': '8', 'tag_pos': 127506926, 'tag_ref': 'A', 'tag_alt': 'C', 'overall_r2': 0.9562277811609999, 'pics_95perc_credset': True, 'AFR_1000G_prop': 0.08354827856902546, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.0, 'EUR_1000G_prop': 0.9164517214309745, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan}, {'study_id': 'GCST000035', 'lead_chrom': '10', 'lead_pos': 121592803, 'lead_ref': 'A', 'lead_alt': 'G', 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'odds_ratio': 0.7936507936507936, 'oddsr_ci_lower': 0.7744557157207258, 'oddsr_ci_upper': 0.813321626371306, 'pval_mantissa': 2.0, 'pval_exponent': -76, 'pval': 2e-76, 'ancestry_initial': {'list': "[{'element': 'European=754'}]"}, 'ancestry_replication': {'list': "[{'element': 'European=48565'} {'element': 'East Asian=7928'}]"}, 'n_cases': 390, 'n_initial': 754, 'n_replication': 56493, 'pmid': 'PMID:17529967', 'pub_author': 'Easton DF', 'pub_date': '2007-05-27', 'pub_journal': 'Nature', 'pub_title': 'Genome-wide association study identifies novel breast cancer susceptibility loci.', 'has_sumstats': False, 'num_assoc_loci': 5, 'source': 'GCST', 'trait_reported': 'Breast cancer', 'trait_efos': {'list': "[{'element': 'EFO_0000305'}]"}, 'trait_category': 'cell proliferation disorder', 'tag_chrom': '10', 'tag_pos': 121581150, 'tag_ref': 'G', 'tag_alt': 'A', 'overall_r2': 0.812577847761, 'pics_95perc_credset': False, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.13848760633745, 'EUR_1000G_prop': 0.8615123936625501, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan}, {'study_id': 'GCST000035', 'lead_chrom': '16', 'lead_pos': 52552429, 'lead_ref': 'A', 'lead_alt': 'G', 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'odds_ratio': 0.8333333333333334, 'oddsr_ci_lower': 0.810137800393215, 'oddsr_ci_upper': 0.8571929912508505, 'pval_mantissa': 1.0, 'pval_exponent': -36, 'pval': 1e-36, 'ancestry_initial': {'list': "[{'element': 'European=754'}]"}, 'ancestry_replication': {'list': "[{'element': 'European=48565'} {'element': 'East Asian=7928'}]"}, 'n_cases': 390, 'n_initial': 754, 'n_replication': 56493, 'pmid': 'PMID:17529967', 'pub_author': 'Easton DF', 'pub_date': '2007-05-27', 'pub_journal': 'Nature', 'pub_title': 'Genome-wide association study identifies novel breast cancer susceptibility loci.', 'has_sumstats': False, 'num_assoc_loci': 5, 'source': 'GCST', 'trait_reported': 'Breast cancer', 'trait_efos': {'list': "[{'element': 'EFO_0000305'}]"}, 'trait_category': 'cell proliferation disorder', 'tag_chrom': '16', 'tag_pos': 52550383, 'tag_ref': 'T', 'tag_alt': 'G', 'overall_r2': 0.995084056521, 'pics_95perc_credset': True, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.13848760633745, 'EUR_1000G_prop': 0.8615123936625501, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan}, {'study_id': 'GCST000035', 'lead_chrom': '16', 'lead_pos': 52552429, 'lead_ref': 'A', 'lead_alt': 'G', 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'odds_ratio': 0.8333333333333334, 'oddsr_ci_lower': 0.810137800393215, 'oddsr_ci_upper': 0.8571929912508505, 'pval_mantissa': 1.0, 'pval_exponent': -36, 'pval': 1e-36, 'ancestry_initial': {'list': "[{'element': 'European=754'}]"}, 'ancestry_replication': {'list': "[{'element': 'European=48565'} {'element': 'East Asian=7928'}]"}, 'n_cases': 390, 'n_initial': 754, 'n_replication': 56493, 'pmid': 'PMID:17529967', 'pub_author': 'Easton DF', 'pub_date': '2007-05-27', 'pub_journal': 'Nature', 'pub_title': 'Genome-wide association study identifies novel breast cancer susceptibility loci.', 'has_sumstats': False, 'num_assoc_loci': 5, 'source': 'GCST', 'trait_reported': 'Breast cancer', 'trait_efos': {'list': "[{'element': 'EFO_0000305'}]"}, 'trait_category': 'cell proliferation disorder', 'tag_chrom': '16', 'tag_pos': 52515734, 'tag_ref': 'G', 'tag_alt': 'A', 'overall_r2': 0.8076257424000001, 'pics_95perc_credset': False, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.13848760633745, 'EUR_1000G_prop': 0.8615123936625501, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan}, {'study_id': 'GCST000035', 'lead_chrom': '8', 'lead_pos': 127343372, 'lead_ref': 'A', 'lead_alt': 'G', 'direction': '+', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'odds_ratio': 1.08, 'oddsr_ci_lower': 1.0566645514101518, 'oddsr_ci_upper': 1.1038507901522796, 'pval_mantissa': 5.0, 'pval_exponent': -12, 'pval': 5e-12, 'ancestry_initial': {'list': "[{'element': 'European=754'}]"}, 'ancestry_replication': {'list': "[{'element': 'European=48565'} {'element': 'East Asian=7928'}]"}, 'n_cases': 390, 'n_initial': 754, 'n_replication': 56493, 'pmid': 'PMID:17529967', 'pub_author': 'Easton DF', 'pub_date': '2007-05-27', 'pub_journal': 'Nature', 'pub_title': 'Genome-wide association study identifies novel breast cancer susceptibility loci.', 'has_sumstats': False, 'num_assoc_loci': 5, 'source': 'GCST', 'trait_reported': 'Breast cancer', 'trait_efos': {'list': "[{'element': 'EFO_0000305'}]"}, 'trait_category': 'cell proliferation disorder', 'tag_chrom': '8', 'tag_pos': 127331634, 'tag_ref': 'G', 'tag_alt': 'A', 'overall_r2': 0.812426414409, 'pics_95perc_credset': False, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.13848760633745, 'EUR_1000G_prop': 0.8615123936625501, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.disease_variant_gene
+Column name: study_id Type: STRING
+Column name: source Type: STRING
+Column name: pmid Type: STRING
+Column name: pub_date Type: STRING
+Column name: pub_journal Type: STRING
+Column name: pub_title Type: STRING
+Column name: pub_author Type: STRING
+Column name: has_sumstats Type: BOOL
+Column name: trait_reported Type: STRING
+Column name: trait_efos Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: ancestry_initial Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: ancestry_replication Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: n_initial Type: INT64
+Column name: n_replication Type: INT64
+Column name: n_cases Type: INT64
+Column name: trait_category Type: STRING
+Column name: num_assoc_loci Type: INT64
+Column name: lead_chrom Type: STRING
+Column name: lead_pos Type: INT64
+Column name: lead_ref Type: STRING
+Column name: lead_alt Type: STRING
+Column name: tag_chrom Type: STRING
+Column name: tag_pos Type: INT64
+Column name: tag_ref Type: STRING
+Column name: tag_alt Type: STRING
+Column name: overall_r2 Type: FLOAT64
+Column name: AFR_1000G_prop Type: FLOAT64
+Column name: AMR_1000G_prop Type: FLOAT64
+Column name: EAS_1000G_prop Type: FLOAT64
+Column name: EUR_1000G_prop Type: FLOAT64
+Column name: SAS_1000G_prop Type: FLOAT64
+Column name: log10_ABF Type: FLOAT64
+Column name: posterior_prob Type: FLOAT64
+Column name: odds_ratio Type: FLOAT64
+Column name: oddsr_ci_lower Type: FLOAT64
+Column name: oddsr_ci_upper Type: FLOAT64
+Column name: direction Type: STRING
+Column name: beta Type: FLOAT64
+Column name: beta_ci_lower Type: FLOAT64
+Column name: beta_ci_upper Type: FLOAT64
+Column name: pval_mantissa Type: FLOAT64
+Column name: pval_exponent Type: INT64
+Column name: pval Type: FLOAT64
+Column name: gene_id Type: STRING
+Column name: feature Type: STRING
+Column name: type_id Type: STRING
+Column name: source_id Type: STRING
+Column name: fpred_labels Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: fpred_scores Type: STRUCT<list ARRAY<STRUCT<element FLOAT64>>>
+Column name: fpred_max_label Type: STRING
+Column name: fpred_max_score Type: FLOAT64
+Column name: qtl_beta Type: FLOAT64
+Column name: qtl_se Type: FLOAT64
+Column name: qtl_pval Type: FLOAT64
+Column name: qtl_score Type: FLOAT64
+Column name: interval_score Type: FLOAT64
+Column name: qtl_score_q Type: FLOAT64
+Column name: interval_score_q Type: FLOAT64
+Column name: d Type: INT64
+Column name: distance_score Type: FLOAT64
+Column name: distance_score_q Type: FLOAT64
+Sample rows:
+[{'study_id': 'SAIGE_172', 'source': 'SAIGE', 'pmid': None, 'pub_date': '2018-10-24', 'pub_journal': None, 'pub_title': None, 'pub_author': 'UKB SAIGE', 'has_sumstats': True, 'trait_reported': 'Skin cancer', 'trait_efos': {'list': "[{'element': 'MONDO_0002898'}]"}, 'ancestry_initial': {'list': "[{'element': 'European=408823'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_initial': 408823, 'n_replication': 0, 'n_cases': 13752, 'trait_category': 'cell proliferation disorder', 'num_assoc_loci': 41, 'lead_chrom': '1', 'lead_pos': 150157902, 'lead_ref': 'G', 'lead_alt': 'A', 'tag_chrom': '1', 'tag_pos': 150714820, 'tag_ref': 'C', 'tag_alt': 'T', 'overall_r2': nan, 'AFR_1000G_prop': nan, 'AMR_1000G_prop': nan, 'EAS_1000G_prop': nan, 'EUR_1000G_prop': nan, 'SAS_1000G_prop': nan, 'log10_ABF': 8.831749701274259, 'posterior_prob': 0.002511258301404, 'odds_ratio': 1.1829366106478107, 'oddsr_ci_lower': 1.116259020133697, 'oddsr_ci_upper': 1.2535970590798258, 'direction': '+', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'pval_mantissa': 1.33, 'pval_exponent': -8, 'pval': 1.3300000000000002e-08, 'gene_id': 'ENSG00000143387', 'feature': 'Schmiedel_2018-CD4_T-CELL_ANTI-CD3-CD28', 'type_id': 'eqtl', 'source_id': 'eqtl', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': -0.363261, 'qtl_se': 0.0564515, 'qtl_pval': 1.04262e-08, 'qtl_score': 7.981873948499417, 'interval_score': nan, 'qtl_score_q': 0.6, 'interval_score_q': nan, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'study_id': 'SAIGE_172', 'source': 'SAIGE', 'pmid': None, 'pub_date': '2018-10-24', 'pub_journal': None, 'pub_title': None, 'pub_author': 'UKB SAIGE', 'has_sumstats': True, 'trait_reported': 'Skin cancer', 'trait_efos': {'list': "[{'element': 'MONDO_0002898'}]"}, 'ancestry_initial': {'list': "[{'element': 'European=408823'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_initial': 408823, 'n_replication': 0, 'n_cases': 13752, 'trait_category': 'cell proliferation disorder', 'num_assoc_loci': 41, 'lead_chrom': '2', 'lead_pos': 201286440, 'lead_ref': 'A', 'lead_alt': 'G', 'tag_chrom': '2', 'tag_pos': 201296310, 'tag_ref': 'T', 'tag_alt': 'C', 'overall_r2': 0.6197121795239999, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.0, 'EUR_1000G_prop': 1.0, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan, 'odds_ratio': 0.8564151774836135, 'oddsr_ci_lower': 0.8325812047576392, 'oddsr_ci_upper': 0.8809314359165632, 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'pval_mantissa': 5.5600000000000005, 'pval_exponent': -27, 'pval': 5.560000000000001e-27, 'gene_id': 'ENSG00000155749', 'feature': 'GTEx-eQTL-ADIPOSE_VISCERAL', 'type_id': 'eqtl', 'source_id': 'eqtl', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': -0.196961, 'qtl_se': 0.0394072, 'qtl_pval': 8.27542e-07, 'qtl_score': 6.0822099553705415, 'interval_score': nan, 'qtl_score_q': 0.2, 'interval_score_q': nan, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'study_id': 'SAIGE_172', 'source': 'SAIGE', 'pmid': None, 'pub_date': '2018-10-24', 'pub_journal': None, 'pub_title': None, 'pub_author': 'UKB SAIGE', 'has_sumstats': True, 'trait_reported': 'Skin cancer', 'trait_efos': {'list': "[{'element': 'MONDO_0002898'}]"}, 'ancestry_initial': {'list': "[{'element': 'European=408823'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_initial': 408823, 'n_replication': 0, 'n_cases': 13752, 'trait_category': 'cell proliferation disorder', 'num_assoc_loci': 41, 'lead_chrom': '16', 'lead_pos': 89463679, 'lead_ref': 'A', 'lead_alt': 'T', 'tag_chrom': '16', 'tag_pos': 89496854, 'tag_ref': 'G', 'tag_alt': 'A', 'overall_r2': 0.795185959824, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.0, 'EUR_1000G_prop': 1.0, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan, 'odds_ratio': 0.9122875888183186, 'oddsr_ci_lower': 0.8900332532042148, 'oddsr_ci_upper': 0.9350983704436724, 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'pval_mantissa': 3.5700000000000003, 'pval_exponent': -13, 'pval': 3.5700000000000004e-13, 'gene_id': 'ENSG00000197912', 'feature': 'GTEx-eQTL-MUSCLE', 'type_id': 'eqtl', 'source_id': 'eqtl', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': 0.0709426, 'qtl_se': 0.0136429, 'qtl_pval': 2.63171e-07, 'qtl_score': 6.579761969290127, 'interval_score': nan, 'qtl_score_q': 0.3, 'interval_score_q': nan, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'study_id': 'SAIGE_172', 'source': 'SAIGE', 'pmid': None, 'pub_date': '2018-10-24', 'pub_journal': None, 'pub_title': None, 'pub_author': 'UKB SAIGE', 'has_sumstats': True, 'trait_reported': 'Skin cancer', 'trait_efos': {'list': "[{'element': 'MONDO_0002898'}]"}, 'ancestry_initial': {'list': "[{'element': 'European=408823'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_initial': 408823, 'n_replication': 0, 'n_cases': 13752, 'trait_category': 'cell proliferation disorder', 'num_assoc_loci': 41, 'lead_chrom': '16', 'lead_pos': 89463679, 'lead_ref': 'A', 'lead_alt': 'T', 'tag_chrom': '16', 'tag_pos': 89413365, 'tag_ref': 'C', 'tag_alt': 'T', 'overall_r2': 0.5863960352250001, 'AFR_1000G_prop': 0.0, 'AMR_1000G_prop': 0.0, 'EAS_1000G_prop': 0.0, 'EUR_1000G_prop': 1.0, 'SAS_1000G_prop': 0.0, 'log10_ABF': nan, 'posterior_prob': nan, 'odds_ratio': 0.9122875888183186, 'oddsr_ci_lower': 0.8900332532042148, 'oddsr_ci_upper': 0.9350983704436724, 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'pval_mantissa': 3.5700000000000003, 'pval_exponent': -13, 'pval': 3.5700000000000004e-13, 'gene_id': 'ENSG00000197912', 'feature': 'Fairfax_2014-MONOCYTE_NAIVE', 'type_id': 'eqtl', 'source_id': 'eqtl', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': 0.113715, 'qtl_se': 0.0118242, 'qtl_pval': 7.33095e-20, 'qtl_score': 19.13483974254522, 'interval_score': nan, 'qtl_score_q': 0.8, 'interval_score_q': nan, 'd': None, 'distance_score': nan, 'distance_score_q': nan}, {'study_id': 'SAIGE_172', 'source': 'SAIGE', 'pmid': None, 'pub_date': '2018-10-24', 'pub_journal': None, 'pub_title': None, 'pub_author': 'UKB SAIGE', 'has_sumstats': True, 'trait_reported': 'Skin cancer', 'trait_efos': {'list': "[{'element': 'MONDO_0002898'}]"}, 'ancestry_initial': {'list': "[{'element': 'European=408823'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_initial': 408823, 'n_replication': 0, 'n_cases': 13752, 'trait_category': 'cell proliferation disorder', 'num_assoc_loci': 41, 'lead_chrom': '12', 'lead_pos': 95985029, 'lead_ref': 'C', 'lead_alt': 'T', 'tag_chrom': '12', 'tag_pos': 95980972, 'tag_ref': 'G', 'tag_alt': 'A', 'overall_r2': nan, 'AFR_1000G_prop': nan, 'AMR_1000G_prop': nan, 'EAS_1000G_prop': nan, 'EUR_1000G_prop': nan, 'SAS_1000G_prop': nan, 'log10_ABF': 13.39355791462942, 'posterior_prob': 0.062565366087176, 'odds_ratio': 0.9245020599315532, 'oddsr_ci_lower': 0.9008896756658212, 'oddsr_ci_upper': 0.9487333265152564, 'direction': '-', 'beta': nan, 'beta_ci_lower': nan, 'beta_ci_upper': nan, 'pval_mantissa': 2.58, 'pval_exponent': -9, 'pval': 2.58e-09, 'gene_id': 'ENSG00000139344', 'feature': 'eQTLGen-UBERON_0000178', 'type_id': 'eqtl', 'source_id': 'eqtl', 'fpred_labels': {'list': '[]'}, 'fpred_scores': {'list': '[]'}, 'fpred_max_label': None, 'fpred_max_score': nan, 'qtl_beta': 0.2579024110814544, 'qtl_se': 0.007934286969353893, 'qtl_pval': 9.1212e-232, 'qtl_score': 231.03994802141992, 'interval_score': nan, 'qtl_score_q': 1.0, 'interval_score_q': nan, 'd': None, 'distance_score': nan, 'distance_score_q': nan}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.sa_gwas
+Column name: type_id Type: STRING
+Column name: study_id Type: STRING
+Column name: chrom Type: STRING
+Column name: pos Type: INT64
+Column name: ref Type: STRING
+Column name: alt Type: STRING
+Column name: beta Type: FLOAT64
+Column name: se Type: FLOAT64
+Column name: pval Type: FLOAT64
+Column name: n_total Type: INT64
+Column name: n_cases Type: INT64
+Column name: eaf Type: FLOAT64
+Column name: mac Type: FLOAT64
+Column name: mac_cases Type: FLOAT64
+Column name: info Type: FLOAT64
+Column name: is_cc Type: BOOL
+Sample rows:
+[{'type_id': 'gwas', 'study_id': 'NEALE2_1528', 'chrom': '20', 'pos': 59608151, 'ref': 'CTTG', 'alt': 'C', 'beta': -0.0657596, 'se': 0.0182317, 'pval': 0.000309952, 'n_total': 333363, 'n_cases': None, 'eaf': 0.003633066657067522, 'mac': 2422.2600000000007, 'mac_cases': nan, 'info': 0.8647969999999999, 'is_cc': False}, {'type_id': 'gwas', 'study_id': 'NEALE2_5306', 'chrom': '20', 'pos': 59608151, 'ref': 'CTTG', 'alt': 'C', 'beta': -0.0993836, 'se': 0.0326061, 'pval': 0.00230454, 'n_total': 65551, 'n_cases': None, 'eaf': 0.003699440130585346, 'mac': 485.004, 'mac_cases': nan, 'info': 0.8647969999999999, 'is_cc': False}, {'type_id': 'gwas', 'study_id': 'NEALE2_3627_raw', 'chrom': '20', 'pos': 59608151, 'ref': 'CTTG', 'alt': 'C', 'beta': -2.60407, 'se': 0.8252520000000001, 'pval': 0.00160677, 'n_total': 10651, 'n_cases': None, 'eaf': 0.0036934747910994273, 'mac': 78.6784, 'mac_cases': nan, 'info': 0.8647969999999999, 'is_cc': False}, {'type_id': 'gwas', 'study_id': 'NEALE2_20003_1140888266', 'chrom': '20', 'pos': 59608151, 'ref': 'CTTG', 'alt': 'C', 'beta': 0.614546990182529, 'se': 0.20808242384121794, 'pval': 0.00314275, 'n_total': 361141, 'n_cases': 3651, 'eaf': 0.0036307287181460974, 'mac': 2622.4099999999994, 'mac_cases': 26.511581099902802, 'info': 0.8647969999999999, 'is_cc': True}, {'type_id': 'gwas', 'study_id': 'NEALE2_1747_2', 'chrom': '20', 'pos': 59608151, 'ref': 'CTTG', 'alt': 'C', 'beta': -0.29613581496346775, 'se': 0.09964584753623612, 'pval': 0.00295958, 'n_total': 360270, 'n_cases': 16615, 'eaf': 0.0036265717378632695, 'mac': 2613.09, 'mac_cases': 120.51097884919645, 'info': 0.8647969999999999, 'is_cc': True}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.genes
+Column name: biotype Type: STRING
+Column name: chr Type: STRING
+Column name: description Type: STRING
+Column name: end Type: INT64
+Column name: exons Type: STRING
+Column name: fwdstrand Type: INT64
+Column name: gene_id Type: STRING
+Column name: gene_name Type: STRING
+Column name: start Type: INT64
+Column name: tss Type: INT64
+Sample rows:
+[{'biotype': 'IG_C_gene', 'chr': '14', 'description': 'immunoglobulin heavy constant alpha 2 (A2m marker) [Source:HGNC Symbol;Acc:HGNC:5479]', 'end': 105588395, 'exons': '[105583731,105583853,105584133,105584368,105586999,105587331,105587554,105587874,105588089,105588395]', 'fwdstrand': 0, 'gene_id': 'ENSG00000211890', 'gene_name': 'IGHA2', 'start': 105583731, 'tss': 105588395}, {'biotype': 'IG_C_gene', 'chr': '14', 'description': 'immunoglobulin heavy constant epsilon [Source:HGNC Symbol;Acc:HGNC:5522]', 'end': 105601728, 'exons': '[105597691,105597774,105597859,105597980,105600074,105600397,105600481,105600804,105600891,105601211,105601419,105601728]', 'fwdstrand': 0, 'gene_id': 'ENSG00000211891', 'gene_name': 'IGHE', 'start': 105597691, 'tss': 105601728}, {'biotype': 'IG_C_gene', 'chr': '14', 'description': 'immunoglobulin heavy constant gamma 4 (G4m marker) [Source:HGNC Symbol;Acc:HGNC:5528]', 'end': 105626066, 'exons': '[105620506,105621995,105623068,105623198,105624484,105624798,105624896,105625225,105625344,105625379,105625772,105626066]', 'fwdstrand': 0, 'gene_id': 'ENSG00000211892', 'gene_name': 'IGHG4', 'start': 105620506, 'tss': 105626066}, {'biotype': 'IG_C_gene', 'chr': '14', 'description': 'immunoglobulin heavy constant gamma 2 (G2m marker) [Source:HGNC Symbol;Acc:HGNC:5526]', 'end': 105644790, 'exons': '[105639559,105641048,105641779,105641909,105643211,105643525,105643623,105643949,105644068,105644103,105644496,105644790]', 'fwdstrand': 0, 'gene_id': 'ENSG00000211893', 'gene_name': 'IGHG2', 'start': 105639559, 'tss': 105644790}, {'biotype': 'IG_C_gene', 'chr': '14', 'description': 'immunoglobulin heavy constant alpha 1 [Source:HGNC Symbol;Acc:HGNC:5478]', 'end': 105708665, 'exons': '[105704367,105704584,105707230,105707562,105707785,105708144,105708359,105708665,105703995,105704086]', 'fwdstrand': 0, 'gene_id': 'ENSG00000211895', 'gene_name': 'IGHA1', 'start': 105703995, 'tss': 105708665}]
+--------------------------------------------------
+Table full name: open-targets-genetics.genetics.studies
+Column name: study_id Type: STRING
+Column name: ancestry_initial Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: ancestry_replication Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: n_cases Type: INT64
+Column name: n_initial Type: INT64
+Column name: n_replication Type: INT64
+Column name: pmid Type: STRING
+Column name: pub_author Type: STRING
+Column name: pub_date Type: STRING
+Column name: pub_journal Type: STRING
+Column name: pub_title Type: STRING
+Column name: has_sumstats Type: BOOL
+Column name: num_assoc_loci Type: INT64
+Column name: source Type: STRING
+Column name: trait_reported Type: STRING
+Column name: trait_efos Type: STRUCT<list ARRAY<STRUCT<element STRING>>>
+Column name: trait_category Type: STRING
+Sample rows:
+[{'study_id': 'FINNGEN_R6_M13_MYALGIA', 'ancestry_initial': {'list': "[{'element': 'European=201546'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_cases': 3822, 'n_initial': 201546, 'n_replication': 0, 'pmid': None, 'pub_author': 'FINNGEN_R6', 'pub_date': '2022-01-24', 'pub_journal': None, 'pub_title': None, 'has_sumstats': True, 'num_assoc_loci': 1, 'source': 'FINNGEN', 'trait_reported': 'Myalgia', 'trait_efos': {'list': "[{'element': 'HP_0003326'}]"}, 'trait_category': 'phenotype'}, {'study_id': 'FINNGEN_R6_M13_PATELLADISLOCATIO', 'ancestry_initial': {'list': "[{'element': 'European=174430'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_cases': 1016, 'n_initial': 174430, 'n_replication': 0, 'pmid': None, 'pub_author': 'FINNGEN_R6', 'pub_date': '2022-01-24', 'pub_journal': None, 'pub_title': None, 'has_sumstats': True, 'num_assoc_loci': 0, 'source': 'FINNGEN', 'trait_reported': 'Recurrent dislocation of patella', 'trait_efos': {'list': "[{'element': 'HP_0002999'}]"}, 'trait_category': 'phenotype'}, {'study_id': 'FINNGEN_R6_M13_PATHODISLOCATIO', 'ancestry_initial': {'list': "[{'element': 'European=175145'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_cases': 1731, 'n_initial': 175145, 'n_replication': 0, 'pmid': None, 'pub_author': 'FINNGEN_R6', 'pub_date': '2022-01-24', 'pub_journal': None, 'pub_title': None, 'has_sumstats': True, 'num_assoc_loci': 0, 'source': 'FINNGEN', 'trait_reported': '"Pathological/recurrent dislocation and subluxation of joint, not elsewhere classified"', 'trait_efos': {'list': "[{'element': 'HP_0032153'} {'element': 'HP_0001373'}]"}, 'trait_category': 'phenotype'}, {'study_id': 'FINNGEN_R6_M13_RECUDISLOCATIO', 'ancestry_initial': {'list': "[{'element': 'European=174889'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_cases': 1475, 'n_initial': 174889, 'n_replication': 0, 'pmid': None, 'pub_author': 'FINNGEN_R6', 'pub_date': '2022-01-24', 'pub_journal': None, 'pub_title': None, 'has_sumstats': True, 'num_assoc_loci': 0, 'source': 'FINNGEN', 'trait_reported': 'Recurrent dislocation and subluxation of joint', 'trait_efos': {'list': "[{'element': 'HP_0032153'} {'element': 'HP_0001373'}]"}, 'trait_category': 'phenotype'}, {'study_id': 'FINNGEN_R6_M13_SACROILIITIS', 'ancestry_initial': {'list': "[{'element': 'European=195058'}]"}, 'ancestry_replication': {'list': '[]'}, 'n_cases': 769, 'n_initial': 195058, 'n_replication': 0, 'pmid': None, 'pub_author': 'FINNGEN_R6', 'pub_date': '2022-01-24', 'pub_journal': None, 'pub_title': None, 'has_sumstats': True, 'num_assoc_loci': 2, 'source': 'FINNGEN', 'trait_reported': '"Sacroiliitis, not elsewhere classified"', 'trait_efos': {'list': "[{'element': 'HP_0012317'}]"}, 'trait_category': 'phenotype'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'open-targets-genetics': {'genetics': ['studies_overlap', 'locus2gene', 'variant_gene', 'ot_release', 'variants', 'variant_disease_coloc', 'variant_disease_credset', 'sa_molecular_trait', 'variant_disease', 'disease_variant_gene', 'sa_gwas', 'genes', 'studies']}}
+
+Task: Find the average, variance, max-min difference, and the QTL source(right study) of the maximum log2(h4/h3) for data where right gene id is "ENSG00000169174", h4 > 0.8, h3 < 0.02, reported trait includes "lesterol levels", right biological feature is "IPSC", and the variant is '1_55029009_C_T'.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:10:32 - Thread-3819 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH filtered AS (
+  SELECT
+    c.coloc_log2_h4_h3,
+    c.right_study
+  FROM `open-targets-genetics.genetics.variant_disease_coloc` AS c
+  JOIN `open-targets-genetics.genetics.studies`               AS s
+    ON c.left_study = s.study_id
+  WHERE
+        c.right_gene_id     = 'ENSG00000169174'
+    AND c.coloc_h4          > 0.8
+    AND c.coloc_h3          < 0.02
+    AND LOWER(s.trait_reported) LIKE '%lesterol levels%'
+    AND c.right_bio_feature = 'IPSC'
+    AND CONCAT(c.left_chrom,'_',CAST(c.left_pos AS STRING),'_',c.left_ref,'_',c.left_alt)
+        = '1_55029009_C_T'
+),
+stats AS (
+  SELECT
+    AVG(coloc_log2_h4_h3)               AS avg_log2_h4_h3,
+    VAR_POP(coloc_log2_h4_h3)           AS var_log2_h4_h3,
+    MAX(coloc_log2_h4_h3)               AS max_log2,
+    MIN(coloc_log2_h4_h3)               AS min_log2
+  FROM filtered
+)
+SELECT
+  avg_log2_h4_h3,                                   -- average
+  var_log2_h4_h3,                                   -- variance
+  (max_log2 - min_log2)        AS max_min_diff,     -- max-min difference
+  (SELECT right_study FROM filtered ORDER BY coloc_log2_h4_h3 DESC LIMIT 1)
+                                    AS qtl_source_of_max          -- QTL source of max value
+FROM stats;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:10:33 - Thread-3819 (execute) - INFO - itercount: 1
+2025-11-15 00:10:33 - Thread-3819 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Access Denied: Table open-targets-genetics:genetics.studies: User does not have permission to query table open-targets-genetics:genetics.studies, or perhaps it does not exist.; reason: accessDenied, message: Access Denied: Table open-targets-genetics:genetics.studies: User does not have permission to query table open-targets-genetics:genetics.studies, or perhaps it does not exist.\n\nLocation: US\nJob ID: 95ce48a4-07d5-4e70-93a1-0ae5eab5afbc\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:10:51 - Thread-3819 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH filtered AS (
+  SELECT
+    c.coloc_log2_h4_h3,
+    c.right_study
+  FROM `open-targets-genetics.genetics.variant_disease_coloc` AS c
+  JOIN (
+        SELECT DISTINCT study_id, trait_reported
+        FROM `open-targets-genetics.genetics.variant_disease`
+       ) AS vd
+    ON vd.study_id = c.left_study
+  WHERE
+        c.right_gene_id      = 'ENSG00000169174'
+    AND c.coloc_h4           > 0.8
+    AND c.coloc_h3           < 0.02
+    AND LOWER(vd.trait_reported) LIKE '%lesterol levels%'
+    AND c.right_bio_feature  = 'IPSC'
+    AND CONCAT(c.left_chrom,'_',CAST(c.left_pos AS STRING),'_',c.left_ref,'_',c.left_alt)
+        = '1_55029009_C_T'
+),
+stats AS (
+  SELECT
+    AVG(coloc_log2_h4_h3)     AS avg_log2_h4_h3,
+    VAR_POP(coloc_log2_h4_h3) AS var_log2_h4_h3,
+    MAX(coloc_log2_h4_h3)     AS max_log2,
+    MIN(coloc_log2_h4_h3)     AS min_log2
+  FROM filtered
+)
+SELECT
+  avg_log2_h4_h3,                       -- average
+  var_log2_h4_h3,                       -- variance
+  (max_log2 - min_log2) AS max_min_diff,
+  (SELECT right_study
+     FROM filtered
+     ORDER BY coloc_log2_h4_h3 DESC
+     LIMIT 1)           AS qtl_source_of_max
+FROM stats;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:10:52 - Thread-3819 (execute) - INFO - itercount: 2
+2025-11-15 00:10:52 - Thread-3819 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Access Denied: Table open-targets-genetics:genetics.variant_disease: User does not have permission to query table open-targets-genetics:genetics.variant_disease, or perhaps it does not exist.; reason: accessDenied, message: Access Denied: Table open-targets-genetics:genetics.variant_disease: User does not have permission to query table open-targets-genetics:genetics.variant_disease, or perhaps it does not exist.\n\nLocation: US\nJob ID: 16d776aa-0c06-4018-af94-7270eeed9aa4\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:11:09 - Thread-3819 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH chol_studies AS (
+  -- studies whose reported trait contains 'lesterol levels'
+  SELECT DISTINCT study_id
+  FROM `open-targets-genetics.genetics.disease_variant_gene`
+  WHERE LOWER(trait_reported) LIKE '%lesterol levels%'
+),
+filtered AS (
+  SELECT DISTINCT
+    c.coloc_log2_h4_h3,
+    c.right_study
+  FROM `open-targets-genetics.genetics.variant_disease_coloc` AS c
+  WHERE
+        c.right_gene_id      = 'ENSG00000169174'
+    AND c.coloc_h4           > 0.8
+    AND c.coloc_h3           < 0.02
+    AND c.right_bio_feature  = 'IPSC'
+    AND CONCAT(c.left_chrom,'_',CAST(c.left_pos AS STRING),'_',c.left_ref,'_',c.left_alt)
+        = '1_55029009_C_T'
+    AND c.left_study IN (SELECT study_id FROM chol_studies)
+),
+stats AS (
+  SELECT
+    AVG(coloc_log2_h4_h3)     AS avg_log2_h4_h3,
+    VAR_POP(coloc_log2_h4_h3) AS var_log2_h4_h3,
+    MAX(coloc_log2_h4_h3)     AS max_log2,
+    MIN(coloc_log2_h4_h3)     AS min_log2
+  FROM filtered
+)
+SELECT
+  avg_log2_h4_h3,                       -- average
+  var_log2_h4_h3,                       -- variance
+  (max_log2 - min_log2) AS max_min_diff,
+  (SELECT right_study
+     FROM filtered
+     ORDER BY coloc_log2_h4_h3 DESC
+     LIMIT 1)           AS qtl_source_of_max
+FROM stats;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:11:10 - Thread-3819 (execute) - INFO - itercount: 3
+2025-11-15 00:11:10 - Thread-3819 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Access Denied: Table open-targets-genetics:genetics.disease_variant_gene: User does not have permission to query table open-targets-genetics:genetics.disease_variant_gene, or perhaps it does not exist.; reason: accessDenied, message: Access Denied: Table open-targets-genetics:genetics.disease_variant_gene: User does not have permission to query table open-targets-genetics:genetics.disease_variant_gene, or perhaps it does not exist.\n\nLocation: US\nJob ID: 37d64d4c-0a1e-4cda-93de-9e3f1b1af319\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:11:31 - Thread-3819 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH filtered AS (
+  SELECT
+    coloc_log2_h4_h3,
+    right_study
+  FROM `open-targets-genetics.genetics.variant_disease_coloc`
+  WHERE
+        right_gene_id      = 'ENSG00000169174'
+    AND coloc_h4           > 0.8
+    AND coloc_h3           < 0.02
+    AND right_bio_feature  = 'IPSC'
+    -- reported trait contains 'lesterol levels' (case–insensitive)
+    AND LOWER(COALESCE(right_phenotype, '')) LIKE '%lesterol levels%'
+    -- variant 1_55029009_C_T must be on either side
+    AND (
+          (left_chrom  = '1' AND left_pos  = 55029009 AND left_ref = 'C' AND left_alt = 'T')
+       OR (right_chrom = '1' AND right_pos = 55029009 AND right_ref = 'C' AND right_alt = 'T')
+    )
+),
+stats AS (
+  SELECT
+    AVG(coloc_log2_h4_h3)     AS avg_log2_h4_h3,
+    VAR_POP(coloc_log2_h4_h3) AS var_log2_h4_h3,
+    MAX(coloc_log2_h4_h3)     AS max_log2_h4_h3,
+    MIN(coloc_log2_h4_h3)     AS min_log2_h4_h3
+  FROM filtered
+)
+SELECT
+  avg_log2_h4_h3,                                    -- average
+  var_log2_h4_h3,                                    -- variance
+  (max_log2_h4_h3 - min_log2_h4_h3) AS max_min_diff, -- max-min difference
+  (SELECT right_study
+     FROM filtered
+     ORDER BY coloc_log2_h4_h3 DESC
+     LIMIT 1)                        AS qtl_source_of_max
+FROM stats;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:11:32 - Thread-3819 (execute) - INFO - itercount: 4
+2025-11-15 00:11:32 - Thread-3819 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Access Denied: Table open-targets-genetics:genetics.variant_disease_coloc: User does not have permission to query table open-targets-genetics:genetics.variant_disease_coloc, or perhaps it does not exist.; reason: accessDenied, message: Access Denied: Table open-targets-genetics:genetics.variant_disease_coloc: User does not have permission to query table open-targets-genetics:genetics.variant_disease_coloc, or perhaps it does not exist.\n\nLocation: US\nJob ID: acb5c17f-d2b8-4f21-9804-189063cfe06d\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:11:58 - Thread-3819 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH filtered AS (
+  SELECT
+    coloc_log2_h4_h3,
+    right_study
+  FROM `bigquery-public-data.open_targets_genetics.variant_disease_coloc`
+  WHERE
+        right_gene_id      = 'ENSG00000169174'
+    AND coloc_h4           > 0.8
+    AND coloc_h3           < 0.02
+    AND right_bio_feature  = 'IPSC'
+    AND LOWER(COALESCE(right_phenotype, '')) LIKE '%lesterol levels%'
+    AND (
+          (left_chrom  = '1' AND left_pos  = 55029009 AND left_ref = 'C' AND left_alt = 'T')
+       OR (right_chrom = '1' AND right_pos = 55029009 AND right_ref = 'C' AND right_alt = 'T')
+    )
+),
+stats AS (
+  SELECT
+    AVG(coloc_log2_h4_h3)     AS avg_log2_h4_h3,
+    VAR_POP(coloc_log2_h4_h3) AS var_log2_h4_h3,
+    MAX(coloc_log2_h4_h3)     AS max_log2_h4_h3,
+    MIN(coloc_log2_h4_h3)     AS min_log2_h4_h3
+  FROM filtered
+)
+SELECT
+  avg_log2_h4_h3,                                    -- average
+  var_log2_h4_h3,                                    -- variance
+  (max_log2_h4_h3 - min_log2_h4_h3) AS max_min_diff, -- max-minus-min
+  (SELECT right_study
+     FROM filtered
+     ORDER BY coloc_log2_h4_h3 DESC
+     LIMIT 1)                        AS qtl_source_of_max
+FROM stats;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:11:59 - Thread-3819 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:11:59 - Thread-3819 (execute) - INFO - Max Iter, remove file

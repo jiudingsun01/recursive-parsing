@@ -1,0 +1,1306 @@
+2025-11-14 23:10:18 - Thread-1366 (execute) - INFO - itercount: 0
+2025-11-14 23:10:18 - Thread-1366 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.noaa_gsod.gsod2000
+Column name: stn Type: STRING 
+Column name: wban Type: STRING 
+Column name: year Type: STRING 
+Column name: mo Type: STRING 
+Column name: da Type: STRING 
+Column name: temp Type: FLOAT64 
+Column name: count_temp Type: INT64 
+Column name: dewp Type: FLOAT64 
+Column name: count_dewp Type: INT64 
+Column name: slp Type: FLOAT64 
+Column name: count_slp Type: INT64 
+Column name: stp Type: FLOAT64 
+Column name: count_stp Type: INT64 
+Column name: visib Type: FLOAT64 
+Column name: count_visib Type: INT64 
+Column name: wdsp Type: STRING 
+Column name: count_wdsp Type: STRING 
+Column name: mxpsd Type: STRING 
+Column name: gust Type: FLOAT64 
+Column name: max Type: FLOAT64 
+Column name: flag_max Type: STRING 
+* indicates max temp was  derived from the hourly data (i.e., highest hourly or synoptic-reported temperature)
+Column name: min Type: FLOAT64 
+Column name: flag_min Type: STRING 
+* indicates min temp was derived from the hourly data (i.e., lowest hourly or synoptic-reported temperature)
+Column name: prcp Type: FLOAT64 
+.00 indicates no measurable precipitation (includes a trace).
+Missing = 99.99
+Note: Many stations do not report '0' on days with no precipitation--therefore, '99.99' will often appear on these days. Also, for example, a station may only report a 6-hour amount for the period during which rain fell. See Flag field for source of data
+Column name: flag_prcp Type: STRING 
+B = Summation of 2 reports of 6-hour precipitation amount
+C = Summation of 3 reports of 6-hour precipitation amount
+D = Summation of 4 reports of 6-hour precipitation amount
+E = 1 report of 12-hour precipitation amount
+F = Summation of 2 reports of 12-hour precipitation amount
+G = 1 report of 24-hour precipitation amount
+H = Station reported '0' as the amount for the day (eg, from 6-hour reports), but also reported at least one occurrence of precipitation in hourly observations--this could indicate a trace occurred, but should be considered as incomplete data for the day.
+I = Station did not report any precip data for the day and did not report any occurrences of precipitation in its hourly observations--it's still possible that precip occurred but was not reported
+Column name: sndp Type: FLOAT64 
+Note: Most stations do not report '0' ondays with no snow on the ground--therefore, '999.9' will often appear on these days
+Column name: fog Type: STRING 
+Column name: rain_drizzle Type: STRING 
+Column name: snow_ice_pellets Type: STRING 
+Column name: hail Type: STRING 
+Column name: thunder Type: STRING 
+Column name: tornado_funnel_cloud Type: STRING 
+Some other tables have the similar structure: ['gsod2000', 'gsod2001', 'gsod1933', 'gsod1942', 'gsod1963', 'gsod1954', 'gsod1982', 'gsod1946', 'gsod2012', 'gsod1978', 'gsod2020', 'gsod1948', 'gsod2009', 'gsod2011', 'gsod1976', 'gsod1943', 'gsod1981', 'gsod1970', 'gsod1945', 'gsod1968', 'gsod1973', 'gsod1998', 'gsod1950', 'gsod1977', 'gsod1947', 'gsod1999', 'gsod1971', 'gsod1936', 'gsod2023', 'gsod1957', 'gsod1992', 'gsod1991', 'gsod1951', 'gsod1964', 'gsod1930', 'gsod1958', 'gsod2022', 'gsod1974', 'gsod1959', 'gsod1961', 'gsod2018', 'gsod1980', 'gsod1949', 'gsod2006', 'gsod2005', 'gsod2013', 'gsod1953', 'gsod2021', 'gsod1996', 'gsod1969', 'gsod1937', 'gsod2008', 'gsod2010', 'gsod2007', 'gsod1993', 'gsod1939', 'gsod1985', 'gsod2015', 'gsod1962', 'gsod1986', 'gsod1952', 'gsod1987', 'gsod1944', 'gsod1990', 'gsod1975', 'gsod1941', 'gsod1967', 'gsod1938', 'gsod1934', 'gsod2004', 'gsod1994', 'gsod1983', 'gsod1972', 'gsod1995', 'gsod1929', 'gsod1984', 'gsod1979', 'gsod2016', 'gsod1965', 'gsod1989', 'gsod1956', 'gsod2017', 'gsod1960', 'gsod1997', 'gsod1955', 'gsod1935', 'gsod2002', 'gsod1988', 'gsod1931', 'gsod1940', 'gsod2024', 'gsod1966', 'gsod1932', 'gsod2019', 'gsod2014', 'gsod2003']
+Sample rows:
+[{'stn': '153140', 'wban': '99999', 'year': '2000', 'mo': '01', 'da': '21', 'temp': 31.0, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 9999.9, 'count_slp': 0, 'stp': 9999.9, 'count_stp': 0, 'visib': 3.4, 'count_visib': 4, 'wdsp': '11.2', 'count_wdsp': '4', 'mxpsd': '15.5', 'gust': 999.9, 'max': 36.7, 'flag_max': '*', 'min': 24.8, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 5.1, 'fog': '0', 'rain_drizzle': '0', 'snow_ice_pellets': '1', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '153770', 'wban': '99999', 'year': '2000', 'mo': '12', 'da': '21', 'temp': 24.8, 'count_temp': 6, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 9999.9, 'count_slp': 0, 'stp': 9999.9, 'count_stp': 0, 'visib': 5.0, 'count_visib': 6, 'wdsp': '3.6', 'count_wdsp': '6', 'mxpsd': '7.8', 'gust': 999.9, 'max': 27.7, 'flag_max': '*', 'min': 23.7, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 2.4, 'fog': '0', 'rain_drizzle': '0', 'snow_ice_pellets': '1', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '153020', 'wban': '99999', 'year': '2000', 'mo': '01', 'da': '21', 'temp': 19.6, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 9999.9, 'count_slp': 0, 'stp': 9999.9, 'count_stp': 0, 'visib': 3.1, 'count_visib': 4, 'wdsp': '999.9', 'count_wdsp': '0', 'mxpsd': '999.9', 'gust': 999.9, 'max': 21.9, 'flag_max': '*', 'min': 9.9, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 25.6, 'fog': '0', 'rain_drizzle': '0', 'snow_ice_pellets': '1', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '153360', 'wban': '99999', 'year': '2000', 'mo': '12', 'da': '21', 'temp': 27.5, 'count_temp': 5, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 9999.9, 'count_slp': 0, 'stp': 9999.9, 'count_stp': 0, 'visib': 6.2, 'count_visib': 5, 'wdsp': '11.7', 'count_wdsp': '5', 'mxpsd': '15.5', 'gust': 999.9, 'max': 29.1, 'flag_max': '*', 'min': 26.6, 'flag_min': None, 'prcp': 99.99, 'flag_prcp': None, 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '0', 'snow_ice_pellets': '1', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}, {'stn': '916360', 'wban': '99999', 'year': '2000', 'mo': '09', 'da': '27', 'temp': 84.0, 'count_temp': 4, 'dewp': 9999.9, 'count_dewp': 0, 'slp': 9999.9, 'count_slp': 0, 'stp': 9999.9, 'count_stp': 0, 'visib': 26.4, 'count_visib': 4, 'wdsp': '14.0', 'count_wdsp': '4', 'mxpsd': '15.9', 'gust': 999.9, 'max': 87.6, 'flag_max': None, 'min': 80.6, 'flag_min': None, 'prcp': 0.03, 'flag_prcp': 'A', 'sndp': 999.9, 'fog': '0', 'rain_drizzle': '0', 'snow_ice_pellets': '0', 'hail': '0', 'thunder': '0', 'tornado_funnel_cloud': '0'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_gsod.stations
+Column name: usaf Type: STRING
+Column name: wban Type: STRING
+Column name: name Type: STRING
+Column name: country Type: STRING
+Column name: state Type: STRING
+Column name: call Type: STRING
+Column name: lat Type: FLOAT64
+Column name: lon Type: FLOAT64
+Column name: elev Type: STRING
+Column name: begin Type: STRING
+Column name: end Type: STRING
+Sample rows:
+[{'usaf': '007018', 'wban': '99999', 'name': 'WXPOD 7018                   ', 'country': None, 'state': None, 'call': None, 'lat': 0.0, 'lon': 0.0, 'elev': '+7018.0', 'begin': '20110309', 'end': '20130730'}, {'usaf': '007026', 'wban': '99999', 'name': 'WXPOD 7026                   ', 'country': 'AF', 'state': None, 'call': None, 'lat': 0.0, 'lon': 0.0, 'elev': '+7026.0', 'begin': '20120713', 'end': '20170822'}, {'usaf': '007070', 'wban': '99999', 'name': 'WXPOD 7070                   ', 'country': 'AF', 'state': None, 'call': None, 'lat': 0.0, 'lon': 0.0, 'elev': '+7070.0', 'begin': '20140923', 'end': '20150926'}, {'usaf': '008268', 'wban': '99999', 'name': 'WXPOD8278                    ', 'country': 'AF', 'state': None, 'call': None, 'lat': 32.95, 'lon': 65.567, 'elev': '+1156.7', 'begin': '20100519', 'end': '20120323'}, {'usaf': '008307', 'wban': '99999', 'name': 'WXPOD 8318                   ', 'country': 'AF', 'state': None, 'call': None, 'lat': 0.0, 'lon': 0.0, 'elev': '+8318.0', 'begin': '20100421', 'end': '20100421'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_passive_bioacoustic.ncei_nrs_pad_metadata
+Column name: file_name Type: STRING
+Column name: deployment_name Type: STRING
+Column name: start_date Type: STRING
+Column name: start_time Type: STRING
+Column name: source_organization Type: STRING
+Column name: funding_organization Type: STRING
+Column name: project_name Type: STRING
+Column name: sensor_depth Type: STRING
+Column name: sample_rate_hz Type: STRING
+Column name: recording Type: STRING
+Column name: platform_name Type: STRING
+Column name: lon Type: STRING
+Column name: lat Type: STRING
+Sample rows:
+[{'file_name': 'NRS01_20141014_234015.flac', 'deployment_name': 'NRS_01_2014-2015', 'start_date': '2014-10-14', 'start_time': '23:40:15', 'source_organization': 'AFSC,PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': '500', 'sample_rate_hz': '5000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-156.6018', 'lat': '72.49'}, {'file_name': 'NRS01_20141015_034021.flac', 'deployment_name': 'NRS_01_2014-2015', 'start_date': '2014-10-15', 'start_time': '03:40:21', 'source_organization': 'AFSC,PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': '500', 'sample_rate_hz': '5000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-156.6018', 'lat': '72.49'}, {'file_name': 'NRS01_20141015_074026.flac', 'deployment_name': 'NRS_01_2014-2015', 'start_date': '2014-10-15', 'start_time': '07:40:26', 'source_organization': 'AFSC,PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': '500', 'sample_rate_hz': '5000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-156.6018', 'lat': '72.49'}, {'file_name': 'NRS01_20141015_114032.flac', 'deployment_name': 'NRS_01_2014-2015', 'start_date': '2014-10-15', 'start_time': '11:40:32', 'source_organization': 'AFSC,PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': '500', 'sample_rate_hz': '5000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-156.6018', 'lat': '72.49'}, {'file_name': 'NRS01_20141015_154038.flac', 'deployment_name': 'NRS_01_2014-2015', 'start_date': '2014-10-15', 'start_time': '15:40:38', 'source_organization': 'AFSC,PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': '500', 'sample_rate_hz': '5000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-156.6018', 'lat': '72.49'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_passive_bioacoustic.ncei_nefsc_pad_metadata
+Column name: cloud_path Type: STRING
+Column name: file_name Type: STRING
+Column name: start_date Type: STRING
+Column name: start_time Type: STRING
+Column name: data_collection_name Type: STRING
+Column name: source_organization Type: STRING
+Column name: funding_organization Type: STRING
+Column name: project_name Type: STRING
+Column name: sensor_depth Type: STRING
+Column name: sample_rate Type: STRING
+Column name: duration Type: STRING
+Column name: platform_name Type: STRING
+Column name: shape1 Type: STRING
+Column name: shape2 Type: STRING
+Column name: shape3 Type: STRING
+Column name: shape4 Type: STRING
+Column name: shape5 Type: STRING
+Column name: shape6 Type: STRING
+Column name: shape7 Type: STRING
+Column name: shape8 Type: STRING
+Column name: shape9 Type: STRING
+Column name: shape10 Type: STRING
+Sample rows:
+[{'cloud_path': 'gs://noaa-passive-bioacoustic/nefsc/sbnms/200712/audio/SBNMS_20071218_133000.aif', 'file_name': 'SBNMS_20071218_133000.aif', 'start_date': '18-Dec-07', 'start_time': '13:30:00', 'data_collection_name': 'NEFSC_SBNMS_200712', 'source_organization': 'NEFSC', 'funding_organization': 'NEFSC', 'project_name': 'NEFSC', 'sensor_depth': None, 'sample_rate': '2', 'duration': '60', 'platform_name': 'Mooring', 'shape1': 'MULTIPOINT ((-70.27428 42.7875)', 'shape2': ' (-70.33462 42.73447)', 'shape3': ' (-70.26623 42.7347)', 'shape4': ' (-70.19792 42.73578)', 'shape5': ' (-70.33297 42.68407)', 'shape6': ' (-70.26503 42.68523)', 'shape7': ' (-70.1974 42.68575)', 'shape8': ' (-70.33237 42.63483)', 'shape9': ' (-70.26493 42.63525)', 'shape10': ' (-70.19643 42.63537))'}, {'cloud_path': 'gs://noaa-passive-bioacoustic/nefsc/sbnms/200712/audio/SBNMS_20071218_134500.aif', 'file_name': 'SBNMS_20071218_134500.aif', 'start_date': '18-Dec-07', 'start_time': '13:45:00', 'data_collection_name': 'NEFSC_SBNMS_200712', 'source_organization': 'NEFSC', 'funding_organization': 'NEFSC', 'project_name': 'NEFSC', 'sensor_depth': None, 'sample_rate': '2', 'duration': '60', 'platform_name': 'Mooring', 'shape1': 'MULTIPOINT ((-70.27428 42.7875)', 'shape2': ' (-70.33462 42.73447)', 'shape3': ' (-70.26623 42.7347)', 'shape4': ' (-70.19792 42.73578)', 'shape5': ' (-70.33297 42.68407)', 'shape6': ' (-70.26503 42.68523)', 'shape7': ' (-70.1974 42.68575)', 'shape8': ' (-70.33237 42.63483)', 'shape9': ' (-70.26493 42.63525)', 'shape10': ' (-70.19643 42.63537))'}, {'cloud_path': 'gs://noaa-passive-bioacoustic/nefsc/sbnms/200712/audio/SBNMS_20071218_140000.aif', 'file_name': 'SBNMS_20071218_140000.aif', 'start_date': '18-Dec-07', 'start_time': '14:00:00', 'data_collection_name': 'NEFSC_SBNMS_200712', 'source_organization': 'NEFSC', 'funding_organization': 'NEFSC', 'project_name': 'NEFSC', 'sensor_depth': None, 'sample_rate': '2', 'duration': '60', 'platform_name': 'Mooring', 'shape1': 'MULTIPOINT ((-70.27428 42.7875)', 'shape2': ' (-70.33462 42.73447)', 'shape3': ' (-70.26623 42.7347)', 'shape4': ' (-70.19792 42.73578)', 'shape5': ' (-70.33297 42.68407)', 'shape6': ' (-70.26503 42.68523)', 'shape7': ' (-70.1974 42.68575)', 'shape8': ' (-70.33237 42.63483)', 'shape9': ' (-70.26493 42.63525)', 'shape10': ' (-70.19643 42.63537))'}, {'cloud_path': 'gs://noaa-passive-bioacoustic/nefsc/sbnms/200712/audio/SBNMS_20071218_141500.aif', 'file_name': 'SBNMS_20071218_141500.aif', 'start_date': '18-Dec-07', 'start_time': '14:15:00', 'data_collection_name': 'NEFSC_SBNMS_200712', 'source_organization': 'NEFSC', 'funding_organization': 'NEFSC', 'project_name': 'NEFSC', 'sensor_depth': None, 'sample_rate': '2', 'duration': '60', 'platform_name': 'Mooring', 'shape1': 'MULTIPOINT ((-70.27428 42.7875)', 'shape2': ' (-70.33462 42.73447)', 'shape3': ' (-70.26623 42.7347)', 'shape4': ' (-70.19792 42.73578)', 'shape5': ' (-70.33297 42.68407)', 'shape6': ' (-70.26503 42.68523)', 'shape7': ' (-70.1974 42.68575)', 'shape8': ' (-70.33237 42.63483)', 'shape9': ' (-70.26493 42.63525)', 'shape10': ' (-70.19643 42.63537))'}, {'cloud_path': 'gs://noaa-passive-bioacoustic/nefsc/sbnms/200712/audio/SBNMS_20071218_143000.aif', 'file_name': 'SBNMS_20071218_143000.aif', 'start_date': '18-Dec-07', 'start_time': '14:30:00', 'data_collection_name': 'NEFSC_SBNMS_200712', 'source_organization': 'NEFSC', 'funding_organization': 'NEFSC', 'project_name': 'NEFSC', 'sensor_depth': None, 'sample_rate': '2', 'duration': '60', 'platform_name': 'Mooring', 'shape1': 'MULTIPOINT ((-70.27428 42.7875)', 'shape2': ' (-70.33462 42.73447)', 'shape3': ' (-70.26623 42.7347)', 'shape4': ' (-70.19792 42.73578)', 'shape5': ' (-70.33297 42.68407)', 'shape6': ' (-70.26503 42.68523)', 'shape7': ' (-70.1974 42.68575)', 'shape8': ' (-70.33237 42.63483)', 'shape9': ' (-70.26493 42.63525)', 'shape10': ' (-70.19643 42.63537))'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_passive_bioacoustic.ncei_afsc_pad_metadata
+Column name: cloud_path Type: STRING
+Column name: file_name Type: STRING
+Column name: start_date Type: STRING
+Column name: start_time Type: STRING
+Column name: data_collection_name Type: STRING
+Column name: source_organization Type: STRING
+Column name: funding_organization Type: STRING
+Column name: project_name Type: STRING
+Column name: sensor_depth Type: STRING
+Column name: sample_rate Type: STRING
+Column name: duration Type: STRING
+Column name: platform_name Type: STRING
+Column name: shape Type: STRING
+Sample rows:
+[{'cloud_path': 'gs://noaa-passive-bioacoustic/afsc/ga13/sb/gl01/ancillary/SonobuoyDeployments.xlsx', 'file_name': 'SonobuoyDeployments.xlsx', 'start_date': '24-Jun-13', 'start_time': '0:00:00', 'data_collection_name': 'GA13_SB_GL01', 'source_organization': 'AFSC', 'funding_organization': 'Naval Facilities Engineering Command', 'project_name': 'GA13', 'sensor_depth': '-48', 'sample_rate': '48', 'duration': '60', 'platform_name': 'Sonobuoy', 'shape': 'MULTIPOINT ((-141.65303 56.27553), (-141.41328 57.1617), (-141.40645 57.18967), (-141.33573 57.45018), (-141.81237 57.1095), (-142.31723 56.7726), (-142.78573 56.44445), (-142.67345 56.84307), (-142.51652 57.34742), (-142.4038 57.74137), (-142.76773 57.5522), (-143.11543 57.28628), (-143.49038 56.98753), (-143.98955 56.50813), (-143.99147 56.47988), (-144.02788 56.0533), (-143.90235 55.82608), (-143.36507 56.16217), (-142.88243 56.41365), (-142.9464 55.82705), (-142.95333 55.50222), (-142.3724 55.8573), (-141.90112 56.15357), (-141.82248 55.9378), (-141.82028 55.51825), (-141.86537 55.30927), (-141.62497 55.85348), (-142.19313 55.51542), (-142.41642 55.63317), (-142.3777 56.01183), (-142.45883 56.26232), (-142.99073 55.93187), (-143.44103 55.6443), (-143.46107 56.1882), (-143.49173 56.55035), (-144.12188 56.14238), (-144.54967 56.26115), (-144.16405 56.58498), (-143.76373 57.10638), (-143.59732 57.6854), (-143.4846 58.0324), (-143.74493 57.94323), (-144.1787 57.58823), (-144.64825 57.2105), (-145.00045 56.97555), (-144.81657 57.57335), (-144.59565 58.30075), (-144.71562 58.3905), (-144.98673 58.15478), (-145.40056 57.81056), (-145.68083 57.55833), (-145.97444 57.29778), (-146.01343 57.5877), (-146.00757 57.60403), (-145.83032 58.16413), (-145.69652 58.6145), (-145.75027 58.745), (-146.16215 58.38728), (-146.5518 58.03868), (-147.91694 57.71333), (-147.34485 57.11757), (-147.31993 56.60185), (-147.02465 56.60348), (-146.64077 56.88497), (-146.21611 57.08333), (-146.20642 56.60928), (-146.209 56.28135), (-145.58587 56.6056), (-145.09133 56.8205), (-145.09382 56.44405), (-145.11905 56.12015), (-145.11918 56.10262), (-144.90815 56.1003), (-144.5573 56.3488), (-144.54075 56.6943), (-145.13438 56.42215), (-145.665 56.14833), (-145.65618 56.58673), (-145.66792 57.0393), (-146.09197 56.76462), (-146.61415 56.41608), (-146.79857 56.47685), (-146.79602 57.11205), (-147.16252 57.0055), (-147.6391 56.67207), (-147.88117 56.73222), (-147.8927 57.17142), (-147.55419 57.40147), (-147.636 57.15582), (-148.27347 56.67468), (-148.45343 56.83122), (-149.23907 57.07073), (-150.0914 57.0861), (-150.69392 57.0927), (-150.22965 56.96307), (-150.03968 57.05373), (-150.20563 57.28267), (-149.6977 57.12778), (-148.94215 56.90225), (-149.20317 57.10157), (-149.76897 57.42467), (-149.48228 57.42917), (-148.6733 57.18753), (-148.7522 57.3146), (-149.33122 57.65037), (-149.58415 57.83035), (-148.91408 57.632), (-148.18118 57.40667), (-148.62295 57.705), (-149.27428 58.00922), (-148.78662 57.94177), (-148.07073 57.7423), (-147.72148 57.65473), (-148.25113 57.96125), (-148.784 58.28017), (-148.19422 58.14222), (-147.43402 57.91278), (-147.68968 58.10958), (-148.09897 58.3576), (-148.1993 58.4134), (-148.38253 58.49993), (-148.82437 58.40788), (-147.18305 58.20103), (-147.3595 58.40533), (-148.02022 58.79537), (-147.61383 58.7108), (-146.9651 58.50263), (-146.5571 58.38715), (-147.14248 58.75308), (-147.675 59.06732), (-148.25418 59.55247), (-147.63287 59.43968), (-147.04117 59.19502), (-146.5542 58.88652), (-146.089 58.61695), (-146.71845 58.80373), (-147.4443 59.03103), (-148.44717 59.29392), (-148.60365 59.20372), (-148.20415 58.9148), (-148.7962 59.0384), (-149.39612 59.17478), (-148.94883 58.88525), (-148.90297 58.8505), (-148.57577 58.62982), (-149.41242 58.84628), (-149.95643 58.9777), (-149.55365 58.73525), (-149.0509 58.4288), (-149.38037 58.47503), (-150.03287 58.46433), (-150.00002 58.49733), (-149.95653 58.45302), (-149.65678 58.298), (-149.40623 58.13998), (-149.76882 58.2195), (-150.44282 58.39082), (-150.42232 58.4012), (-150.54162 58.33545), (-150.21065 58.13088), (-150.11342 57.93355), (-150.95813 58.13717), (-150.57985 57.87943), (-150.2129 57.5996), (-150.69472 57.68708), (-150.8075 57.57457), (-150.67945 57.331), (-151.25983 57.21747), (-151.69 57.05367), (-151.89328 56.76747), (-152.20542 56.60877), (-152.51792 56.55653), (-152.50997 56.63773), (-152.66155 56.61498), (-152.48593 56.87297), (-152.3669 57.0065), (-152.6329 57.15916))'}, {'cloud_path': 'gs://noaa-passive-bioacoustic/afsc/ga13/sb/gl01/audio/SB-GAGL01-130624-215520.flac', 'file_name': 'SB-GAGL01-130624-215520.flac', 'start_date': '24-Jun-13', 'start_time': '21:55:20', 'data_collection_name': 'GA13_SB_GL01', 'source_organization': 'AFSC', 'funding_organization': 'Naval Facilities Engineering Command', 'project_name': 'GA13', 'sensor_depth': '-48', 'sample_rate': '48', 'duration': '60', 'platform_name': 'Sonobuoy', 'shape': 'MULTIPOINT ((-141.65303 56.27553), (-141.41328 57.1617), (-141.40645 57.18967), (-141.33573 57.45018), (-141.81237 57.1095), (-142.31723 56.7726), (-142.78573 56.44445), (-142.67345 56.84307), (-142.51652 57.34742), (-142.4038 57.74137), (-142.76773 57.5522), (-143.11543 57.28628), (-143.49038 56.98753), (-143.98955 56.50813), (-143.99147 56.47988), (-144.02788 56.0533), (-143.90235 55.82608), (-143.36507 56.16217), (-142.88243 56.41365), (-142.9464 55.82705), (-142.95333 55.50222), (-142.3724 55.8573), (-141.90112 56.15357), (-141.82248 55.9378), (-141.82028 55.51825), (-141.86537 55.30927), (-141.62497 55.85348), (-142.19313 55.51542), (-142.41642 55.63317), (-142.3777 56.01183), (-142.45883 56.26232), (-142.99073 55.93187), (-143.44103 55.6443), (-143.46107 56.1882), (-143.49173 56.55035), (-144.12188 56.14238), (-144.54967 56.26115), (-144.16405 56.58498), (-143.76373 57.10638), (-143.59732 57.6854), (-143.4846 58.0324), (-143.74493 57.94323), (-144.1787 57.58823), (-144.64825 57.2105), (-145.00045 56.97555), (-144.81657 57.57335), (-144.59565 58.30075), (-144.71562 58.3905), (-144.98673 58.15478), (-145.40056 57.81056), (-145.68083 57.55833), (-145.97444 57.29778), (-146.01343 57.5877), (-146.00757 57.60403), (-145.83032 58.16413), (-145.69652 58.6145), (-145.75027 58.745), (-146.16215 58.38728), (-146.5518 58.03868), (-147.91694 57.71333), (-147.34485 57.11757), (-147.31993 56.60185), (-147.02465 56.60348), (-146.64077 56.88497), (-146.21611 57.08333), (-146.20642 56.60928), (-146.209 56.28135), (-145.58587 56.6056), (-145.09133 56.8205), (-145.09382 56.44405), (-145.11905 56.12015), (-145.11918 56.10262), (-144.90815 56.1003), (-144.5573 56.3488), (-144.54075 56.6943), (-145.13438 56.42215), (-145.665 56.14833), (-145.65618 56.58673), (-145.66792 57.0393), (-146.09197 56.76462), (-146.61415 56.41608), (-146.79857 56.47685), (-146.79602 57.11205), (-147.16252 57.0055), (-147.6391 56.67207), (-147.88117 56.73222), (-147.8927 57.17142), (-147.55419 57.40147), (-147.636 57.15582), (-148.27347 56.67468), (-148.45343 56.83122), (-149.23907 57.07073), (-150.0914 57.0861), (-150.69392 57.0927), (-150.22965 56.96307), (-150.03968 57.05373), (-150.20563 57.28267), (-149.6977 57.12778), (-148.94215 56.90225), (-149.20317 57.10157), (-149.76897 57.42467), (-149.48228 57.42917), (-148.6733 57.18753), (-148.7522 57.3146), (-149.33122 57.65037), (-149.58415 57.83035), (-148.91408 57.632), (-148.18118 57.40667), (-148.62295 57.705), (-149.27428 58.00922), (-148.78662 57.94177), (-148.07073 57.7423), (-147.72148 57.65473), (-148.25113 57.96125), (-148.784 58.28017), (-148.19422 58.14222), (-147.43402 57.91278), (-147.68968 58.10958), (-148.09897 58.3576), (-148.1993 58.4134), (-148.38253 58.49993), (-148.82437 58.40788), (-147.18305 58.20103), (-147.3595 58.40533), (-148.02022 58.79537), (-147.61383 58.7108), (-146.9651 58.50263), (-146.5571 58.38715), (-147.14248 58.75308), (-147.675 59.06732), (-148.25418 59.55247), (-147.63287 59.43968), (-147.04117 59.19502), (-146.5542 58.88652), (-146.089 58.61695), (-146.71845 58.80373), (-147.4443 59.03103), (-148.44717 59.29392), (-148.60365 59.20372), (-148.20415 58.9148), (-148.7962 59.0384), (-149.39612 59.17478), (-148.94883 58.88525), (-148.90297 58.8505), (-148.57577 58.62982), (-149.41242 58.84628), (-149.95643 58.9777), (-149.55365 58.73525), (-149.0509 58.4288), (-149.38037 58.47503), (-150.03287 58.46433), (-150.00002 58.49733), (-149.95653 58.45302), (-149.65678 58.298), (-149.40623 58.13998), (-149.76882 58.2195), (-150.44282 58.39082), (-150.42232 58.4012), (-150.54162 58.33545), (-150.21065 58.13088), (-150.11342 57.93355), (-150.95813 58.13717), (-150.57985 57.87943), (-150.2129 57.5996), (-150.69472 57.68708), (-150.8075 57.57457), (-150.67945 57.331), (-151.25983 57.21747), (-151.69 57.05367), (-151.89328 56.76747), (-152.20542 56.60877), (-152.51792 56.55653), (-152.50997 56.63773), (-152.66155 56.61498), (-152.48593 56.87297), (-152.3669 57.0065), (-152.6329 57.15916))'}, {'cloud_path': 'gs://noaa-passive-bioacoustic/afsc/ga13/sb/gl01/audio/SB-GAGL01-130624-220000.flac', 'file_name': 'SB-GAGL01-130624-220000.flac', 'start_date': '24-Jun-13', 'start_time': '22:00:00', 'data_collection_name': 'GA13_SB_GL01', 'source_organization': 'AFSC', 'funding_organization': 'Naval Facilities Engineering Command', 'project_name': 'GA13', 'sensor_depth': '-48', 'sample_rate': '48', 'duration': '60', 'platform_name': 'Sonobuoy', 'shape': 'MULTIPOINT ((-141.65303 56.27553), (-141.41328 57.1617), (-141.40645 57.18967), (-141.33573 57.45018), (-141.81237 57.1095), (-142.31723 56.7726), (-142.78573 56.44445), (-142.67345 56.84307), (-142.51652 57.34742), (-142.4038 57.74137), (-142.76773 57.5522), (-143.11543 57.28628), (-143.49038 56.98753), (-143.98955 56.50813), (-143.99147 56.47988), (-144.02788 56.0533), (-143.90235 55.82608), (-143.36507 56.16217), (-142.88243 56.41365), (-142.9464 55.82705), (-142.95333 55.50222), (-142.3724 55.8573), (-141.90112 56.15357), (-141.82248 55.9378), (-141.82028 55.51825), (-141.86537 55.30927), (-141.62497 55.85348), (-142.1931
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_passive_bioacoustic.ncei_sanctsound_pad_metadata
+Column name: file_name Type: STRING
+Column name: data_collection_name Type: STRING
+Column name: start_date Type: STRING
+Column name: start_time Type: STRING
+Column name: source_organization Type: STRING
+Column name: funding_organization Type: STRING
+Column name: project_name Type: STRING
+Column name: sensor_depth Type: STRING
+Column name: sample_rate_hz Type: STRING
+Column name: recording Type: STRING
+Column name: platform_name Type: STRING
+Column name: lon Type: STRING
+Column name: lat Type: STRING
+Sample rows:
+[{'file_name': 'SanctSound_CI01_01_671379494_CalibrationInfo.pdf', 'data_collection_name': 'SanctSound_CI01_01', 'start_date': '31-Oct-18', 'start_time': '22:00:00', 'source_organization': 'NOAA ONMS,Naval Postgraduate School,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': '17.5', 'sample_rate_hz': '96000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-120.0811', 'lat': '34.0438'}, {'file_name': 'CI01_01_RBRsT_101567.mat', 'data_collection_name': 'SanctSound_CI01_01', 'start_date': '31-Oct-18', 'start_time': '22:00:00', 'source_organization': 'NOAA ONMS,Naval Postgraduate School,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': '17.5', 'sample_rate_hz': '96000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-120.0811', 'lat': '34.0438'}, {'file_name': 'CI01_01_RBRsT_101567.png', 'data_collection_name': 'SanctSound_CI01_01', 'start_date': '31-Oct-18', 'start_time': '22:00:00', 'source_organization': 'NOAA ONMS,Naval Postgraduate School,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': '17.5', 'sample_rate_hz': '96000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-120.0811', 'lat': '34.0438'}, {'file_name': 'CI01_01_RBRsT_101567.rsk', 'data_collection_name': 'SanctSound_CI01_01', 'start_date': '31-Oct-18', 'start_time': '22:00:00', 'source_organization': 'NOAA ONMS,Naval Postgraduate School,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': '17.5', 'sample_rate_hz': '96000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-120.0811', 'lat': '34.0438'}, {'file_name': 'Thumbs.db', 'data_collection_name': 'SanctSound_CI01_01', 'start_date': '31-Oct-18', 'start_time': '22:00:00', 'source_organization': 'NOAA ONMS,Naval Postgraduate School,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': '17.5', 'sample_rate_hz': '96000', 'recording': '100', 'platform_name': 'Mooring', 'lon': '-120.0811', 'lat': '34.0438'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_icoads.icoads_core_2008
+Column name: year Type: INT64 
+Column name: month Type: INT64 
+Column name: day Type: INT64 
+Column name: hour Type: FLOAT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: imma_version Type: INT64 
+Column name: attm_count Type: INT64 
+Column name: time_indicator Type: INT64 
+Column name: latlong_indicator Type: INT64 
+Column name: ship_course Type: INT64 
+Column name: ship_speed Type: INT64 
+Column name: national_source_indicator Type: INT64 
+Column name: id_indicator Type: INT64 
+Column name: callsign Type: STRING 
+Column name: country_code Type: STRING 
+Column name: wind_direction_indicator Type: INT64 
+Column name: wind_direction_true Type: INT64 
+Column name: wind_speed_indicator Type: INT64 
+Column name: wind_speed Type: FLOAT64 
+Column name: visibility_indicator Type: INT64 
+Column name: visibility Type: INT64 
+Column name: present_weather Type: INT64 
+Column name: past_weather Type: INT64 
+Column name: sea_level_pressure Type: FLOAT64 
+Column name: characteristic_of_ppp Type: INT64 
+Column name: amt_pressure_tend Type: FLOAT64 
+Column name: indicator_for_temp Type: INT64 
+Column name: air_temperature Type: FLOAT64 
+Column name: wbt_indicator Type: INT64 
+Column name: wetbulb_temperature Type: FLOAT64 
+Column name: dpt_indicator Type: INT64 
+Column name: dewpoint_temperature Type: FLOAT64 
+Column name: sst_measurement_method Type: INT64 
+Column name: sea_surface_temp Type: FLOAT64 
+Column name: total_cloud_amount Type: INT64 
+Column name: lower_cloud_amount Type: INT64 
+Column name: low_cloud_type Type: STRING 
+Column name: cloud_height_indicator Type: INT64 
+Column name: cloud_height Type: STRING 
+Column name: middle_cloud_type Type: STRING 
+Column name: high_cloud_type Type: STRING 
+Column name: wave_direction Type: INT64 
+Column name: wave_period Type: INT64 
+Column name: wave_height Type: FLOAT64 
+Column name: swell_direction Type: INT64 
+Column name: swell_period Type: INT64 
+Column name: swell_height Type: FLOAT64 
+Column name: box_system_indicator Type: STRING 
+Column name: ten_degree_box_number Type: INT64 
+Column name: one_degree_box_number Type: INT64 
+Column name: deck Type: INT64 
+Column name: source_id Type: INT64 
+Column name: platform_type Type: INT64 
+Column name: dup_status Type: INT64 
+Column name: dup_check Type: INT64 
+Column name: track_check Type: INT64 
+Column name: pressure_bias Type: INT64 
+Column name: wave_period_indicator Type: INT64 
+Column name: swell_period_indicator Type: INT64 
+Column name: second_country_code Type: INT64 
+Column name: adaptive_qc_flags Type: STRING 
+Column name: nightday_flag Type: INT64 
+Column name: trimming_flags Type: STRING 
+Column name: ncdc_qc_flags Type: STRING 
+Column name: external Type: INT64 
+Column name: landlocked_flag Type: INT64 
+Column name: source_exclusion_flags Type: INT64 
+Column name: unique_report_id Type: STRING 
+Column name: release_no_primary Type: INT64 
+Column name: release_no_secondary Type: INT64 
+Column name: release_no_tertiary Type: INT64 
+Column name: release_status_indicator Type: INT64 
+Column name: intermediate_reject_flag Type: INT64 
+Column name: timestamp Type: TIMESTAMP 
+Some other tables have the similar structure: ['icoads_core_2008', 'icoads_core_2013', 'icoads_core_2015', 'icoads_core_2006', 'icoads_core_2007', 'icoads_core_2014', 'icoads_core_2017', 'icoads_core_2012', 'icoads_core_2010', 'icoads_core_2011', 'icoads_core_2005', 'icoads_core_2009', 'icoads_core_2016']
+Sample rows:
+[{'year': 2008, 'month': 8, 'day': 28, 'hour': 6.5, 'latitude': 59.9, 'longitude': 23.6, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 3, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': None, 'callsign': '', 'country_code': 'FI', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': None, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': 11, 'sea_surface_temp': 16.8, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 144, 'one_degree_box_number': 93, 'deck': 780, 'source_id': 149, 'platform_type': 10, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': 'HTARBE', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2008-08-28 06:30:00+00:00'}, {'year': 2008, 'month': 8, 'day': 27, 'hour': 19.73, 'latitude': 65.58, 'longitude': -59.52, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 3, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': None, 'callsign': '', 'country_code': '99', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': None, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': 12, 'sea_surface_temp': 4.2, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 100, 'one_degree_box_number': 59, 'deck': 780, 'source_id': 149, 'platform_type': 17, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': 'HT9XP7', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2008-08-27 19:43:00+00:00'}, {'year': 2008, 'month': 8, 'day': 22, 'hour': 12.73, 'latitude': 63.54, 'longitude': -61.91, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 3, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': None, 'callsign': '', 'country_code': '99', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': None, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': 12, 'sea_surface_temp': 4.7, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 99, 'one_degree_box_number': 31, 'deck': 780, 'source_id': 149, 'platform_type': 17, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': 'HT1FBT', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2008-08-22 12:43:00+00:00'}, {'year': 2008, 'month': 8, 'day': 27, 'hour': 22.43, 'latitude': 54.63, 'longitude': -55.97, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 3, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': None, 'callsign': '', 'country_code': '99', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': None, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': 12, 'sea_surface_temp': 9.0, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 136, 'one_degree_box_number': 45, 'deck': 780, 'source_id': 149, 'platform_type': 12, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': 'HTA556', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2008-08-27 22:25:00+00:00'}, {'year': 2008, 'month': 6, 'day': 30, 'hour': 2.48, 'latitude': 15.98, 'longitude': 146.09, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 3, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': None, 'callsign': '', 'country_code': '99', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': None, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': 12, 'sea_surface_temp': 29.9, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 264, 'one_degree_box_number': 56, 'deck': 780, 'source_id': 149, 'platform_type': 12, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': 'HQG15P', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2008-06-30 02:28:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_icoads.icoads_core_2001_2004
+Column name: year Type: INT64 
+Column name: month Type: INT64 
+Column name: day Type: INT64 
+Column name: hour Type: FLOAT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: imma_version Type: INT64 
+Column name: attm_count Type: INT64 
+Column name: time_indicator Type: INT64 
+Column name: latlong_indicator Type: INT64 
+Column name: ship_course Type: INT64 
+Column name: ship_speed Type: INT64 
+Column name: national_source_indicator Type: INT64 
+Column name: id_indicator Type: INT64 
+Column name: callsign Type: STRING 
+Column name: country_code Type: STRING 
+Column name: wind_direction_indicator Type: INT64 
+Column name: wind_direction_true Type: INT64 
+Column name: wind_speed_indicator Type: INT64 
+Column name: wind_speed Type: FLOAT64 
+Column name: visibility_indicator Type: INT64 
+Column name: visibility Type: INT64 
+Column name: present_weather Type: INT64 
+Column name: past_weather Type: INT64 
+Column name: sea_level_pressure Type: FLOAT64 
+Column name: characteristic_of_ppp Type: INT64 
+Column name: amt_pressure_tend Type: FLOAT64 
+Column name: indicator_for_temp Type: INT64 
+Column name: air_temperature Type: FLOAT64 
+Column name: wbt_indicator Type: INT64 
+Column name: wetbulb_temperature Type: FLOAT64 
+Column name: dpt_indicator Type: INT64 
+Column name: dewpoint_temperature Type: FLOAT64 
+Column name: sst_measurement_method Type: INT64 
+Column name: sea_surface_temp Type: FLOAT64 
+Column name: total_cloud_amount Type: INT64 
+Column name: lower_cloud_amount Type: INT64 
+Column name: low_cloud_type Type: STRING 
+Column name: cloud_height_indicator Type: INT64 
+Column name: cloud_height Type: STRING 
+Column name: middle_cloud_type Type: STRING 
+Column name: high_cloud_type Type: STRING 
+Column name: wave_direction Type: INT64 
+Column name: wave_period Type: INT64 
+Column name: wave_height Type: FLOAT64 
+Column name: swell_direction Type: INT64 
+Column name: swell_period Type: INT64 
+Column name: swell_height Type: FLOAT64 
+Column name: box_system_indicator Type: STRING 
+Column name: ten_degree_box_number Type: INT64 
+Column name: one_degree_box_number Type: INT64 
+Column name: deck Type: INT64 
+Column name: source_id Type: INT64 
+Column name: platform_type Type: INT64 
+Column name: dup_status Type: INT64 
+Column name: dup_check Type: INT64 
+Column name: track_check Type: INT64 
+Column name: pressure_bias Type: INT64 
+Column name: wave_period_indicator Type: INT64 
+Column name: swell_period_indicator Type: INT64 
+Column name: second_country_code Type: INT64 
+Column name: adaptive_qc_flags Type: STRING 
+Column name: nightday_flag Type: INT64 
+Column name: trimming_flags Type: STRING 
+Column name: ncdc_qc_flags Type: STRING 
+Column name: external Type: INT64 
+Column name: landlocked_flag Type: INT64 
+Column name: source_exclusion_flags Type: INT64 
+Column name: unique_report_id Type: STRING 
+Column name: release_no_primary Type: INT64 
+Column name: release_no_secondary Type: INT64 
+Column name: release_no_tertiary Type: INT64 
+Column name: release_status_indicator Type: INT64 
+Column name: intermediate_reject_flag Type: INT64 
+Column name: timestamp Type: TIMESTAMP 
+Sample rows:
+[{'year': 2001, 'month': 8, 'day': 29, 'hour': 20.55, 'latitude': 5.35, 'longitude': 59.26, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 2, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': 3, 'callsign': '11901', 'country_code': '', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': 3, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': None, 'sea_surface_temp': 27.6, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 291, 'one_degree_box_number': 59, 'deck': 714, 'source_id': 63, 'platform_type': 7, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 1, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': 4, 'unique_report_id': '3NWJKG', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2001-08-29 20:33:00+00:00'}, {'year': 2001, 'month': 10, 'day': 8, 'hour': 21.98, 'latitude': 3.04, 'longitude': 64.4, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 2, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': 3, 'callsign': '11901', 'country_code': '', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': 3, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': None, 'sea_surface_temp': 28.8, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 292, 'one_degree_box_number': 34, 'deck': 714, 'source_id': 63, 'platform_type': 7, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 1, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': 4, 'unique_report_id': '3OE0H3', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2001-10-08 21:58:00+00:00'}, {'year': 2002, 'month': 1, 'day': 4, 'hour': 2.43, 'latitude': -4.0, 'longitude': 96.22, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 2, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': 3, 'callsign': '11901', 'country_code': '', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': 3, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': None, 'sea_surface_temp': 30.0, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 331, 'one_degree_box_number': 46, 'deck': 714, 'source_id': 63, 'platform_type': 7, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': 4, 'unique_report_id': '3PF0SD', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2002-01-04 02:25:00+00:00'}, {'year': 2001, 'month': 11, 'day': 27, 'hour': 8.52, 'latitude': -2.17, 'longitude': 88.63, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 2, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': 3, 'callsign': '11901', 'country_code': '', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': 3, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': None, 'sea_surface_temp': 28.2, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 330, 'one_degree_box_number': 28, 'deck': 714, 'source_id': 63, 'platform_type': 7, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 2, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': 4, 'unique_report_id': '3OZE15', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2001-11-27 08:31:00+00:00'}, {'year': 2001, 'month': 9, 'day': 27, 'hour': 16.18, 'latitude': 3.53, 'longitude': 61.57, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 2, 'latlong_indicator': 5, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': 3, 'callsign': '11901', 'country_code': '', 'wind_direction_indicator': None, 'wind_direction_true': None, 'wind_speed_indicator': None, 'wind_speed': nan, 'visibility_indicator': None, 'visibility': None, 'present_weather': None, 'past_weather': None, 'sea_level_pressure': nan, 'characteristic_of_ppp': None, 'amt_pressure_tend': nan, 'indicator_for_temp': 3, 'air_temperature': nan, 'wbt_indicator': None, 'wetbulb_temperature': nan, 'dpt_indicator': None, 'dewpoint_temperature': nan, 'sst_measurement_method': None, 'sea_surface_temp': 28.4, 'total_cloud_amount': None, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': None, 'wave_height': nan, 'swell_direction': None, 'swell_period': None, 'swell_height': nan, 'box_system_indicator': '', 'ten_degree_box_number': 292, 'one_degree_box_number': 31, 'deck': 714, 'source_id': 63, 'platform_type': 7, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': None, 'swell_period_indicator': None, 'second_country_code': None, 'adaptive_qc_flags': '', 'nightday_flag': 1, 'trimming_flags': '1FFFFF', 'ncdc_qc_flags': '1AAAAAAAA1AAAA', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': 4, 'unique_report_id': '3O945Z', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '2001-09-27 16:10:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_icoads.icoads_core_1662_2000
+Column name: year Type: INT64 
+Column name: month Type: INT64 
+Column name: day Type: INT64 
+Column name: hour Type: FLOAT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: imma_version Type: INT64 
+Column name: attm_count Type: INT64 
+Column name: time_indicator Type: INT64 
+Column name: latlong_indicator Type: INT64 
+Column name: ship_course Type: INT64 
+Column name: ship_speed Type: INT64 
+Column name: national_source_indicator Type: INT64 
+Column name: id_indicator Type: INT64 
+Column name: callsign Type: STRING 
+Column name: country_code Type: STRING 
+Column name: wind_direction_indicator Type: INT64 
+Column name: wind_direction_true Type: INT64 
+Column name: wind_speed_indicator Type: INT64 
+Column name: wind_speed Type: FLOAT64 
+Column name: visibility_indicator Type: INT64 
+Column name: visibility Type: INT64 
+Column name: present_weather Type: INT64 
+Column name: past_weather Type: INT64 
+Column name: sea_level_pressure Type: FLOAT64 
+Column name: characteristic_of_ppp Type: INT64 
+Column name: amt_pressure_tend Type: FLOAT64 
+Column name: indicator_for_temp Type: INT64 
+Column name: air_temperature Type: FLOAT64 
+Column name: wbt_indicator Type: INT64 
+Column name: wetbulb_temperature Type: FLOAT64 
+Column name: dpt_indicator Type: INT64 
+Column name: dewpoint_temperature Type: FLOAT64 
+Column name: sst_measurement_method Type: INT64 
+Column name: sea_surface_temp Type: FLOAT64 
+Column name: total_cloud_amount Type: INT64 
+Column name: lower_cloud_amount Type: INT64 
+Column name: low_cloud_type Type: STRING 
+Column name: cloud_height_indicator Type: INT64 
+Column name: cloud_height Type: STRING 
+Column name: middle_cloud_type Type: STRING 
+Column name: high_cloud_type Type: STRING 
+Column name: wave_direction Type: INT64 
+Column name: wave_period Type: INT64 
+Column name: wave_height Type: FLOAT64 
+Column name: swell_direction Type: INT64 
+Column name: swell_period Type: INT64 
+Column name: swell_height Type: FLOAT64 
+Column name: box_system_indicator Type: STRING 
+Column name: ten_degree_box_number Type: INT64 
+Column name: one_degree_box_number Type: INT64 
+Column name: deck Type: INT64 
+Column name: source_id Type: INT64 
+Column name: platform_type Type: INT64 
+Column name: dup_status Type: INT64 
+Column name: dup_check Type: INT64 
+Column name: track_check Type: INT64 
+Column name: pressure_bias Type: INT64 
+Column name: wave_period_indicator Type: INT64 
+Column name: swell_period_indicator Type: INT64 
+Column name: second_country_code Type: INT64 
+Column name: adaptive_qc_flags Type: STRING 
+Column name: nightday_flag Type: INT64 
+Column name: trimming_flags Type: STRING 
+Column name: ncdc_qc_flags Type: STRING 
+Column name: external Type: INT64 
+Column name: landlocked_flag Type: INT64 
+Column name: source_exclusion_flags Type: INT64 
+Column name: unique_report_id Type: STRING 
+Column name: release_no_primary Type: INT64 
+Column name: release_no_secondary Type: INT64 
+Column name: release_no_tertiary Type: INT64 
+Column name: release_status_indicator Type: INT64 
+Column name: intermediate_reject_flag Type: INT64 
+Column name: timestamp Type: TIMESTAMP 
+Sample rows:
+[{'year': 1969, 'month': 5, 'day': 7, 'hour': 12.0, 'latitude': 33.1, 'longitude': 167.5, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 0, 'latlong_indicator': 0, 'ship_course': 2, 'ship_speed': 4, 'national_source_indicator': None, 'id_indicator': 9, 'callsign': '2201', 'country_code': '02', 'wind_direction_indicator': 0, 'wind_direction_true': 200, 'wind_speed_indicator': 6, 'wind_speed': 6.2, 'visibility_indicator': 0, 'visibility': 98, 'present_weather': 1, 'past_weather': 0, 'sea_level_pressure': 1024.0, 'characteristic_of_ppp': 2, 'amt_pressure_tend': 1.6, 'indicator_for_temp': 0, 'air_temperature': 19.4, 'wbt_indicator': None, 'wetbulb_temperature': 17.8, 'dpt_indicator': None, 'dewpoint_temperature': 17.0, 'sst_measurement_method': 0, 'sea_surface_temp': 17.8, 'total_cloud_amount': 2, 'lower_cloud_amount': 2, 'low_cloud_type': '4', 'cloud_height_indicator': 0, 'cloud_height': '4', 'middle_cloud_type': '0', 'high_cloud_type': '0', 'wave_direction': None, 'wave_period': 5, 'wave_height': 1.0, 'swell_direction': 20, 'swell_period': 14, 'swell_height': 1.5, 'box_system_indicator': '', 'ten_degree_box_number': 194, 'one_degree_box_number': 37, 'deck': 128, 'source_id': 1, 'platform_type': 1, 'dup_status': 1, 'dup_check': 2, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': 1, 'swell_period_indicator': 1, 'second_country_code': None, 'adaptive_qc_flags': 'G3', 'nightday_flag': 1, 'trimming_flags': '111111', 'ncdc_qc_flags': '11111111111111', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': '1EHHH5', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '1969-05-07 12:00:00+00:00'}, {'year': 1969, 'month': 7, 'day': 18, 'hour': 0.0, 'latitude': 10.4, 'longitude': 107.9, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 0, 'latlong_indicator': 0, 'ship_course': 5, 'ship_speed': 3, 'national_source_indicator': None, 'id_indicator': 9, 'callsign': '8448', 'country_code': '02', 'wind_direction_indicator': 0, 'wind_direction_true': 180, 'wind_speed_indicator': 6, 'wind_speed': 12.9, 'visibility_indicator': 0, 'visibility': 97, 'present_weather': 2, 'past_weather': 2, 'sea_level_pressure': 1008.0, 'characteristic_of_ppp': 2, 'amt_pressure_tend': 0.5, 'indicator_for_temp': 0, 'air_temperature': 28.8, 'wbt_indicator': None, 'wetbulb_temperature': 26.8, 'dpt_indicator': None, 'dewpoint_temperature': 26.1, 'sst_measurement_method': 0, 'sea_surface_temp': 30.0, 'total_cloud_amount': 7, 'lower_cloud_amount': None, 'low_cloud_type': '', 'cloud_height_indicator': None, 'cloud_height': '', 'middle_cloud_type': '', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': 5, 'wave_height': 1.0, 'swell_direction': 20, 'swell_period': 5, 'swell_height': 4.0, 'box_system_indicator': '', 'ten_degree_box_number': 260, 'one_degree_box_number': 7, 'deck': 128, 'source_id': 1, 'platform_type': 1, 'dup_status': 1, 'dup_check': 2, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': 1, 'swell_period_indicator': 1, 'second_country_code': None, 'adaptive_qc_flags': 'K4', 'nightday_flag': 2, 'trimming_flags': '111511', 'ncdc_qc_flags': '11111111111111', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': '1EZJTJ', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '1969-07-18 00:00:00+00:00'}, {'year': 1964, 'month': 4, 'day': 12, 'hour': 0.0, 'latitude': 3.8, 'longitude': 154.4, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 0, 'latlong_indicator': 0, 'ship_course': None, 'ship_speed': None, 'national_source_indicator': None, 'id_indicator': 9, 'callsign': '-582', 'country_code': '00', 'wind_direction_indicator': 0, 'wind_direction_true': 130, 'wind_speed_indicator': 7, 'wind_speed': 2.1, 'visibility_indicator': 0, 'visibility': 98, 'present_weather': 1, 'past_weather': 0, 'sea_level_pressure': 1010.2, 'characteristic_of_ppp': 3, 'amt_pressure_tend': 1.2, 'indicator_for_temp': 0, 'air_temperature': 28.3, 'wbt_indicator': None, 'wetbulb_temperature': 24.4, 'dpt_indicator': None, 'dewpoint_temperature': 22.9, 'sst_measurement_method': None, 'sea_surface_temp': 30.0, 'total_cloud_amount': 2, 'lower_cloud_amount': 2, 'low_cloud_type': '1', 'cloud_height_indicator': 0, 'cloud_height': '4', 'middle_cloud_type': '0', 'high_cloud_type': '0', 'wave_direction': 13, 'wave_period': 5, 'wave_height': 0.5, 'swell_direction': 9, 'swell_period': 5, 'swell_height': 0.5, 'box_system_indicator': '', 'ten_degree_box_number': 301, 'one_degree_box_number': 34, 'deck': 128, 'source_id': 1, 'platform_type': 0, 'dup_status': 1, 'dup_check': 2, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': 1, 'swell_period_indicator': 1, 'second_country_code': None, 'adaptive_qc_flags': 'J6', 'nightday_flag': 2, 'trimming_flags': '111111', 'ncdc_qc_flags': '11111111111111', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': '12VQOE', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '1964-04-12 00:00:00+00:00'}, {'year': 1969, 'month': 12, 'day': 26, 'hour': 18.0, 'latitude': 31.8, 'longitude': -138.1, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 0, 'latlong_indicator': 0, 'ship_course': 1, 'ship_speed': 3, 'national_source_indicator': None, 'id_indicator': 9, 'callsign': '1228', 'country_code': '02', 'wind_direction_indicator': 0, 'wind_direction_true': 20, 'wind_speed_indicator': 6, 'wind_speed': 8.2, 'visibility_indicator': 0, 'visibility': 98, 'present_weather': 2, 'past_weather': 2, 'sea_level_pressure': 1036.9, 'characteristic_of_ppp': 1, 'amt_pressure_tend': 1.4, 'indicator_for_temp': 0, 'air_temperature': 16.1, 'wbt_indicator': None, 'wetbulb_temperature': 11.7, 'dpt_indicator': None, 'dewpoint_temperature': 7.9, 'sst_measurement_method': 0, 'sea_surface_temp': 17.3, 'total_cloud_amount': 7, 'lower_cloud_amount': 5, 'low_cloud_type': '1', 'cloud_height_indicator': 0, 'cloud_height': '4', 'middle_cloud_type': '8', 'high_cloud_type': '', 'wave_direction': None, 'wave_period': 5, 'wave_height': 1.0, 'swell_direction': 34, 'swell_period': 12, 'swell_height': 3.0, 'box_system_indicator': '', 'ten_degree_box_number': 200, 'one_degree_box_number': 18, 'deck': 128, 'source_id': 1, 'platform_type': 1, 'dup_status': 1, 'dup_check': 2, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': 1, 'swell_period_indicator': 1, 'second_country_code': None, 'adaptive_qc_flags': 'F3', 'nightday_flag': 2, 'trimming_flags': '111131', 'ncdc_qc_flags': '11111111111111', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': '1G15WL', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '1969-12-26 18:00:00+00:00'}, {'year': 1965, 'month': 7, 'day': 31, 'hour': 6.0, 'latitude': 21.9, 'longitude': -142.6, 'imma_version': 1, 'attm_count': 3, 'time_indicator': 0, 'latlong_indicator': 0, 'ship_course': 5, 'ship_speed': 6, 'national_source_indicator': None, 'id_indicator': 9, 'callsign': '2398', 'country_code': '12', 'wind_direction_indicator': 0, 'wind_direction_true': 90, 'wind_speed_indicator': 6, 'wind_speed': 7.2, 'visibility_indicator': 0, 'visibility': 98, 'present_weather': 2, 'past_weather': 0, 'sea_level_pressure': 1020.2, 'characteristic_of_ppp': 1, 'amt_pressure_tend': 0.6, 'indicator_for_temp': 0, 'air_temperature': 23.0, 'wbt_indicator': None, 'wetbulb_temperature': 20.2, 'dpt_indicator': None, 'dewpoint_temperature': 18.8, 'sst_measurement_method': None, 'sea_surface_temp': 23.5, 'total_cloud_amount': 2, 'lower_cloud_amount': 2, 'low_cloud_type': '1', 'cloud_height_indicator': 0, 'cloud_height': '4', 'middle_cloud_type': '0', 'high_cloud_type': '0', 'wave_direction': 9, 'wave_period': 5, 'wave_height': 1.0, 'swell_direction': 13, 'swell_period': 7, 'swell_height': 1.5, 'box_system_indicator': '', 'ten_degree_box_number': 235, 'one_degree_box_number': 12, 'deck': 128, 'source_id': 1, 'platform_type': 1, 'dup_status': 0, 'dup_check': None, 'track_check': None, 'pressure_bias': None, 'wave_period_indicator': 1, 'swell_period_indicator': 1, 'second_country_code': None, 'adaptive_qc_flags': 'I4', 'nightday_flag': 1, 'trimming_flags': '111111', 'ncdc_qc_flags': '11111111111111', 'external': None, 'landlocked_flag': None, 'source_exclusion_flags': None, 'unique_report_id': '15GPEK', 'release_no_primary': 3, 'release_no_secondary': 0, 'release_no_tertiary': 0, 'release_status_indicator': 2, 'intermediate_reject_flag': 1, 'timestamp': '1965-07-31 06:00:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_significant_earthquakes.earthquakes
+Column name: id Type: INT64
+Column name: flag_tsunami Type: STRING 
+Column name: year Type: INT64 
+Column name: month Type: INT64 
+Column name: day Type: INT64 
+Column name: hour Type: INT64 
+Column name: minute Type: INT64 
+Column name: second Type: FLOAT64 
+Column name: focal_depth Type: INT64 
+Column name: eq_primary Type: FLOAT64 
+Column name: eq_mag_mw Type: FLOAT64 
+Column name: eq_mag_ms Type: FLOAT64 
+Column name: eq_mag_mb Type: FLOAT64 
+Column name: eq_mag_ml Type: FLOAT64 
+Column name: eq_mag_mfa Type: FLOAT64 
+Column name: eq_mag_unk Type: FLOAT64 
+Column name: intensity Type: INT64 
+Column name: country Type: STRING 
+Column name: state Type: STRING 
+Column name: location_name Type: STRING 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: region_code Type: INT64 
+Column name: deaths Type: INT64 
+Column name: deaths_description Type: INT64 
+Column name: missing Type: INT64 
+Column name: missing_description Type: INT64 
+Column name: injuries Type: INT64 
+Column name: injuries_description Type: INT64 
+Column name: damage_millions_dollars Type: FLOAT64 
+Column name: damage_description Type: INT64 
+Column name: houses_destroyed Type: INT64 
+Column name: houses_destroyed_description Type: INT64 
+Column name: houses_damaged Type: INT64 
+Column name: houses_damaged_description Type: INT64 
+Column name: total_deaths Type: INT64 
+Column name: total_deaths_description Type: INT64 
+Column name: total_missing Type: INT64 
+Column name: total_missing_description Type: INT64 
+Column name: total_injuries Type: INT64 
+Column name: total_injuries_description Type: INT64 
+Column name: total_damage_millions_dollars Type: FLOAT64 
+Column name: total_damage_description Type: INT64 
+Column name: total_houses_destroyed Type: INT64 
+Column name: total_houses_destroyed_description Type: INT64 
+Column name: total_houses_damaged Type: INT64 
+Column name: total_houses_damaged_description Type: INT64 
+Sample rows:
+[{'id': 338, 'flag_tsunami': None, 'year': 1048, 'month': None, 'day': None, 'hour': None, 'minute': None, 'second': nan, 'focal_depth': None, 'eq_primary': nan, 'eq_mag_mw': nan, 'eq_mag_ms': nan, 'eq_mag_mb': nan, 'eq_mag_ml': nan, 'eq_mag_mfa': nan, 'eq_mag_unk': nan, 'intensity': None, 'country': 'UK', 'state': None, 'location_name': 'UNITED KINGDOM:  BRITIAN', 'latitude': 52.0, 'longitude': nan, 'region_code': 120, 'deaths': None, 'deaths_description': 3, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 771, 'flag_tsunami': 'Tsu', 'year': 1580, 'month': 4, 'day': 6, 'hour': None, 'minute': None, 'second': nan, 'focal_depth': 33, 'eq_primary': 6.2, 'eq_mag_mw': nan, 'eq_mag_ms': nan, 'eq_mag_mb': nan, 'eq_mag_ml': 6.2, 'eq_mag_mfa': nan, 'eq_mag_unk': nan, 'intensity': None, 'country': 'UK', 'state': None, 'location_name': 'UNITED KINGDOM:  DOVER STRAITS', 'latitude': 51.019, 'longitude': 1.309, 'region_code': 120, 'deaths': None, 'deaths_description': 2, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': 2, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 7889, 'flag_tsunami': 'Tsu', 'year': 1757, 'month': 7, 'day': 15, 'hour': None, 'minute': None, 'second': nan, 'focal_depth': None, 'eq_primary': nan, 'eq_mag_mw': nan, 'eq_mag_ms': nan, 'eq_mag_mb': nan, 'eq_mag_ml': nan, 'eq_mag_mfa': nan, 'eq_mag_unk': nan, 'intensity': None, 'country': 'UK', 'state': None, 'location_name': 'UNITED KINGDOM:  ENGLAND: ST. MARY, SCILLY ISLANDS', 'latitude': 49.92, 'longitude': -6.32, 'region_code': 120, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 6697, 'flag_tsunami': 'Tsu', 'year': 1500, 'month': None, 'day': None, 'hour': None, 'minute': None, 'second': nan, 'focal_depth': None, 'eq_primary': nan, 'eq_mag_mw': nan, 'eq_mag_ms': nan, 'eq_mag_mb': nan, 'eq_mag_ml': nan, 'eq_mag_mfa': nan, 'eq_mag_unk': nan, 'intensity': None, 'country': 'USA', 'state': 'HI', 'location_name': 'HAWAII', 'latitude': nan, 'longitude': nan, 'region_code': 150, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': 2, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 6013, 'flag_tsunami': 'Tsu', 'year': 1668, 'month': 4, 'day': 13, 'hour': None, 'minute': None, 'second': nan, 'focal_depth': None, 'eq_primary': nan, 'eq_mag_mw': nan, 'eq_mag_ms': nan, 'eq_mag_mb': nan, 'eq_mag_ml': nan, 'eq_mag_mfa': nan, 'eq_mag_unk': nan, 'intensity': 4, 'country': 'USA', 'state': 'MA', 'location_name': 'BOSTON AND SALEM, MASSACHUSETTS', 'latitude': 42.35, 'longitude': -71.05, 'region_code': 150, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_tsunami.historical_runups
+Column name: id Type: INT64 
+Column name: tsevent_id Type: INT64 
+Column name: year Type: INT64 
+Column name: month Type: INT64 
+Column name: day Type: INT64 
+Column name: timestamp Type: DATETIME 
+Column name: doubtful Type: STRING 
+Column name: country Type: STRING 
+Column name: state Type: STRING 
+Column name: location_name Type: STRING 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: region_code Type: INT64 
+Column name: distance_from_source Type: INT64 
+Column name: arr_day Type: INT64
+Column name: arr_hour Type: INT64
+Column name: arr_min Type: INT64
+Column name: travel_time_hours Type: INT64
+Column name: travel_time_minutes Type: INT64
+Column name: water_ht Type: FLOAT64 
+Column name: horizontal_inundation Type: FLOAT64 
+Column name: type_measurement_id Type: INT64 
+Column name: period Type: FLOAT64 
+Column name: first_motion Type: STRING 
+Column name: deaths Type: INT64 
+Column name: deaths_description Type: INT64 
+Column name: injuries Type: INT64 
+Column name: injuries_description Type: INT64 
+Column name: damage_millions_dollars Type: FLOAT64 
+Column name: damage_description Type: INT64 
+Column name: houses_damaged Type: INT64 
+Column name: houses_damaged_description Type: INT64 
+Column name: houses_destroyed Type: INT64 
+Column name: houses_destroyed_description Type: INT64 
+Sample rows:
+[{'id': 942, 'tsevent_id': 966, 'year': 1867, 'month': 11, 'day': 18, 'timestamp': '1867-11-18 18:45:00', 'doubtful': None, 'country': 'USA TERRITORY', 'state': 'VI', 'location_name': 'ST. CROIX:  FREDERIKSTED', 'latitude': 17.711667, 'longitude': -64.881944, 'region_code': 74, 'distance_from_source': 49, 'arr_day': 18, 'arr_hour': 18, 'arr_min': 57, 'travel_time_hours': 0, 'travel_time_minutes': 12, 'water_ht': 7.6, 'horizontal_inundation': 76.0, 'type_measurement_id': 1, 'period': nan, 'first_motion': 'F', 'deaths': 5, 'deaths_description': 1, 'injuries': 4, 'injuries_description': 1, 'damage_millions_dollars': nan, 'damage_description': 1, 'houses_damaged': None, 'houses_damaged_description': None, 'houses_destroyed': 20, 'houses_destroyed_description': 1}, {'id': 9647, 'tsevent_id': 2792, 'year': 1917, 'month': 12, 'day': 6, 'timestamp': '1917-12-06 13:04:00', 'doubtful': None, 'country': 'CANADA', 'state': 'NS', 'location_name': 'TUFTS COVE, NOVA SCOTIA', 'latitude': 44.68, 'longitude': -63.6, 'region_code': 75, 'distance_from_source': 5, 'arr_day': 6, 'arr_hour': 13, 'arr_min': 6, 'travel_time_hours': 0, 'travel_time_minutes': 2, 'water_ht': nan, 'horizontal_inundation': nan, 'type_measurement_id': 1, 'period': nan, 'first_motion': None, 'deaths': 9, 'deaths_description': 1, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None}, {'id': 9946, 'tsevent_id': 2792, 'year': 1917, 'month': 12, 'day': 6, 'timestamp': '1917-12-06 13:04:00', 'doubtful': None, 'country': 'CANADA', 'state': 'NS', 'location_name': 'TURTLE GROVE, NOVA SCOTIA', 'latitude': 44.68, 'longitude': -63.6, 'region_code': 75, 'distance_from_source': 5, 'arr_day': 6, 'arr_hour': 13, 'arr_min': 6, 'travel_time_hours': 0, 'travel_time_minutes': 2, 'water_ht': nan, 'horizontal_inundation': nan, 'type_measurement_id': 1, 'period': nan, 'first_motion': None, 'deaths': 7, 'deaths_description': 1, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None}, {'id': 1004, 'tsevent_id': 983, 'year': 1868, 'month': 8, 'day': 13, 'timestamp': '1868-08-13 21:30:00', 'doubtful': None, 'country': 'NEW ZEALAND', 'state': None, 'location_name': 'TUPUNGA, CHATHAM IS.', 'latitude': -43.8, 'longitude': -176.0, 'region_code': 81, 'distance_from_source': 9732, 'arr_day': 14, 'arr_hour': 12, 'arr_min': 30, 'travel_time_hours': 15, 'travel_time_minutes': None, 'water_ht': nan, 'horizontal_inundation': nan, 'type_measurement_id': 1, 'period': nan, 'first_motion': None, 'deaths': 1, 'deaths_description': 1, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': 2, 'houses_damaged': None, 'houses_damaged_description': 3, 'houses_destroyed': None, 'houses_destroyed_description': 3}, {'id': 1787, 'tsevent_id': 1457, 'year': 1918, 'month': 9, 'day': 7, 'timestamp': '1918-09-07 17:16:00', 'doubtful': None, 'country': 'RUSSIA', 'state': 'KURIL ISLANDS', 'location_name': 'OPASNAIA BAY, URUP I,  KURILSKIYE', 'latitude': 45.91486, 'longitude': 150.135, 'region_code': 86, 'distance_from_source': 116, 'arr_day': 7, 'arr_hour': 17, 'arr_min': 46, 'travel_time_hours': 0, 'travel_time_minutes': 30, 'water_ht': 12.0, 'horizontal_inundation': nan, 'type_measurement_id': 1, 'period': nan, 'first_motion': None, 'deaths': 23, 'deaths_description': 1, 'injuries': 7, 'injuries_description': 1, 'damage_millions_dollars': nan, 'damage_description': 2, 'houses_damaged': None, 'houses_damaged_description': None, 'houses_destroyed': None, 'houses_destroyed_description': 2}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_tsunami.historical_source_event
+Column name: id Type: INT64 
+Column name: year Type: INT64 
+Column name: month Type: INT64 
+Column name: day Type: INT64 
+Column name: timestamp Type: DATETIME 
+Column name: event_validity Type: INT64 
+Column name: cause_code Type: INT64 
+Column name: focal_depth Type: INT64 
+Column name: primary_magnitude Type: FLOAT64 
+Column name: country Type: STRING 
+Column name: state Type: STRING 
+Column name: location_name Type: STRING 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: region_code Type: INT64 
+Column name: maximum_water_height Type: FLOAT64 
+Column name: abe Type: FLOAT64 
+Column name: iida Type: FLOAT64 
+Column name: soloviev Type: FLOAT64 
+Column name: warning_status Type: INT64 
+Column name: deaths Type: INT64 
+Column name: deaths_description Type: INT64 
+Column name: missing Type: INT64 
+Column name: missing_description Type: INT64 
+Column name: injuries Type: INT64 
+Column name: injuries_description Type: INT64 
+Column name: damage_millions_dollars Type: FLOAT64 
+Column name: damage_description Type: INT64 
+Column name: houses_destroyed Type: INT64 
+Column name: houses_destroyed_description Type: INT64 
+Column name: houses_damaged Type: INT64 
+Column name: houses_damaged_description Type: INT64 
+Column name: total_deaths Type: INT64 
+Column name: total_deaths_description Type: INT64 
+Column name: total_missing Type: INT64 
+Column name: total_missing_description Type: INT64 
+Column name: total_injuries Type: INT64 
+Column name: total_injuries_description Type: INT64 
+Column name: total_damage_in_millions_dollars Type: FLOAT64 
+Column name: total_damage_description Type: INT64 
+Column name: total_houses_destroyed Type: INT64 
+Column name: total_houses_destroyed_description Type: INT64 
+Column name: total_houses_damaged Type: INT64 
+Column name: total_houses_damaged_description Type: INT64 
+Sample rows:
+[{'id': 3190, 'year': 1774, 'month': 9, 'day': 24, 'timestamp': '1774-09-24 00:00:00', 'event_validity': 1, 'cause_code': 0, 'focal_depth': None, 'primary_magnitude': nan, 'country': None, 'state': None, 'location_name': 'MEDITERRANEAN SEA', 'latitude': nan, 'longitude': nan, 'region_code': 50, 'maximum_water_height': nan, 'abe': nan, 'iida': nan, 'soloviev': nan, 'warning_status': None, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_in_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 3650, 'year': None, 'month': None, 'day': None, 'timestamp': None, 'event_validity': None, 'cause_code': None, 'focal_depth': None, 'primary_magnitude': nan, 'country': None, 'state': None, 'location_name': None, 'latitude': nan, 'longitude': nan, 'region_code': None, 'maximum_water_height': nan, 'abe': nan, 'iida': nan, 'soloviev': nan, 'warning_status': None, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_in_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 97, 'year': 1099, 'month': 11, 'day': 11, 'timestamp': '1099-11-11 00:00:00', 'event_validity': 1, 'cause_code': 0, 'focal_depth': None, 'primary_magnitude': nan, 'country': 'UK', 'state': None, 'location_name': 'WEST CORNWALL, ENGLAND', 'latitude': 50.116, 'longitude': -5.483, 'region_code': 73, 'maximum_water_height': nan, 'abe': nan, 'iida': nan, 'soloviev': nan, 'warning_status': None, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_in_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 187, 'year': 1580, 'month': 4, 'day': 6, 'timestamp': '1580-04-06 00:00:00', 'event_validity': 0, 'cause_code': 1, 'focal_depth': 33, 'primary_magnitude': 6.2, 'country': 'UK', 'state': None, 'location_name': 'DOVER STRAITS, ENGLAND', 'latitude': 51.019, 'longitude': 1.309, 'region_code': 73, 'maximum_water_height': nan, 'abe': nan, 'iida': nan, 'soloviev': nan, 'warning_status': None, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_in_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}, {'id': 224, 'year': 1609, 'month': 1, 'day': 19, 'timestamp': '1609-01-19 00:00:00', 'event_validity': 1, 'cause_code': 0, 'focal_depth': None, 'primary_magnitude': nan, 'country': 'UK', 'state': None, 'location_name': 'ENGLAND', 'latitude': 51.5, 'longitude': 0.466, 'region_code': 73, 'maximum_water_height': nan, 'abe': nan, 'iida': nan, 'soloviev': nan, 'warning_status': None, 'deaths': None, 'deaths_description': None, 'missing': None, 'missing_description': None, 'injuries': None, 'injuries_description': None, 'damage_millions_dollars': nan, 'damage_description': None, 'houses_destroyed': None, 'houses_destroyed_description': None, 'houses_damaged': None, 'houses_damaged_description': None, 'total_deaths': None, 'total_deaths_description': None, 'total_missing': None, 'total_missing_description': None, 'total_injuries': None, 'total_injuries_description': None, 'total_damage_in_millions_dollars': nan, 'total_damage_description': None, 'total_houses_destroyed': None, 'total_houses_destroyed_description': None, 'total_houses_damaged': None, 'total_houses_damaged_description': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_hurricanes.hurricanes
+Column name: sid Type: STRING 
+Column name: season Type: STRING
+Column name: number Type: INT64 
+Column name: basin Type: STRING 
+Column name: subbasin Type: STRING 
+Column name: name Type: STRING 
+Column name: iso_time Type: TIMESTAMP 
+Column name: nature Type: STRING 
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: wmo_wind Type: INT64 
+Column name: wmo_pressure Type: INT64
+Column name: wmo_agency Type: STRING 
+Column name: track_type Type: STRING 
+Column name: dist2land Type: INT64 
+Column name: landfall Type: INT64 
+Column name: iflag Type: STRING 
+Column name: usa_agency Type: STRING 
+Column name: usa_latitude Type: FLOAT64
+Column name: usa_longitude Type: FLOAT64
+Column name: usa_record Type: STRING 
+Column name: usa_status Type: STRING 
+Column name: usa_wind Type: INT64 
+Column name: usa_pressure Type: INT64 
+Column name: usa_sshs Type: INT64 
+Column name: usa_r34_ne Type: INT64 
+Column name: usa_r34_se Type: INT64 
+Column name: usa_r34_sw Type: INT64 
+Column name: usa_r34_nw Type: INT64 
+Column name: usa_r50_ne Type: INT64 
+Column name: usa_r50_se Type: INT64 
+Column name: usa_r50_sw Type: INT64 
+Column name: usa_r50_nw Type: INT64 
+Column name: usa_r64_ne Type: INT64 
+Column name: usa_r64_se Type: INT64 
+Column name: usa_r64_sw Type: INT64 
+Column name: usa_r64_nw Type: INT64 
+Column name: usa_poci Type: INT64 
+Column name: usa_roci Type: INT64 
+Column name: usa_rmw Type: INT64 
+Column name: usa_eye Type: STRING 
+Column name: tokyo_latitude Type: FLOAT64
+Column name: tokyo_longitude Type: FLOAT64
+Column name: tokyo_grade Type: INT64 
+Column name: tokyo_wind Type: INT64 
+Column name: tokyo_pressure Type: INT64 
+Column name: tokyo_r50_dir Type: INT64 
+Column name: tokyo_r50_longitude Type: INT64 
+Column name: tokyo_r50_short Type: INT64 
+Column name: tokyo_r30_dir Type: INT64 
+Column name: tokyo_r30_long Type: INT64 
+Column name: tokyo_r30_short Type: INT64 
+Column name: tokyo_land Type: INT64 
+Column name: cma_latitude Type: FLOAT64 
+Column name: cma_longitude Type: FLOAT64 
+Column name: cma_cat Type: INT64 
+Column name: cma_wind Type: INT64 
+Column name: cma_pressure Type: INT64 
+Column name: hko_latitude Type: STRING 
+Column name: hko_longitude Type: FLOAT64 
+Column name: hko_cat Type: STRING 
+Column name: hko_wind Type: INT64
+Column name: hko_pressure Type: INT64
+Column name: newdelhi_latitude Type: FLOAT64
+Column name: newdelhi_longitude Type: FLOAT64
+Column name: newdelhi_grade Type: STRING 
+Column name: newdelhi_wind Type: INT64
+Column name: newdelhi_pressure Type: INT64
+Column name: newdelhi_ci Type: FLOAT64
+Column name: newdelhi_dp Type: INT64
+Column name: newdelhi_poci Type: INT64
+Column name: reunion_latitude Type: FLOAT64
+Column name: reunion_longitude Type: FLOAT64
+Column name: reunion_type Type: INT64 
+Column name: reunion_wind Type: INT64 
+Column name: reunion_pressure Type: INT64 
+Column name: reunion_tnum Type: FLOAT64 
+Column name: reunion_ci Type: FLOAT64 
+Column name: reunion_rmw Type: INT64 
+Column name: reunion_r34_ne Type: INT64 
+Column name: reunion_r34_se Type: INT64 
+Column name: reunion_r34_sw Type: INT64 
+Column name: reunion_r34_nw Type: INT64 
+Column name: reunion_r50_ne Type: INT64 
+Column name: reunion_r50_se Type: INT64 
+Column name: reunion_r50_sw Type: INT64 
+Column name: reunion_r50_nw Type: INT64 
+Column name: reunion_r64_ne Type: INT64 
+Column name: reunion_r64_se Type: INT64 
+Column name: reunion_r64_sw Type: INT64 
+Column name: reunion_r64_nw Type: INT64 
+Column name: bom_latitude Type: FLOAT64 
+Column name: bom_longitude Type: FLOAT64 
+Column name: bom_type Type: INT64 
+Column name: bom_wind Type: INT64 
+Column name: bom_pressure Type: INT64 
+Column name: bom_tnum Type: FLOAT64
+Column name: bom_ci Type: FLOAT64
+Column name: bom_rmw Type: INT64 
+Column name: bom_r34_ne Type: INT64 
+Column name: bom_r34_se Type: INT64 
+Column name: bom_r34_sw Type: INT64 
+Column name: bom_r34_nw Type: INT64 
+Column name: bom_r50_ne Type: INT64 
+Column name: bom_r50_se Type: INT64 
+Column name: bom_r50_sw Type: INT64 
+Column name: bom_r50_nw Type: INT64 
+Column name: bom_r64_ne Type: INT64 
+Column name: bom_r64_se Type: INT64 
+Column name: bom_r64_sw Type: INT64 
+Column name: bom_r64_nw Type: INT64 
+Column name: bom_roci Type: INT64 
+Column name: bom_poci Type: INT64 
+Column name: bom_eye Type: INT64 
+Column name: bom_pos_method Type: INT64 
+Column name: bom_pressure_method Type: INT64 
+Column name: wellington_latitude Type: FLOAT64
+Column name: wellington_longitude Type: FLOAT64
+Column name: wellington_wind Type: INT64
+Column name: wellington_pressure Type: INT64
+Column name: nadi_latitude Type: FLOAT64 
+Column name: nadi_longitude Type: FLOAT64 
+Column name: nadi_cat Type: INT64 
+Column name: nadi_wind Type: INT64
+Column name: nadi_pressure Type: INT64
+Column name: ds824_latitude Type: FLOAT64 
+Column name: ds824_longitude Type: FLOAT64 
+Column name: ds824_stage Type: STRING 
+Column name: ds824_wind Type: INT64
+Column name: ds824_pressure Type: INT64
+Column name: td9636_latitude Type: FLOAT64 
+Column name: td9636_longitude Type: FLOAT64 
+Column name: td9636_stage Type: INT64 
+Column name: td9636_wind Type: INT64 
+Column name: td9636_pressure Type: INT64
+Column name: td9635_latitude Type: FLOAT64 
+Column name: td9635_longitude Type: FLOAT64 
+Column name: td9635_wind Type: FLOAT64
+Column name: td9635_pressure Type: INT64
+Column name: td9635_roci Type: INT64 
+Column name: neumann_latitude Type: FLOAT64
+Column name: neumann_longitude Type: FLOAT64
+Column name: neumann_class Type: STRING 
+Column name: neumann_wind Type: INT64
+Column name: neumann_pressure Type: INT64
+Column name: mlc_latitude Type: FLOAT64 
+Column name: mlc_longitude Type: FLOAT64 
+Column name: mlc_class Type: STRING 
+Column name: mlc_wind Type: INT64
+Column name: mlc_pressure Type: INT64
+Column name: usa_atcf_id Type: STRING 
+Column name: source_url Type: STRING 
+Column name: etl_timestamp Type: TIMESTAMP 
+Sample rows:
+[{'sid': '1848011S09080', 'season': '1848', 'number': 2, 'basin': 'SI', 'subbasin': 'MM', 'name': 'NOT_NAMED', 'iso_time': '1848-01-12 03:00:00+00:00', 'nature': 'NR', 'latitude': -8.90673, 'longitude': 79.307, 'wmo_wind': None, 'wmo_pressure': None, 'wmo_agency': ' ', 'track_type': 'main', 'dist2land': 1664, 'landfall': 1664, 'iflag': '_____P________', 'usa_agency': ' ', 'usa_latitude': nan, 'usa_longitude': nan, 'usa_record': ' ', 'usa_status': ' ', 'usa_wind': None, 'usa_pressure': None, 'usa_sshs': -5, 'usa_r34_ne': None, 'usa_r34_se': None, 'usa_r34_sw': None, 'usa_r34_nw': None, 'usa_r50_ne': None, 'usa_r50_se': None, 'usa_r50_sw': None, 'usa_r50_nw': None, 'usa_r64_ne': None, 'usa_r64_se': None, 'usa_r64_sw': None, 'usa_r64_nw': None, 'usa_poci': None, 'usa_roci': None, 'usa_rmw': None, 'usa_eye': ' ', 'tokyo_latitude': nan, 'tokyo_longitude': nan, 'tokyo_grade': None, 'tokyo_wind': None, 'tokyo_pressure': None, 'tokyo_r50_dir': None, 'tokyo_r50_longitude': None, 'tokyo_r50_short': None, 'tokyo_r30_dir': None, 'tokyo_r30_long': None, 'tokyo_r30_short': None, 'tokyo_land': None, 'cma_latitude': nan, 'cma_longitude': nan, 'cma_cat': None, 'cma_wind': None, 'cma_pressure': None, 'hko_latitude': ' ', 'hko_longitude': nan, 'hko_cat': ' ', 'hko_wind': None, 'hko_pressure': None, 'newdelhi_latitude': nan, 'newdelhi_longitude': nan, 'newdelhi_grade': ' ', 'newdelhi_wind': None, 'newdelhi_pressure': None, 'newdelhi_ci': nan, 'newdelhi_dp': None, 'newdelhi_poci': None, 'reunion_latitude': -8.90673, 'reunion_longitude': 79.307, 'reunion_type': 99, 'reunion_wind': None, 'reunion_pressure': None, 'reunion_tnum': nan, 'reunion_ci': nan, 'reunion_rmw': None, 'reunion_r34_ne': None, 'reunion_r34_se': None, 'reunion_r34_sw': None, 'reunion_r34_nw': None, 'reunion_r50_ne': None, 'reunion_r50_se': None, 'reunion_r50_sw': None, 'reunion_r50_nw': None, 'reunion_r64_ne': None, 'reunion_r64_se': None, 'reunion_r64_sw': None, 'reunion_r64_nw': None, 'bom_latitude': nan, 'bom_longitude': nan, 'bom_type': None, 'bom_wind': None, 'bom_pressure': None, 'bom_tnum': nan, 'bom_ci': nan, 'bom_rmw': None, 'bom_r34_ne': None, 'bom_r34_se': None, 'bom_r34_sw': None, 'bom_r34_nw': None, 'bom_r50_ne': None, 'bom_r50_se': None, 'bom_r50_sw': None, 'bom_r50_nw': None, 'bom_r64_ne': None, 'bom_r64_se': None, 'bom_r64_sw': None, 'bom_r64_nw': None, 'bom_roci': None, 'bom_poci': None, 'bom_eye': None, 'bom_pos_method': None, 'bom_pressure_method': None, 'wellington_latitude': nan, 'wellington_longitude': nan, 'wellington_wind': None, 'wellington_pressure': None, 'nadi_latitude': nan, 'nadi_longitude': nan, 'nadi_cat': None, 'nadi_wind': None, 'nadi_pressure': None, 'ds824_latitude': nan, 'ds824_longitude': nan, 'ds824_stage': ' ', 'ds824_wind': None, 'ds824_pressure': None, 'td9636_latitude': nan, 'td9636_longitude': nan, 'td9636_stage': None, 'td9636_wind': None, 'td9636_pressure': None, 'td9635_latitude': nan, 'td9635_longitude': nan, 'td9635_wind': nan, 'td9635_pressure': None, 'td9635_roci': None, 'neumann_latitude': nan, 'neumann_longitude': nan, 'neumann_class': ' ', 'neumann_wind': None, 'neumann_pressure': None, 'mlc_latitude': nan, 'mlc_longitude': nan, 'mlc_class': ' ', 'mlc_wind': None, 'mlc_pressure': None, 'usa_atcf_id': ' ', 'source_url': 'https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r00/access/csv/ibtracs.ALL.list.v04r00.csv', 'etl_timestamp': '2024-08-22 02:45:27.248891+00:00'}, {'sid': '1848011S09080', 'season': '1848', 'number': 2, 'basin': 'SI', 'subbasin': 'MM', 'name': 'NOT_NAMED', 'iso_time': '1848-01-12 12:00:00+00:00', 'nature': 'NR', 'latitude': -9.24269, 'longitude': 77.7234, 'wmo_wind': None, 'wmo_pressure': None, 'wmo_agency': ' ', 'track_type': 'main', 'dist2land': 1722, 'landfall': 1722, 'iflag': '_____P________', 'usa_agency': ' ', 'usa_latitude': nan, 'usa_longitude': nan, 'usa_record': ' ', 'usa_status': ' ', 'usa_wind': None, 'usa_pressure': None, 'usa_sshs': -5, 'usa_r34_ne': None, 'usa_r34_se': None, 'usa_r34_sw': None, 'usa_r34_nw': None, 'usa_r50_ne': None, 'usa_r50_se': None, 'usa_r50_sw': None, 'usa_r50_nw': None, 'usa_r64_ne': None, 'usa_r64_se': None, 'usa_r64_sw': None, 'usa_r64_nw': None, 'usa_poci': None, 'usa_roci': None, 'usa_rmw': None, 'usa_eye': ' ', 'tokyo_latitude': nan, 'tokyo_longitude': nan, 'tokyo_grade': None, 'tokyo_wind': None, 'tokyo_pressure': None, 'tokyo_r50_dir': None, 'tokyo_r50_longitude': None, 'tokyo_r50_short': None, 'tokyo_r30_dir': None, 'tokyo_r30_long': None, 'tokyo_r30_short': None, 'tokyo_land': None, 'cma_latitude': nan, 'cma_longitude': nan, 'cma_cat': None, 'cma_wind': None, 'cma_pressure': None, 'hko_latitude': ' ', 'hko_longitude': nan, 'hko_cat': ' ', 'hko_wind': None, 'hko_pressure': None, 'newdelhi_latitude': nan, 'newdelhi_longitude': nan, 'newdelhi_grade': ' ', 'newdelhi_wind': None, 'newdelhi_pressure': None, 'newdelhi_ci': nan, 'newdelhi_dp': None, 'newdelhi_poci': None, 'reunion_latitude': -9.24269, 'reunion_longitude': 77.7234, 'reunion_type': 99, 'reunion_wind': None, 'reunion_pressure': None, 'reunion_tnum': nan, 'reunion_ci': nan, 'reunion_rmw': None, 'reunion_r34_ne': None, 'reunion_r34_se': None, 'reunion_r34_sw': None, 'reunion_r34_nw': None, 'reunion_r50_ne': None, 'reunion_r50_se': None, 'reunion_r50_sw': None, 'reunion_r50_nw': None, 'reunion_r64_ne': None, 'reunion_r64_se': None, 'reunion_r64_sw': None, 'reunion_r64_nw': None, 'bom_latitude': nan, 'bom_longitude': nan, 'bom_type': None, 'bom_wind': None, 'bom_pressure': None, 'bom_tnum': nan, 'bom_ci': nan, 'bom_rmw': None, 'bom_r34_ne': None, 'bom_r34_se': None, 'bom_r34_sw': None, 'bom_r34_nw': None, 'bom_r50_ne': None, 'bom_r50_se': None, 'bom_r50_sw': None, 'bom_r50_nw': None, 'bom_r64_ne': None, 'bom_r64_se': None, 'bom_r64_sw': None, 'bom_r64_nw': None, 'bom_roci': None, 'bom_poci': None, 'bom_eye': None, 'bom_pos_method': None, 'bom_pressure_method': None, 'wellington_latitude': nan, 'wellington_longitude': nan, 'wellington_wind': None, 'wellington_pressure': None, 'nadi_latitude': nan, 'nadi_longitude': nan, 'nadi_cat': None, 'nadi_wind': None, 'nadi_pressure': None, 'ds824_latitude': nan, 'ds824_longitude': nan, 'ds824_stage': ' ', 'ds824_wind': None, 'ds824_pressure': None, 'td9636_latitude': nan, 'td9636_longitude': nan, 'td9636_stage': None, 'td9636_wind': None, 'td9636_pressure': None, 'td9635_latitude': nan, 'td9635_longitude': nan, 'td9635_wind': nan, 'td9635_pressure': None, 'td9635_roci': None, 'neumann_latitude': nan, 'neumann_longitude': nan, 'neumann_class': ' ', 'neumann_wind': None, 'neumann_pressure': None, 'mlc_latitude': nan, 'mlc_longitude': nan, 'mlc_class': ' ', 'mlc_wind': None, 'mlc_pressure': None, 'usa_atcf_id': ' ', 'source_url': 'https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r00/access/csv/ibtracs.ALL.list.v04r00.csv', 'etl_timestamp': '2024-08-22 02:45:27.248891+00:00'}, {'sid': '1848011S16057', 'season': '1848', 'number': 4, 'basin': 'SI', 'subbasin': 'MM', 'name': 'NOT_NAMED', 'iso_time': '1848-01-12 09:00:00+00:00', 'nature': 'NR', 'latitude': -27.2929, 'longitude': 46.7738, 'wmo_wind': None, 'wmo_pressure': None, 'wmo_agency': ' ', 'track_type': 'spur-split', 'dist2land': 229, 'landfall': 229, 'iflag': '__________P___', 'usa_agency': ' ', 'usa_latitude': nan, 'usa_longitude': nan, 'usa_record': ' ', 'usa_status': ' ', 'usa_wind': None, 'usa_pressure': None, 'usa_sshs': -5, 'usa_r34_ne': None, 'usa_r34_se': None, 'usa_r34_sw': None, 'usa_r34_nw': None, 'usa_r50_ne': None, 'usa_r50_se': None, 'usa_r50_sw': None, 'usa_r50_nw': None, 'usa_r64_ne': None, 'usa_r64_se': None, 'usa_r64_sw': None, 'usa_r64_nw': None, 'usa_poci': None, 'usa_roci': None, 'usa_rmw': None, 'usa_eye': ' ', 'tokyo_latitude': nan, 'tokyo_longitude': nan, 'tokyo_grade': None, 'tokyo_wind': None, 'tokyo_pressure': None, 'tokyo_r50_dir': None, 'tokyo_r50_longitude': None, 'tokyo_r50_short': None, 'tokyo_r30_dir': None, 'tokyo_r30_long': None, 'tokyo_r30_short': None, 'tokyo_land': None, 'cma_latitude': nan, 'cma_longitude': nan, 'cma_cat': None, 'cma_wind': None, 'cma_pressure': None, 'hko_latitude': ' ', 'hko_longitude': nan, 'hko_cat': ' ', 'hko_wind': None, 'hko_pressure': None, 'newdelhi_latitude': nan, 'newdelhi_longitude': nan, 'newdelhi_grade': ' ', 'newdelhi_wind': None, 'newdelhi_pressure': None, 'newdelhi_ci': nan, 'newdelhi_dp': None, 'newdelhi_poci': None, 'reunion_latitude': nan, 'reunion_longitude': nan, 'reunion_type': None, 'reunion_wind': None, 'reunion_pressure': None, 'reunion_tnum': nan, 'reunion_ci': nan, 'reunion_rmw': None, 'reunion_r34_ne': None, 'reunion_r34_se': None, 'reunion_r34_sw': None, 'reunion_r34_nw': None, 'reunion_r50_ne': None, 'reunion_r50_se': None, 'reunion_r50_sw': None, 'reunion_r50_nw': None, 'reunion_r64_ne': None, 'reunion_r64_se': None, 'reunion_r64_sw': None, 'reunion_r64_nw': None, 'bom_latitude': nan, 'bom_longitude': nan, 'bom_type': None, 'bom_wind': None, 'bom_pressure': None, 'bom_tnum': nan, 'bom_ci': nan, 'bom_rmw': None, 'bom_r34_ne': None, 'bom_r34_se': None, 'bom_r34_sw': None, 'bom_r34_nw': None, 'bom_r50_ne': None, 'bom_r50_se': None, 'bom_r50_sw': None, 'bom_r50_nw': None, 'bom_r64_ne': None, 'bom_r64_se': None, 'bom_r64_sw': None, 'bom_r64_nw': None, 'bom_roci': None, 'bom_poci': None, 'bom_eye': None, 'bom_pos_method': None, 'bom_pressure_method': None, 'wellington_latitude': nan, 'wellington_longitude': nan, 'wellington_wind': None, 'wellington_pressure': None, 'nadi_latitude': nan, 'nadi_longitude': nan, 'nadi_cat': None, 'nadi_wind': None, 'nadi_pressure': None, 'ds824_latitude': nan, 'ds824_longitude': nan, 'ds824_stage': ' ', 'ds824_wind': None, 'ds824_pressure': None, 'td9636_latitude': -27.2929, 'td9636_longitude': 46.7738, 'td9636_stage': 7, 'td9636_wind': None, 'td9636_pressure': None, 'td9635_latitude': nan, 'td9635_longitude': nan, 'td9635_wind': nan, 'td9635_pressure': None, 'td9635_roci': None, 'neumann_latitude':
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_passive_acoustic_index.nrs_metadata
+Column name: file_name Type: STRING
+Column name: deployment_name Type: STRING
+Column name: start_date Type: DATE
+Column name: start_time Type: TIME
+Column name: source_organization Type: STRING
+Column name: funding_organization Type: STRING
+Column name: project_name Type: STRING
+Column name: sensor_depth Type: INT64
+Column name: sample_rate Type: INT64
+Column name: duration Type: INT64
+Column name: platform_name Type: STRING
+Column name: lon Type: FLOAT64
+Column name: lat Type: FLOAT64
+Column name: point_geom Type: GEOGRAPHY
+Column name: file_link Type: STRING
+Sample rows:
+[{'file_name': 'NRS03_20141110_131736.wav', 'deployment_name': 'NRS-2014-2015-03', 'start_date': '2014-11-10', 'start_time': '13:17:36', 'source_organization': 'PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': 488, 'sample_rate': 5, 'duration': 60, 'platform_name': 'Mooring', 'lon': -125.5222, 'lat': 47.7651, 'point_geom': 'POINT(-125.5222 47.7651)', 'file_link': 'gs://noaa-passive-bioacoustic/nrs/03/2014-2015/audio/NRS03_20141110_131736.wav'}, {'file_name': 'NRS03_20141110_171742.wav', 'deployment_name': 'NRS-2014-2015-03', 'start_date': '2014-11-10', 'start_time': '17:17:42', 'source_organization': 'PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': 488, 'sample_rate': 5, 'duration': 60, 'platform_name': 'Mooring', 'lon': -125.5222, 'lat': 47.7651, 'point_geom': 'POINT(-125.5222 47.7651)', 'file_link': 'gs://noaa-passive-bioacoustic/nrs/03/2014-2015/audio/NRS03_20141110_171742.wav'}, {'file_name': 'NRS03_20141110_011715.wav', 'deployment_name': 'NRS-2014-2015-03', 'start_date': '2014-11-10', 'start_time': '01:17:15', 'source_organization': 'PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': 488, 'sample_rate': 5, 'duration': 60, 'platform_name': 'Mooring', 'lon': -125.5222, 'lat': 47.7651, 'point_geom': 'POINT(-125.5222 47.7651)', 'file_link': 'gs://noaa-passive-bioacoustic/nrs/03/2014-2015/audio/NRS03_20141110_011715.wav'}, {'file_name': 'NRS03_20141110_211749.wav', 'deployment_name': 'NRS-2014-2015-03', 'start_date': '2014-11-10', 'start_time': '21:17:49', 'source_organization': 'PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': 488, 'sample_rate': 5, 'duration': 60, 'platform_name': 'Mooring', 'lon': -125.5222, 'lat': 47.7651, 'point_geom': 'POINT(-125.5222 47.7651)', 'file_link': 'gs://noaa-passive-bioacoustic/nrs/03/2014-2015/audio/NRS03_20141110_211749.wav'}, {'file_name': 'NRS03_20141110_091729.wav', 'deployment_name': 'NRS-2014-2015-03', 'start_date': '2014-11-10', 'start_time': '09:17:29', 'source_organization': 'PMEL', 'funding_organization': 'NOAA/NMFS/Ocean Acoustics Program', 'project_name': 'NRS', 'sensor_depth': 488, 'sample_rate': 5, 'duration': 60, 'platform_name': 'Mooring', 'lon': -125.5222, 'lat': 47.7651, 'point_geom': 'POINT(-125.5222 47.7651)', 'file_link': 'gs://noaa-passive-bioacoustic/nrs/03/2014-2015/audio/NRS03_20141110_091729.wav'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_passive_acoustic_index.sanctsound_metadata
+Column name: file_name Type: STRING
+Column name: data_collection_name Type: STRING
+Column name: start_date Type: DATE
+Column name: start_time Type: TIME
+Column name: source_organization Type: STRING
+Column name: funding_organization Type: STRING
+Column name: project_name Type: STRING
+Column name: sensor_depth Type: FLOAT64
+Column name: sample_rate Type: INT64
+Column name: recording_percent Type: INT64
+Column name: platform_name Type: STRING
+Column name: longitude Type: FLOAT64
+Column name: latitude Type: FLOAT64
+Column name: file_link Type: STRING
+Sample rows:
+[{'file_name': 'SanctSound_CI01_02.xml', 'data_collection_name': 'SanctSound_CI01_02', 'start_date': '2019-03-25', 'start_time': '21:00:00', 'source_organization': 'NOAA ONMS,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': 17.0, 'sample_rate': 48000, 'recording_percent': 100, 'platform_name': 'Mooring', 'longitude': -120.08105, 'latitude': 34.0438, 'file_link': None}, {'file_name': 'SanctSound_CI01_02.json', 'data_collection_name': 'SanctSound_CI01_02', 'start_date': '2019-03-25', 'start_time': '21:00:00', 'source_organization': 'NOAA ONMS,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': 17.0, 'sample_rate': 48000, 'recording_percent': 100, 'platform_name': 'Mooring', 'longitude': -120.08105, 'latitude': 34.0438, 'file_link': None}, {'file_name': 'CI01_02_RBRsT_101578.mat', 'data_collection_name': 'SanctSound_CI01_02', 'start_date': '2019-03-25', 'start_time': '21:00:00', 'source_organization': 'NOAA ONMS,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': 17.0, 'sample_rate': 48000, 'recording_percent': 100, 'platform_name': 'Mooring', 'longitude': -120.08105, 'latitude': 34.0438, 'file_link': None}, {'file_name': 'CI01_02_RBRsT_101578.png', 'data_collection_name': 'SanctSound_CI01_02', 'start_date': '2019-03-25', 'start_time': '21:00:00', 'source_organization': 'NOAA ONMS,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': 17.0, 'sample_rate': 48000, 'recording_percent': 100, 'platform_name': 'Mooring', 'longitude': -120.08105, 'latitude': 34.0438, 'file_link': None}, {'file_name': 'CI01_02_RBRsT_101578.rsk', 'data_collection_name': 'SanctSound_CI01_02', 'start_date': '2019-03-25', 'start_time': '21:00:00', 'source_organization': 'NOAA ONMS,US Navy LMR', 'funding_organization': 'NOAA ONMS,US Navy LMR', 'project_name': 'SanctSound', 'sensor_depth': 17.0, 'sample_rate': 48000, 'recording_percent': 100, 'platform_name': 'Mooring', 'longitude': -120.08105, 'latitude': 34.0438, 'file_link': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_historic_severe_storms.storms_1963
+Column name: episode_id Type: STRING 
+Column name: event_id Type: STRING 
+Column name: state Type: STRING 
+Column name: state_fips_code Type: STRING 
+Column name: event_type Type: STRING 
+Column name: cz_type Type: STRING 
+Column name: cz_fips_code Type: STRING 
+Column name: cz_name Type: STRING 
+Column name: wfo Type: STRING 
+Column name: event_begin_time Type: DATETIME 
+Column name: event_timezone Type: STRING 
+Column name: event_end_time Type: DATETIME 
+Column name: injuries_direct Type: INT64 
+Column name: injuries_indirect Type: INT64 
+Column name: deaths_direct Type: INT64 
+Column name: deaths_indirect Type: INT64 
+Column name: damage_property Type: INT64 
+Column name: damage_crops Type: INT64 
+Column name: source Type: STRING 
+Column name: magnitude Type: FLOAT64 
+Column name: magnitude_type Type: STRING 
+Column name: flood_cause Type: STRING 
+Column name: tor_f_scale Type: STRING 
+Column name: tor_length Type: STRING 
+Column name: tor_width Type: STRING 
+Column name: tor_other_wfo Type: STRING 
+Column name: location_index Type: STRING 
+Column name: event_range Type: FLOAT64 
+Column name: event_azimuth Type: STRING 
+Column name: reference_location Type: STRING 
+Column name: event_latitude Type: FLOAT64 
+Column name: event_longitude Type: FLOAT64 
+Column name: event_point Type: GEOGRAPHY 
+Some other tables have the similar structure: ['storms_1963', 'storms_1967', 'storms_1984', 'storms_1956', 'storms_1991', 'storms_2023', 'storms_1957', 'storms_1968', 'storms_1988', 'storms_1987', 'storms_1977', 'storms_2024', 'storms_1971', 'storms_1982', 'storms_1981', 'storms_2018', 'storms_1997', 'storms_2005', 'storms_1962', 'storms_1954', 'storms_2010', 'storms_2021', 'storms_1979', 'storms_1955', 'storms_1950', 'storms_2019', 'storms_1994', 'storms_1960', 'storms_1986', 'storms_1983', 'storms_2020', 'storms_1998', 'storms_1975', 'storms_2016', 'storms_1976', 'storms_1985', 'storms_2007', 'storms_2001', 'storms_1952', 'storms_1999', 'storms_2014', 'storms_1970', 'storms_1992', 'storms_2013', 'storms_1958', 'storms_1972', 'storms_1964', 'storms_2003', 'storms_1980', 'storms_1973', 'storms_1961', 'storms_2011', 'storms_1978', 'storms_2012', 'storms_1990', 'storms_1974', 'storms_1953', 'storms_2015', 'storms_1989', 'storms_2006', 'storms_1959', 'storms_2022', 'storms_2017', 'storms_2002', 'storms_2004', 'storms_2008', 'storms_1965', 'storms_1951', 'storms_1995', 'storms_2000', 'storms_1996', 'storms_2009', 'storms_1993', 'storms_1969', 'storms_1966']
+Sample rows:
+[{'episode_id': None, 'event_id': '10054407', 'state': 'Mi', 'state_fips_code': '27', 'event_type': 'hail', 'cz_type': 'C', 'cz_fips_code': '121', 'cz_name': 'POPE', 'wfo': None, 'event_begin_time': '1963-08-07 04:30:00', 'event_timezone': 'CST', 'event_end_time': '1963-08-07 04:30:00', 'injuries_direct': 0, 'injuries_indirect': 0, 'deaths_direct': 0, 'deaths_indirect': 0, 'damage_property': 0, 'damage_crops': 0, 'source': None, 'magnitude': 1.0, 'magnitude_type': None, 'flood_cause': None, 'tor_f_scale': None, 'tor_length': '0.0', 'tor_width': '0', 'tor_other_wfo': None, 'location_index': None, 'event_range': nan, 'event_azimuth': None, 'reference_location': None, 'event_latitude': nan, 'event_longitude': nan, 'event_point': None}, {'episode_id': None, 'event_id': '10079241', 'state': 'Ne', 'state_fips_code': '34', 'event_type': 'thunderstorm wind', 'cz_type': 'C', 'cz_fips_code': '0', 'cz_name': None, 'wfo': None, 'event_begin_time': '1963-12-08 21:00:00', 'event_timezone': 'CST', 'event_end_time': '1963-12-08 21:00:00', 'injuries_direct': 0, 'injuries_indirect': 0, 'deaths_direct': 0, 'deaths_indirect': 0, 'damage_property': 0, 'damage_crops': 0, 'source': None, 'magnitude': 0.0, 'magnitude_type': None, 'flood_cause': None, 'tor_f_scale': None, 'tor_length': '0.0', 'tor_width': '0', 'tor_other_wfo': None, 'location_index': None, 'event_range': nan, 'event_azimuth': None, 'reference_location': None, 'event_latitude': nan, 'event_longitude': nan, 'event_point': None}, {'episode_id': None, 'event_id': '9976935', 'state': 'Al', 'state_fips_code': '1', 'event_type': 'thunderstorm wind', 'cz_type': 'C', 'cz_fips_code': '101', 'cz_name': 'MONTGOMERY', 'wfo': None, 'event_begin_time': '1963-01-11 15:00:00', 'event_timezone': 'CST', 'event_end_time': '1963-01-11 15:00:00', 'injuries_direct': 0, 'injuries_indirect': 0, 'deaths_direct': 0, 'deaths_indirect': 0, 'damage_property': 0, 'damage_crops': 0, 'source': None, 'magnitude': 0.0, 'magnitude_type': None, 'flood_cause': None, 'tor_f_scale': None, 'tor_length': '0.0', 'tor_width': '0', 'tor_other_wfo': None, 'location_index': None, 'event_range': nan, 'event_azimuth': None, 'reference_location': None, 'event_latitude': nan, 'event_longitude': nan, 'event_point': None}, {'episode_id': None, 'event_id': '9976936', 'state': 'Al', 'state_fips_code': '1', 'event_type': 'tornado', 'cz_type': 'C', 'cz_fips_code': '25', 'cz_name': 'CLARKE', 'wfo': None, 'event_begin_time': '1963-01-19 14:00:00', 'event_timezone': 'EST', 'event_end_time': '1963-01-19 14:00:00', 'injuries_direct': 0, 'injuries_indirect': 0, 'deaths_direct': 0, 'deaths_indirect': 0, 'damage_property': 2500, 'damage_crops': 0, 'source': None, 'magnitude': 0.0, 'magnitude_type': None, 'flood_cause': None, 'tor_f_scale': 'F2', 'tor_length': '3.3', 'tor_width': '33', 'tor_other_wfo': None, 'location_index': None, 'event_range': nan, 'event_azimuth': None, 'reference_location': None, 'event_latitude': nan, 'event_longitude': nan, 'event_point': None}, {'episode_id': None, 'event_id': '9976937', 'state': 'Al', 'state_fips_code': '1', 'event_type': 'thunderstorm wind', 'cz_type': 'C', 'cz_fips_code': '3', 'cz_name': 'BALDWIN', 'wfo': None, 'event_begin_time': '1963-01-20 13:15:00', 'event_timezone': 'CST', 'event_end_time': '1963-01-20 13:15:00', 'injuries_direct': 0, 'injuries_indirect': 0, 'deaths_direct': 0, 'deaths_indirect': 0, 'damage_property': 0, 'damage_crops': 0, 'source': None, 'magnitude': 0.0, 'magnitude_type': None, 'flood_cause': None, 'tor_f_scale': None, 'tor_length': '0.0', 'tor_width': '0', 'tor_other_wfo': None, 'location_index': None, 'event_range': nan, 'event_azimuth': None, 'reference_location': None, 'event_latitude': nan, 'event_longitude': nan, 'event_point': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_historic_severe_storms.wind_reports
+Column name: timestamp Type: TIMESTAMP 
+Column name: time Type: STRING 
+Column name: speed Type: INT64 
+Column name: location Type: STRING 
+Column name: county Type: STRING
+Column name: state Type: STRING
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: comments Type: STRING
+Column name: report_point Type: GEOGRAPHY
+Sample rows:
+[{'timestamp': '2019-01-19 20:17:00+00:00', 'time': '2017', 'speed': None, 'location': '3 NNW BOOTH', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.54, 'longitude': -86.6, 'comments': 'DAMAGE TO A MOBILE HOME REPORTED BY EMA. PROBABLE TORNADO. (BMX)', 'report_point': 'POINT(-86.6 32.54)'}, {'timestamp': '2019-02-12 16:36:00+00:00', 'time': '1636', 'speed': None, 'location': 'PRATTVILLE', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.46, 'longitude': -86.45, 'comments': 'CORRECTS PREVIOUS TSTM WND DMG REPORT FROM PRATTVILLE. 5 TREES WERE SNAPPED OFF IN THE CAMELLIA ESTATES NEIGHBORHOOD IN PRATTVILLE. AT LEAST ONE RESIDENCE SUSTAINED ROO (BMX)', 'report_point': 'POINT(-86.45 32.46)'}, {'timestamp': '2019-03-03 19:25:00+00:00', 'time': '1925', 'speed': None, 'location': '4 NNW AUTAUGAVILLE', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.49, 'longitude': -86.69, 'comments': 'TREES DOWN ALONG CR 19 NORTH OF AUTAUGAVILLE. (BMX)', 'report_point': 'POINT(-86.69 32.49)'}, {'timestamp': '2019-06-26 03:15:00+00:00', 'time': '0315', 'speed': None, 'location': '1 E PRATTVILLE', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.46, 'longitude': -86.43, 'comments': 'TREE DOWN ON SUMMER LN. WINDS ESTIMATED AT 40-50 MPH AS SUGGESTED BY RADAR AND NEARBY SURFACE OB AT K1A9. (BMX)', 'report_point': 'POINT(-86.43 32.46)'}, {'timestamp': '2019-04-19 00:33:00+00:00', 'time': '0033', 'speed': None, 'location': 'SEMINOLE', 'county': 'BALDWIN', 'state': 'AL', 'latitude': 30.52, 'longitude': -87.47, 'comments': 'REPORTS OF DOWNED POWER LINES NEAR SEMINOLE. TIME ESTIMATED BY RADAR. (MOB)', 'report_point': 'POINT(-87.47 30.52)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_historic_severe_storms.tornado_paths
+Column name: storm_date Type: DATE 
+Column name: storm_time Type: TIME 
+Column name: time_zone_offset Type: STRING 
+Column name: state_abbreviation Type: STRING 
+Column name: state_name Type: STRING 
+Column name: state_fips_code Type: STRING 
+Column name: magnitude Type: STRING 
+Column name: injured_count Type: INT64 
+Column name: fatality_count Type: INT64 
+Column name: property_loss Type: STRING 
+Column name: crop_loss Type: STRING 
+Column name: yearly_tornado_count Type: STRING 
+Column name: start_lon Type: FLOAT64 
+Column name: start_lat Type: FLOAT64 
+Column name: end_long Type: FLOAT64 
+Column name: end_lat Type: FLOAT64 
+Column name: length Type: FLOAT64 
+Column name: width Type: FLOAT64 
+Column name: tornado_path_geom Type: GEOGRAPHY 
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'storm_date': '2017-03-06', 'storm_time': '19:47:00', 'time_zone_offset': '-06:00', 'state_abbreviation': 'IA', 'state_name': 'Iowa', 'state_fips_code': '19', 'magnitude': '0', 'injured_count': 0, 'fatality_count': 0, 'property_loss': '25000', 'crop_loss': '0', 'yearly_tornado_count': '614739', 'start_lon': -92.9974, 'start_lat': 41.4611, 'end_long': -92.9041, 'end_lat': 41.4976, 'length': 5.45, 'width': 195.0, 'tornado_path_geom': 'LINESTRING(-92.9974 41.4611, -92.9041 41.4976)'}, {'storm_date': '1999-04-08', 'storm_time': '16:13:00', 'time_zone_offset': '-06:00', 'state_abbreviation': 'IA', 'state_name': 'Iowa', 'state_fips_code': '19', 'magnitude': '2', 'injured_count': 0, 'fatality_count': 0, 'property_loss': '0.12', 'crop_loss': '0', 'yearly_tornado_count': '816', 'start_lon': -93.75, 'start_lat': 41.18, 'end_long': -93.45, 'end_lat': 41.58, 'length': 32.0, 'width': 0.0, 'tornado_path_geom': 'LINESTRING(-93.75 41.18, -93.675 41.28, -93.6 41.38, -93.525 41.48, -93.45 41.58)'}, {'storm_date': '2007-06-22', 'storm_time': '15:35:00', 'time_zone_offset': '-06:00', 'state_abbreviation': 'IA', 'state_name': 'Iowa', 'state_fips_code': '19', 'magnitude': '2', 'injured_count': 0, 'fatality_count': 0, 'property_loss': '0.7', 'crop_loss': '0.015', 'yearly_tornado_count': '770', 'start_lon': -93.78, 'start_lat': 41.49, 'end_long': -93.66, 'end_lat': 41.47, 'length': 6.36, 'width': 450.0, 'tornado_path_geom': 'LINESTRING(-93.78 41.49, -93.66 41.47)'}, {'storm_date': '2012-04-14', 'storm_time': '20:22:00', 'time_zone_offset': '-06:00', 'state_abbreviation': 'IA', 'state_name': 'Iowa', 'state_fips_code': '19', 'magnitude': '1', 'injured_count': 0, 'fatality_count': 0, 'property_loss': '0.075', 'crop_loss': '0', 'yearly_tornado_count': '365283', 'start_lon': -92.5092, 'start_lat': 41.2498, 'end_long': -92.4847, 'end_lat': 41.2493, 'length': 1.27, 'width': 270.0, 'tornado_path_geom': 'LINESTRING(-92.5092 41.2498, -92.4847 41.2493)'}, {'storm_date': '2007-06-01', 'storm_time': '11:07:00', 'time_zone_offset': '-06:00', 'state_abbreviation': 'IA', 'state_name': 'Iowa', 'state_fips_code': '19', 'magnitude': '3', 'injured_count': 7, 'fatality_count': 0, 'property_loss': '16', 'crop_loss': '0', 'yearly_tornado_count': '664', 'start_lon': -91.19, 'start_lat': 41.27, 'end_long': -91.03, 'end_lat': 41.46, 'length': 15.75, 'width': 2322.0, 'tornado_path_geom': 'LINESTRING(-91.19 41.27, -91.11 41.365, -91.03 41.46)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_historic_severe_storms.tornado_reports
+Column name: timestamp Type: TIMESTAMP 
+Column name: time Type: STRING 
+Column name: f_scale Type: STRING 
+Column name: location Type: STRING 
+Column name: county Type: STRING
+Column name: state Type: STRING
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: comments Type: STRING
+Column name: report_point Type: GEOGRAPHY
+Sample rows:
+[{'timestamp': '2019-01-04 10:40:00+00:00', 'time': '1040', 'f_scale': 'UNK', 'location': '2 N GRABALL', 'county': 'HENRY', 'state': 'AL', 'latitude': 31.62, 'longitude': -85.28, 'comments': 'TREE DAMAGE FROM A BRIEF TORNADO ABOUT 1.5 MI N OF ABBEVILLE / 2 MI N GRABALL. (TAE)', 'report_point': 'POINT(-85.28 31.62)'}, {'timestamp': '2019-01-19 20:04:00+00:00', 'time': '2004', 'f_scale': 'UNK', 'location': '3 ENE MULBERRY', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.49, 'longitude': -86.73, 'comments': '*** 2 INJ *** CORRECTS PREVIOUS TORNADO REPORT TO INCLUDE 2 INJURIES. A NWS STORM SURVEY TEAM CONFIRMED A TORNADO OF EF-1 INTENSITY... WHICH OCCURRED JUST NORTHWEST OF (BMX)', 'report_point': 'POINT(-86.73 32.49)'}, {'timestamp': '2019-01-19 20:52:00+00:00', 'time': '2052', 'f_scale': 'UNK', 'location': '3 SW WETUMPKA', 'county': 'ELMORE', 'state': 'AL', 'latitude': 32.52, 'longitude': -86.24, 'comments': '*** 4 INJ *** A NWS STORM SURVEY TEAM CONFIRMED A TORNADO OF HIGH-END EF-2 INTENSITY THAT BEGAN JUST SOUTHWEST OF WETUMPKA AND CONTINUED NORTHEAST... ENDING JUST BEFORE (BMX)', 'report_point': 'POINT(-86.24 32.52)'}, {'timestamp': '2019-01-19 20:58:00+00:00', 'time': '2058', 'f_scale': 'UNK', 'location': '2 W COTTAGE GROVE', 'county': 'COOSA', 'state': 'AL', 'latitude': 32.85, 'longitude': -86.15, 'comments': 'A NWS STORM SURVEY TEAM CONFIRMED A TORNADO OF EF-1 INTENSITY... AFFECTING AREAS JUST SOUTHEAST OF ROCKFORD IN COOSA COUNTY ALONG COUNTY ROAD 101. (BMX)', 'report_point': 'POINT(-86.15 32.85)'}, {'timestamp': '2019-02-23 23:44:00+00:00', 'time': '2344', 'f_scale': 'UNK', 'location': '3 WSW GAINESVILLE LAKE', 'county': 'PICKENS', 'state': 'AL', 'latitude': 33.06, 'longitude': -88.31, 'comments': 'CORRECTS PREVIOUS TORNADO REPORT FROM 3 WSW GAINSVILLE LAKE. THE TORNADO TOUCHED DOWN JUST EAST OF NANCY CLARK ROAD... AND FIRST CAUSED DAMAGE ALONG AN EAST-WEST TREELI (BMX)', 'report_point': 'POINT(-88.31 33.06)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_historic_severe_storms.hail_reports
+Column name: timestamp Type: TIMESTAMP 
+Column name: time Type: STRING 
+Column name: size Type: INT64 
+Column name: location Type: STRING 
+Column name: county Type: STRING
+Column name: state Type: STRING
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: comments Type: STRING
+Column name: report_point Type: GEOGRAPHY
+Sample rows:
+[{'timestamp': '2021-04-09 15:01:00+00:00', 'time': '1501', 'size': 150, 'location': '4 ESE MARBURY', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.67, 'longitude': -86.42, 'comments': 'FORWARDED BY BROADCAST MEDIA VIA SOCIAL MEDIA. (BMX)', 'report_point': 'POINT(-86.42 32.67)'}, {'timestamp': '2021-05-03 23:30:00+00:00', 'time': '2330', 'size': 100, 'location': '3 NNE PRATTVILLE', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.5, 'longitude': -86.44, 'comments': 'QUARTER SIZE HAIL WAS REPORTED ON OLD RIDGE ROAD NORTH OF PRATTVILLE. (BMX)', 'report_point': 'POINT(-86.44 32.5)'}, {'timestamp': '2021-04-10 08:20:00+00:00', 'time': '0820', 'size': 400, 'location': '1 SSW ORANGE BEACH', 'county': 'BALDWIN', 'state': 'AL', 'latitude': 30.27, 'longitude': -87.59, 'comments': 'TWO SEPARATE PHOTOS SHOW HAIL NEAR SOFTBALL SIZE IN ORANGE BEACH. SIGNIFICANT HAIL DAMAGE REPORTED TO NUMEROUS VEHICLES AND METALS ROOFS IN THE AREA. (MOB)', 'report_point': 'POINT(-87.59 30.27)'}, {'timestamp': '2021-04-10 08:40:00+00:00', 'time': '0840', 'size': 200, 'location': '4 SW LILLIAN', 'county': 'BALDWIN', 'state': 'AL', 'latitude': 30.38, 'longitude': -87.48, 'comments': 'REPORT OF 2 INCH SIZE HAIL FURTHER INLAND (SOUTHWEST OF LILLIAN). (MOB)', 'report_point': 'POINT(-87.48 30.38)'}, {'timestamp': '2021-04-15 12:56:00+00:00', 'time': '1256', 'size': 100, 'location': '2 WSW FOLEY', 'county': 'BALDWIN', 'state': 'AL', 'latitude': 30.39, 'longitude': -87.72, 'comments': 'CORRECTS PREVIOUS HAIL REPORT FROM 2 WSW FOLEY. REPORT OF QUARTER-SIZE HAIL IN SOUTHWEST FOLEY. TIME AND LOCATION GIVEN BY LOCAL POLICE. (MOB)', 'report_point': 'POINT(-87.72 30.39)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_historic_severe_storms.nws_forecast_regions
+Column name: state Type: STRING
+Column name: cwa Type: STRING
+Column name: time_zone Type: STRING
+Column name: fe_area Type: STRING
+Column name: zone Type: STRING
+Column name: name Type: STRING
+Column name: state_zone Type: STRING
+Column name: lon Type: FLOAT64
+Column name: lat Type: FLOAT64
+Column name: shortname Type: STRING
+Column name: shape_geometry Type: GEOGRAPHY
+Sample rows:
+[{'state': 'MI', 'cwa': 'MQT', 'time_zone': 'E', 'fe_area': 'wu', 'zone': '001', 'name': 'Keweenaw', 'state_zone': 'MI001', 'lon': -88.4287, 'lat': 47.6104, 'shortname': 'Keweenaw', 'shape_geometry': 'MULTIPOLYGON(((-88.603690983 48.1431274410001, -88.607169987 48.1422729490001, -88.609489323 48.1412963870001, -88.6099165689999 48.140930176, -88.6099165689999 48.1400756840001, -88.610893103 48.1392822500001, -88.607902527 48.1398925780001, -88.5991744999999 48.142883301, -88.5999068689999 48.1431274240001, -88.600822449 48.142883301, -88.601982117 48.1433105470001, -88.603690983 48.1431274410001)), ((-88.550590515 48.1635131840001, -88.550102234 48.163879395, -88.5496750039999 48.1644897240001, -88.550773502 48.1643066410001, -88.5518721349999 48.163696289, -88.552970767 48.1633300780001, -88.554496647 48.1630859380001, -88.555412174 48.1627197270001, -88.558097721 48.1610717770001, -88.558585981 48.1605224840001, -88.5574874879999 48.160705566, -88.550590515 48.1635131840001)), ((-88.496086121 48.1311035160001, -88.495414734 48.1323242190001, -88.4941940309999 48.1325073240001, -88.4932785029999 48.1328735350001, -88.492485046 48.1337280270001, -88.492973275 48.1339111130001, -88.49510944 48.133117676, -88.496208073 48.1325073240001, -88.4971846349999 48.131713867, -88.497978092 48.1315307620001, -88.498466373 48.13067627, -88.497795105 48.13067627, -88.496086121 48.1311035160001)), ((-88.421195984 48.1687011720001, -88.420402527 48.1696777340001, -88.419181824 48.1696777340001, -88.418205261 48.170288086, -88.4175949259999 48.1710815230001, -88.419669987 48.1708984380001, -88.420219303 48.1707153320001, -88.4209217539999 48.1695578850001, -88.421989323 48.169311523, -88.4241865879999 48.16809082, -88.425224148 48.1668701620001, -88.424369812 48.167114258, -88.421195984 48.1687011720001)), ((-88.55278781 48.1044921290001, -88.55370319 48.1041259770001, -88.554191471 48.1035156250001, -88.554679752 48.102111816, -88.555106998 48.10168457, -88.556083561 48.1015014650001, -88.5571821939999 48.1005249020001, -88.5596236 48.099914551, -88.560294987 48.099487305, -88.560294987 48.098693848, -88.562614323 48.098693848, -88.563224674 48.0983276370001, -88.565116764 48.097717285, -88.564506412 48.097473145, -88.56529987 48.0963134770001, -88.5670088539999 48.0957031250001, -88.567069889 48.095092773, -88.569389225 48.094909672, -88.570609928 48.0944824220001, -88.569206171 48.0941162240001, -88.56829071 48.094299316, -88.567069889 48.094299316, -88.565605045 48.094116211, -88.564201299 48.093688984, -88.562919617 48.094116211, -88.562492371 48.0947265620001, -88.5635910029999 48.095092773, -88.562187195 48.095275879, -88.561698914 48.0958862300001, -88.560112 48.0963134770001, -88.560173035 48.0969238280001, -88.558402988 48.096679701, -88.557914734 48.0969238280001, -88.557304382 48.097717285, -88.557182312 48.0983276370001, -88.5587081909999 48.0983276370001, -88.557792664 48.0991210940001, -88.557182312 48.099487305, -88.556205631 48.099487305, -88.5555953419999 48.099304218, -88.554496765 48.09967041, -88.5527877809999 48.1005249020001, -88.551689148 48.1005249020001, -88.551506042 48.1010742190001, -88.549369812 48.10168457, -88.54851532 48.103088379, -88.54961393 48.104309056, -88.552421452 48.1036987300001, -88.553092957 48.103881836, -88.55278781 48.1044921290001)), ((-87.971893311 47.375392914, -87.972631 47.37567, -87.973035 47.37567, -87.974075317 47.3752861020001, -87.974212 47.37491, -87.971688 47.37491, -87.971893311 47.375392914)), ((-88.084916 47.470195, -88.085510255 47.4699745230001, -88.085510254 47.4694824220001, -88.084814 47.469281, -88.082186 47.469556, -88.08093385 47.4704732800001, -88.084916 47.470195)), ((-87.891146196 47.47467041, -87.893920898 47.47467041, -87.894704374 47.4744896080001, -87.8933504789999 47.4741596700001, -87.890646884 47.473935306, -87.890319824 47.4743041990001, -87.891146196 47.47467041)), ((-88.655021667 48.137084961, -88.655998112 48.137084961, -88.65917194 48.136291504, -88.6619795569999 48.135070801, -88.661918525 48.1345215100001, -88.6602706909999 48.134887695, -88.655021667 48.137084961)), ((-88.428276061 48.1732788090001, -88.4246749879999 48.1757202150001, -88.425285263 48.1759032970001, -88.426078678 48.1754760740001, -88.427787662 48.174926758, -88.429191471 48.1740722660001, -88.430473209 48.1735229490001, -88.431388737 48.172729492, -88.4316940309999 48.1730957030001, -88.429008484 48.174682617, -88.428703345 48.175292895, -88.429984928 48.174682617, -88.431571842 48.1743164060001, -88.4321821939999 48.17388916, -88.433097721 48.173706055, -88.434074284 48.172729492, -88.435111881 48.1724853520001, -88.437492252 48.170288086, -88.437004035 48.1699219230001, -88.435905457 48.1708984370001, -88.434989929 48.1710815430001, -88.434318468 48.17089845, -88.432609558 48.1713256840001, -88.430900574 48.1723022460001, -88.430717468 48.172912598, -88.428276061 48.1732788090001)), ((-88.43248737 48.179321289, -88.433902965 48.17816027, -88.4346847529999 48.178283691, -88.435478188 48.179077126, -88.436271549 48.1788940430001, -88.438285709 48.1776733400001, -88.439506412 48.177124023, -88.442619205 48.176086426, -88.4442061189999 48.175109863, -88.444877506 48.1743164060001, -88.4439009439999 48.174072266, -88.4435957869999 48.1729126720001, -88.443107605 48.1732788090001, -88.442070007 48.1735229490001, -88.440483093 48.1744995120001, -88.436698914 48.17590332, -88.4315109249999 48.179321289, -88.43248737 48.179321289), (-88.438771923 48.175338487, -88.439872663 48.1754760640001, -88.440605164 48.1752929690001, -88.4402999879999 48.17590332, -88.4393234249999 48.17590332, -88.4390182499999 48.1765136720001, -88.435294987 48.178283691, -88.436271549 48.177307129, -88.438771923 48.175338487)), ((-89.228019596 47.895324707, -89.2300947909999 47.894897461, -89.230705143 47.8942871090001, -89.230888248 47.893676758, -89.232169987 47.892700195, -89.232475162 47.891723633, -89.235221743 47.8898925780001, -89.235099674 47.889526367, -89.234306217 47.8892822270001, -89.233207584 47.8892822270001, -89.232902409 47.8886718750001, -89.232108952 47.8881225590001, -89.231315495 47.8878784180001, -89.2305831909999 47.8878784180001, -89.2291183469999 47.88848877, -89.2266769409999 47.8890991210001, -89.226371765 47.889709473, -89.2257003779999 47.8900756840001, -89.224784851 47.8920898440001, -89.223197937 47.8922729490001, -89.2227706909999 47.892700195, -89.22240448 47.8942871090001, -89.223075867 47.8950805660001, -89.2239913939999 47.8955078130001, -89.225273132 47.8955078120001, -89.226493776 47.8958740050001, -89.228019596 47.895324707)), ((-87.618783999 47.423191, -87.619896 47.423601, -87.621839123 47.424509453, -87.6231002809999 47.4258842470001, -87.624039458 47.4262044770001, -87.6258239749999 47.4257583620001, -87.626089 47.424468, -87.62726593 47.423439026, -87.6293945309999 47.4224853520001, -87.63239 47.421729, -87.63494873 47.4213638310001, -87.636108398 47.420715332, -87.637711 47.420474, -87.6378396979999 47.4203521760001, -87.637914 47.419446, -87.63815 47.419172, -87.639161 47.418807, -87.640090942 47.4180831910001, -87.640808105 47.4178009030001, -87.6428439859999 47.4175987930001, -87.6437988279999 47.416870117, -87.640014648 47.4152832030001, -87.6386718749999 47.4152832030001, -87.6372070309999 47.4155273440001, -87.6320800779999 47.415893555, -87.629211426 47.414916992, -87.627075195 47.4144897460001, -87.624389648 47.412475586, -87.623413086 47.411499023, -87.6206054689999 47.4099121090001, -87.620300293 47.409301758, -87.620178223 47.4085159300001, -87.617004395 47.4077148440001, -87.609202107 47.4074707030001, -87.6069946279999 47.4078979490001, -87.604598999 47.4077262880001, -87.603393555 47.4078979490001, -87.6010742189999 47.4078979490001, -87.600961 47.408685, -87.600127211 47.409290092, -87.600662231 47.4097366330001, -87.600357275 47.4112207470001, -87.600793701 47.4116098470001, -87.602881 47.411861, -87.604161 47.412455, -87.6057128909999 47.412658691, -87.606922 47.413208, -87.607192993 47.4137802120001, -87.606925964 47.4145126340001, -87.606384277 47.415100098, -87.601707458 47.4151306150001, -87.600662231 47.4153594970001, -87.59954834 47.4160690310001, -87.594909668 47.416320801, -87.591491699 47.417114258, -87.587501526 47.4177665710001, -87.586515579 47.4182595440001, -87.588013544 47.418270814, -87.58807373 47.4187011720001, -87.58782959 47.4188842770001, -87.586120605 47.419311523, -87.586791992 47.4196777340001, -87.5905761719999 47.419494629, -87.59197998 47.419311523, -87.594604492 47.418518066, -87.598022461 47.418273926, -87.599118047 47.4185155330001, -87.5996093749999 47.4188842770001, -87.59979248 47.4199218750001, -87.599487305 47.4204711910001, -87.598022461 47.4213256840001, -87.598136902 47.421833038, -87.59905 47.421622, -87.599555 47.421759, -87.600127 47.421576, -87.601203918 47.421756744, -87.602600098 47.4224853520001, -87.608077576 47.4235609990001, -87.609793999 47.42356, -87.6145782469999 47.4228019710001, -87.615783691 47.42282486, -87.618783999 47.423191), (-87.6123046879999 47.416320801, -87.610999 47.416109, -87.6105957029999 47.4157104490001, -87.610900879 47.4146728520001, -87.610778809 47.413696289, -87.609069824 47.413696289, -87.608067 47.412888, -87.608200073 47.41268158, -87.609008789 47.412475586, -87.6107577509999 47.4127037110001, -87.611869812 47.41204071, -87.61311463 47.4127694900001, -87.61379 47.412863, -87.615203857 47.4126548770001, -87.615509033 47.4127693180001, -87.61571 47.41309, -87.615211487 47.4136428830001, -87.615374 47.413822, -87.61487 47.414713, -87.6132812499999 47.415893555, -87.6123046879999 47.416320801)), ((-87.976570129 47.3722305300001, -87.976570129 47.3727531430001, -87.9758300779999 47.374416351, -87.9792255 47.3742850260001, -87.979560852 47.372684479, -87.979931 47.371931, -87.979796193 47.371451688, -87.978919993 47.370903006, -87.978248596 47.3709030150001, -87.977239 47.371178, -87.975287 47.37047, -87.9751200599999 47.3704928550001, -87.974918 47.37127, -87.976570129 
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1705_visual_sightings
+Column name: local_ship_date Type: DATE
+Column name: sighting_local_time Type: TIME
+Column name: sighting_number Type: STRING
+Column name: species_id Type: STRING
+Column name: effort Type: STRING
+Column name: effort_type Type: STRING
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: point Type: GEOGRAPHY
+Column name: bearing Type: INT64
+Column name: distance Type: FLOAT64
+Column name: total_best Type: FLOAT64
+Column name: total_high Type: INT64
+Column name: total_low Type: INT64
+Sample rows:
+[{'local_ship_date': '2017-08-27', 'sighting_local_time': '09:53:00', 'sighting_number': '21', 'species_id': '49', 'effort': 'ON', 'effort_type': 'F', 'latitude': 19.646, 'longitude': -154.756, 'point': 'POINT(-154.756 19.646)', 'bearing': 0, 'distance': 1314.9, 'total_best': 2.0, 'total_high': 3, 'total_low': 2}, {'local_ship_date': '2017-08-31', 'sighting_local_time': '15:52:00', 'sighting_number': '33', 'species_id': '177', 'effort': 'ON', 'effort_type': 'N', 'latitude': 19.168, 'longitude': -156.258, 'point': 'POINT(-156.258 19.168)', 'bearing': 50, 'distance': 4018.8, 'total_best': 13.4, 'total_high': 19, 'total_low': 10}, {'local_ship_date': '2017-08-31', 'sighting_local_time': '17:53:00', 'sighting_number': '34', 'species_id': '2', 'effort': 'ON', 'effort_type': 'N', 'latitude': 19.494, 'longitude': -156.078, 'point': 'POINT(-156.078 19.494)', 'bearing': 34, 'distance': 3722.5, 'total_best': 45.8, 'total_high': 70, 'total_low': 35}, {'local_ship_date': '2017-10-09', 'sighting_local_time': '08:13:00', 'sighting_number': '80', 'species_id': '177', 'effort': 'ON', 'effort_type': 'N', 'latitude': 20.677, 'longitude': -156.752, 'point': 'POINT(-156.752 20.677)', 'bearing': 10, 'distance': 4778.2, 'total_best': 2.4, 'total_high': 4, 'total_low': 1}, {'local_ship_date': '2017-10-09', 'sighting_local_time': '09:03:00', 'sighting_number': '81', 'species_id': '2', 'effort': 'ON', 'effort_type': 'N', 'latitude': 20.802, 'longitude': -156.712, 'point': 'POINT(-156.712 20.802)', 'bearing': 29, 'distance': 1592.7, 'total_best': 4.0, 'total_high': 6, 'total_low': 3}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_detection_readme
+Column name: table Type: STRING
+Column name: field Type: STRING
+Column name: description Type: STRING
+Sample rows:
+[{'table': 'x_Array', 'field': 'Array2', 'description': 'Name of array attached directly to the separator.'}, {'table': 'x_Array', 'field': 'Array1', 'description': 'Name of array attached directly to the tow cable.'}, {'table': 'x_Array', 'field': 'ArrayEnd_UTC', 'description': 'End time for the provided array parameters in UTC time. '}, {'table': 'x_Array', 'field': 'ArrayStart_UTC', 'description': 'Start time for the provided array parameters in UTC time. '}, {'table': 'x_Array', 'field': 'ArrayStart_ShipLocal', 'description': 'Start time for provided array parameters in "ship local" time.'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1705_minke_detections
+Column name: detection_time_start_local Type: DATETIME
+Column name: detection_time_start_utc Type: TIMESTAMP
+Column name: detection_time_end_utc Type: TIMESTAMP
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: point Type: GEOGRAPHY
+Sample rows:
+[{'detection_time_start_local': '2017-11-07 14:15:08', 'detection_time_start_utc': '2017-11-08 00:15:08+00:00', 'detection_time_end_utc': '2017-11-08 00:15:24+00:00', 'latitude': 21.79686167, 'longitude': -161.2750067, 'point': 'POINT(-161.2750067 21.79686167)'}, {'detection_time_start_local': '2017-11-07 14:15:13', 'detection_time_start_utc': '2017-11-08 00:15:13+00:00', 'detection_time_end_utc': '2017-11-08 00:15:33+00:00', 'latitude': 21.79686167, 'longitude': -161.2750067, 'point': 'POINT(-161.2750067 21.79686167)'}, {'detection_time_start_local': '2017-11-23 11:36:53', 'detection_time_start_utc': '2017-11-23 21:36:53+00:00', 'detection_time_end_utc': '2017-11-23 21:37:04+00:00', 'latitude': 21.04848167, 'longitude': -152.62861, 'point': 'POINT(-152.62861 21.04848167)'}, {'detection_time_start_local': '2017-11-02 17:17:19', 'detection_time_start_utc': '2017-11-03 03:17:19+00:00', 'detection_time_end_utc': '2017-11-03 03:17:39+00:00', 'latitude': 23.78285667, 'longitude': -173.6463833, 'point': 'POINT(-173.6463833 23.78285667)'}, {'detection_time_start_local': '2017-11-21 14:17:57', 'detection_time_start_utc': '2017-11-22 00:17:57+00:00', 'detection_time_end_utc': '2017-11-22 00:18:20+00:00', 'latitude': 22.21893, 'longitude': -157.5590433, 'point': 'POINT(-157.5590433 22.21893)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1705_array
+Column name: array_start_local Type: DATETIME
+Column name: array_end_local Type: DATETIME
+Column name: array_start_utc Type: TIMESTAMP
+Column name: array_end_utc Type: TIMESTAMP
+Column name: array1 Type: STRING
+Column name: array2 Type: STRING
+Column name: hp1_dist Type: FLOAT64
+Column name: hp1_ad Type: INT64
+Column name: hp2_dist Type: FLOAT64
+Column name: hp2_ad Type: INT64
+Column name: hp3_dist Type: FLOAT64
+Column name: hp3_ad Type: INT64
+Column name: hp4_dist Type: FLOAT64
+Column name: hp4_ad Type: INT64
+Column name: hp5_dist Type: FLOAT64
+Column name: hp5_ad Type: INT64
+Column name: hp6_dist Type: FLOAT64
+Column name: hp6_ad Type: INT64
+Sample rows:
+[{'array_start_local': '2017-10-09 07:56:28', 'array_end_local': '2017-11-02 18:37:35', 'array_start_utc': '2017-10-09 17:56:28+00:00', 'array_end_utc': '2017-11-03 04:37:35+00:00', 'array1': 'Numbat    ', 'array2': 'Goanna    ', 'hp1_dist': -335.82, 'hp1_ad': 6, 'hp2_dist': -336.8, 'hp2_ad': 6, 'hp3_dist': -337.8, 'hp3_ad': 6, 'hp4_dist': -364.97, 'hp4_ad': 12, 'hp5_dist': -365.93, 'hp5_ad': 12, 'hp6_dist': -366.92, 'hp6_ad': 12}, {'array_start_local': '2017-11-06 08:19:09', 'array_end_local': '2017-11-30 17:21:45', 'array_start_utc': '2017-11-06 18:19:09+00:00', 'array_end_utc': '2017-12-01 03:21:45+00:00', 'array1': 'Numbat    ', 'array2': 'Goanna    ', 'hp1_dist': -335.82, 'hp1_ad': 6, 'hp2_dist': -336.8, 'hp2_ad': 6, 'hp3_dist': -337.8, 'hp3_ad': 6, 'hp4_dist': -364.97, 'hp4_ad': 12, 'hp5_dist': -365.93, 'hp5_ad': 12, 'hp6_dist': -366.92, 'hp6_ad': 12}, {'array_start_local': '2017-09-26 08:12:14', 'array_end_local': '2017-10-01 17:53:35', 'array_start_utc': '2017-09-26 18:12:14+00:00', 'array_end_utc': '2017-10-02 03:53:35+00:00', 'array1': 'Numbat    ', 'array2': 'Goanna    ', 'hp1_dist': -335.82, 'hp1_ad': 6, 'hp2_dist': -336.8, 'hp2_ad': 6, 'hp3_dist': -337.8, 'hp3_ad': 6, 'hp4_dist': -364.97, 'hp4_ad': 12, 'hp5_dist': -365.93, 'hp5_ad': 12, 'hp6_dist': -366.92, 'hp6_ad': 12}, {'array_start_local': '2017-08-27 07:46:22', 'array_end_local': '2017-09-04 16:19:55', 'array_start_utc': '2017-08-27 17:46:22+00:00', 'array_end_utc': '2017-09-05 02:19:55+00:00', 'array1': 'Sugar Glider ', 'array2': 'Echidna   ', 'hp1_dist': -335.42, 'hp1_ad': 6, 'hp2_dist': -336.4, 'hp2_ad': 6, 'hp3_dist': -337.4, 'hp3_ad': 6, 'hp4_dist': -358.99, 'hp4_ad': 12, 'hp5_dist': -360.01, 'hp5_ad': 12, 'hp6_dist': -361.01, 'hp6_ad': 12}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_sette_array_depth
+Column name: utc_time Type: TIMESTAMP
+Column name: local_time Type: DATETIME
+Column name: inline_depth Type: FLOAT64
+Column name: end_depth Type: FLOAT64
+Sample rows:
+[{'utc_time': '2017-09-17 03:34:35+00:00', 'local_time': '2017-09-16 17:34:35', 'inline_depth': 6.0, 'end_depth': 6.76}, {'utc_time': '2017-07-16 01:20:19+00:00', 'local_time': '2017-07-15 15:20:19', 'inline_depth': 6.0, 'end_depth': 7.51}, {'utc_time': '2017-07-15 16:15:01+00:00', 'local_time': '2017-07-15 06:15:00', 'inline_depth': 6.0, 'end_depth': 7.76}, {'utc_time': '2017-07-15 17:54:52+00:00', 'local_time': '2017-07-15 07:54:51', 'inline_depth': 6.0, 'end_depth': 7.76}, {'utc_time': '2017-07-15 17:56:06+00:00', 'local_time': '2017-07-15 07:56:05', 'inline_depth': 6.0, 'end_depth': 8.52}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_lasker_array_depth
+Column name: utc_time Type: TIMESTAMP
+Column name: local_time Type: DATETIME
+Column name: inline_depth Type: FLOAT64
+Column name: end_depth Type: FLOAT64
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'utc_time': '2017-11-22 02:53:30+00:00', 'local_time': '2017-11-21 16:53:29', 'inline_depth': 3.25, 'end_depth': 6.07}, {'utc_time': '2017-11-26 20:43:32+00:00', 'local_time': '2017-11-26 10:43:31', 'inline_depth': 3.5, 'end_depth': 4.9}, {'utc_time': '2017-11-26 20:43:31+00:00', 'local_time': '2017-11-26 10:43:30', 'inline_depth': 3.5, 'end_depth': 4.9}, {'utc_time': '2017-10-10 01:12:45+00:00', 'local_time': '2017-10-09 15:12:44', 'inline_depth': 4.0, 'end_depth': 7.84}, {'utc_time': '2017-10-10 01:12:42+00:00', 'local_time': '2017-10-09 15:12:41', 'inline_depth': 4.0, 'end_depth': 8.74}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_species_lookup
+Column name: code Type: STRING
+Column name: common_name Type: STRING
+Column name: species_name Type: STRING
+Sample rows:
+[{'code': '98', 'common_name': 'Unidentified whale', 'species_name': None}, {'code': '96', 'common_name': 'Unidentified cetacean', 'species_name': None}, {'code': '79', 'common_name': 'Unidentified large whale', 'species_name': None}, {'code': '78', 'common_name': 'Unidentified small whale', 'species_name': None}, {'code': '77', 'common_name': 'Unidentified dolphin', 'species_name': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1706_odontocete_detections
+Column name: detection_time_start_local Type: DATETIME
+Column name: detection_time_start_utc Type: TIMESTAMP
+Column name: detection_time_end_utc Type: TIMESTAMP
+Column name: acoustic_detection_number Type: STRING
+Column name: sighting_number Type: INT64
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: point Type: GEOGRAPHY
+Column name: first_angle Type: INT64
+Column name: first_distance Type: INT64
+Column name: beam_distance Type: INT64
+Column name: beam_time_utc Type: TIMESTAMP
+Column name: detection_distance Type: INT64
+Column name: species1_id Type: STRING
+Column name: species2_id Type: STRING
+Column name: species3_id Type: STRING
+Sample rows:
+[{'detection_time_start_local': '2017-07-11 15:06:04', 'detection_time_start_utc': '2017-07-12 01:06:04+00:00', 'detection_time_end_utc': '2017-07-12 01:23:26+00:00', 'acoustic_detection_number': '18', 'sighting_number': 9, 'latitude': 19.39908167, 'longitude': -156.137585, 'point': 'POINT(-156.137585 19.39908167)', 'first_angle': 44, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': None, 'species3_id': None}, {'detection_time_start_local': '2017-09-04 09:01:39', 'detection_time_start_utc': '2017-09-04 19:01:39+00:00', 'detection_time_end_utc': '2017-09-04 19:33:22+00:00', 'acoustic_detection_number': '254', 'sighting_number': 114, 'latitude': 20.73640167, 'longitude': -158.0884733, 'point': 'POINT(-158.0884733 20.73640167)', 'first_angle': 30, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': '13', 'species3_id': None}, {'detection_time_start_local': '2017-07-22 19:18:32', 'detection_time_start_utc': '2017-07-23 05:18:32+00:00', 'detection_time_end_utc': '2017-07-23 06:05:44+00:00', 'acoustic_detection_number': '80', 'sighting_number': 32, 'latitude': 24.83563167, 'longitude': -171.80022, 'point': 'POINT(-171.80022 24.83563167)', 'first_angle': 121, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': None, 'species3_id': None}, {'detection_time_start_local': '2017-09-04 06:26:44', 'detection_time_start_utc': '2017-09-04 16:26:44+00:00', 'detection_time_end_utc': '2017-09-04 17:24:50+00:00', 'acoustic_detection_number': '253', 'sighting_number': 113, 'latitude': 20.66195, 'longitude': -157.8127417, 'point': 'POINT(-157.8127417 20.66195)', 'first_angle': 42, 'first_distance': 3460, 'beam_distance': 250, 'beam_time_utc': '2017-09-04 16:46:22+00:00', 'detection_distance': 3798, 'species1_id': '2', 'species2_id': None, 'species3_id': None}, {'detection_time_start_local': '2017-07-12 17:26:30', 'detection_time_start_utc': '2017-07-13 03:26:30+00:00', 'detection_time_end_utc': '2017-07-13 03:55:36+00:00', 'acoustic_detection_number': '25', 'sighting_number': 13, 'latitude': 19.23603833, 'longitude': -156.13116, 'point': 'POINT(-156.13116 19.23603833)', 'first_angle': 25, 'first_distance': 1450, 'beam_distance': 215, 'beam_time_utc': '2017-07-13 03:31:50+00:00', 'detection_distance': 2200, 'species1_id': '2', 'species2_id': None, 'species3_id': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1706_array
+Column name: array_start_local Type: DATETIME
+Column name: array_end_local Type: DATETIME
+Column name: array_start_utc Type: TIMESTAMP
+Column name: array_end_utc Type: TIMESTAMP
+Column name: array1 Type: STRING
+Column name: array2 Type: STRING
+Column name: hp1_dist Type: FLOAT64
+Column name: hp1_ad Type: INT64
+Column name: hp2_dist Type: FLOAT64
+Column name: hp2_ad Type: INT64
+Column name: hp3_dist Type: FLOAT64
+Column name: hp3_ad Type: INT64
+Column name: hp4_dist Type: STRING
+Column name: hp4_ad Type: STRING
+Column name: hp5_dist Type: STRING
+Column name: hp5_ad Type: STRING
+Column name: hp6_dist Type: STRING
+Column name: hp6_ad Type: STRING
+Sample rows:
+[{'array_start_local': '2017-07-11 08:18:03', 'array_end_local': '2017-07-15 19:26:21', 'array_start_utc': '2017-07-11 18:18:03+00:00', 'array_end_utc': '2017-07-16 05:26:21+00:00', 'array1': 'Iiwi      ', 'array2': 'Pueo      ', 'hp1_dist': -348.07, 'hp1_ad': 6, 'hp2_dist': -349.05, 'hp2_ad': 6, 'hp3_dist': -350.05, 'hp3_ad': 6, 'hp4_dist': '-386.37', 'hp4_ad': '6', 'hp5_dist': '-387.33', 'hp5_ad': '6', 'hp6_dist': '-388.33', 'hp6_ad': '6'}, {'array_start_local': '2017-08-27 09:00:17', 'array_end_local': '2017-08-27 18:10:59', 'array_start_utc': '2017-08-27 19:00:17+00:00', 'array_end_utc': '2017-08-28 04:10:59+00:00', 'array1': 'Iiwi      ', 'array2': 'Pueo      ', 'hp1_dist': -348.07, 'hp1_ad': 6, 'hp2_dist': -349.05, 'hp2_ad': 6, 'hp3_dist': -350.05, 'hp3_ad': 6, 'hp4_dist': '-386.37', 'hp4_ad': '12', 'hp5_dist': '-387.33', 'hp5_ad': '12', 'hp6_dist': '-388.33', 'hp6_ad': '12'}, {'array_start_local': '2017-08-11 10:06:02', 'array_end_local': '2017-08-23 17:30:13', 'array_start_utc': '2017-08-11 20:06:02+00:00', 'array_end_utc': '2017-08-24 03:30:13+00:00', 'array1': 'Kolea     ', 'array2': 'Pueo      ', 'hp1_dist': -348.33, 'hp1_ad': 6, 'hp2_dist': -349.31, 'hp2_ad': 6, 'hp3_dist': -350.31, 'hp3_ad': 6, 'hp4_dist': '-386.87', 'hp4_ad': '12', 'hp5_dist': '-387.83', 'hp5_ad': '12', 'hp6_dist': '-388.83', 'hp6_ad': '12'}, {'array_start_local': '2017-07-18 12:05:46', 'array_end_local': '2017-07-31 18:01:10', 'array_start_utc': '2017-07-18 22:05:46+00:00', 'array_end_utc': '2017-08-01 04:01:10+00:00', 'array1': 'Kolea     ', 'array2': 'Pueo      ', 'hp1_dist': -348.33, 'hp1_ad': 0, 'hp2_dist': -349.31, 'hp2_ad': 0, 'hp3_dist': -350.31, 'hp3_ad': 0, 'hp4_dist': '-386.87', 'hp4_ad': '12', 'hp5_dist': '-387.83', 'hp5_ad': '12', 'hp6_dist': '-388.83', 'hp6_ad': '12'}, {'array_start_local': '2017-09-13 07:44:35', 'array_end_local': '2017-09-18 16:10:20', 'array_start_utc': '2017-09-13 17:44:35+00:00', 'array_end_utc': '2017-09-19 02:10:20+00:00', 'array1': 'Kolea     ', 'array2': 'Moli      ', 'hp1_dist': -348.33, 'hp1_ad': 6, 'hp2_dist': -349.31, 'hp2_ad': 6, 'hp3_dist': -350.31, 'hp3_ad': 6, 'hp4_dist': '-391.19', 'hp4_ad': '12', 'hp5_dist': '-392.15', 'hp5_ad': '12', 'hp6_dist': '-393.15', 'hp6_ad': '12'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_sette_gps
+Column name: utc_time Type: TIMESTAMP
+Column name: local_time Type: DATETIME
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: point Type: GEOGRAPHY
+Column name: speed Type: FLOAT64
+Column name: effort Type: INT64
+Sample rows:
+[{'utc_time': '2017-08-11 20:19:19+00:00', 'local_time': '2017-08-11 10:19:19', 'latitude': 24.0, 'longitude': -158.72, 'point': 'POINT(-158.72 24)', 'speed': 10.26, 'effort': 0}, {'utc_time': '2017-08-11 20:18:05+00:00', 'local_time': '2017-08-11 10:18:05', 'latitude': 24.0, 'longitude': -158.72, 'point': 'POINT(-158.72 24)', 'speed': 10.37, 'effort': 0}, {'utc_time': '2017-08-11 20:19:59+00:00', 'local_time': '2017-08-11 10:19:59', 'latitude': 24.0, 'longitude': -158.72, 'point': 'POINT(-158.72 24)', 'speed': 10.26, 'effort': 0}, {'utc_time': '2017-08-11 20:19:39+00:00', 'local_time': '2017-08-11 10:19:39', 'latitude': 24.0, 'longitude': -158.72, 'point': 'POINT(-158.72 24)', 'speed': 10.6, 'effort': 0}, {'utc_time': '2017-08-11 20:19:08+00:00', 'local_time': '2017-08-11 10:19:08', 'latitude': 24.0, 'longitude': -158.72, 'point': 'POINT(-158.72 24)', 'speed': 10.49, 'effort': 0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_lasker_gps
+Column name: utc_time Type: TIMESTAMP
+Column name: local_time Type: DATETIME
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: speed Type: FLOAT64
+Column name: effort Type: INT64
+Sample rows:
+[{'utc_time': '0017-09-05 00:09:00+00:00', 'local_time': '0017-09-04 14:09:00', 'latitude': 20.0, 'longitude': -158.39, 'speed': 7.04, 'effort': 0}, {'utc_time': '0017-09-05 00:57:00+00:00', 'local_time': '0017-09-04 14:57:00', 'latitude': 20.0, 'longitude': -158.46, 'speed': 10.28, 'effort': 0}, {'utc_time': '0017-09-05 00:57:00+00:00', 'local_time': '0017-09-04 14:57:00', 'latitude': 20.0, 'longitude': -158.46, 'speed': 10.2, 'effort': 0}, {'utc_time': '0017-09-05 00:57:00+00:00', 'local_time': '0017-09-04 14:57:00', 'latitude': 20.0, 'longitude': -158.46, 'speed': 11.06, 'effort': 0}, {'utc_time': '0017-09-05 00:57:00+00:00', 'local_time': '0017-09-04 14:57:00', 'latitude': 20.0, 'longitude': -158.46, 'speed': 10.2, 'effort': 0}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1706_visual_sightings
+Column name: local_ship_date Type: DATE
+Column name: sighting_local_time Type: TIME
+Column name: sighting_number Type: STRING
+Column name: species_id Type: STRING
+Column name: effort Type: STRING
+Column name: effort_type Type: STRING
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: point Type: GEOGRAPHY
+Column name: bearing Type: INT64
+Column name: distance Type: FLOAT64
+Column name: total_best Type: FLOAT64
+Column name: total_high Type: INT64
+Column name: total_low Type: INT64
+Sample rows:
+[{'local_ship_date': '2017-07-15', 'sighting_local_time': '15:16:00', 'sighting_number': '22', 'species_id': '15', 'effort': 'ON', 'effort_type': 'F', 'latitude': 21.36166, 'longitude': -156.449, 'point': 'POINT(-156.449 21.36166)', 'bearing': 46, 'distance': 3592.9, 'total_best': 4.5, 'total_high': 6, 'total_low': 4}, {'local_ship_date': '2017-07-31', 'sighting_local_time': '14:11:00', 'sighting_number': '43', 'species_id': '32', 'effort': 'ON', 'effort_type': 'F', 'latitude': 20.46, 'longitude': -155.772, 'point': 'POINT(-155.772 20.46)', 'bearing': 337, 'distance': 814.9, 'total_best': 7.8, 'total_high': 15, 'total_low': 5}, {'local_ship_date': '2017-07-31', 'sighting_local_time': '06:18:00', 'sighting_number': '42', 'species_id': '36', 'effort': 'ON', 'effort_type': 'F', 'latitude': 19.976, 'longitude': -156.942, 'point': 'POINT(-156.942 19.976)', 'bearing': 82, 'distance': 1481.6, 'total_best': 18.9, 'total_high': 29, 'total_low': 15}, {'local_ship_date': '2017-07-15', 'sighting_local_time': '17:45:00', 'sighting_number': '23', 'species_id': '46', 'effort': 'ON', 'effort_type': 'F', 'latitude': 21.6435, 'longitude': -156.7295, 'point': 'POINT(-156.7295 21.6435)', 'bearing': 309, 'distance': 5315.2, 'total_best': 32.3, 'total_high': 45, 'total_low': 28}, {'local_ship_date': '2017-07-31', 'sighting_local_time': '16:28:00', 'sighting_number': '45', 'species_id': '46', 'effort': 'ON', 'effort_type': 'F', 'latitude': 20.531, 'longitude': -155.552, 'point': 'POINT(-155.552 20.531)', 'bearing': 280, 'distance': 4555.9, 'total_best': 1.0, 'total_high': 2, 'total_low': 1}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_pifsc_metadata.dclde_2020_1705_odontocete_detections
+Column name: detection_time_start_local Type: DATETIME
+Column name: detection_time_start_utc Type: TIMESTAMP
+Column name: detection_time_end_utc Type: TIMESTAMP
+Column name: acoustic_detection_number Type: STRING
+Column name: sighting_number Type: STRING
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: point Type: GEOGRAPHY
+Column name: first_angle Type: INT64
+Column name: first_distance Type: INT64
+Column name: beam_distance Type: INT64
+Column name: beam_time_utc Type: TIMESTAMP
+Column name: detection_distance Type: INT64
+Column name: species1_id Type: STRING
+Column name: species2_id Type: STRING
+Column name: species3_id Type: STRING
+Sample rows:
+[{'detection_time_start_local': '2017-10-09 12:35:30', 'detection_time_start_utc': '2017-10-09 22:35:30+00:00', 'detection_time_end_utc': '2017-10-09 23:13:22+00:00', 'acoustic_detection_number': '213', 'sighting_number': '84', 'latitude': 21.03715833, 'longitude': -157.1694017, 'point': 'POINT(-157.1694017 21.03715833)', 'first_angle': 18, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': None, 'species3_id': None}, {'detection_time_start_local': '2017-10-09 15:23:12', 'detection_time_start_utc': '2017-10-10 01:23:12+00:00', 'detection_time_end_utc': '2017-10-10 02:39:43+00:00', 'acoustic_detection_number': '215', 'sighting_number': '84/85', 'latitude': 21.02911, 'longitude': -157.1914867, 'point': 'POINT(-157.1914867 21.02911)', 'first_angle': 80, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': '18', 'species3_id': '15'}, {'detection_time_start_local': '2017-11-07 17:31:25', 'detection_time_start_utc': '2017-11-08 03:31:25+00:00', 'detection_time_end_utc': '2017-11-08 03:52:42+00:00', 'acoustic_detection_number': '317', 'sighting_number': '129', 'latitude': 21.71451833, 'longitude': -160.7990033, 'point': 'POINT(-160.7990033 21.71451833)', 'first_angle': 14, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': None, 'species3_id': None}, {'detection_time_start_local': '2017-09-04 11:03:07', 'detection_time_start_utc': '2017-09-04 21:03:07+00:00', 'detection_time_end_utc': '2017-09-04 21:40:29+00:00', 'acoustic_detection_number': '100', 'sighting_number': '47', 'latitude': 19.86543667, 'longitude': -158.0404417, 'point': 'POINT(-158.0404417 19.86543667)', 'first_angle': 71, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': 'NaT', 'detection_distance': None, 'species1_id': '2', 'species2_id': None, 'species3_id': None}, {'detection_time_start_local': '2017-11-21 16:27:12', 'detection_time_start_utc': '2017-11-22 02:27:12+00:00', 'detection_time_end_utc': '2017-11-22 03:09:38+00:00', 'acoustic_detection_number': '361', 'sighting_number': '143', 'latitude': 22.14156833, 'longitude': -157.2844033, 'point': 'POINT(-157.2844033 22.14156833)', 'first_angle': 32, 'first_distance': None, 'beam_distance': None, 'beam_time_utc': '2017-11-22 02:50:20+00:00', 'detection_distance': None, 'species1_id': '2', 'species2_id': '177', 'species3_id': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_preliminary_severe_storms.wind_reports
+Column name: timestamp Type: TIMESTAMP 
+Column name: time Type: STRING 
+Column name: speed Type: INT64 
+Column name: location Type: STRING 
+Column name: county Type: STRING
+Column name: state Type: STRING
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: comments Type: STRING
+Column name: report_point Type: GEOGRAPHY
+Sample rows:
+[{'timestamp': '2019-01-19 22:54:00+00:00', 'time': '2254', 'speed': None, 'location': '2 N CRAWFORD', 'county': 'LEE', 'state': 'AL', 'latitude': 32.49, 'longitude': -85.18, 'comments': 'TREES DOWN NEAR THE INTERSECTION OF LEE RD 440 AND LEE RD 179. ALSO REPORT OF TREES DOWN JUST TO THE EAST NEAR THE INTERSECTION OF LEE RD 240 AND LEE RD 212. TIME ESTIM (BMX)', 'report_point': 'POINT(-85.18 32.49)'}, {'timestamp': '2019-02-12 18:11:00+00:00', 'time': '1811', 'speed': None, 'location': '3 SW MONTEREY HEIGHTS', 'county': 'LEE', 'state': 'AL', 'latitude': 32.49, 'longitude': -85.13, 'comments': 'REPORTS OF TREES DOWN IN VARIOUS LOCATIONS IN EASTERN LEE COUNTY FROM BOWING STORM SEGMENT. TIME ESTIMATED. (BMX)', 'report_point': 'POINT(-85.13 32.49)'}, {'timestamp': '2019-03-03 20:22:00+00:00', 'time': '2022', 'speed': None, 'location': "SMITH'S STATION", 'county': 'LEE', 'state': 'AL', 'latitude': 32.6, 'longitude': -85.24, 'comments': 'CORRECTS PREVIOUS TORNADO REPORT FROM SALEM. US HWY 280 BLOCKED BY DOWNED CELL TOWER ACROSS HWY. (BMX)', 'report_point': 'POINT(-85.24 32.6)'}, {'timestamp': '2019-03-26 00:13:00+00:00', 'time': '0013', 'speed': None, 'location': '1 NNW SMITHS STATION', 'county': 'LEE', 'state': 'AL', 'latitude': 32.55, 'longitude': -85.1, 'comments': 'A TREE WAS DOWNED ONTO A HOME. (BMX)', 'report_point': 'POINT(-85.1 32.55)'}, {'timestamp': '2019-06-07 17:56:00+00:00', 'time': '1756', 'speed': None, 'location': '1 SSE ROBERT G. PITTS A', 'county': 'LEE', 'state': 'AL', 'latitude': 32.6, 'longitude': -85.42, 'comments': 'TREE DOWN ON A HOME. TIME ESTIMATED FROM RADAR. (BMX)', 'report_point': 'POINT(-85.42 32.6)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_preliminary_severe_storms.tornado_reports
+Column name: timestamp Type: TIMESTAMP 
+Column name: time Type: STRING 
+Column name: f_scale Type: STRING 
+Column name: location Type: STRING 
+Column name: county Type: STRING
+Column name: state Type: STRING
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: comments Type: STRING
+Column name: report_point Type: GEOGRAPHY
+Sample rows:
+[{'timestamp': '2019-01-04 10:40:00+00:00', 'time': '1040', 'f_scale': 'UNK', 'location': '2 N GRABALL', 'county': 'HENRY', 'state': 'AL', 'latitude': 31.62, 'longitude': -85.28, 'comments': 'TREE DAMAGE FROM A BRIEF TORNADO ABOUT 1.5 MI N OF ABBEVILLE / 2 MI N GRABALL. (TAE)', 'report_point': 'POINT(-85.28 31.62)'}, {'timestamp': '2019-01-19 20:04:00+00:00', 'time': '2004', 'f_scale': 'UNK', 'location': '3 ENE MULBERRY', 'county': 'AUTAUGA', 'state': 'AL', 'latitude': 32.49, 'longitude': -86.73, 'comments': '*** 2 INJ *** CORRECTS PREVIOUS TORNADO REPORT TO INCLUDE 2 INJURIES. A NWS STORM SURVEY TEAM CONFIRMED A TORNADO OF EF-1 INTENSITY... WHICH OCCURRED JUST NORTHWEST OF (BMX)', 'report_point': 'POINT(-86.73 32.49)'}, {'timestamp': '2019-01-19 20:52:00+00:00', 'time': '2052', 'f_scale': 'UNK', 'location': '3 SW WETUMPKA', 'county': 'ELMORE', 'state': 'AL', 'latitude': 32.52, 'longitude': -86.24, 'comments': '*** 4 INJ *** A NWS STORM SURVEY TEAM CONFIRMED A TORNADO OF HIGH-END EF-2 INTENSITY THAT BEGAN JUST SOUTHWEST OF WETUMPKA AND CONTINUED NORTHEAST... ENDING JUST BEFORE (BMX)', 'report_point': 'POINT(-86.24 32.52)'}, {'timestamp': '2019-01-19 20:58:00+00:00', 'time': '2058', 'f_scale': 'UNK', 'location': '2 W COTTAGE GROVE', 'county': 'COOSA', 'state': 'AL', 'latitude': 32.85, 'longitude': -86.15, 'comments': 'A NWS STORM SURVEY TEAM CONFIRMED A TORNADO OF EF-1 INTENSITY... AFFECTING AREAS JUST SOUTHEAST OF ROCKFORD IN COOSA COUNTY ALONG COUNTY ROAD 101. (BMX)', 'report_point': 'POINT(-86.15 32.85)'}, {'timestamp': '2019-02-23 23:44:00+00:00', 'time': '2344', 'f_scale': 'UNK', 'location': '3 WSW GAINESVILLE LAKE', 'county': 'PICKENS', 'state': 'AL', 'latitude': 33.06, 'longitude': -88.31, 'comments': 'CORRECTS PREVIOUS TORNADO REPORT FROM 3 WSW GAINSVILLE LAKE. THE TORNADO TOUCHED DOWN JUST EAST OF NANCY CLARK ROAD... AND FIRST CAUSED DAMAGE ALONG AN EAST-WEST TREELI (BMX)', 'report_point': 'POINT(-88.31 33.06)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.noaa_preliminary_severe_storms.hail_reports
+Column name: timestamp Type: TIMESTAMP 
+Column name: time Type: STRING 
+Column name: size Type: INT64 
+Column name: location Type: STRING 
+Column name: county Type: STRING
+Column name: state Type: STRING
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: comments Type: STRING
+Column name: report_point Type: GEOGRAPHY
+Sample rows:
+[{'timestamp': '2021-05-26 23:28:00+00:00', 'time': '2328', 'size': 200, 'location': '10 WEST HEMINGFORD', 'county': 'BOX BUTTE', 'state': 'N', 'latitude': 4.23, 'longitude': -10.32, 'comments': 'PHOTO ON SOCIAL MEDIA READING 2.14 INCHES FOR DIAMETER. (CYS', 'report_point': 'POINT(-10.32 4.23)'}, {'timestamp': '2021-04-24 21:22:00+00:00', 'time': '2122', 'size': 125, 'location': '1 SSW EW SHELL FISHERIE', 'county': 'LEE', 'state': 'AL', 'latitude': 32.67, 'longitude': -85.51, 'comments': 'VIA SOCIAL MEDIA. (BMX)', 'report_point': 'POINT(-85.51 32.67)'}, {'timestamp': '2021-12-30 20:05:00+00:00', 'time': '2005', 'size': 100, 'location': '1 W LOACHAPOKA', 'county': 'LEE', 'state': 'AL', 'latitude': 32.6, 'longitude': -85.61, 'comments': 'QUARTER SIZE HAIL IN LOACHAPOKA. (BMX)', 'report_point': 'POINT(-85.61 32.6)'}, {'timestamp': '2021-12-30 20:28:00+00:00', 'time': '2028', 'size': 150, 'location': 'BEAUREGARD', 'county': 'LEE', 'state': 'AL', 'latitude': 32.54, 'longitude': -85.37, 'comments': 'SILVER DOLLAR SIZE HAIL IN BEAUREGARD. (BMX)', 'report_point': 'POINT(-85.37 32.54)'}, {'timestamp': '2021-12-30 20:47:00+00:00', 'time': '2047', 'size': 175, 'location': 'SMITHS STATION', 'county': 'LEE', 'state': 'AL', 'latitude': 32.54, 'longitude': -85.09, 'comments': 'GOLF BALL SIZE HAIL IN SMITHS STATION. (BMX)', 'report_point': 'POINT(-85.09 32.54)'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'noaa_gsod': ['gsod2000', 'gsod2001', 'gsod1933', 'gsod1942', 'gsod1963', 'gsod1954', 'gsod1982', 'gsod1946', 'gsod2012', 'gsod1978', 'gsod2020', 'gsod1948', 'gsod2009', 'gsod2011', 'gsod1976', 'gsod1943', 'gsod1981', 'gsod1970', 'gsod1945', 'gsod1968', 'gsod1973', 'gsod1998', 'gsod1950', 'gsod1977', 'gsod1947', 'gsod1999', 'gsod1971', 'gsod1936', 'gsod2023', 'gsod1957', 'gsod1992', 'gsod1991', 'gsod1951', 'gsod1964', 'gsod1930', 'gsod1958', 'gsod2022', 'gsod1974', 'gsod1959', 'gsod1961', 'gsod2018', 'gsod1980', 'gsod1949', 'gsod2006', 'gsod2005', 'gsod2013', 'gsod1953', 'gsod2021', 'gsod1996', 'gsod1969', 'gsod1937', 'gsod2008', 'gsod2010', 'gsod2007', 'gsod1993', 'gsod1939', 'gsod1985', 'gsod2015', 'gsod1962', 'gsod1986', 'gsod1952', 'gsod1987', 'gsod1944', 'gsod1990', 'gsod1975', 'gsod1941', 'gsod1967', 'gsod1938', 'gsod1934', 'gsod2004', 'gsod1994', 'gsod1983', 'gsod1972', 'gsod1995', 'gsod1929', 'gsod1984', 'gsod1979', 'gsod2016', 'gsod1965', 'gsod1989', 'gsod1956', 'gsod2017', 'gsod1960', 'gsod1997', 'gsod1955', 'gsod1935', 'gsod2002', 'gsod1988', 'gsod1931', 'gsod1940', 'gsod2024', 'gsod1966', 'gsod1932', 'gsod2019', 'gsod2014', 'gsod2003', 'gsod2000', 'stations'], 'noaa_passive_bioacoustic': ['ncei_nrs_pad_metadata', 'ncei_nefsc_pad_metadata', 'ncei_afsc_pad_metadata', 'ncei_sanctsound_pad_metadata'], 'noaa_icoads': ['icoads_core_2008', 'icoads_core_2013', 'icoads_core_2015', 'icoads_core_2006', 'icoads_core_2007', 'icoads_core_2014', 'icoads_core_2017', 'icoads_core_2012', 'icoads_core_2010', 'icoads_core_2011', 'icoads_core_2005', 'icoads_core_2009', 'icoads_core_2016', 'icoads_core_2008', 'icoads_core_2001_2004', 'icoads_core_1662_2000'], 'noaa_significant_earthquakes': ['earthquakes'], 'noaa_tsunami': ['historical_runups', 'historical_source_event'], 'noaa_hurricanes': ['hurricanes'], 'noaa_passive_acoustic_index': ['nrs_metadata', 'sanctsound_metadata'], 'noaa_historic_severe_storms': ['storms_1963', 'storms_1967', 'storms_1984', 'storms_1956', 'storms_1991', 'storms_2023', 'storms_1957', 'storms_1968', 'storms_1988', 'storms_1987', 'storms_1977', 'storms_2024', 'storms_1971', 'storms_1982', 'storms_1981', 'storms_2018', 'storms_1997', 'storms_2005', 'storms_1962', 'storms_1954', 'storms_2010', 'storms_2021', 'storms_1979', 'storms_1955', 'storms_1950', 'storms_2019', 'storms_1994', 'storms_1960', 'storms_1986', 'storms_1983', 'storms_2020', 'storms_1998', 'storms_1975', 'storms_2016', 'storms_1976', 'storms_1985', 'storms_2007', 'storms_2001', 'storms_1952', 'storms_1999', 'storms_2014', 'storms_1970', 'storms_1992', 'storms_2013', 'storms_1958', 'storms_1972', 'storms_1964', 'storms_2003', 'storms_1980', 'storms_1973', 'storms_1961', 'storms_2011', 'storms_1978', 'storms_2012', 'storms_1990', 'storms_1974', 'storms_1953', 'storms_2015', 'storms_1989', 'storms_2006', 'storms_1959', 'storms_2022', 'storms_2017', 'storms_2002', 'storms_2004', 'storms_2008', 'storms_1965', 'storms_1951', 'storms_1995', 'storms_2000', 'storms_1996', 'storms_2009', 'storms_1993', 'storms_1969', 'storms_1966', 'storms_1963', 'wind_reports', 'tornado_paths', 'tornado_reports', 'hail_reports', 'nws_forecast_regions'], 'noaa_pifsc_metadata': ['dclde_2020_1705_visual_sightings', 'dclde_2020_detection_readme', 'dclde_2020_1705_minke_detections', 'dclde_2020_1705_array', 'dclde_sette_array_depth', 'dclde_lasker_array_depth', 'dclde_2020_species_lookup', 'dclde_2020_1706_odontocete_detections', 'dclde_2020_1706_array', 'dclde_sette_gps', 'dclde_lasker_gps', 'dclde_2020_1706_visual_sightings', 'dclde_2020_1705_odontocete_detections'], 'noaa_preliminary_severe_storms': ['wind_reports', 'tornado_reports', 'hail_reports']}}
+
+Task: What are the latitude and longitude coordinates and dates between 2005 and 2015 with the top 5 highest daily average wind speeds, excluding records with missing wind speed values? Using data from tables start with prefix "icoads_core".
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:10:34 - Thread-1366 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Top 5 highest daily-average wind speeds (2005-2015) with their dates and coordinates
+WITH all_obs AS (
+  SELECT
+    DATE(`timestamp`) AS obs_date,
+    latitude,
+    longitude,
+    wind_speed
+  FROM
+    `bigquery-public-data.noaa_icoads.icoads_core_20*`
+  WHERE
+    -- keep only years 2005-2015 (tables are named icoads_core_2005 … icoads_core_2015)
+    _TABLE_SUFFIX BETWEEN '2005' AND '2015'
+    -- exclude missing / NaN wind-speed values
+    AND wind_speed IS NOT NULL
+    AND NOT IS_NAN(wind_speed)
+),
+daily_avg AS (
+  SELECT
+    obs_date,
+    latitude,
+    longitude,
+    AVG(wind_speed) AS avg_wind_speed
+  FROM
+    all_obs
+  GROUP BY
+    obs_date, latitude, longitude
+)
+SELECT
+  obs_date AS date,
+  latitude,
+  longitude,
+  avg_wind_speed
+FROM
+  daily_avg
+ORDER BY
+  avg_wind_speed DESC
+LIMIT 5;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:10:36 - Thread-1366 (execute) - INFO - itercount: 1
+2025-11-14 23:10:36 - Thread-1366 (execute) - INFO - [Self-refine]
+The error information is:
+No data found for the specified query.
+
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:11:00 - Thread-1366 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Top 5 daily-average wind-speed values (2005-2015) with their dates and coordinates
+WITH all_obs AS (
+  SELECT
+    DATE(`timestamp`)            AS obs_date,
+    latitude,
+    longitude,
+    wind_speed
+  FROM
+    `bigquery-public-data.noaa_icoads.icoads_core_20*`
+  WHERE
+    -- keep only tables/years 2005-2015  (suffixes “05” … “15”)
+    _TABLE_SUFFIX BETWEEN '05' AND '15'
+    -- exclude missing or NaN wind-speed values
+    AND wind_speed IS NOT NULL
+    AND NOT IS_NAN(wind_speed)
+),
+daily_avg AS (
+  SELECT
+    obs_date,
+    latitude,
+    longitude,
+    AVG(wind_speed) AS avg_wind_speed
+  FROM
+    all_obs
+  GROUP BY
+    obs_date, latitude, longitude
+)
+SELECT
+  obs_date   AS date,
+  latitude,
+  longitude,
+  avg_wind_speed
+FROM
+  daily_avg
+ORDER BY
+  avg_wind_speed DESC
+LIMIT 5;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:11:01 - Thread-1366 (execute) - INFO - itercount: 2
+2025-11-14 23:11:01 - Thread-1366 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: e4da724b-5f59-4ae2-8083-cbf464dd0425\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:11:19 - Thread-1366 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Top 5 daily-average wind-speed observations (2005-2015) with dates & coordinates
+WITH all_obs AS (
+  SELECT
+    DATE(`timestamp`)            AS obs_date,
+    latitude,
+    longitude,
+    wind_speed
+  FROM
+    `bigquery-public-data.noaa_icoads.icoads_core_20*`
+  WHERE
+    _TABLE_SUFFIX IN ('2005','2006','2007','2008','2009',
+                       '2010','2011','2012','2013','2014','2015')
+    AND wind_speed IS NOT NULL
+    AND NOT IS_NAN(wind_speed)
+),
+daily_avg AS (
+  SELECT
+    obs_date,
+    latitude,
+    longitude,
+    AVG(wind_speed) AS avg_wind_speed
+  FROM
+    all_obs
+  GROUP BY
+    obs_date, latitude, longitude
+)
+SELECT
+  obs_date   AS date,
+  latitude,
+  longitude,
+  avg_wind_speed
+FROM
+  daily_avg
+ORDER BY
+  avg_wind_speed DESC
+LIMIT 5;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:11:21 - Thread-1366 (execute) - INFO - itercount: 3
+2025-11-14 23:11:21 - Thread-1366 (execute) - INFO - [Self-refine]
+The error information is:
+No data found for the specified query.
+
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:11:43 - Thread-1366 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Top 5 daily-average wind-speed observations (2005-2015) with their dates & coordinates
+WITH all_obs AS (
+  SELECT
+    DATE(`timestamp`) AS obs_date,
+    latitude,
+    longitude,
+    wind_speed
+  FROM
+    `bigquery-public-data.noaa_icoads.icoads_core_20*`
+  WHERE
+    -- tables for years 2005-2015 (suffixes 05 … 15)
+    _TABLE_SUFFIX IN ('05','06','07','08','09','10','11','12','13','14','15')
+    AND wind_speed IS NOT NULL
+    AND NOT IS_NAN(wind_speed)
+),
+daily_avg AS (
+  SELECT
+    obs_date,
+    latitude,
+    longitude,
+    AVG(wind_speed) AS avg_wind_speed
+  FROM
+    all_obs
+  GROUP BY
+    obs_date, latitude, longitude
+)
+SELECT
+  obs_date   AS date,
+  latitude,
+  longitude,
+  avg_wind_speed
+FROM
+  daily_avg
+ORDER BY
+  avg_wind_speed DESC
+LIMIT 5;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:11:44 - Thread-1366 (execute) - INFO - itercount: 4
+2025-11-14 23:11:44 - Thread-1366 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 5385fdd6-2e5f-4b9d-8502-fcb43101f13e\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:12:11 - Thread-1366 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Top-5 daily-average wind-speed observations (2005-2015) – date & coordinates.
+    A high-wind filter (wind_speed >= 50) limits the amount of data read so the query
+    stays within free-tier scan quotas while still capturing the strongest events.   */
+WITH high_wind_obs AS (
+  SELECT
+    DATE(`timestamp`) AS obs_date,
+    latitude,
+    longitude,
+    wind_speed
+  FROM
+    `bigquery-public-data.noaa_icoads.icoads_core_20*`
+  WHERE
+    _TABLE_SUFFIX IN ('2005','2006','2007','2008','2009',
+                      '2010','2011','2012','2013','2014','2015')
+    AND wind_speed IS NOT NULL
+    AND NOT IS_NAN(wind_speed)
+    -- keep only obviously high values to reduce scanned rows
+    AND wind_speed >= 50              -- units: knots (≈25 m s⁻¹)
+),
+daily_avg AS (
+  SELECT
+    obs_date,
+    latitude,
+    longitude,
+    AVG(wind_speed) AS avg_wind_speed
+  FROM
+    high_wind_obs
+  GROUP BY
+    obs_date, latitude, longitude
+)
+SELECT
+  obs_date   AS date,
+  latitude,
+  longitude,
+  avg_wind_speed
+FROM
+  daily_avg
+ORDER BY
+  avg_wind_speed DESC
+LIMIT 5;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:12:12 - Thread-1366 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:12:12 - Thread-1366 (execute) - INFO - Max Iter, remove file

@@ -1,0 +1,396 @@
+2025-11-15 01:00:04 - Thread-5602 (execute) - INFO - itercount: 0
+2025-11-15 01:00:04 - Thread-5602 (execute) - INFO - [Self-refine]
+Table full name: STACKOVERFLOW.STACKOVERFLOW.COMMENTS
+Column name: id Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: user_id Type: NUMBER
+Column name: score Type: NUMBER
+Column name: text Type: TEXT
+Column name: user_display_name Type: TEXT
+Column name: post_id Type: NUMBER
+Sample rows:
+[{'id': 2048980, 'text': "This Won't work for non-virtual methods, as it will return the name of the type that the method is declared and implemented in, (possibly up the inheritance chain), not the concrete type of the instance you are actually executing the code from.", 'creation_date': 1264110960193000, 'post_id': 2113099, 'user_id': 32632, 'user_display_name': None, 'score': 5}, {'id': 2049122, 'text': 'I believe he was saying the opposite, that foo.get(i) can be a lot less efficient.  Think of LinkedList.  If you do a foo.get(i) on the middle of a LinkedList it has to traverse all the previous nodes to get to i.  An iterator, on the other hand, will keep a handle to the underlying data structure and will allow you to walk over the nodes one at a time.', 'creation_date': 1264111921023000, 'post_id': 2113226, 'user_id': 98642, 'user_display_name': None, 'score': 5}, {'id': 2049812, 'text': 'Are you trying to estimate the life expectancy of your toilet seat hinges?', 'creation_date': 1264117573140000, 'post_id': 2113685, 'user_id': 102896, 'user_display_name': None, 'score': 5}, {'id': 2050020, 'text': "Unless the man is married to and wants to stay married to the woman then any solution that leaved the toilet seat up after his use is moot.  Also the premise is badly flawed as some proportion of the man's toilet seat usage does require it to remain down.", 'creation_date': 1264119787647000, 'post_id': 2113685, 'user_id': 31326, 'user_display_name': None, 'score': 5}, {'id': 2052751, 'text': 'Is that really any faster, with all those conditional logic tests? Multiplication is hardly inefficient on modern CPUs.', 'creation_date': 1264156166353000, 'post_id': 2116559, 'user_id': 197229, 'user_display_name': None, 'score': 5}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POST_HISTORY
+Column name: creation_date Type: NUMBER
+Column name: post_history_type_id Type: NUMBER
+Column name: user_id Type: NUMBER
+Column name: comment Type: TEXT
+Column name: post_id Type: NUMBER
+Column name: revision_guid Type: TEXT
+Column name: text Type: TEXT
+Column name: id Type: NUMBER
+Sample rows:
+[{'id': 54201121, 'creation_date': 1387754944993000, 'post_id': 20735186, 'post_history_type_id': 2, 'revision_guid': '8b6aaedc-d207-4081-97a9-7035207f386d', 'user_id': 3128057, 'text': 'I am converting tutorials for students (2nd language speakers, 9 to 12 yrs old) to access in an offline / intranet context.  Hence the websites I would like them to use are unavailable.\n\nI am trying to mimic the \'alter the code\' style of tutorials for helping with JavaScript / HTML5 Canvas.\n\nThis works :\n\n    <canvas id="myCanvas" height="400px" width="400px"></canvas>\n    <script>\n    function update(){\n       eval(document.getElementById(\'demoScript\').value);\n    }\n    \n    var ctx = document.getElementById("myCanvas").getContext("2d");\n    \n    </script>\n    <textarea id="demoScript">\n    ctx.fillRect(100,100,50,50);\n    </textarea>\n    <input type="button" value="update" onClick="update()">\n\n... but everything I have read says eval() is a bad idea.\n\nI can get the textarea content to pop-up in a div if I want, but I can\'t get it to pop-up in a script anywhere ... leaving me with just eval().\n\nOptions and recommendations for alternatives please ... or this is as good as it gets ?', 'comment': None}, {'id': 54201122, 'creation_date': 1387754944993000, 'post_id': 20735186, 'post_history_type_id': 1, 'revision_guid': '8b6aaedc-d207-4081-97a9-7035207f386d', 'user_id': 3128057, 'text': 'alternative to eval() in DOM manipulation', 'comment': None}, {'id': 53944729, 'creation_date': 1387400631630000, 'post_id': 20668336, 'post_history_type_id': 3, 'revision_guid': 'f61e987f-c4bd-424d-9b1f-b54d4c3a34b5', 'user_id': 506873, 'text': '<javascript><jquery>', 'comment': None}, {'id': 54309014, 'creation_date': 1387904289427000, 'post_id': 20764316, 'post_history_type_id': 1, 'revision_guid': '7f13aafd-4c01-4b0f-9774-b7785dcc257c', 'user_id': 506873, 'text': 'PHP $_FILES superglobal only containing name', 'comment': None}, {'id': 54494550, 'creation_date': 1388227526490000, 'post_id': 20812985, 'post_history_type_id': 5, 'revision_guid': '68ca3962-da5a-4592-8766-307c297f5d84', 'user_id': 1031417, 'text': "Let's assume I have `N` git projects, which combined together define a release/ repository `R`.\n\nWhen `R` pass a sanity test, `T` we name it a good `R` and if it fails we name it a bad `R`.\n\nI want to write a script, and in the future push it to [google repo][1], which generalizes the `git bisect` mechanism for a repository `R` defined by `N` git projects.\n\nThe aim is to find the latest good `R` named best `R`.\n\n\n\n\n  [1]: https://code.google.com/p/git-repo/", 'comment': 'added 2 characters in body'}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.TAGS
+Column name: tag_name Type: TEXT
+Column name: excerpt_post_id Type: NUMBER
+Column name: id Type: NUMBER
+Column name: wiki_post_id Type: NUMBER
+Column name: count Type: NUMBER
+Sample rows:
+[{'id': 2136, 'tag_name': 'regsvr32', 'count': 256, 'excerpt_post_id': 10051236, 'wiki_post_id': 10051235}, {'id': 8287, 'tag_name': 'rpg', 'count': 256, 'excerpt_post_id': 7080550, 'wiki_post_id': 7080549}, {'id': 9136, 'tag_name': 'dbexpress', 'count': 256, 'excerpt_post_id': 7663373, 'wiki_post_id': 7663372}, {'id': 15213, 'tag_name': 'fileserver', 'count': 256, 'excerpt_post_id': 9275976, 'wiki_post_id': 9275975}, {'id': 25272, 'tag_name': 'bad-alloc', 'count': 256, 'excerpt_post_id': 14261589, 'wiki_post_id': 14261588}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.USERS
+Column name: display_name Type: TEXT
+Column name: profile_image_url Type: TEXT
+Column name: last_access_date Type: NUMBER
+Column name: views Type: NUMBER
+Column name: about_me Type: TEXT
+Column name: id Type: NUMBER
+Column name: up_votes Type: NUMBER
+Column name: reputation Type: NUMBER
+Column name: age Type: TEXT
+Column name: website_url Type: TEXT
+Column name: down_votes Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: location Type: TEXT
+Sample rows:
+[{'id': 4391515, 'display_name': 'Jaideep Datta', 'about_me': None, 'age': None, 'creation_date': 1419420461190000, 'last_access_date': 1647675999303000, 'location': None, 'reputation': 1, 'up_votes': 0, 'down_votes': 0, 'views': 0, 'profile_image_url': 'https://www.gravatar.com/avatar/9a78031187f403ddbdd4a98498324819?s=128&d=identicon&r=PG&f=1', 'website_url': None}, {'id': 4398511, 'display_name': 'Roland Zhou', 'about_me': None, 'age': None, 'creation_date': 1419710146767000, 'last_access_date': 1458871817860000, 'location': None, 'reputation': 1, 'up_votes': 0, 'down_votes': 0, 'views': 0, 'profile_image_url': 'https://graph.facebook.com/100002177295288/picture?type=large', 'website_url': None}, {'id': 4406201, 'display_name': 'Nizar Driouich', 'about_me': None, 'age': None, 'creation_date': 1419961433747000, 'last_access_date': 1565563339513000, 'location': None, 'reputation': 1, 'up_votes': 0, 'down_votes': 0, 'views': 0, 'profile_image_url': 'https://graph.facebook.com/1582610258/picture?type=large', 'website_url': None}, {'id': 4410767, 'display_name': 'TC Abdurrahman Canbulat', 'about_me': None, 'age': None, 'creation_date': 1420140172070000, 'last_access_date': 1420140172070000, 'location': None, 'reputation': 1, 'up_votes': 0, 'down_votes': 0, 'views': 0, 'profile_image_url': 'https://graph.facebook.com/545739678/picture?type=large', 'website_url': None}, {'id': 4418661, 'display_name': 'Graphire', 'about_me': None, 'age': None, 'creation_date': 1420426722493000, 'last_access_date': 1536030205753000, 'location': None, 'reputation': 1, 'up_votes': 0, 'down_votes': 0, 'views': 0, 'profile_image_url': 'https://lh3.googleusercontent.com/-zNiP-aDTfz4/AAAAAAAAAAI/AAAAAAAAADU/_nz_DoTPa2k/photo.jpg', 'website_url': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.BADGES
+Column name: tag_based Type: BOOLEAN
+Column name: id Type: NUMBER
+Column name: date Type: NUMBER
+Column name: user_id Type: NUMBER
+Column name: name Type: TEXT
+Column name: class Type: NUMBER
+Sample rows:
+[{'id': 28291962, 'name': 'Informed', 'date': 1527259383990000, 'user_id': 9846917, 'class': 3, 'tag_based': False}, {'id': 28374828, 'name': 'Informed', 'date': 1527907395610000, 'user_id': 9883762, 'class': 3, 'tag_based': False}, {'id': 28405886, 'name': 'Informed', 'date': 1528196038383000, 'user_id': 5470122, 'class': 3, 'tag_based': False}, {'id': 28408527, 'name': 'Informed', 'date': 1528207278410000, 'user_id': 9898077, 'class': 3, 'tag_based': False}, {'id': 28441480, 'name': 'Informed', 'date': 1528404148933000, 'user_id': 9910977, 'class': 3, 'tag_based': False}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_ORPHANED_TAG_WIKI
+Column name: view_count Type: TEXT
+Column name: owner_display_name Type: TEXT
+Column name: answer_count Type: TEXT
+Column name: accepted_answer_id Type: TEXT
+Column name: creation_date Type: NUMBER
+Column name: last_activity_date Type: NUMBER
+Column name: last_editor_display_name Type: TEXT
+Column name: body Type: TEXT
+Column name: comment_count Type: NUMBER
+Column name: score Type: NUMBER
+Column name: post_type_id Type: NUMBER
+Column name: title Type: TEXT
+Column name: tags Type: TEXT
+Column name: parent_id Type: TEXT
+Column name: community_owned_date Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: owner_user_id Type: NUMBER
+Column name: last_edit_date Type: NUMBER
+Column name: id Type: NUMBER
+Column name: favorite_count Type: TEXT
+Sample rows:
+[{'id': 4164934, 'title': None, 'body': 'ADL is argument-dependent lookup, sometimes called Koenig lookup.', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1289567414273000, 'favorite_count': None, 'last_activity_date': 1289576937237000, 'last_edit_date': 1289576937237000, 'last_editor_display_name': 'Roger Pate', 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 3, 'score': 0, 'tags': None, 'view_count': None}, {'id': 3625171, 'title': None, 'body': '<p><a href="http://www.gnu.org/software/emacs/manual/html_node/elisp/index.html" rel="nofollow noreferrer">Emacs Lisp</a> is the extension language for the <a href="http://www.gnu.org/software/emacs/" rel="nofollow noreferrer">GNU Emacs text editor</a>, and in fact, most of the functionality of Emacs is implemented using Emacs Lisp.  Users generally customize Emacs\' behavior by adding Emacs Lisp statements to their .emacs, or writing separate packages.  A guide to learning Emacs Lisp for non-programmers can be found <a href="http://www.gnu.org/software/emacs/emacs-lisp-intro/html_node/index.html" rel="nofollow noreferrer">here</a>.</p>\n\n<p>Emacs Lisp differs from most other lisps in two main ways:</p>\n\n<ol>\n<li>It has special features for scanning and parsing text, as well as features for handling files, buffers, arrays, displays, and subprocesses.  This is due to the fact that it is designed to be used in a text editor</li>\n<li>It uses <a href="http://en.wikipedia.org/wiki/Scope_(programming)#Dynamic_scoping" rel="nofollow noreferrer">dynamic scope</a> as opposed to lexical scope.  This was done very intentionally, the reasons are well explained in the <a href="http://www.gnu.org/software/emacs/emacs-paper.html#SEC17" rel="nofollow noreferrer">1981 paper</a> on Emacs.</li>\n</ol>\n\n<h2>Wisdom from the Stack</h2>\n\n<ul>\n<li><a href="http://stackoverflow.com/questions/154097/whats-in-your-emacs">What\'s in your .emacs?</a></li>\n<li><a href="http://stackoverflow.com/questions/41522/tips-for-learning-elisp">Tips for learning Elisp?</a></li>\n<li><a href="http://stackoverflow.com/questions/2241111/lisp-community-quality-tutorials-resources">Lisp Community - Quality tutorials/resources</a></li>\n<li><a href="http://stackoverflow.com/questions/2087532/troubleshooting-techniques-for-emacs-and-elisp">Troubleshooting techniques for Emacs and Elisp</a> </li>\n</ul>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1280773367767000, 'favorite_count': None, 'last_activity_date': 1280773367767000, 'last_edit_date': 1280773367767000, 'last_editor_display_name': None, 'last_editor_user_id': 6148.0, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 3, 'score': 0, 'tags': None, 'view_count': None}, {'id': 3625172, 'title': None, 'body': "<p>Emacs Lisp is the extension language for the GNU Emacs text editor, and in fact, most of the functionality of Emacs is implemented using Emacs Lisp.  Users generally customize Emacs' behavior by adding Emacs Lisp statements to their .emacs, or writing separate packages.  A guide to learning Emacs Lisp for non-programmers can be found here.</p>\n\n<p>Emacs Lisp differs from most other lisps in two main ways:</p>\n\n<p>It has special features for scanning and parsing text, </p>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1280773367767000, 'favorite_count': None, 'last_activity_date': 1280773367767000, 'last_edit_date': 1280773367767000, 'last_editor_display_name': None, 'last_editor_user_id': 6148.0, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 3, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5149478, 'title': None, 'body': '<p><a href="http://api.jquery.com/jQuery.ajax/" rel="nofollow">See more here</a> (scroll to <strong>dataFilter</strong>)</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1298942026040000, 'favorite_count': None, 'last_activity_date': 1298944243913000, 'last_edit_date': 1298944243913000, 'last_editor_display_name': None, 'last_editor_user_id': 7173.0, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 3, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5746108, 'title': None, 'body': 'The manager is a pre-installed webapp on Apache Tomcat to remotely manage (install, remove, restart etc.) webapps.', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1303398901707000, 'favorite_count': None, 'last_activity_date': 1303400090673000, 'last_edit_date': 1303400090673000, 'last_editor_display_name': None, 'last_editor_user_id': 638471.0, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 3, 'score': 0, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_PRIVILEGE_WIKI
+Column name: last_edit_date Type: NUMBER
+Column name: title Type: TEXT
+Column name: id Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: favorite_count Type: TEXT
+Column name: comment_count Type: NUMBER
+Column name: tags Type: TEXT
+Column name: last_activity_date Type: NUMBER
+Column name: post_type_id Type: NUMBER
+Column name: owner_display_name Type: TEXT
+Column name: creation_date Type: NUMBER
+Column name: community_owned_date Type: TEXT
+Column name: parent_id Type: TEXT
+Column name: answer_count Type: TEXT
+Column name: view_count Type: TEXT
+Column name: accepted_answer_id Type: TEXT
+Column name: last_editor_display_name Type: TEXT
+Column name: body Type: TEXT
+Column name: owner_user_id Type: NUMBER
+Column name: score Type: NUMBER
+Sample rows:
+[{'id': 15111874, 'title': None, 'body': '<h3>What is edit questions and answers?</h3>\n\n<p>We believe in the power of community editing. That means once you\'ve generated enough reputation, we trust you to edit <em>anything</em> in the system without it going through the peer review system. Not just your posts—<em>anyone\'s posts!</em></p>\n\n<h3>When should I edit posts?</h3>\n\n<p>Any time you feel you can make the post better, and are inclined to do so. Editing is encouraged!</p>\n\n<p>Some common reasons to edit are:</p>\n\n<ul>\n<li>to fix grammatical or spelling mistakes</li>\n<li>to clarify the meaning of a post without changing it</li>\n<li>to correct minor mistakes or add addendums / updates as the post ages</li>\n<li>to add related resources or hyperlinks</li>\n</ul>\n\n<p>Try to make the post substantively better when you edit, not just change a single character. Tiny, trivial edits are discouraged.</p>\n\n<h3>How do I edit posts?</h3>\n\n<p>The <code>edit</code> link is available under each post.</p>\n\n<h3>What happens when I edit a post?</h3>\n\n<p>The post will be updated to show the latest editor, as well as the original author. All edits are saved and tracked in a revision history with attribution to each editor. </p>\n\n<p>The revision history can be viewed by clicking the date and time next to the edited post (e.g. "edited 3 days ago").</p>\n\n<p>Editing a post also bumps the question to the top of the homepage. Too many edits can also force a post into <a href="/privileges/community-wiki">community wiki mode</a>. Make your edits count.</p>\n\n<h3>Reviewing suggested edits</h3>\n\n<p>In addition, users with this privilege level also get access to the suggested edits queue. The queue has a list of posts which have been edited upon by users who don\'t have edit privileges. This queue can be accessed over at the <a href="/review/suggested-edits">suggested edits tab in the review section</a>.<br>\nUsers with this privilege level get access to the <a href="/review/low-quality-posts">Low Quality Posts</a> list where they can improve the low quality posts, or suggest they are deleted.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1361967204423000, 'favorite_count': None, 'last_activity_date': 1361967204423000, 'last_edit_date': 1361967204423000, 'last_editor_display_name': None, 'last_editor_user_id': 1583, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 8, 'score': 1, 'tags': None, 'view_count': None}, {'id': 16443138, 'title': None, 'body': '<h3>What is retagging a question?</h3>\n\n<p>A tag is a keyword or label that categorizes your question with other, similar questions. When you retag a question, you\'re correcting the existing tags on the question. </p>\n\n<p>When you receive this privilege you get the ability to retag posts without having to go through the peer review system (this applied to edits that change tags and <em>nothing else</em>). When you reach 2000 reputation <a href="/privileges/edit">all of your edits will bypass the peer review system</a>.</p>\n\n<h3>When should I retag a question?</h3>\n\n<p>Questions should be tagged correctly so others can more easily find them and answer them. Retag when a community member has:</p>\n\n<ul>\n<li>chosen incorrect tags that don\'t properly represent the actual question topic</li>\n<li>added excess, superfluous tags</li>\n<li>created an inappropriate new tag</li>\n<li>made a mistake with tags, such as using spaces instead of hyphens</li>\n</ul>\n\n<h3>How do I retag a question?</h3>\n\n<p>Click the <code>edit</code> menu option under the post and add/remove tags.</p>\n\n<h3>What badges can I earn?</h3>\n\n<p>When you retag a post for the first time, you will earn the Organizer badge:</p>\n\n<p><img src="https://i.stack.imgur.com/qZOgn.png" alt="organizer badge"></p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1368022830940000, 'favorite_count': None, 'last_activity_date': 1368022830940000, 'last_edit_date': 1368022830940000, 'last_editor_display_name': None, 'last_editor_user_id': 1583, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 8, 'score': 1, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_TAG_WIKI
+Column name: comment_count Type: NUMBER
+Column name: tags Type: TEXT
+Column name: answer_count Type: TEXT
+Column name: last_editor_display_name Type: TEXT
+Column name: view_count Type: TEXT
+Column name: score Type: NUMBER
+Column name: body Type: TEXT
+Column name: last_editor_user_id Type: NUMBER
+Column name: parent_id Type: TEXT
+Column name: post_type_id Type: NUMBER
+Column name: id Type: NUMBER
+Column name: last_edit_date Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: owner_display_name Type: TEXT
+Column name: favorite_count Type: TEXT
+Column name: owner_user_id Type: NUMBER
+Column name: last_activity_date Type: NUMBER
+Column name: community_owned_date Type: NUMBER
+Column name: accepted_answer_id Type: TEXT
+Column name: title Type: TEXT
+Sample rows:
+[{'id': 5130474, 'title': None, 'body': '<p>Ramaze is a web application framework created by Michael Fellinger (also known as manveru) for Ruby. The philosophy of it could be expressed in a mix of <a href="http://en.wikipedia.org/wiki/KISS_principle" rel="nofollow">KISS</a> and <a href="http://en.wikipedia.org/wiki/Principle_of_least_surprise" rel="nofollow">POLS</a>, trying to make simple things simple and complex things possible. This of course is nothing new to anyone who knows some Ruby, but is often forgotten in a chase for new functionality and features. Ramaze only tries to give you the ultimate tools, but you have to use them yourself to achieve perfect custom-tailored results. </p>\n\n<p>Another one of the goals during development of Ramaze was to make every part as modular and therefore reusable as possible, not only to provide a basic understanding after the first glance, but also to make it as simple as possible to reuse parts of the code. </p>\n\n<p>The original purpose of Ramaze was to act as a kind of framework to build web-frameworks, this was made obsolete by the introduction of rack, which provides this feature at a better level without trying to enforce any structural layout of the resulting framework.</p>\n\n<h2>Basic Example</h2>\n\n<pre><code>require \'ramaze\'\n\nclass MainController &lt; Ramaze::Controller\n  def index\n    "Hello, Ramaze!"\n  end\nend\n\nRamaze.start\n</code></pre>\n\n<h2>Installation</h2>\n\n<p>Installing Ramaze is super easy when using Rubygems:</p>\n\n<pre><code>$ gem install ramaze\n</code></pre>\n\n<p>Once the gem is installed you can create a new application using the "ramaze" binary:</p>\n\n<pre><code>$ ramaze create myapp\n</code></pre>\n\n<h2>Links</h2>\n\n<ul>\n<li><a href="https://github.com/Ramaze/ramaze/" rel="nofollow">GitHub Repository</a></li>\n<li><a href="http://groups.google.com/group/ramaze" rel="nofollow">Google Groups</a></li>\n<li><a href="http://ramaze.net/" rel="nofollow">Website</a></li>\n<li><a href="http://ramaze.net/documentation/index.html" rel="nofollow">User Guide</a></li>\n<li><strong>#ramaze</strong> on Freenode</li>\n</ul>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1298763517057000, 'favorite_count': None, 'last_activity_date': 1307203546443000, 'last_edit_date': 1307203546443000, 'last_editor_display_name': 'user290102', 'last_editor_user_id': None, 'owner_display_name': 'user290102', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 5, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5362329, 'title': None, 'body': '<p>SmartGWT is based on the powerful and mature SmartClient library. SmartGWT provides a wide-array of rich components that are based on GWT. In addition to SmartGWT LGPL, Pro &amp; Enterprise editions of Smart GWT are available with additional features &amp; tools, as well as commercial support. </p>\n\n<p>SmartGWT is compatible with GWT 1.5.3, GWT 1.6.4, GWT 1.7.x and GWT 2.x </p>\n\n<p>More info at : <a href="http://www.smartclient.com/smartgwt/" rel="nofollow">www.smartclient.com/smartgwt/</a></p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300540917987000, 'favorite_count': None, 'last_activity_date': 1355950093273000, 'last_edit_date': 1355950093273000, 'last_editor_display_name': 'user195488', 'last_editor_user_id': None, 'owner_display_name': 'user614868', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 5, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5399041, 'title': None, 'body': '<p>Questions in this category contains all aspects of development relating to poker - ie. hand evaluation, game engine, statistics, etc.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300835798970000, 'favorite_count': None, 'last_activity_date': 1311717572400000, 'last_edit_date': 1311717572400000, 'last_editor_display_name': 'user806549', 'last_editor_user_id': None, 'owner_display_name': 'user806549', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 5, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5410995, 'title': None, 'body': '<p><a href="http://msdn.microsoft.com/en-us/library/system.windows.automation.automationelement.aspx" rel="nofollow">AutomationElement</a> represents a UI Automation element in the UI Automation tree, and contains values used as identifiers by UI Automation client applications.  It is found within the <a href="http://msdn.microsoft.com/en-us/library/ms590934.aspx" rel="nofollow">System.Windows.Automation</a> namespace.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300910873303000, 'favorite_count': None, 'last_activity_date': 1300910873303000, 'last_edit_date': 1300910873303000, 'last_editor_display_name': 'user1228', 'last_editor_user_id': None, 'owner_display_name': 'user1228', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 5, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5642566, 'title': None, 'body': '<p>Hpricot is a Ruby library intended for parsing HTML. Until the release of Nokogiri, a competing HTML and css parser, Hpricot was the defacto HTML parser for the ruby community.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1302648894283000, 'favorite_count': None, 'last_activity_date': 1302650078190000, 'last_edit_date': 1302650078190000, 'last_editor_display_name': 'user131441', 'last_editor_user_id': None, 'owner_display_name': 'user131441', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 5, 'score': 0, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_WIKI_PLACEHOLDER
+Column name: last_editor_user_id Type: NUMBER
+Column name: last_activity_date Type: NUMBER
+Column name: body Type: TEXT
+Column name: owner_display_name Type: TEXT
+Column name: last_edit_date Type: NUMBER
+Column name: community_owned_date Type: TEXT
+Column name: answer_count Type: TEXT
+Column name: post_type_id Type: NUMBER
+Column name: tags Type: TEXT
+Column name: id Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: view_count Type: TEXT
+Column name: last_editor_display_name Type: TEXT
+Column name: title Type: TEXT
+Column name: owner_user_id Type: NUMBER
+Column name: comment_count Type: NUMBER
+Column name: accepted_answer_id Type: TEXT
+Column name: favorite_count Type: TEXT
+Column name: score Type: NUMBER
+Column name: parent_id Type: TEXT
+Sample rows:
+[{'id': 58551602, 'title': None, 'body': '<p><br></p>\n\n<h2>Welcome to the Stack Overflow Help Center!</h2>\n\n<p>If you are unable to find the answer you need here, you can also search for or ask a question about Stack Overflow on <a href="https://meta.stackoverflow.com">Meta</a>!</p>\n\n<p><a href="https://meta.stackoverflow.com/questions/tagged/faq?tab=Votes">Frequently Asked Questions</a> on Meta:<br></p>\n\n<ul>\n  <li><a href="https://meta.stackoverflow.com/q/334822">How do I ask and answer homework questions?</a>\n  <li><a href="https://meta.stackoverflow.com/q/261592">How much research effort is expected of Stack Overflow users?</a>\n  <li><a href="https://meta.stackoverflow.com/q/269653">Why did I gain/lose reputation?</a>\n  <li><a href="https://meta.stackoverflow.com/q/252252">What can I do when I think my question is not a duplicate?</a>\n  <li><a href="https://meta.stackoverflow.com/q/255583">What can I do when getting “We are no longer accepting questions/answers from this account”?</a>\n  <li><i>see also</i> <a href="https://meta.stackoverflow.com/questions/251225/faq-index-for-stack-overflow">FAQ index</a>\n</ul>\n\n<p><br></p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1571972295170000, 'favorite_count': None, 'last_activity_date': 1591680744067000, 'last_edit_date': 1591680744067000, 'last_editor_display_name': None, 'last_editor_user_id': 584192, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 7, 'score': 0, 'tags': None, 'view_count': None}, {'id': 14264713, 'title': None, 'body': '<ul>\n    <li>Specific programming problems</li>\n    <li>Software algorithms</li>\n    <li>Coding techniques</li>\n    <li>Software development tools</li></ul>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1357842193957000, 'favorite_count': None, 'last_activity_date': 1358385729657000, 'last_edit_date': 1358385729657000, 'last_editor_display_name': None, 'last_editor_user_id': 811, 'owner_display_name': None, 'owner_user_id': -1, 'parent_id': None, 'post_type_id': 7, 'score': 1, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_TAG_WIKI_EXCERPT
+Column name: view_count Type: TEXT
+Column name: accepted_answer_id Type: TEXT
+Column name: favorite_count Type: TEXT
+Column name: comment_count Type: NUMBER
+Column name: last_edit_date Type: NUMBER
+Column name: owner_user_id Type: NUMBER
+Column name: score Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: post_type_id Type: NUMBER
+Column name: title Type: TEXT
+Column name: community_owned_date Type: NUMBER
+Column name: last_activity_date Type: NUMBER
+Column name: parent_id Type: TEXT
+Column name: body Type: TEXT
+Column name: owner_display_name Type: TEXT
+Column name: id Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: tags Type: TEXT
+Column name: last_editor_display_name Type: TEXT
+Column name: answer_count Type: TEXT
+Sample rows:
+[{'id': 4742863, 'title': None, 'body': "SlimDX is an MIT-licensed, open-source framework that allows developers working with managed languages like C# and IronPython to leverage DirectX and many of Microsoft's other gaming-related multimedia APIs.", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1295489672800000, 'favorite_count': None, 'last_activity_date': 1295489672800000, 'last_edit_date': 1295489672800000, 'last_editor_display_name': 'user197015', 'last_editor_user_id': None, 'owner_display_name': 'user197015', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 4, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5304008, 'title': None, 'body': 'WebMachine is an Erlang framework for creating RESTful Web Services using Erlang/OTP best practices.', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300134045170000, 'favorite_count': None, 'last_activity_date': 1300135451377000, 'last_edit_date': 1300135451377000, 'last_editor_display_name': 'user177800', 'last_editor_user_id': None, 'owner_display_name': 'user177800', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 4, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5354120, 'title': None, 'body': 'TCP/IP (Transmission Control Protocol/Internet Protocol) is the basic communication language or protocol of the Internet. It can also be used as a communications protocol in a private network (either an intranet or an extranet).', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300461877813000, 'favorite_count': None, 'last_activity_date': 1300462071537000, 'last_edit_date': 1300462071537000, 'last_editor_display_name': 'user614868', 'last_editor_user_id': None, 'owner_display_name': 'user614868', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 4, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5362330, 'title': None, 'body': 'Smart GWT is a GWT-based framework that allows you to not only utilize its comprehensive widget library for your application UI, but also tie these widgets in with your server-side for data management', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300540917987000, 'favorite_count': None, 'last_activity_date': 1300870268977000, 'last_edit_date': 1300870268977000, 'last_editor_display_name': 'user614868', 'last_editor_user_id': None, 'owner_display_name': 'user614868', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 4, 'score': 0, 'tags': None, 'view_count': None}, {'id': 5399042, 'title': None, 'body': 'Questions relating to development on the subject of all variants of poker.', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1300835798970000, 'favorite_count': None, 'last_activity_date': 1311717574007000, 'last_edit_date': 1311717574007000, 'last_editor_display_name': 'user806549', 'last_editor_user_id': None, 'owner_display_name': 'user806549', 'owner_user_id': None, 'parent_id': None, 'post_type_id': 4, 'score': 0, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.VOTES
+Column name: creation_date Type: NUMBER
+Column name: vote_type_id Type: NUMBER
+Column name: post_id Type: NUMBER
+Column name: id Type: NUMBER
+Sample rows:
+[{'id': 57399609, 'creation_date': 1384473600000000, 'post_id': 20009129, 'vote_type_id': 2}, {'id': 57404642, 'creation_date': 1384473600000000, 'post_id': 18740897, 'vote_type_id': 2}, {'id': 57410834, 'creation_date': 1384560000000000, 'post_id': 20012668, 'vote_type_id': 2}, {'id': 57417663, 'creation_date': 1384560000000000, 'post_id': 8667195, 'vote_type_id': 2}, {'id': 57429609, 'creation_date': 1384560000000000, 'post_id': 267469, 'vote_type_id': 2}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_ANSWERS
+Column name: view_count Type: TEXT
+Column name: tags Type: TEXT
+Column name: owner_user_id Type: NUMBER
+Column name: score Type: NUMBER
+Column name: owner_display_name Type: TEXT
+Column name: answer_count Type: TEXT
+Column name: last_editor_display_name Type: TEXT
+Column name: last_activity_date Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: favorite_count Type: TEXT
+Column name: post_type_id Type: NUMBER
+Column name: community_owned_date Type: NUMBER
+Column name: accepted_answer_id Type: TEXT
+Column name: comment_count Type: NUMBER
+Column name: body Type: TEXT
+Column name: parent_id Type: NUMBER
+Column name: id Type: NUMBER
+Column name: title Type: TEXT
+Column name: creation_date Type: NUMBER
+Column name: last_edit_date Type: NUMBER
+Sample rows:
+[{'id': 5686118, 'title': None, 'body': '<p>first do</p>\n\n<pre><code>// only for the GUY who didn\'t read the complete answer :(\n$param=addslashes($param); \n</code></pre>\n\n<p>then write code in simple HTML    </p>\n\n<pre><code>&lt;input type=\'button\' onclick="myFunc(&lt;?php echo $param?&gt;);" /&gt;\n</code></pre>\n\n<p><strong>Note:</strong> <code>mysql_real_escape_string</code> works when we handle with mysqltry with <code>addslashes</code></p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 14, 'community_owned_date': None, 'creation_date': 1302952732137000, 'favorite_count': None, 'last_activity_date': 1302954623957000, 'last_edit_date': 1302954623957000.0, 'last_editor_display_name': None, 'last_editor_user_id': 155861.0, 'owner_display_name': None, 'owner_user_id': 155861, 'parent_id': 5686086, 'post_type_id': 2, 'score': 1, 'tags': None, 'view_count': None}, {'id': 5727069, 'title': None, 'body': '<p>I agree with Noel</p>\n\n<p>There are many ways to achieve what you are trying. One way to do this is using <code>System.Reflection</code></p>\n\n<p>like this in formA </p>\n\n<pre><code> Assembly a = Assembly.LoadFrom("WindowsApplication1.exe");\n        Form frm = a.CreateInstance("WindowsApplication1.FormB") as Form;\n        frm.MdiParent = this;\n        frm.Show();\n</code></pre>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 14, 'community_owned_date': None, 'creation_date': 1303285246993000, 'favorite_count': None, 'last_activity_date': 1303285246993000, 'last_edit_date': nan, 'last_editor_display_name': None, 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': 697968, 'parent_id': 5726895, 'post_type_id': 2, 'score': 1, 'tags': None, 'view_count': None}, {'id': 5738452, 'title': None, 'body': "<h2>Example</h2>\n\n<pre><code>$dt = time();   // today... or use $dt = strtotime('2010-04-20'); to set custom start date.\n$past_days = 7; // number of past days\n$filesindir = dirTxt('your_dir');\n\nfor ($i=0; $i&lt;=$past_days; $i++) {\n  $filename = 'abcd_' . date('Y_m_d', $dt) . '.txt';\n  $files[] = $filename;\n  $dt = strtotime('-1 day', $dt);\n  } \n\n$files = array_intersect($filesindir, $files);\n\nprint_r($files);\n</code></pre>\n\n<h2>Output (might be like this, depends of $filesindir array)</h2>\n\n<pre><code>Array\n(\n    [0] =&gt; abcd_2011_04_21.txt\n    [1] =&gt; abcd_2011_04_20.txt\n    [2] =&gt; abcd_2011_04_18.txt\n    [3] =&gt; abcd_2011_04_15.txt\n)\n</code></pre>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 14, 'community_owned_date': None, 'creation_date': 1303348543150000, 'favorite_count': None, 'last_activity_date': 1303352091643000, 'last_edit_date': 1303352091643000.0, 'last_editor_display_name': None, 'last_editor_user_id': 679733.0, 'owner_display_name': None, 'owner_user_id': 679733, 'parent_id': 5738395, 'post_type_id': 2, 'score': 1, 'tags': None, 'view_count': None}, {'id': 5827093, 'title': None, 'body': '<p>Signal handlers mostly work in Python. But there are some problems. One is that your handler won\'t run until the interpreter re-enters it\'s bytecode interpreter. if your program is blocked in a C function the signal handler is not called until it returns. You don\'t show the code where you are waiting. Are you using signal.pause()?</p>\n\n<p>Another is that if you are in a system call you will get an exception after the singal handler returns. You need to wrap all system calls with a retry handler (at least on Linux). </p>\n\n<p>It\'s interesting that you are writing an init replacement... That\'s something like a process manager. The <a href="http://code.google.com/p/pycopia/source/browse/trunk/process/pycopia/proctools.py" rel="nofollow">proctools</a> code might interest you, since it does handle SIGCHLD. </p>\n\n<p>By the way, this code:</p>\n\n<pre><code>import signal\n\ndef SigTest(SIG, FRM):\n    print "SIGINT Caught"\n\nsignal.signal(signal.SIGHUP, SigTest)\n\nwhile True:\n    signal.pause()\n</code></pre>\n\n<p>Does work on my system.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 14, 'community_owned_date': None, 'creation_date': 1304042291093000, 'favorite_count': None, 'last_activity_date': 1304044855097000, 'last_edit_date': 1304044855097000.0, 'last_editor_display_name': None, 'last_editor_user_id': 521034.0, 'owner_display_name': None, 'owner_user_id': 521034, 'parent_id': 5826824, 'post_type_id': 2, 'score': 1, 'tags': None, 'view_count': None}, {'id': 5830898, 'title': None, 'body': '<p>Have you considered using <code>lexical_cast</code> from boost?</p>\n\n<p><a href="http://www.boost.org/doc/libs/1_46_1/libs/conversion/lexical_cast.htm" rel="nofollow">http://www.boost.org/doc/libs/1_46_1/libs/conversion/lexical_cast.htm</a></p>\n\n<p>Edit: btw, the <code>clear()</code> should be redundant.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 14, 'community_owned_date': None, 'creation_date': 1304072956473000, 'favorite_count': None, 'last_activity_date': 1304072956473000, 'last_edit_date': nan, 'last_editor_display_name': None, 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': 211659, 'parent_id': 5830868, 'post_type_id': 2, 'score': 1, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_MODERATOR_NOMINATION
+Column name: last_editor_display_name Type: TEXT
+Column name: post_type_id Type: NUMBER
+Column name: owner_user_id Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: last_activity_date Type: NUMBER
+Column name: id Type: NUMBER
+Column name: favorite_count Type: TEXT
+Column name: tags Type: TEXT
+Column name: parent_id Type: TEXT
+Column name: owner_display_name Type: TEXT
+Column name: comment_count Type: NUMBER
+Column name: score Type: NUMBER
+Column name: accepted_answer_id Type: TEXT
+Column name: community_owned_date Type: NUMBER
+Column name: last_edit_date Type: NUMBER
+Column name: answer_count Type: TEXT
+Column name: view_count Type: TEXT
+Column name: title Type: TEXT
+Column name: body Type: TEXT
+Column name: creation_date Type: NUMBER
+Sample rows:
+[{'id': 4729565, 'title': None, 'body': '<p>I am detail oriented and would like to moderate this site to keep it a clean and fun place to visit everyday.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': 1295388234897000, 'creation_date': 1295388234897000, 'favorite_count': None, 'last_activity_date': 1295388234897000, 'last_edit_date': 1295388234897000, 'last_editor_display_name': None, 'last_editor_user_id': 171206, 'owner_display_name': None, 'owner_user_id': 171206, 'parent_id': None, 'post_type_id': 6, 'score': 0, 'tags': None, 'view_count': None}, {'id': 4729601, 'title': None, 'body': '<p>Back when he was in high school, my dad ran for senior class president on the slogan of </p>\n\n<blockquote>\n  <p>"Slicer is Nicer".</p>\n</blockquote>\n\n<p>Well, I may certainly be nice too, and that will be tempered with patience, respect and professionalism.  As a professional developer for over 15 years and a technology hobbyist since 1982, I believe you\'ll find I will do well to keep this community moving forward and bringing the best practices of development to aspiring technologists.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': 1295388481350000, 'creation_date': 1295388481350000, 'favorite_count': None, 'last_activity_date': 1295388481350000, 'last_edit_date': 1295388481350000, 'last_editor_display_name': None, 'last_editor_user_id': 3312, 'owner_display_name': None, 'owner_user_id': 3312, 'parent_id': None, 'post_type_id': 6, 'score': 0, 'tags': None, 'view_count': None}, {'id': 4729675, 'title': None, 'body': "<p>I would love an opportunity to assist in continuing to make SO the great place it is. I'm young, but youth is not a measure of character or maturity. I believe that I can contribute to SO as a moderator, by keeping things running smoothly. I also believe that as a moderator, I will have a greater opportunity to learn from those more experienced than me.</p>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': 1295388989163000, 'creation_date': 1295388989163000, 'favorite_count': None, 'last_activity_date': 1295388989163000, 'last_edit_date': 1295388989163000, 'last_editor_display_name': None, 'last_editor_user_id': 205930, 'owner_display_name': None, 'owner_user_id': 205930, 'parent_id': None, 'post_type_id': 6, 'score': 0, 'tags': None, 'view_count': None}, {'id': 4729774, 'title': None, 'body': '<p>Just another avid SO lover and proponent throwing his hat in the ring to hopefully continue to  grow and continue to refine the community and the invaluable intellectual resource that is StackOverflow.</p>\n\n<p>One merit I would say proves my dedication and love of this place is my receiving the designation as the Top "Top New User" my joining week.</p>\n\n<p>Thanks!</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': 1295389653187000, 'creation_date': 1295389653187000, 'favorite_count': None, 'last_activity_date': 1295389653187000, 'last_edit_date': 1295389653187000, 'last_editor_display_name': None, 'last_editor_user_id': 555384, 'owner_display_name': None, 'owner_user_id': 555384, 'parent_id': None, 'post_type_id': 6, 'score': 0, 'tags': None, 'view_count': None}, {'id': 4730004, 'title': None, 'body': "<p>Real name on the line. Been in IT since 1986 and answering questions since 1997 on various sites including the hyphened one where I have been zone advisor for many years.   </p>\n\n<p>In the 10 months I have been here, I have enjoyed gaining enough rep to help edit question and would be happy to give more assistance since that is what I like to do in general, help people.  </p>\n\n<p>I am fair, level-headed, tolerant and patient with people who's first language (as in my case) is not English - ditto with people who's first language IS English ;)  </p>\n\n<p>I am critical and can receive constructive criticism. It will be interesting to see if the SO community feel I am too tainted with hyphens...</p>\n\n<p>Best regards<br>\nMichel Plungjan</p>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 0, 'community_owned_date': 1295391300247000, 'creation_date': 1295391300247000, 'favorite_count': None, 'last_activity_date': 1295391300247000, 'last_edit_date': 1295391300247000, 'last_editor_display_name': None, 'last_editor_user_id': 295783, 'owner_display_name': None, 'owner_user_id': 295783, 'parent_id': None, 'post_type_id': 6, 'score': 0, 'tags': None, 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POSTS_QUESTIONS
+Column name: last_edit_date Type: NUMBER
+Column name: owner_display_name Type: TEXT
+Column name: accepted_answer_id Type: NUMBER
+Column name: owner_user_id Type: NUMBER
+Column name: tags Type: TEXT
+Column name: last_activity_date Type: NUMBER
+Column name: body Type: TEXT
+Column name: title Type: TEXT
+Column name: view_count Type: NUMBER
+Column name: community_owned_date Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: post_type_id Type: NUMBER
+Column name: answer_count Type: NUMBER
+Column name: last_editor_display_name Type: TEXT
+Column name: id Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: comment_count Type: NUMBER
+Column name: favorite_count Type: NUMBER
+Column name: parent_id Type: TEXT
+Column name: score Type: NUMBER
+Sample rows:
+[{'id': 5501349, 'title': "Open website in the user's default browser without letting them launch anything else?", 'body': '<p>I would like to open a website in a user\'s default web browser, however since the url is user-defined I would also like to prevent them from doing anything other than opening a website.</p>\n\n<p>I have seen people use <code>Process.Start(url);</code> to open a site in the default browser, but since the url is user-defined I want to be sure they don\'t enter something like a script location and execute it. </p>\n\n<p>I also don\'t want to use <code>Process.Start("iexplore", url);</code> since I would rather open the link in the user\'s default browser.</p>\n\n<p>Is there a way I can open a website in the user\'s default browser, without letting them launch any other process or command?</p>\n\n<p><strong>EDIT</strong></p>\n\n<p>For example, I don\'t want users to be able to enter <code>C:\\Windows\\Notepad.exe</code> into the Customer\'s Website field and open Notepad when they click the Website link</p>\n\n<p><strong>EDIT #2</strong></p>\n\n<p>I am <strong>not</strong> looking for a way to filter user\'s access online or have this substitute for property security. I am simply looking for a way to prevent users from launching any other application by entering in a bad url. If they enter "google" for a Customer\'s website, it should not throw an Open With file dialog, but instead launch the user\'s default web browser with the word "google" in the URL</p>', 'accepted_answer_id': 5501615.0, 'answer_count': 7, 'comment_count': 19, 'community_owned_date': None, 'creation_date': 1301581207630000, 'favorite_count': nan, 'last_activity_date': 1301584636283000, 'last_edit_date': 1301584153647000.0, 'last_editor_display_name': None, 'last_editor_user_id': 302677.0, 'owner_display_name': None, 'owner_user_id': 302677, 'parent_id': None, 'post_type_id': 1, 'score': 7, 'tags': 'c#|.net|desktop-application', 'view_count': 13116}, {'id': 5516641, 'title': 'Smoothing function for battery voltage display to reduce spikes in embedded system', 'body': "<p>Reading a battery voltage in an embedded device.  However, the actual voltage varies greatly depending upon system load.  We need a method to reduce the fluctuation of the voltage to display the best value.</p>\n\n<p>Currently, we're using a rolling/moving average.  However, over the last 15 readings, the result still fluctuates too much.</p>\n\n<p>In reading about smoothing algorithms, it appears that b-splines, kernel filters, or some other smoothing algorithms would be ideal.  However, I can't find a simple example that doesn't use numpy or intrinsic functions within mathcad or some such.</p>\n\n<p>Anybody know of a simple-to-implement function that could help with this?  This is a C++ project (using Qt 4.5) with just the bar minimum of libraries.  I'd prefer to stay in the integer domain (showing the voltage in millivolts from 3300-4200).</p>\n\n<p>TIA\nMike</p>", 'accepted_answer_id': 5516812.0, 'answer_count': 7, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1301678181983000, 'favorite_count': 2.0, 'last_activity_date': 1451160022947000, 'last_edit_date': nan, 'last_editor_display_name': None, 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': 45580, 'parent_id': None, 'post_type_id': 1, 'score': 7, 'tags': 'c++|embedded|battery', 'view_count': 3023}, {'id': 4848534, 'title': 'Resharper (or Visual Studio) auto completion', 'body': '<p>I\'m using VS 2010 with resharper. If I have a class called ConfigParserTests and then write </p>\n\n<p><code>new ConfigParser( </code></p>\n\n<p>the code will auto complete to </p>\n\n<p><code>new ConfigParserTests() </code></p>\n\n<p>which is not what I want. Any idea how to disable this nasty feature.</p>\n\n<p>[Edit] </p>\n\n<p>What is want is to write out  </p>\n\n<p><code>new ConfigParser()</code> </p>\n\n<p>without pressing "Esc". In this case I am using TDD so ConfigParser does not exist.</p>\n\n<p>[/Edit]</p>\n\n<p>I have been looking around in both the resharper and VS intellisense menus without finding anything helpful.</p>', 'accepted_answer_id': nan, 'answer_count': 7, 'comment_count': 0, 'community_owned_date': None, 'creation_date': 1296458999860000, 'favorite_count': 1.0, 'last_activity_date': 1357233622743000, 'last_edit_date': 1296556692013000.0, 'last_editor_display_name': None, 'last_editor_user_id': 56648.0, 'owner_display_name': None, 'owner_user_id': 56648, 'parent_id': None, 'post_type_id': 1, 'score': 8, 'tags': 'visual-studio-2010|resharper|intellisense', 'view_count': 6904}, {'id': 4868170, 'title': 'Protecting a system deployed in a "hostile" environment', 'body': "<p>At my company we are developing a large system, comprised of several servers.\nThe system is comprised from about 5 logical components. Data is stored in XMLs, MS SQL, and SQLite. It's a .Net system(mostly) ,the components communicate using WCF, and some custom UDP.\nClients access the system mostly through the custom UDP or WEB(ASP.NET &amp; Silverlight). </p>\n\n<p>Protecting the communication is easy, some SSL, and some security on the WCF and we're done.</p>\n\n<p>The main problem we are facing is that the system needs to be deployed on a client's site, a client that we dont necessarily trust. We need to defend the data on the servers, and the software itself from reverse engineering. Both are crucially important to us.</p>\n\n<p>Also we need a kill switch, i would like something that destroys the data and the software, upon command, or if unable to call home for a certain period of time.</p>\n\n<p>The direction that i was thinking of is using TPM, or something alike - some hardware encryption solution, in combination with another service that we could keep internally to encrypt all the software and data on the servers, so that the key's will come from our server safely in our site, and maybe  memory curtaining from the TPM.</p>\n\n<p>How do you suggest solving such a problem?</p>\n\n<hr>\n\n<p><strong>UPDATE</strong> 04/02\nI'm looking for practical suggestions, or advise on products that could help me, so I'm starting a bounty...</p>\n\n<p>Look guys we're basically putting our machine in the client's site (for business and practicality reasons), we own that machine, and the client receives everything he's paying for within hours, and he can do with the data whatever he wants. But i the algorithms running on that machine, and some of the data stored there is our trade secrets, that we want to protect.\nIdeally i would want the machine not to work at all not even boot if i dont say it's OK, and without my OK for everything on the machine to remain encrypted. Memory curtaining also looks like a nice way to protect the machine while executing. </p>\n\n<p>Also ideally I would want the HD's and the storage on all the machines to explode as soon as someone gets near them with a screwdriver...  :-) but i think that would be taking it too far ...</p>\n\n<hr>\n\n<p><strong>UPDATE</strong> 10/02\nO.K. after doing some research, I think we are going to try something in the same direction as the PS3 encryption system, except we're going to bring in the keys for decrypting the software and the data from our servers. doing so we can decide on our machines whether we  trust the server requesting the keys, we can get a kill switch just by reseating the machine. this is probably be based on TPM or something similar, maybe intel's TXT...\nI'm also really interested in memory curtaining as an important security feature...</p>\n\n<p>BTW, we cant solve this by moving the valuable parts of our system to our site, both because of business requirements and because its not technologically feasible - we would need a huge bandwidth.... </p>", 'accepted_answer_id': 4868352.0, 'answer_count': 7, 'comment_count': 2, 'community_owned_date': None, 'creation_date': 1296595798163000, 'favorite_count': 2.0, 'last_activity_date': 1338570435463000, 'last_edit_date': 1297330614700000.0, 'last_editor_display_name': None, 'last_editor_user_id': 182360.0, 'owner_display_name': None, 'owner_user_id': 182360, 'parent_id': None, 'post_type_id': 1, 'score': 8, 'tags': '.net|security|encryption|obfuscation|tpm', 'view_count': 764}, {'id': 4872476, 'title': 'Get first and last class with jQuery', 'body': '<p>Might be a newbie question. I have a code line like this:</p>\n\n<pre><code>&lt;div class="template active"&gt;\n</code></pre>\n\n<p>I need to get each class for itself.</p>\n\n<p><strong>I tried this code:</strong></p>\n\n<pre><code>$(this).attr("class");\n</code></pre>\n\n<p>From that code I get "template active". What I need is one string with "template" and another with "active".</p>\n\n<p>What is the best jQuery function for that? Example?</p>', 'accepted_answer_id': 4872493.0, 'answer_count': 7, 'comment_count': 2, 'community_owned_date': None, 'creation_date': 1296637482200000, 'favorite_count': 4.0, 'last_activity_date': 1371169408853000, 'last_edit_date': nan, 'last_editor_display_name': None, 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': 148496, 'parent_id': None, 'post_type_id': 1, 'score': 8, 'tags': 'javascript|jquery', 'view_count': 8548}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.STACKOVERFLOW_POSTS
+Column name: tags Type: TEXT
+Column name: score Type: NUMBER
+Column name: last_editor_display_name Type: TEXT
+Column name: comment_count Type: NUMBER
+Column name: last_edit_date Type: NUMBER
+Column name: parent_id Type: NUMBER
+Column name: favorite_count Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: answer_count Type: NUMBER
+Column name: owner_display_name Type: TEXT
+Column name: body Type: TEXT
+Column name: title Type: TEXT
+Column name: community_owned_date Type: NUMBER
+Column name: id Type: NUMBER
+Column name: last_activity_date Type: NUMBER
+Column name: last_editor_user_id Type: NUMBER
+Column name: owner_user_id Type: NUMBER
+Column name: post_type_id Type: NUMBER
+Column name: view_count Type: NUMBER
+Column name: accepted_answer_id Type: NUMBER
+Sample rows:
+[{'id': 12043418, 'title': None, 'body': "<pre><code>lis = ['fi' 'do' 'ca'] for item in lis: for name in glob.glob('*.html'): if item in name: with open(name) as k: </code></pre> <p>or create a list of all files first and then filter that list with every iteration of <code>list</code>:</p> <pre><code>&gt;&gt;&gt; names=glob.glob('*.html') &gt;&gt;&gt; lis=['fi''do''ca'] &gt;&gt;&gt; for item in lis: ... for name in filter(lambda x:item in xnames): ... with open('name') as k: </code></pre>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 6, 'community_owned_date': None, 'creation_date': 1345488922380000, 'favorite_count': None, 'last_activity_date': 1345489443110000, 'last_edit_date': 1345489443110000.0, 'last_editor_display_name': None, 'last_editor_user_id': 846892.0, 'owner_display_name': None, 'owner_user_id': 846892, 'parent_id': 12043365, 'post_type_id': 2, 'score': 3, 'tags': '', 'view_count': None}, {'id': 19888120, 'title': None, 'body': "<p>it's possible using Django ORM:</p> <p>here's what you should do:</p> <pre><code>from django.db.models import Sum total = ( Task.objects .filter(your-filter-here) .aggregate( total=Sum('progress' field= progress*estimated_days ) )['total'] ) </code></pre> <p>Note: if the two fields are of different types say <code>integer</code> &amp; <code>float</code> the type you want to return should be passed as the first parameter of <code>Sum</code></p> <p>It's a late answer but I guess it'll help someone looking for the same.</p>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 6, 'community_owned_date': None, 'creation_date': 1384075370847000, 'favorite_count': None, 'last_activity_date': 1458102533000000, 'last_edit_date': 1458102533000000.0, 'last_editor_display_name': None, 'last_editor_user_id': 1673391.0, 'owner_display_name': None, 'owner_user_id': 1232826, 'parent_id': 12165636, 'post_type_id': 2, 'score': 39, 'tags': '', 'view_count': None}, {'id': 11656918, 'title': None, 'body': '<p>Your code as-is works: <a href= http://jsfiddle.net/vWRAw/ rel= nofollow >http://jsfiddle.net/vWRAw/</a></p> <p>The json being returned from your temp-webserver however is JSON and not JSONP. If you want to request it as JSON remove the <code>?callback=?</code> however that would mean your temp webserver would need to be on the same domain as the page making the request.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 6, 'community_owned_date': None, 'creation_date': 1343243633750000, 'favorite_count': None, 'last_activity_date': 1343243633750000, 'last_edit_date': nan, 'last_editor_display_name': None, 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': 400654, 'parent_id': 11656868, 'post_type_id': 2, 'score': 1, 'tags': '', 'view_count': None}, {'id': 3112592, 'title': None, 'body': "<p>Reference arguments were originally invented AFAIK for one thing: <strong>operator overloading semantics</strong>. For example operator[] just must return a reference.</p> <p>It was then a subject of great debate whether the 'concealed pointer' should be used for anything else ever. </p> <p>Many development convention documents of many firms said never use references. If you need a pointer say so .</p> <p>However it was then discovered that references have one major advantage (no not the syntax sugar). It is this: a reference is guaranteed to be valid unless you work really hard to break it.</p> <p>Personally I still don't understand why I cannot do this in C++:</p> <pre><code>int a1 a2; int &amp;b = a1; &amp;b = a2; // Error. address of referenced is not an lvalue. Why?! </code></pre>", 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 6, 'community_owned_date': None, 'creation_date': 1277402054163000, 'favorite_count': None, 'last_activity_date': 1436303301943000, 'last_edit_date': 1436303301943000.0, 'last_editor_display_name': None, 'last_editor_user_id': 63550.0, 'owner_display_name': None, 'owner_user_id': 73656, 'parent_id': 3112550, 'post_type_id': 2, 'score': 5, 'tags': '', 'view_count': None}, {'id': 11273340, 'title': None, 'body': '<p><code>Ishoppingcart::addToCart()</code> states that the method does not take any parameter while the implementation <code>Shoppingcart::addToCart(Product $product)</code> requires that a parameter of type <code>Product</code> must be passed into the method. This means that both declarations are incompatible and while the implemented interface must be satisfied PHP throws the shown error.</p> <p>Solution would be to either change <code>Ishoppingcart::addToCart()</code> to <code>Ishoppingcart::addToCart(Product $product)</code> so that it requires a parameter of type <code>Product</code> or to change <code>Shoppingcart::addToCart(Product $product)</code> to allow no parameter to passed into the method: <code>Shoppingcart::addToCart(Product $product = null)</code>;</p> <p>The correct way depends on your application requirements.</p>', 'accepted_answer_id': None, 'answer_count': None, 'comment_count': 6, 'community_owned_date': None, 'creation_date': 1341051808937000, 'favorite_count': None, 'last_activity_date': 1341051808937000, 'last_edit_date': nan, 'last_editor_display_name': None, 'last_editor_user_id': nan, 'owner_display_name': None, 'owner_user_id': 11354, 'parent_id': 11273313, 'post_type_id': 2, 'score': 14, 'tags': '', 'view_count': None}]
+--------------------------------------------------
+Table full name: STACKOVERFLOW.STACKOVERFLOW.POST_LINKS
+Column name: post_id Type: NUMBER
+Column name: related_post_id Type: NUMBER
+Column name: creation_date Type: NUMBER
+Column name: id Type: NUMBER
+Column name: link_type_id Type: NUMBER
+Sample rows:
+[{'id': 880002256, 'creation_date': 1394603209690000, 'link_type_id': 1, 'post_id': 22342898, 'related_post_id': 21111070}, {'id': 880016624, 'creation_date': 1394606380723000, 'link_type_id': 1, 'post_id': 22343608, 'related_post_id': 2743989}, {'id': 880046283, 'creation_date': 1394611923473000, 'link_type_id': 1, 'post_id': 22341042, 'related_post_id': 5596747}, {'id': 880086523, 'creation_date': 1394618690033000, 'link_type_id': 1, 'post_id': 22347936, 'related_post_id': 7606681}, {'id': 880107154, 'creation_date': 1394621954830000, 'link_type_id': 1, 'post_id': 22349258, 'related_post_id': 9191388}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'STACKOVERFLOW': {'STACKOVERFLOW': ['COMMENTS', 'POST_HISTORY', 'TAGS', 'USERS', 'BADGES', 'POSTS_ORPHANED_TAG_WIKI', 'POSTS_PRIVILEGE_WIKI', 'POSTS_TAG_WIKI', 'POSTS_WIKI_PLACEHOLDER', 'POSTS_TAG_WIKI_EXCERPT', 'VOTES', 'POSTS_ANSWERS', 'POSTS_MODERATOR_NOMINATION', 'POSTS_QUESTIONS', 'STACKOVERFLOW_POSTS', 'POST_LINKS']}}
+
+Task: Find the top 10 gold badges that users most commonly earn as their first gold badge on Stack Overflow. For each of these badges, display the badge name, the number of users who earned it as their first gold badge, and the average number of days from the user's account creation date to the date they earned the badge, calculated in days without any adjustments for date formats.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'STACKOVERFLOW': {'STACKOVERFLOW': ['COMMENTS', 'POST_HISTORY', 'TAGS', 'USERS', 'BADGES', 'POSTS_ORPHANED_TAG_WIKI', 'POSTS_PRIVILEGE_WIKI', 'POSTS_TAG_WIKI', 'POSTS_WIKI_PLACEHOLDER', 'POSTS_TAG_WIKI_EXCERPT', 'VOTES', 'POSTS_ANSWERS', 'POSTS_MODERATOR_NOMINATION', 'POSTS_QUESTIONS', 'STACKOVERFLOW_POSTS', 'POST_LINKS']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 01:00:24 - Thread-5602 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH GOLD_BADGES AS (
+    SELECT
+        "user_id",
+        "name",
+        "date",
+        ROW_NUMBER() OVER (PARTITION BY "user_id" ORDER BY "date") AS rn
+    FROM STACKOVERFLOW.STACKOVERFLOW.BADGES
+    WHERE "class" = 1          -- gold badges
+),
+FIRST_GOLD AS (
+    SELECT
+        "user_id",
+        "name",
+        "date"
+    FROM GOLD_BADGES
+    WHERE rn = 1               -- the first gold badge per user
+),
+FIRST_GOLD_WITH_USER AS (
+    SELECT
+        fg."name",
+        fg."date",
+        u."creation_date",
+        (fg."date" - u."creation_date") / 86400000000.0 AS days_to_badge   -- microseconds → days
+    FROM FIRST_GOLD fg
+    JOIN STACKOVERFLOW.STACKOVERFLOW.USERS u
+      ON fg."user_id" = u."id"
+)
+SELECT
+    "name"                                   AS "BADGE_NAME",
+    COUNT(*)                                 AS "USERS_COUNT",
+    ROUND(AVG(days_to_badge), 4)             AS "AVG_DAYS_TO_BADGE"
+FROM FIRST_GOLD_WITH_USER
+GROUP BY "name"
+ORDER BY "USERS_COUNT" DESC
+LIMIT 10;
+```
+[Try to run SQL in self-refine]
+2025-11-15 01:03:28 - Thread-5602 (execute) - INFO - itercount: 1
+2025-11-15 01:03:28 - Thread-5602 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##000630 (57014): Statement reached its statement or warehouse timeout of 180 second(s) and was canceled.'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 01:03:40 - Thread-5602 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH FIRST_GOLD AS (
+    SELECT
+        "user_id",
+        "name",
+        "date"
+    FROM (
+        SELECT
+            "user_id",
+            "name",
+            "date",
+            ROW_NUMBER() OVER (
+                PARTITION BY "user_id"
+                ORDER BY "date", "name"
+            ) AS rn
+        FROM STACKOVERFLOW.STACKOVERFLOW.BADGES
+        WHERE "class" = 1       -- gold badges only
+    )
+    WHERE rn = 1                -- first gold badge for each user
+),
+FG_WITH_USER AS (
+    SELECT
+        fg."name",
+        (fg."date" - u."creation_date") / 86400000000.0 AS days_to_badge
+    FROM FIRST_GOLD fg
+    JOIN STACKOVERFLOW.STACKOVERFLOW.USERS u
+      ON fg."user_id" = u."id"
+)
+SELECT
+    "name"                           AS "BADGE_NAME",
+    COUNT(*)                         AS "USERS_COUNT",
+    ROUND(AVG(days_to_badge), 4)     AS "AVG_DAYS_TO_BADGE"
+FROM FG_WITH_USER
+GROUP BY "name"
+ORDER BY "USERS_COUNT" DESC
+LIMIT 10;
+```
+[Try to run SQL in self-refine]
+2025-11-15 01:06:08 - Thread-5602 (execute) - INFO - Total iteration counts: 1

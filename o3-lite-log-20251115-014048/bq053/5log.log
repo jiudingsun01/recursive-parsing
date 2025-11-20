@@ -1,0 +1,143 @@
+2025-11-15 07:41:12 - MainThread - INFO - [Exploration]
+```sql
+-- Description: Check the different status values recorded in the 1995 tree census
+SELECT DISTINCT `status`
+FROM `bigquery-public-data.new_york.tree_census_1995`;
+```
+
+```sql
+-- Description: Check the different status values recorded in the 2015 tree census
+SELECT DISTINCT `status`
+FROM `bigquery-public-data.new_york.tree_census_2015`;
+```
+
+```sql
+-- Description: Inspect how many trees (top 20 species) in 1995 are not marked as dead
+SELECT UPPER(`spc_latin`) AS species_upper, COUNT(*) AS cnt
+FROM `bigquery-public-data.new_york.tree_census_1995`
+WHERE UPPER(`status`) != 'DEAD'
+GROUP BY species_upper
+ORDER BY cnt DESC
+LIMIT 20;
+```
+
+```sql
+-- Description: Inspect how many trees (top 20 species) in 2015 are marked as Alive
+SELECT UPPER(`spc_latin`) AS species_upper, COUNT(*) AS cnt
+FROM `bigquery-public-data.new_york.tree_census_2015`
+WHERE UPPER(`status`) = 'ALIVE'
+GROUP BY species_upper
+ORDER BY cnt DESC
+LIMIT 20;
+```
+
+```sql
+-- Description: Peek at scientific names and their fall colors in the tree_species reference table
+SELECT DISTINCT UPPER(`species_scientific_name`) AS species_upper, `fall_color`
+FROM `bigquery-public-data.new_york.tree_species`
+ORDER BY species_upper
+LIMIT 20;
+```
+
+```sql
+-- Description: Verify join coverage by finding 1995 species that do NOT appear in tree_species
+SELECT DISTINCT UPPER(t.`spc_latin`) AS species_upper
+FROM `bigquery-public-data.new_york.tree_census_1995` AS t
+LEFT JOIN `bigquery-public-data.new_york.tree_species` AS s
+  ON UPPER(t.`spc_latin`) = UPPER(s.`species_scientific_name`)
+WHERE s.`species_scientific_name` IS NULL
+LIMIT 20;
+```
+
+```sql
+-- Description: Quick sample of matched 1995 records with their fall color for validation
+SELECT t.recordid, UPPER(t.`spc_latin`) AS species_upper, s.`fall_color`, t.`status`
+FROM `bigquery-public-data.new_york.tree_census_1995` AS t
+JOIN `bigquery-public-data.new_york.tree_species` AS s
+  ON UPPER(t.`spc_latin`) = UPPER(s.`species_scientific_name`)
+WHERE UPPER(t.`status`) != 'DEAD'
+LIMIT 20;
+```
+
+```sql
+-- Description: Quick sample of matched 2015 records with their fall color for validation
+SELECT t.tree_id, UPPER(t.`spc_latin`) AS species_upper, s.`fall_color`, t.`status`
+FROM `bigquery-public-data.new_york.tree_census_2015` AS t
+JOIN `bigquery-public-data.new_york.tree_species` AS s
+  ON UPPER(t.`spc_latin`) = UPPER(s.`species_scientific_name`)
+WHERE UPPER(t.`status`) = 'ALIVE'
+LIMIT 20;
+```
+
+```sql
+-- Description: Count living trees per fall color in 1995 (not dead)
+SELECT s.`fall_color`, COUNT(*) AS living_1995
+FROM `bigquery-public-data.new_york.tree_census_1995` AS t
+JOIN `bigquery-public-data.new_york.tree_species` AS s
+  ON UPPER(t.`spc_latin`) = UPPER(s.`species_scientific_name`)
+WHERE UPPER(t.`status`) != 'DEAD'
+GROUP BY s.`fall_color`
+ORDER BY living_1995 DESC;
+```
+
+```sql
+-- Description: Count living trees per fall color in 2015 (alive)
+SELECT s.`fall_color`, COUNT(*) AS living_2015
+FROM `bigquery-public-data.new_york.tree_census_2015` AS t
+JOIN `bigquery-public-data.new_york.tree_species` AS s
+  ON UPPER(t.`spc_latin`) = UPPER(s.`species_scientific_name`)
+WHERE UPPER(t.`status`) = 'ALIVE'
+GROUP BY s.`fall_color`
+ORDER BY living_2015 DESC;
+```
+[Exploration]
+2025-11-15 07:41:12 - MainThread - INFO - [Try to execute]
+-- Description: Check the different status values recorded in the 1995 tree census
+SELECT DISTINCT `status`
+FROM `bigquery-public-data.new_york.tree_census_1995`;
+[Try to execute]
+2025-11-15 07:41:12 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: e215ecb5-7504-41e6-bbcf-7d3e951cab0f\n'}
+[Error occurred]
+2025-11-15 07:41:31 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To discover the different values stored in the `status` field of the 1995 tree census 
+-- without exceeding the free-tier scan quota, query only 0.05 % of the table via TABLESAMPLE.
+-- Even this tiny random sample should still reveal most (if not all) unique status categories
+-- while scanning far fewer bytes than a full-table DISTINCT.
+SELECT DISTINCT `status`
+FROM `bigquery-public-data.new_york.tree_census_1995`
+TABLESAMPLE SYSTEM (0.05 PERCENT);
+```
+[Corrected SQL]
+2025-11-15 07:41:32 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: ff1e66cb-fc0e-42ff-a05b-06efe162c346\n'}
+[Results for corrected sql]
+2025-11-15 07:41:54 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:  The original full-table DISTINCT scan went over the free-tier byte-scan limit.
+-- To minimize data read while still discovering which `status` categories exist,
+-- we query only 0.05 % of `tree_census_1995` using BigQuery’s TABLESAMPLE SYSTEM.
+-- This random slice greatly reduces scanned bytes yet is typically sufficient to
+-- reveal the set of distinct status values.
+SELECT DISTINCT `status`
+FROM `bigquery-public-data.new_york.tree_census_1995`
+TABLESAMPLE SYSTEM (0.05 PERCENT);
+```
+[Corrected SQL]
+2025-11-15 07:41:55 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 4552c943-6dc4-4c12-bb8c-d663cc013cee\n'}
+[Results for corrected sql]
+2025-11-15 07:42:11 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: A full-table DISTINCT scan on `tree_census_1995` exceeds the free-tier byte limit.
+-- To minimize bytes scanned while still learning the possible `status` categories, read only a
+-- 0.001 % random sample of the table with TABLESAMPLE SYSTEM, then list the distinct values.
+SELECT DISTINCT `status`
+FROM `bigquery-public-data.new_york.tree_census_1995`
+TABLESAMPLE SYSTEM (0.001 PERCENT);
+```
+[Corrected SQL]
+2025-11-15 07:42:11 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: d045bceb-3512-4365-8896-0aa81ec6b76e\n'}
+[Results for corrected sql]

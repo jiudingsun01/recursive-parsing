@@ -1,0 +1,512 @@
+2025-11-14 23:12:04 - Thread-1452 (execute) - INFO - itercount: 0
+2025-11-14 23:12:04 - Thread-1452 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.dimensions_ai_covid19.clinical_trials
+Column name: id Type: STRING
+Column name: title Type: STRING
+Column name: brief_title Type: STRING
+Column name: abstract Type: STRING
+Column name: acronym Type: STRING
+Column name: phase Type: STRING
+Column name: overall_status Type: STRING
+Column name: registry Type: STRING
+Column name: linkout Type: STRING
+Column name: gender Type: STRING
+Column name: conditions Type: ARRAY<STRING>
+Column name: interventions Type: ARRAY<STRUCT<arm_group_labels STRING, description STRING, type STRING, name STRING, other_names STRING>>
+Column name: study_type Type: STRING
+Column name: study_arms Type: ARRAY<STRUCT<type STRING, label STRING, description STRING>>
+Column name: study_designs Type: ARRAY<STRUCT<allocation STRING, intervention_model STRING, primary_purpose STRING, masking STRING>>
+Column name: study_outcome_measures Type: ARRAY<STRUCT<type STRING, measure STRING, time_frame STRING>>
+Column name: study_participants Type: INT64
+Column name: study_eligibility_criteria Type: STRING
+Column name: study_minimum_age Type: STRING
+Column name: study_maximum_age Type: STRING
+Column name: mesh_terms Type: ARRAY<STRING>
+Column name: start_date Type: STRING
+Column name: end_date Type: STRING
+Column name: funding_details Type: ARRAY<STRUCT<grid_id STRING, grant_id STRING>>
+Column name: publication_ids Type: ARRAY<STRING>
+Column name: investigators Type: ARRAY<STRUCT<first_name STRING, last_name STRING, researcher_id STRING, role STRING, affiliations ARRAY<STRUCT<affiliation STRING, grid_ids ARRAY<STRING>, cities ARRAY<INT64>, countries_territories ARRAY<STRING>, states ARRAY<STRING>>>>>
+Column name: organisation_details Type: ARRAY<STRUCT<raw_name STRING, grid_id STRING, provided_type STRING, countries_territories ARRAY<STRING>, states ARRAY<STRING>, cities ARRAY<INT64>>>
+Column name: concepts Type: ARRAY<STRUCT<concept STRING, relevance FLOAT64>>
+Column name: start_year Type: INT64
+Column name: end_year Type: INT64
+Column name: active_years Type: ARRAY<INT64>
+Column name: associated_grant_ids Type: ARRAY<STRING>
+Column name: funder_orgs Type: ARRAY<STRING>
+Column name: researcher_ids Type: ARRAY<STRING>
+Column name: research_orgs Type: ARRAY<STRING>
+Column name: category_bra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_for Type: STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>
+Column name: category_hra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_hc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_rac Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_cso Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_ct Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_rcdc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_sdg Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_uoa Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: categories Type: STRUCT<bra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v1 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_hc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, sdg_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, uoa_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, bra_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v2020 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hrcs_hc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_2020_v2022 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>>
+Column name: date_inserted Type: TIMESTAMP
+Column name: date_imported_gbq Type: TIMESTAMP
+Column name: altmetrics Type: STRUCT<id STRING, score INT64>
+Sample rows:
+[{'id': '2020-001307-16', 'title': 'Efficacy and Safety of corticoids in patients with adult respiratory distress syndrome ARDS secondary to COVID-19.', 'brief_title': 'Efficacy and Safety of corticoids in patients with adult respiratory distress syndrome ARDS secondary to coronavirus infection.', 'abstract': 'Adult respiratory distress syndrome ARDS secondary to SARS-CoV-2', 'acronym': None, 'phase': 'Phase 3', 'overall_status': 'Prematurely Ended', 'registry': 'EU-CTR', 'linkout': 'https://www.clinicaltrialsregister.eu/ctr-search/search?query=2020-001307-16', 'gender': 'All', 'conditions': '[]', 'interventions': '[]', 'study_type': 'EEA CTA', 'study_arms': '[]', 'study_designs': '[]', 'study_outcome_measures': '[]', 'study_participants': None, 'study_eligibility_criteria': None, 'study_minimum_age': None, 'study_maximum_age': None, 'mesh_terms': '[]', 'start_date': '2020-04', 'end_date': '2020-06', 'funding_details': '[]', 'publication_ids': '[]', 'investigators': '[]', 'organisation_details': "[{'raw_name': 'Fundacin para la Investigacin Biomdica Hospital Ramn y Cajal', 'grid_id': 'grid.411347.4', 'provided_type': 'Sponsor', 'countries_territories': array(['ES'], dtype=object), 'states': array([], dtype=object), 'cities': array([3117735])}]", 'concepts': "[{'concept': 'adult respiratory distress syndrome', 'relevance': 0.6455555784984883}\n {'concept': 'respiratory distress syndrome', 'relevance': 0.6286144081369803}\n {'concept': 'distress syndrome', 'relevance': 0.5828310866753391}\n {'concept': 'SARS-CoV-2', 'relevance': 0.5270365052600471}\n {'concept': 'COVID-19', 'relevance': 0.4553309843708742}\n {'concept': 'syndrome', 'relevance': 0.4505109228661753}\n {'concept': 'patients', 'relevance': 0.3922454577381366}\n {'concept': 'corticoids', 'relevance': 0.3886271985518612}\n {'concept': 'efficacy', 'relevance': 0.37362769832161735}\n {'concept': 'safety', 'relevance': 0.3447481201831553}]", 'start_year': 2020, 'end_year': 2020, 'active_years': '[2020]', 'associated_grant_ids': '[]', 'funder_orgs': '[]', 'researcher_ids': '[]', 'research_orgs': "['grid.411347.4']", 'category_bra': {'values': "['Clinical Medicine and Science']", 'full': "[{'id': '4001', 'value': 'Clinical Medicine and Science'}]"}, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': {'values': "['Respiratory']", 'full': "[{'id': '896', 'value': 'Respiratory'}]"}, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': {'codes': "['A01']", 'full': "[{'id': '30001', 'code': 'A01', 'name': 'Clinical Medicine'}]"}, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': {'codes': "['A01']", 'full': "[{'id': '30001', 'code': 'A01', 'name': 'Clinical Medicine'}]"}, 'bra_v2020': {'values': "['Clinical Medicine and Science']", 'full': "[{'id': '4001', 'value': 'Clinical Medicine and Science'}]"}, 'for_v2020': {'first_level': {'codes': "['11']", 'full': "[{'id': '2211', 'code': '11', 'name': 'Medical and Health Sciences'}]"}, 'second_level': {'codes': "['1102']", 'full': "[{'id': '3048', 'code': '1102', 'name': 'Cardiorespiratory Medicine and Haematology'}]"}}, 'hrcs_hc_v2020': {'values': "['Respiratory']", 'full': "[{'id': '896', 'value': 'Respiratory'}]"}, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': {'values': "['Lung' 'Pneumonia & Influenza' 'Infectious Diseases'\n 'Emerging Infectious Diseases' 'Rare Diseases'\n 'Acute Respiratory Distress Syndrome' 'Pneumonia']", 'full': "[{'id': '410', 'value': 'Lung'}\n {'id': '556', 'value': 'Pneumonia & Influenza'}\n {'id': '533', 'value': 'Infectious Diseases'}\n {'id': '520', 'value': 'Emerging Infectious Diseases'}\n {'id': '559', 'value': 'Rare Diseases'}\n {'id': '293', 'value': 'Acute Respiratory Distress Syndrome'}\n {'id': '426', 'value': 'Pneumonia'}]"}, 'for_2020_v2022': {'first_level': {'codes': "['32']", 'full': "[{'id': '80003', 'code': '32', 'name': 'Biomedical And Clinical Sciences'}]"}, 'second_level': {'codes': "['3215']", 'full': "[{'id': '80058', 'code': '3215', 'name': 'Reproductive Medicine'}]"}}}, 'date_inserted': '2020-04-08 00:00:00+00:00', 'date_imported_gbq': '2022-08-30 03:24:10+00:00', 'altmetrics': {'id': None, 'score': None}}, {'id': 'CHICTR2000029849', 'title': 'Application of Regulating Intestinal Flora in the Treatment of Severe Novel Coronavirus Pneumonia (COVID-19)', 'brief_title': 'Application of Regulating Intestinal Flora in the Treatment of Severe Novel Coronavirus Pneumonia (COVID-19)', 'abstract': 'To evaluate the effect of intestinal flora treatment on the efficacy, safety and prognosis of patients with NCP; to find effective treatment options for NCP.', 'acronym': None, 'phase': 'Phase 0', 'overall_status': None, 'registry': 'CHICTR', 'linkout': 'http://www.chictr.org.cn/showprojen.aspx?proj=49530', 'gender': 'All', 'conditions': "['Novel Coronavirus Pneumonia (COVID-19)']", 'interventions': "[{'arm_group_labels': 'Experimental group', 'description': None, 'type': 'Regulating intestinal flora + conventional treatment', 'name': None, 'other_names': None}\n {'arm_group_labels': 'Control group', 'description': None, 'type': 'conventional treatment', 'name': None, 'other_names': None}]", 'study_type': 'Interventional study', 'study_arms': '[]', 'study_designs': '[]', 'study_outcome_measures': '[]', 'study_participants': None, 'study_eligibility_criteria': 'Participants with 18 to 75 years of age who have been diagnosed with NCP by nucleic acid testing and meet the clinical classification of severe NCP referring to the clinical classification standard in the General Office of the National Health and Health Commission-Novel Coronavirus Pneumonia Diagnosis and Treatment Program (Trial Version 4).', 'study_minimum_age': '18', 'study_maximum_age': '75', 'mesh_terms': '[]', 'start_date': '2020-02', 'end_date': '2021-02', 'funding_details': '[]', 'publication_ids': '[]', 'investigators': "[{'first_name': 'Huaqi', 'last_name': 'Wang', 'researcher_id': 'ur.0737632001.38', 'role': 'Applicant', 'affiliations': array([{'affiliation': 'The First Affiliated Hospital of Zhengzhou University', 'grid_ids': array(['grid.412633.1'], dtype=object), 'cities': array([1784658]), 'countries_territories': array(['CN'], dtype=object), 'states': array([], dtype=object)}],\n       dtype=object)}\n {'first_name': 'Huaqi', 'last_name': 'Wang', 'researcher_id': 'ur.0737632001.38', 'role': 'Study leader', 'affiliations': array([{'affiliation': 'The First Affiliated Hospital of Zhengzhou University', 'grid_ids': array(['grid.412633.1'], dtype=object), 'cities': array([1784658]), 'countries_territories': array(['CN'], dtype=object), 'states': array([], dtype=object)}],\n       dtype=object)}                                                                                                                                                                                                                                                                                                                                                                ]", 'organisation_details': '[{\'raw_name\': \'The First Affiliated Hospital of Zhengzhou University\', \'grid_id\': \'grid.412633.1\', \'provided_type\': \'Primary sponsor\', \'countries_territories\': array([\'CN\'], dtype=object), \'states\': array([], dtype=object), \'cities\': array([1784658])}\n {\'raw_name\': "Science and Technology Department of He\'nan Province", \'grid_id\': \'grid.454866.d\', \'provided_type\': \'Funding source\', \'countries_territories\': array([\'CN\'], dtype=object), \'states\': array([], dtype=object), \'cities\': array([1784658])}\n {\'raw_name\': \'The First Affiliated Hospital of Zhengzhou University\', \'grid_id\': \'grid.412633.1\', \'provided_type\': \'Affiliated\', \'countries_territories\': array([\'CN\'], dtype=object), \'states\': array([], dtype=object), \'cities\': array([1784658])}\n {\'raw_name\': \'The First Affiliated Hospital of Zhengzhou University\', \'grid_id\': \'grid.412633.1\', \'provided_type\': \'Affiliated\', \'countries_territories\': array([\'CN\'], dtype=object), \'states\': array([], dtype=object), \'cities\': array([1784658])}]', 'concepts': "[{'concept': 'severe novel coronavirus pneumonia', 'relevance': 0.5982618900335122}\n {'concept': 'prognosis of patients', 'relevance': 0.5795363943234476}\n {'concept': 'effective treatment option', 'relevance': 0.5775772816547728}\n {'concept': 'novel coronavirus pneumonia', 'relevance': 0.5506201353527033}\n {'concept': 'treatment options', 'relevance': 0.533632336171837}\n {'concept': 'intestinal flora', 'relevance': 0.5263476821523791}\n {'concept': 'coronavirus pneumonia', 'relevance': 0.5088353179196375}\n {'concept': 'treatment', 'relevance': 0.4518582219982133}\n {'concept': 'pneumonia', 'relevance': 0.4205227803074235}\n {'concept': 'patients', 'relevance': 0.41888056077871366}\n {'concept': 'prognosis', 'relevance': 0.4183664488657439}\n {'concept': 'efficacy', 'relevance': 0.3989985778239457}\n {'concept': 'safety', 'relevance': 0.3681579558433906}\n {'concept': 'options', 'relevance': 0.3590234910563034}\n {'concept': 'effect', 'relevance': 0.3148063284460145}\n {'concept': 'NCP', 'relevance': 0.3020883967556307}\n {'concept': 'flora', 'relevance': 0.29861799989321103}\n {'concept': 'applications', 'relevance': 0.15942436350205053}\n {'concept': 'flora treatments', 'relevance': 0.10606467250687122}]", 'start_year': 2020, 'end_year': 2021, 'active_years': '[2020 2021]', 'associated_grant_ids': '[]', 'funder_orgs': '[]', 'researcher_ids': "['ur.0737632001.38']", 'research_orgs': "['grid.412633.1' 'grid.454866.d']", 'category_bra': {'values': "['Clinical Medicine and Science']", 'full': "[{'id': '4001', 'value': 'Clinical Medicine and Science'}]"}, 'category_for': None, 'category_hra': {'valu
+--------------------------------------------------
+Table full name: bigquery-public-data.dimensions_ai_covid19.grid
+Column name: id Type: STRING
+Column name: status Type: STRING
+Column name: redirect Type: STRING
+Column name: name Type: STRING
+Column name: established Type: INT64
+Column name: closed Type: INT64
+Column name: aliases Type: ARRAY<STRING>
+Column name: acronyms Type: ARRAY<STRING>
+Column name: types Type: ARRAY<STRING>
+Column name: email_address Type: STRING
+Column name: links Type: ARRAY<STRING>
+Column name: wikipedia_url Type: STRING
+Column name: labels Type: ARRAY<STRUCT<label STRING, iso639 STRING>>
+Column name: relationships Type: ARRAY<STRUCT<type STRING, label STRING, id STRING>>
+Column name: external_ids Type: STRUCT<isni STRUCT<preferred STRING, `all` ARRAY<STRING>>, fundref STRUCT<preferred STRING, `all` ARRAY<STRING>>, orgref STRUCT<preferred STRING, `all` ARRAY<STRING>>, wikidata STRUCT<preferred STRING, `all` ARRAY<STRING>>, ror STRUCT<preferred STRING, `all` ARRAY<STRING>>, hesa STRUCT<preferred STRING, `all` ARRAY<STRING>>, ucas STRUCT<preferred STRING, `all` ARRAY<STRING>>, ukprn STRUCT<preferred STRING, `all` ARRAY<STRING>>, cnrs STRUCT<preferred STRING, `all` ARRAY<STRING>>>
+Column name: address Type: STRUCT<line_1 STRING, line_2 STRING, line_3 STRING, latitude FLOAT64, longitude FLOAT64, postcode STRING, city STRING, state STRING, state_code STRING, country STRING, country_code STRING, country_geonames_id INT64, geonames_city STRUCT<id INT64, city STRING, nuts_level1 STRUCT<name STRING, code STRING>, nuts_level2 STRUCT<name STRING, code STRING>, nuts_level3 STRUCT<name STRING, code STRING>, geonames_admin1 STRUCT<name STRING, ascii_name STRING, code STRING>, geonames_admin2 STRUCT<name STRING, ascii_name STRING, code STRING>, license STRUCT<attribution STRING, license STRING>>>
+Sample rows:
+[{'id': 'grid.418065.e', 'status': 'active', 'redirect': None, 'name': 'Centre Val de Loire', 'established': None, 'closed': None, 'aliases': '[]', 'acronyms': '[]', 'types': "['Facility']", 'email_address': None, 'links': "['https://www.inrae.fr/centres/val-de-loire']", 'wikipedia_url': None, 'labels': "[{'label': 'Loire Valley Centre', 'iso639': 'en'}]", 'relationships': "[{'type': 'Parent', 'label': 'National Research Institute for Agriculture, Food and Environment', 'id': 'grid.507621.7'}\n {'type': 'Child', 'label': 'Soil Science Research Unit', 'id': 'grid.464136.2'}]", 'external_ids': {'isni': None, 'fundref': None, 'orgref': None, 'wikidata': {'preferred': None, 'all': "['Q30281568']"}, 'ror': {'preferred': None, 'all': "['https://ror.org/03ntmtb29']"}, 'hesa': None, 'ucas': None, 'ukprn': None, 'cnrs': None}, 'address': {'line_1': None, 'line_2': None, 'line_3': None, 'latitude': 47.39278030395508, 'longitude': 0.6883299946784973, 'postcode': None, 'city': 'Tours', 'state': None, 'state_code': None, 'country': 'France', 'country_code': 'FR', 'country_geonames_id': 3017382, 'geonames_city': None}}, {'id': 'grid.443151.6', 'status': 'active', 'redirect': None, 'name': 'Universitas Batam', 'established': 2000, 'closed': None, 'aliases': '[]', 'acronyms': "['UNIBA']", 'types': "['Education']", 'email_address': None, 'links': "['http://www.univbatam.ac.id/']", 'wikipedia_url': None, 'labels': '[]', 'relationships': '[]', 'external_ids': {'isni': {'preferred': None, 'all': "['0000 0004 0385 866X']"}, 'fundref': None, 'orgref': None, 'wikidata': {'preferred': None, 'all': "['Q12523300']"}, 'ror': {'preferred': None, 'all': "['https://ror.org/00dn75839']"}, 'hesa': None, 'ucas': None, 'ukprn': None, 'cnrs': None}, 'address': {'line_1': None, 'line_2': None, 'line_3': None, 'latitude': 1.1089760065078735, 'longitude': 104.08271026611328, 'postcode': None, 'city': 'Batam', 'state': None, 'state_code': None, 'country': 'Indonesia', 'country_code': 'ID', 'country_geonames_id': 1643084, 'geonames_city': None}}, {'id': 'grid.437715.3', 'status': 'active', 'redirect': None, 'name': 'Samsung (United Kingdom)', 'established': 1938, 'closed': None, 'aliases': '[]', 'acronyms': '[]', 'types': "['Company']", 'email_address': None, 'links': "['https://www.samsung.com/uk/']", 'wikipedia_url': 'https://en.wikipedia.org/wiki/Samsung', 'labels': '[]', 'relationships': "[{'type': 'Parent', 'label': 'Samsung (South Korea)', 'id': 'grid.419666.a'}]", 'external_ids': {'isni': None, 'fundref': None, 'orgref': None, 'wikidata': {'preferred': None, 'all': "['Q30291712']"}, 'ror': {'preferred': None, 'all': "['https://ror.org/01w6gjq94']"}, 'hesa': None, 'ucas': None, 'ukprn': None, 'cnrs': None}, 'address': {'line_1': None, 'line_2': None, 'line_3': None, 'latitude': 51.38988494873047, 'longitude': -0.5073270201683044, 'postcode': None, 'city': 'Chertsey', 'state': None, 'state_code': None, 'country': 'United Kingdom', 'country_code': 'GB', 'country_geonames_id': 2635167, 'geonames_city': None}}, {'id': 'grid.488233.6', 'status': 'active', 'redirect': None, 'name': 'Bristol-Myers Squibb (Switzerland)', 'established': None, 'closed': None, 'aliases': '[]', 'acronyms': '[]', 'types': "['Company']", 'email_address': None, 'links': "['https://www.bms.com/ch']", 'wikipedia_url': 'https://en.wikipedia.org/wiki/Bristol-Myers_Squibb', 'labels': '[]', 'relationships': "[{'type': 'Parent', 'label': 'Bristol-Myers Squibb (United States)', 'id': 'grid.419971.3'}]", 'external_ids': {'isni': {'preferred': None, 'all': "['0000 0004 0626 1260']"}, 'fundref': None, 'orgref': None, 'wikidata': {'preferred': None, 'all': "['Q43896114']"}, 'ror': {'preferred': None, 'all': "['https://ror.org/02xqc6638']"}, 'hesa': None, 'ucas': None, 'ukprn': None, 'cnrs': None}, 'address': {'line_1': None, 'line_2': None, 'line_3': None, 'latitude': 47.195098876953125, 'longitude': 8.485810279846191, 'postcode': None, 'city': 'Steinhausen', 'state': 'Zug', 'state_code': 'CH-ZG', 'country': 'Switzerland', 'country_code': 'CH', 'country_geonames_id': 2658434, 'geonames_city': None}}, {'id': 'grid.511673.7', 'status': 'active', 'redirect': None, 'name': 'Nestlé (Singapore)', 'established': 1912, 'closed': None, 'aliases': '[]', 'acronyms': '[]', 'types': "['Company']", 'email_address': None, 'links': "['https://www.nestle.com.sg/']", 'wikipedia_url': 'https://en.wikipedia.org/wiki/Nestl%C3%A9', 'labels': '[]', 'relationships': "[{'type': 'Parent', 'label': 'Nestlé (Switzerland)', 'id': 'grid.419905.0'}]", 'external_ids': {'isni': None, 'fundref': None, 'orgref': None, 'wikidata': None, 'ror': None, 'hesa': None, 'ucas': None, 'ukprn': None, 'cnrs': None}, 'address': {'line_1': None, 'line_2': None, 'line_3': None, 'latitude': 1.3380099534988403, 'longitude': 103.96430206298828, 'postcode': None, 'city': 'Singapore', 'state': None, 'state_code': None, 'country': 'Singapore', 'country_code': 'SG', 'country_geonames_id': 1880251, 'geonames_city': {'id': 1880252, 'city': 'Singapore', 'nuts_level1': None, 'nuts_level2': None, 'nuts_level3': None, 'geonames_admin1': None, 'geonames_admin2': None, 'license': {'attribution': 'Data from geonames.org under a CC-BY 3.0 license', 'license': 'http://creativecommons.org/licenses/by/3.0/'}}}}]
+--------------------------------------------------
+Table full name: bigquery-public-data.dimensions_ai_covid19.grants
+Column name: id Type: STRING
+Column name: title Type: STRING
+Column name: abstract Type: STRING
+Column name: language Type: STRING
+Column name: original_title Type: STRUCT<value STRING, language STRING>
+Column name: original_abstract Type: STRUCT<value STRING, language STRING>
+Column name: linkout Type: STRING
+Column name: grant_number Type: STRING
+Column name: foa_number Type: STRING
+Column name: start_date Type: STRING
+Column name: end_date Type: STRING
+Column name: start_year Type: INT64
+Column name: end_year Type: INT64
+Column name: active_years Type: ARRAY<INT64>
+Column name: investigators Type: ARRAY<STRUCT<first_name STRING, last_name STRING, researcher_id STRING, role STRING, affiliations ARRAY<STRUCT<affiliation STRING, grid_ids ARRAY<STRING>, cities ARRAY<INT64>, countries_territories ARRAY<STRING>, states ARRAY<STRING>>>>>
+Column name: researcher_ids Type: ARRAY<STRING>
+Column name: research_orgs Type: ARRAY<STRING>
+Column name: organisation_details Type: ARRAY<STRUCT<name STRING, city STRING, country STRING, grid_id STRING>>
+Column name: research_org_cities Type: ARRAY<INT64>
+Column name: research_org_state_codes Type: ARRAY<STRING>
+Column name: research_org_countries Type: ARRAY<STRING>
+Column name: funder_org Type: STRING
+Column name: funder_org_cities Type: ARRAY<INT64>
+Column name: funder_org_state_codes Type: ARRAY<STRING>
+Column name: funder_org_countries Type: ARRAY<STRING>
+Column name: funding_amount Type: FLOAT64
+Column name: funding_currency Type: STRING
+Column name: funding_aud Type: FLOAT64
+Column name: funding_cad Type: FLOAT64
+Column name: funding_chf Type: FLOAT64
+Column name: funding_eur Type: FLOAT64
+Column name: funding_gbp Type: FLOAT64
+Column name: funding_jpy Type: FLOAT64
+Column name: funding_nzd Type: FLOAT64
+Column name: funding_usd Type: FLOAT64
+Column name: funding_cny Type: FLOAT64
+Column name: concepts Type: ARRAY<STRUCT<concept STRING, relevance FLOAT64>>
+Column name: category_bra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_for Type: STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>
+Column name: category_hra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_hc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_rac Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_cso Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_ct Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_rcdc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_sdg Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_uoa Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: categories Type: STRUCT<bra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v1 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_hc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, sdg_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, uoa_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, bra_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v2020 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hrcs_hc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_2020_v2022 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>>
+Column name: date_inserted Type: TIMESTAMP
+Column name: date_imported_gbq Type: TIMESTAMP
+Column name: resulting_publication_ids Type: ARRAY<STRING>
+Column name: funder_org_acronyms Type: ARRAY<STRING>
+Sample rows:
+[{'id': 'grant.9780492', 'title': 'COVID: Tracking impacts of COVID-19 lockdowns & recovery on urban atmospheric composition at neighborhood scales with public-transit based measurements', 'abstract': 'Introduction: The primary non-pharmaceutical intervention to address the COVID-19 pandemic\n', 'language': 'en', 'original_title': {'value': 'COVID: Tracking impacts of COVID-19 lockdowns & recovery on urban atmospheric composition at neighborhood scales with public-transit based measurements', 'language': 'en'}, 'original_abstract': {'value': 'Introduction: The primary non-pharmaceutical intervention to address the COVID-19 pandemic\n', 'language': 'en'}, 'linkout': None, 'grant_number': 'NA21OAR4310232', 'foa_number': 'Not available', 'start_date': '2021-09-01', 'end_date': '2023-08-31', 'start_year': 2021, 'end_year': 2023, 'active_years': '[2021 2022 2023]', 'investigators': '[]', 'researcher_ids': '[]', 'research_orgs': "['grid.223827.e']", 'organisation_details': "[{'name': 'UNIVERSITY OF UTAH, THE', 'city': 'Salt Lake City', 'country': 'US', 'grid_id': 'grid.223827.e'}]", 'research_org_cities': '[5780993]', 'research_org_state_codes': "['US-UT']", 'research_org_countries': "['US']", 'funder_org': 'grid.3532.7', 'funder_org_cities': '[4140963]', 'funder_org_state_codes': "['US-DC']", 'funder_org_countries': "['US']", 'funding_amount': 116811.0, 'funding_currency': 'USD', 'funding_aud': 159896.0, 'funding_cad': 147640.0, 'funding_chf': 108252.0, 'funding_eur': 104065.0, 'funding_gbp': 87421.0, 'funding_jpy': 13705083.0, 'funding_nzd': 171563.0, 'funding_usd': 116811.0, 'funding_cny': 745689.0, 'concepts': "[{'concept': 'atmospheric composition', 'relevance': 0.0623310905}\n {'concept': 'composition', 'relevance': 0.0457059258}\n {'concept': 'measurements', 'relevance': 0.0399125605}\n {'concept': 'tracking impacts', 'relevance': 0.0383602124}\n {'concept': 'recovery', 'relevance': 0.0381837398}\n {'concept': 'COVID-19 lockdown', 'relevance': 0.027506684}\n {'concept': 'impact', 'relevance': 0.0263282606}\n {'concept': 'neighborhood', 'relevance': 0.0149171207}\n {'concept': 'non-pharmaceutical interventions', 'relevance': 0.0131501373}\n {'concept': 'lockdown', 'relevance': 0.0122931387}\n {'concept': 'COVID-19 pandemic', 'relevance': 0.0115732457}\n {'concept': 'intervention', 'relevance': 0.0094392751}\n {'concept': 'pandemic', 'relevance': 0.0086950706}]", 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': {'first_level': {'codes': "['11']", 'full': "[{'id': '2211', 'code': '11', 'name': 'Medical and Health Sciences'}]"}, 'second_level': {'codes': "['1117']", 'full': "[{'id': '3177', 'code': '1117', 'name': 'Public Health and Health Services'}]"}}, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': {'first_level': {'codes': "['37']", 'full': "[{'id': '80008', 'code': '37', 'name': 'Earth Sciences'}]"}, 'second_level': {'codes': "['3304']", 'full': "[{'id': '80063', 'code': '3304', 'name': 'Urban And Regional Planning'}]"}}}, 'date_inserted': '2021-09-08 06:50:42+00:00', 'date_imported_gbq': '2022-08-31 03:03:16+00:00', 'resulting_publication_ids': '[]', 'funder_org_acronyms': "['NOAA']"}, {'id': 'grant.9747402', 'title': 'Partnerships to support seafood-related businesses and educate seafood consumers', 'abstract': 'To address the continued impacts associated with the COVID-19 pandemic on seafood\n', 'language': 'en', 'original_title': {'value': 'Partnerships to support seafood-related businesses and educate seafood consumers', 'language': 'en'}, 'original_abstract': {'value': 'To address the continued impacts associated with the COVID-19 pandemic on seafood\n', 'language': 'en'}, 'linkout': None, 'grant_number': 'NA21OAR4170332', 'foa_number': 'Not available', 'start_date': '2021-08-01', 'end_date': '2023-07-31', 'start_year': 2021, 'end_year': 2023, 'active_years': '[2021 2022 2023]', 'investigators': "[{'first_name': 'Matthew', 'last_name': 'Charette', 'researcher_id': 'ur.01321466004.14', 'role': 'PI', 'affiliations': array([{'affiliation': 'WOODS HOLE OCEANOGRAPHIC INSTITUTION', 'grid_ids': array(['grid.56466.37'], dtype=object), 'cities': array([4936174]), 'countries_territories': array(['US'], dtype=object), 'states': array(['US-MA'], dtype=object)}],\n       dtype=object)}                                                                                                                                                                                                                                                                                                                                                   ]", 'researcher_ids': "['ur.01321466004.14']", 'research_orgs': "['grid.56466.37']", 'organisation_details': "[{'name': 'WOODS HOLE OCEANOGRAPHIC INSTITUTION', 'city': 'Falmouth', 'country': 'US', 'grid_id': 'grid.56466.37'}]", 'research_org_cities': '[4936174]', 'research_org_state_codes': "['US-MA']", 'research_org_countries': "['US']", 'funder_org': 'grid.3532.7', 'funder_org_cities': '[4140963]', 'funder_org_state_codes': "['US-DC']", 'funder_org_countries': "['US']", 'funding_amount': 199945.0, 'funding_currency': 'USD', 'funding_aud': 273324.0, 'funding_cad': 252615.0, 'funding_chf': 185169.0, 'funding_eur': 177671.0, 'funding_gbp': 149428.0, 'funding_jpy': 23382444.0, 'funding_nzd': 293119.0, 'funding_usd': 199945.0, 'funding_cny': 1277089.0, 'concepts': "[{'concept': 'COVID-19 pandemic', 'relevance': 0.4313375658}\n {'concept': 'seafood consumers', 'relevance': 0.378029538}\n {'concept': 'pandemic', 'relevance': 0.3240673099}\n {'concept': 'seafood', 'relevance': 0.295488563}\n {'concept': 'impact', 'relevance': 0.2471085427}\n {'concept': 'partnership', 'relevance': 0.2368417188}\n {'concept': 'consumers', 'relevance': 0.1869636762}\n {'concept': 'business', 'relevance': 0.0424911659}]", 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': {'first_level': {'codes': "['11']", 'full': "[{'id': '2211', 'code': '11', 'name': 'Medical and Health Sciences'}]"}, 'second_level': {'codes': "['1117']", 'full': "[{'id': '3177', 'code': '1117', 'name': 'Public Health and Health Services'}]"}}, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': None}, 'date_inserted': '2021-08-17 08:28:37+00:00', 'date_imported_gbq': '2022-08-31 03:03:16+00:00', 'resulting_publication_ids': '[]', 'funder_org_acronyms': "['NOAA']"}, {'id': 'grant.9747434', 'title': 'Using Observations of Gaseous Compounds in the LA Basin during COVID-19 to Elucidate Sources and Atmospheric Processes Affecting Urban Air Quality', 'abstract': 'The PIs propose to build on a collaborative effort initiated in March 2020, to collect in-situ data in Pasadena, CA within the South Coast Air Basin. A suite of gas- and particle-phase instrumentation was co-located on the Caltech campus and samples were collected from April- August 2020. The major activities proposed here are collection of a complementary data set from April-August 2022; analysis and modeling of the 2020 and 2022 data sets; and data sharing and reporting for 2020 and 2022. The objectives of the proposed research are to: 1) identify and quantify the ambient gas-phase organic compounds (intermediate and volatile organic compounds, I/VOCs) across a gradient of human activity during and after the COVID-19 shelter in-place orders; 2) quantify I/VOC source markers and evaluate the contribution of sourcespecific emissions to measured I/VOCs; 3) compare calculated emission ratios to published emission ratios, to assess spatial and temporal changes in these values and to evaluate the localized impacts of reduced human activity during COVID-19 on atmospheric composition; and 4) assess the contribution of identified compounds to O3 and PM2.5 formation and the sensitivity of O3 and PM2.5 formation to observed changes in I/VOCs and meteorological parameters.', 'language': 'en', 'original_title': {'value': 'Using Observations of Gaseous Compounds in the LA Basin during COVID-19 to Elucidate Sources and Atmospheric Processes Affecting Urban Air Quality', 'language': 'en'}, 'original_abstract': {'value': 'The PIs propose to build on a collaborative effort initiated in March 2020, to collect in-situ data in Pasadena, CA within the South Coast Air Basin. A suite of gas- and particle-phase instrumentation was co-located on the Caltech campus and samples were collected from April- August 2020. The major activities proposed here are collection of a complementary data set from April-August 2022; analysis and modeling of the 2020 and 2022 data sets; and data sharing and reporting for 2020 and 2022. The objectives of the proposed research are to: 1) identify and quantify the ambient gas-phase organic compounds (intermediate and volatile organic compounds, I/VOCs) across a gradient of human activity during and after the COVID-19 shelter in-place orders; 2) quantify I/VOC source markers and evaluate the contribution of sourcespecific emissions to measured I/VOCs; 3) compare calculated emission ratios to published emission ratios, to as
+--------------------------------------------------
+Table full name: bigquery-public-data.dimensions_ai_covid19.datasets
+Column name: id Type: STRING
+Column name: title Type: STRING
+Column name: description Type: STRING
+Column name: created_date Type: STRING
+Column name: embargo_date Type: STRING
+Column name: repository_url Type: STRING
+Column name: doi Type: STRING
+Column name: repository_id Type: STRING
+Column name: repository_name Type: STRING
+Column name: associated_publication_doi Type: STRING
+Column name: associated_publication_pmid Type: STRING
+Column name: associated_publication_arxiv_id Type: STRING
+Column name: associated_publication_id Type: STRING
+Column name: citation_string Type: STRING
+Column name: authors Type: ARRAY<STRUCT<name STRING, orcid STRING, role STRING>>
+Column name: license Type: STRUCT<name STRING, url STRING>
+Column name: category_bra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_for Type: STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>
+Column name: category_hra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_hc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_rac Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_cso Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_ct Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_rcdc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_sdg Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_uoa Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: categories Type: STRUCT<bra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v1 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_hc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, sdg_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, uoa_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, bra_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v2020 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hrcs_hc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>>
+Column name: date Type: TIMESTAMP
+Column name: date_modified Type: TIMESTAMP
+Column name: date_imported_gbq Type: TIMESTAMP
+Column name: research_orgs Type: ARRAY<STRING>
+Column name: researcher_ids Type: ARRAY<STRING>
+Column name: associated_grant_ids Type: ARRAY<STRING>
+Column name: research_org_cities Type: ARRAY<INT64>
+Column name: research_org_countries Type: ARRAY<STRING>
+Column name: research_org_state_codes Type: ARRAY<STRING>
+Column name: year Type: INT64
+Sample rows:
+[{'id': 'dataset.9237851', 'title': 'Skin is a potential host of SARS-CoV-2', 'description': 'Mendeley Supplemental Tables and Methods for Sun et al. Skin is a potential host of SARS-CoV-2: a clinical, single-cell transcriptome-profiling and histological study. J Am Acad Dermatol. 2020', 'created_date': None, 'embargo_date': None, 'repository_url': 'https://data.mendeley.com/datasets/scvph5w5jr/1', 'doi': '10.17632/scvph5w5jr.1', 'repository_id': 'bl.mendeley', 'repository_name': 'Mendeley Data', 'associated_publication_doi': None, 'associated_publication_pmid': None, 'associated_publication_arxiv_id': None, 'associated_publication_id': None, 'citation_string': None, 'authors': "[{'name': 'Liang, Lyimin', 'orcid': None, 'role': 'Creator'}]", 'license': {'name': 'cc-by-4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/legalcode'}, 'category_bra': {'values': "['Basic Science']", 'full': "[{'id': '4000', 'value': 'Basic Science'}]"}, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': {'values': "['Infection']", 'full': "[{'id': '898', 'value': 'Infection'}]"}, 'category_hrcs_rac': {'codes': "['2.1']", 'full': "[{'id': '10201', 'code': '2.1', 'name': 'Biological and endogenous factors'}]"}, 'category_icrp_cso': None, 'category_icrp_ct': {'values': "['Skin Cancer']", 'full': "[{'id': '3833', 'value': 'Skin Cancer'}]"}, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': {'values': "['Skin']", 'full': "[{'id': '891', 'value': 'Skin'}]"}, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': {'values': "['Skin Cancer']", 'full': "[{'id': '3833', 'value': 'Skin Cancer'}]"}, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': {'values': "['Basic Science']", 'full': "[{'id': '4000', 'value': 'Basic Science'}]"}, 'for_v2020': {'first_level': {'codes': "['11']", 'full': "[{'id': '2211', 'code': '11', 'name': 'Medical and Health Sciences'}]"}, 'second_level': {'codes': "['1108']", 'full': "[{'id': '3114', 'code': '1108', 'name': 'Medical Microbiology'}]"}}, 'hrcs_hc_v2020': {'values': "['Infection']", 'full': "[{'id': '898', 'value': 'Infection'}]"}, 'hrcs_rac_v2020': {'codes': "['2.1']", 'full': "[{'id': '10201', 'code': '2.1', 'name': 'Biological and endogenous factors'}]"}, 'icrp_cso_v2020': None, 'icrp_ct_v2020': {'values': "['Skin Cancer']", 'full': "[{'id': '3833', 'value': 'Skin Cancer'}]"}, 'rcdc_v2020': {'values': "['Biodefense' 'Prevention' 'Infectious Diseases' 'Lung'\n 'Emerging Infectious Diseases' 'Pneumonia & Influenza' 'Immunization'\n 'Pneumonia' 'Vaccine Related']", 'full': "[{'id': '499', 'value': 'Biodefense'} {'id': '558', 'value': 'Prevention'}\n {'id': '533', 'value': 'Infectious Diseases'}\n {'id': '410', 'value': 'Lung'}\n {'id': '520', 'value': 'Emerging Infectious Diseases'}\n {'id': '556', 'value': 'Pneumonia & Influenza'}\n {'id': '531', 'value': 'Immunization'}\n {'id': '426', 'value': 'Pneumonia'}\n {'id': '583', 'value': 'Vaccine Related'}]"}}, 'date': '2020-08-08 00:00:00+00:00', 'date_modified': 'NaT', 'date_imported_gbq': '2022-07-27 03:15:58+00:00', 'research_orgs': '[]', 'researcher_ids': '[]', 'associated_grant_ids': '[]', 'research_org_cities': '[]', 'research_org_countries': '[]', 'research_org_state_codes': '[]', 'year': 2020}, {'id': 'dataset.291263', 'title': 'COVID-19: Time Series Datasets India versus World', 'description': 'This dataset consists of COVID-19 time series data of India since 24th March 2020. The data set is for all the States and Union Territories of India and is divided into five parts, including i) Confirmed cases; ii) Death Count; iii) Recovered Cases; iv) Temperature of that place; and v) Percentage humidity in the region. The data set also provides basic details of confirmed cases and death count for all the countries of the world updated daily since 30 January 2020. The end user can contact the corresponding author (Rohit Salgotra : nicresearchgroup@gmail.com) for more details. . [Dataset is updated Thrice a Week]', 'created_date': None, 'embargo_date': None, 'repository_url': 'https://data.mendeley.com/datasets/tmrs92j7pv/14', 'doi': '10.17632/tmrs92j7pv.14', 'repository_id': 'bl.mendeley', 'repository_name': 'Mendeley Data', 'associated_publication_doi': None, 'associated_publication_pmid': None, 'associated_publication_arxiv_id': None, 'associated_publication_id': None, 'citation_string': None, 'authors': "[{'name': 'Salgotra, Rohit', 'orcid': None, 'role': 'Creator'}\n {'name': 'Singh, Supreet', 'orcid': None, 'role': 'Other'}\n {'name': 'Singh, Urvinder', 'orcid': None, 'role': 'Other'}\n {'name': 'Saha, Sriparna', 'orcid': None, 'role': 'Other'}\n {'name': 'Gandomi, Amir H', 'orcid': None, 'role': 'Other'}]", 'license': {'name': 'CC-BY-4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/legalcode'}, 'category_bra': None, 'category_for': {'first_level': {'codes': "['14']", 'full': "[{'id': '2214', 'code': '14', 'name': 'Economics'}]"}, 'second_level': {'codes': "['1403']", 'full': "[{'id': '3313', 'code': '1403', 'name': 'Econometrics'}]"}}, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': {'codes': "['B11']", 'full': "[{'id': '30011', 'code': 'B11', 'name': 'Computer Science and Informatics'}]"}, 'categories': {'bra_v1': None, 'for_v1': {'first_level': {'codes': "['14']", 'full': "[{'id': '2214', 'code': '14', 'name': 'Economics'}]"}, 'second_level': {'codes': "['1403']", 'full': "[{'id': '3313', 'code': '1403', 'name': 'Econometrics'}]"}}, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': {'codes': "['B11']", 'full': "[{'id': '30011', 'code': 'B11', 'name': 'Computer Science and Informatics'}]"}, 'bra_v2020': None, 'for_v2020': {'first_level': {'codes': "['14']", 'full': "[{'id': '2214', 'code': '14', 'name': 'Economics'}]"}, 'second_level': {'codes': "['1403']", 'full': "[{'id': '3313', 'code': '1403', 'name': 'Econometrics'}]"}}, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None}, 'date': '2020-06-24 00:00:00+00:00', 'date_modified': 'NaT', 'date_imported_gbq': '2022-07-27 03:15:58+00:00', 'research_orgs': '[]', 'researcher_ids': '[]', 'associated_grant_ids': '[]', 'research_org_cities': '[]', 'research_org_countries': '[]', 'research_org_state_codes': '[]', 'year': 2020}, {'id': 'dataset.58241872', 'title': 'Spremljanje epidemije covid-19: Sledilnik in podatkovna infrastruktura v Sloveniji, 2021', 'description': None, 'created_date': None, 'embargo_date': None, 'repository_url': 'http://www.adp.fdv.uni-lj.si/opisi/sled21/', 'doi': '10.17898/adp_sled21_v1', 'repository_id': 'gesis.adp', 'repository_name': 'Social Science Data Archives at UL-FDV (ADP)', 'associated_publication_doi': None, 'associated_publication_pmid': None, 'associated_publication_arxiv_id': None, 'associated_publication_id': None, 'citation_string': None, 'authors': "[{'name': 'Kostanjevec, Jan', 'orcid': None, 'role': 'Creator'}]", 'license': {'name': 'cc-by-nc-4.0', 'url': 'https://creativecommons.org/licenses/by-nc/4.0/legalcode'}, 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None}, 'date': '2021-01-01 00:00:00+00:00', 'date_modified': 'NaT', 'date_imported_gbq': '2022-07-27 03:15:58+00:00', 'research_orgs': '[]', 'researcher_ids': '[]', 'associated_grant_ids': '[]', 'research_org_cities': '[]', 'research_org_countries': '[]', 'research_org_state_codes': '[]', 'year': 2021}, {'id': 'dataset.25222165', 'title': 'SARS-CoV-2 Infektionen in Deutschland', 'description': "Im Datensatz 'SARS-CoV-2 Infektionen in Deutschland' werden die tagesaktuellen Fallzahlen, der nach den Vorgaben des Infektionsschutzgesetzes - IfSG - von den Gesundheitsämtern in Deutschand gemeldeten positiven SARS-Cov-2 Infektionen, Todes- und Genesungsfälle bereitgestellt.", 'created_date': None, 'embargo_date': None, 'repository_url': 'https://zenodo.org/record/4898452', 'doi': '10.5281/zenodo.4898452', 'repository_id': 'cern.zenodo', 'repository_name': 'Zenodo', 'associated_publication_doi': None, 'associated_publication_pmid': None, 'associated_publication_arxiv_id': None, 'associated_publication_id': None, 'citation_string': None, 'authors': "[{'name': 'Koch-Institut, Robert', 'orcid': None, 'role': 'Creator'}]", 'license': {'name': 'cc-by-4.0', 'url': 'info:eu-repo/semantics/openAccess'}, 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None}, 'date': '2021-06-04 00:00:00+00:00', 'date_modified': '2021-06-04 00:00:00+00:00', 'date_imported_gbq': '2022-07-27 03:15:58+00:00', 'research_orgs': '[]', 'researcher_ids': '[]', 'associated_grant_ids': '[]', 'research_org_cities': '[]', 'research_org_countries': '[]', 'research_org_state_codes': '[]', 'yea
+--------------------------------------------------
+Table full name: bigquery-public-data.dimensions_ai_covid19.publications
+Column name: id Type: STRING
+Column name: year Type: INT64
+Column name: doi Type: STRING
+Column name: volume Type: STRING
+Column name: issue Type: STRING
+Column name: pages Type: STRING
+Column name: subtitles Type: ARRAY<STRING>
+Column name: abstract Type: STRUCT<preferred STRING, original STRING>
+Column name: acknowledgements Type: STRUCT<preferred STRING, original STRING>
+Column name: funding_section Type: STRUCT<preferred STRING, original STRING>
+Column name: copyright_statement Type: STRING
+Column name: publisher Type: STRUCT<id STRING, name STRING>
+Column name: pmid Type: STRING
+Column name: pmcid Type: STRING
+Column name: type Type: STRING
+Column name: date Type: STRING
+Column name: date_online Type: STRING
+Column name: date_print Type: STRING
+Column name: open_access_categories Type: ARRAY<STRING>
+Column name: open_access_categories_v2 Type: ARRAY<STRING>
+Column name: book_title Type: STRUCT<preferred STRING, original STRING>
+Column name: book_series_title Type: STRUCT<preferred STRING, original STRING>
+Column name: proceedings_title Type: STRUCT<preferred STRING, original STRING>
+Column name: conference Type: STRUCT<name STRING, location STRING>
+Column name: repository_dois Type: ARRAY<STRING>
+Column name: arxiv_id Type: STRING
+Column name: resulting_publication_doi Type: STRING
+Column name: eisbn Type: STRING
+Column name: isbn Type: STRING
+Column name: editors Type: ARRAY<STRUCT<first_name STRUCT<preferred STRING, original STRING>, last_name STRUCT<preferred STRING, original STRING>>>
+Column name: reference_ids Type: ARRAY<STRING>
+Column name: mesh_headings Type: ARRAY<STRING>
+Column name: mesh_terms Type: ARRAY<STRING>
+Column name: category_bra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_for Type: STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>
+Column name: category_hra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_hc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_rac Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_cso Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_ct Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_rcdc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_sdg Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_uoa Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: categories Type: STRUCT<bra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v1 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_hc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, sdg_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, uoa_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, bra_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v2020 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hrcs_hc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_2020_v2022 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>>
+Column name: clinical_trial_ids Type: ARRAY<STRING>
+Column name: funding_details Type: ARRAY<STRUCT<grant_id STRING, grid_id STRING>>
+Column name: funder_orgs Type: ARRAY<STRING>
+Column name: document_type Type: STRUCT<classification STRING, is_citable BOOL, versions STRUCT<v0 STRUCT<classification STRING, is_citable BOOL>>>
+Column name: title Type: STRUCT<preferred STRING, original STRING>
+Column name: date_normal Type: DATE
+Column name: date_inserted Type: TIMESTAMP
+Column name: date_imported_gbq Type: TIMESTAMP
+Column name: patent_ids Type: ARRAY<STRING>
+Column name: citations Type: ARRAY<STRUCT<id STRING, year INT64>>
+Column name: citations_count Type: INT64
+Column name: journal Type: STRUCT<id STRING, title STRING, issn STRING, eissn STRING>
+Column name: journal_lists Type: ARRAY<STRING>
+Column name: parent_id Type: STRING
+Column name: source_id Type: STRING
+Column name: researcher_ids Type: ARRAY<STRING>
+Column name: research_orgs Type: ARRAY<STRING>
+Column name: research_org_cities Type: ARRAY<INT64>
+Column name: research_org_city_names Type: ARRAY<STRING>
+Column name: research_org_countries Type: ARRAY<STRING>
+Column name: research_org_country_names Type: ARRAY<STRING>
+Column name: research_org_state_codes Type: ARRAY<STRING>
+Column name: research_org_state_names Type: ARRAY<STRING>
+Column name: supporting_grant_ids Type: ARRAY<STRING>
+Column name: funder_countries Type: ARRAY<STRING>
+Column name: metrics Type: STRUCT<times_cited INT64, recent_citations INT64, field_citation_ratio FLOAT64, relative_citation_ratio FLOAT64>
+Column name: authors Type: ARRAY<STRUCT<first_name STRING, last_name STRING, initials STRING, researcher_id STRING, grid_ids ARRAY<STRING>, orcid ARRAY<STRING>, corresponding BOOL, raw_affiliations ARRAY<STRING>, affiliations_address ARRAY<STRUCT<grid_id STRING, city_id INT64, state_code STRING, country_code STRING, raw_affiliation STRING>>>>
+Column name: concepts Type: ARRAY<STRUCT<concept STRING, relevance FLOAT64>>
+Column name: altmetrics Type: STRUCT<id STRING, score INT64>
+Sample rows:
+[{'id': 'pub.1141103648', 'year': 2021, 'doi': '10.4324/9781003087526-7', 'volume': None, 'issue': None, 'pages': '64-81', 'subtitles': '[]', 'abstract': None, 'acknowledgements': None, 'funding_section': None, 'copyright_statement': None, 'publisher': {'id': 'pblshr.1000301', 'name': 'Taylor & Francis'}, 'pmid': None, 'pmcid': None, 'type': 'chapter', 'date': '2021-09-13', 'date_online': '2021-09-13', 'date_print': None, 'open_access_categories': "['closed']", 'open_access_categories_v2': "['closed']", 'book_title': {'preferred': 'Ecological Limits of Development', 'original': None}, 'book_series_title': None, 'proceedings_title': None, 'conference': None, 'repository_dois': '[]', 'arxiv_id': None, 'resulting_publication_doi': None, 'eisbn': '9781003087526', 'isbn': None, 'editors': '[]', 'reference_ids': "['pub.1073426951' 'pub.1036253957' 'pub.1073276303' 'pub.1005599396'\n 'pub.1111132637' 'pub.1041070367']", 'mesh_headings': '[]', 'mesh_terms': '[]', 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': None}, 'clinical_trial_ids': '[]', 'funding_details': '[]', 'funder_orgs': '[]', 'document_type': {'classification': 'CHAPTER', 'is_citable': True, 'versions': {'v0': {'classification': 'CHAPTER', 'is_citable': True}}}, 'title': {'preferred': 'Human culture and life on land and sea', 'original': None}, 'date_normal': '2021-09-13', 'date_inserted': '2021-09-14 21:43:47+00:00', 'date_imported_gbq': '2022-08-30 03:00:10+00:00', 'patent_ids': '[]', 'citations': '[]', 'citations_count': None, 'journal': None, 'journal_lists': '[]', 'parent_id': 'pub.1141103633', 'source_id': None, 'researcher_ids': "['ur.0706425142.88' 'ur.016522632072.30']", 'research_orgs': '[]', 'research_org_cities': '[]', 'research_org_city_names': '[]', 'research_org_countries': '[]', 'research_org_country_names': '[]', 'research_org_state_codes': '[]', 'research_org_state_names': '[]', 'supporting_grant_ids': '[]', 'funder_countries': '[]', 'metrics': {'times_cited': 0, 'recent_citations': 0, 'field_citation_ratio': None, 'relative_citation_ratio': None}, 'authors': "[{'first_name': 'Kaitlin', 'last_name': 'Kish', 'initials': None, 'researcher_id': 'ur.016522632072.30', 'grid_ids': array([], dtype=object), 'orcid': array(['0000-0002-5220-3518'], dtype=object), 'corresponding': False, 'raw_affiliations': array([], dtype=object), 'affiliations_address': array([], dtype=object)}\n {'first_name': 'Stephen', 'last_name': 'Quilley', 'initials': None, 'researcher_id': 'ur.0706425142.88', 'grid_ids': array([], dtype=object), 'orcid': array([], dtype=object), 'corresponding': False, 'raw_affiliations': array([], dtype=object), 'affiliations_address': array([], dtype=object)}]", 'concepts': "[{'concept': 'life', 'relevance': 0.088}\n {'concept': 'culture', 'relevance': 0.082}\n {'concept': 'human culture', 'relevance': 0.038}\n {'concept': 'Sea', 'relevance': 0.014}\n {'concept': 'land', 'relevance': 0.008}]", 'altmetrics': {'id': None, 'score': None}}, {'id': 'pub.1144690896', 'year': 2022, 'doi': '10.1016/b978-0-323-90469-8.00005-6', 'volume': None, 'issue': None, 'pages': '63-80', 'subtitles': '[]', 'abstract': None, 'acknowledgements': None, 'funding_section': None, 'copyright_statement': None, 'publisher': {'id': 'pblshr.1000078', 'name': 'Elsevier'}, 'pmid': None, 'pmcid': None, 'type': 'chapter', 'date': '2022', 'date_online': None, 'date_print': '2022', 'open_access_categories': "['closed']", 'open_access_categories_v2': "['closed']", 'book_title': {'preferred': 'Empowering Underrepresented Students in Science', 'original': None}, 'book_series_title': None, 'proceedings_title': None, 'conference': None, 'repository_dois': '[]', 'arxiv_id': None, 'resulting_publication_doi': None, 'eisbn': None, 'isbn': '9780323904698', 'editors': '[]', 'reference_ids': "['pub.1000514987' 'pub.1090940266' 'pub.1008856970' 'pub.1047616479'\n 'pub.1105443266' 'pub.1107948755']", 'mesh_headings': '[]', 'mesh_terms': '[]', 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': None}, 'clinical_trial_ids': '[]', 'funding_details': '[]', 'funder_orgs': '[]', 'document_type': {'classification': 'CHAPTER', 'is_citable': True, 'versions': {'v0': {'classification': 'CHAPTER', 'is_citable': True}}}, 'title': {'preferred': 'Chapter 5 The Power of a Community to Transform STEM Students', 'original': None}, 'date_normal': '2022-01-01', 'date_inserted': '2022-01-16 14:01:18+00:00', 'date_imported_gbq': '2022-08-30 03:00:10+00:00', 'patent_ids': '[]', 'citations': '[]', 'citations_count': None, 'journal': None, 'journal_lists': '[]', 'parent_id': 'pub.1144694038', 'source_id': None, 'researcher_ids': "['ur.011673464041.17' 'ur.010735167256.42']", 'research_orgs': '[]', 'research_org_cities': '[]', 'research_org_city_names': '[]', 'research_org_countries': '[]', 'research_org_country_names': '[]', 'research_org_state_codes': '[]', 'research_org_state_names': '[]', 'supporting_grant_ids': '[]', 'funder_countries': '[]', 'metrics': {'times_cited': 0, 'recent_citations': 0, 'field_citation_ratio': None, 'relative_citation_ratio': None}, 'authors': "[{'first_name': 'Sonji', 'last_name': 'Johnson-Anderson', 'initials': None, 'researcher_id': None, 'grid_ids': array([], dtype=object), 'orcid': array([], dtype=object), 'corresponding': False, 'raw_affiliations': array([], dtype=object), 'affiliations_address': array([], dtype=object)}\n {'first_name': 'Ranjana', 'last_name': 'Lingutla', 'initials': None, 'researcher_id': 'ur.011673464041.17', 'grid_ids': array([], dtype=object), 'orcid': array(['0000-0002-5241-1982'], dtype=object), 'corresponding': False, 'raw_affiliations': array([], dtype=object), 'affiliations_address': array([], dtype=object)}\n {'first_name': 'Margaret', 'last_name': 'Riley', 'initials': None, 'researcher_id': 'ur.010735167256.42', 'grid_ids': array([], dtype=object), 'orcid': array([], dtype=object), 'corresponding': False, 'raw_affiliations': array([], dtype=object), 'affiliations_address': array([], dtype=object)}]", 'concepts': "[{'concept': 'community', 'relevance': 0.065}\n {'concept': 'Chapter 5', 'relevance': 0.051}\n {'concept': 'students', 'relevance': 0.051}\n {'concept': 'power', 'relevance': 0.035}\n {'concept': 'STEM students', 'relevance': 0.003}]", 'altmetrics': {'id': None, 'score': None}}, {'id': 'pub.1143537390', 'year': 2021, 'doi': '10.4324/9781003181484-6', 'volume': None, 'issue': None, 'pages': '107-131', 'subtitles': '[]', 'abstract': None, 'acknowledgements': None, 'funding_section': None, 'copyright_statement': None, 'publisher': {'id': 'pblshr.1000301', 'name': 'Taylor & Francis'}, 'pmid': None, 'pmcid': None, 'type': 'chapter', 'date': '2021-12-01', 'date_online': '2021-12-01', 'date_print': None, 'open_access_categories': "['closed']", 'open_access_categories_v2': "['closed']", 'book_title': {'preferred': 'Sustainable Urban Futures in Africa', 'original': None}, 'book_series_title': None, 'proceedings_title': None, 'conference': None, 'repository_dois': '[]', 'arxiv_id': None, 'resulting_publication_doi': None, 'eisbn': '9781003181484', 'isbn': None, 'editors': '[]', 'reference_ids': "['pub.1045667462' 'pub.1057579846' 'pub.1035606635' 'pub.1063815832'\n 'pub.1042675035' 'pub.1084442296' 'pub.1090805919' 'pub.1084088724'\n 'pub.1107847040' 'pub.1068238928' 'pub.1063815701' 'pub.1057634049'\n 'pub.1063815774' 'pub.1014186419' 'pub.1052825693' 'pub.1104297368'\n 'pub.1096035903' 'pub.1036185471' 'pub.1101369738' 'pub.1125979036'\n 'pub.1015348551' 'pub.1117695424' 'pub.1011816182' 'pub.1083410829'\n 'pub.1069145730' 'pub.1123313525' 'pub.1109384182' 'pub.1097139839'\n 'pub.1113529833' 'pub.1107977822' 'pub.1112971115' 'pub.1069143080'\n 'pub.1057634580' 'pub.1104106481' 'pub.1034148281' 'pub.1096465726'\n 'pub.1084808206' 'pub.1110557552' 'pub.1104101241' 'pub.1091418169'\n 'pub.1104102718' 'pub.1069143079' 'pub.1013571728' 'pub.1020497059'\n 'pub.1049544362' 'pub.1057628563' 'pub.1128547711' 'pub.1111490213'\n 'pub.1021286912' 'pub.1100428199' 'pub.1033689946' 'pub.1103244757'\n 'pub.1033119200' 'pub.1062448481' 'pub.1050331488' 'pub.1047377047'\n 'pub.1058866599' 'pub.1050759995' 'pub.1043051934' 'pub.1107444690'\n 'pub.1015821730' 'pub.1074188137']", 'mesh_headings': '[]', 'mesh_terms': '[]', 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': {'codes': "['11']", 'full': "[{'id': '40011', 'code': '11', 'name': 'Sustainable Cities and Communities'}]"}, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': {'codes': "['11']", 'full': "[{'id': '40011', 'code': '11', 'name': 'Sustainable Cities and Communities'}]"}, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020'
+--------------------------------------------------
+Table full name: bigquery-public-data.dimensions_ai_covid19.patents
+Column name: id Type: STRING
+Column name: title Type: STRING
+Column name: abstract Type: STRING
+Column name: kind Type: STRING
+Column name: jurisdiction Type: STRING
+Column name: application_number Type: STRING
+Column name: publication_date Type: STRING
+Column name: filing_date Type: STRING
+Column name: priority_date Type: STRING
+Column name: granted_date Type: STRING
+Column name: expiration_date Type: STRING
+Column name: family_id Type: STRING
+Column name: filing_status Type: STRING
+Column name: inventor_names Type: ARRAY<STRING>
+Column name: researcher_ids Type: ARRAY<STRING>
+Column name: current_assignee Type: ARRAY<STRUCT<name STRING, grid_id STRING, country STRING>>
+Column name: original_assignee Type: ARRAY<STRUCT<name STRING, grid_id STRING, country STRING>>
+Column name: assignee_orgs Type: ARRAY<STRING>
+Column name: current_assignee_orgs Type: ARRAY<STRING>
+Column name: original_assignee_orgs Type: ARRAY<STRING>
+Column name: legal_status Type: STRING
+Column name: legal_events Type: ARRAY<STRUCT<code STRING, title STRING, date STRING, attributes ARRAY<STRUCT<label STRING, value STRING>>>>
+Column name: concepts Type: ARRAY<STRUCT<concept STRING, relevance FLOAT64>>
+Column name: orange_book Type: STRUCT<applicant_full_names ARRAY<STRING>, ingredients ARRAY<STRING>, application_numbers ARRAY<STRING>, drug_names ARRAY<STRING>>
+Column name: federal_support Type: ARRAY<STRING>
+Column name: cpc Type: ARRAY<STRING>
+Column name: ipcr Type: ARRAY<STRING>
+Column name: category_bra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_for Type: STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>
+Column name: category_hra Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_hc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_hrcs_rac Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_cso Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_icrp_ct Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_rcdc Type: STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>
+Column name: category_sdg Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: category_uoa Type: STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>
+Column name: categories Type: STRUCT<bra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v1 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hra_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_hc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v1 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, sdg_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, uoa_v1 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, bra_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_v2020 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>, hrcs_hc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, hrcs_rac_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_cso_v2020 STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, icrp_ct_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, rcdc_v2020 STRUCT<values ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, value STRING>>>, for_2020_v2022 STRUCT<first_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>, second_level STRUCT<codes ARRAY<STRING>, `full` ARRAY<STRUCT<id STRING, code STRING, name STRING>>>>>
+Column name: reference_ids Type: ARRAY<STRING>
+Column name: funding_details Type: ARRAY<STRUCT<grid_id STRING, grant_id STRING>>
+Column name: publication_ids Type: ARRAY<STRING>
+Column name: associated_grant_ids Type: ARRAY<STRING>
+Column name: funder_orgs Type: ARRAY<STRING>
+Column name: date_imported_gbq Type: TIMESTAMP
+Column name: expiration_year Type: INT64
+Column name: publication_year Type: INT64
+Column name: filing_year Type: INT64
+Column name: priority_year Type: INT64
+Column name: granted_year Type: INT64
+Column name: assignee_countries Type: ARRAY<STRING>
+Column name: original_assignee_countries Type: ARRAY<STRING>
+Column name: current_assignee_countries Type: ARRAY<STRING>
+Column name: cited_by_ids Type: ARRAY<STRING>
+Column name: family_members_ids Type: ARRAY<STRING>
+Column name: family_count Type: INT64
+Sample rows:
+[{'id': 'MC-200239-B1', 'title': 'METHODE DE DEPISTAGE IN VITRO COTE PATIENT POUR LE DIAGNOSTIC RAPIDE DU SARS-COV-2', 'abstract': None, 'kind': 'B1', 'jurisdiction': 'MC', 'application_number': 'MC2698', 'publication_date': '2021-04-15', 'filing_date': '2020-04-02', 'priority_date': '2020-04-02', 'granted_date': None, 'expiration_date': None, 'family_id': '75639655', 'filing_status': 'N/A', 'inventor_names': "['MOFFA RICCARDO' 'DE ROSA ALFREDO' 'DI DOMENICO MARINA'\n 'BOCCELLINO MARIAROSARIA']", 'researcher_ids': '[]', 'current_assignee': '[]', 'original_assignee': "[{'name': 'MOFFA RICCARDO', 'grid_id': None, 'country': 'MC'}\n {'name': 'DE ROSA ALFREDO', 'grid_id': None, 'country': 'IT'}\n {'name': 'DI DOMENICO MARINA', 'grid_id': None, 'country': 'IT'}\n {'name': 'BOCCELLINO MARIAROSARIA', 'grid_id': None, 'country': 'IT'}]", 'assignee_orgs': '[]', 'current_assignee_orgs': '[]', 'original_assignee_orgs': '[]', 'legal_status': 'N/A', 'legal_events': '[]', 'concepts': '[]', 'orange_book': None, 'federal_support': '[]', 'cpc': "['G01N2333/165' 'G01N33/558' 'G01N2469/10' 'G01N33/56983']", 'ipcr': '[]', 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': None}, 'reference_ids': '[]', 'funding_details': '[]', 'publication_ids': '[]', 'associated_grant_ids': '[]', 'funder_orgs': '[]', 'date_imported_gbq': '2022-08-30 03:20:23+00:00', 'expiration_year': None, 'publication_year': 2021, 'filing_year': 2020, 'priority_year': 2020, 'granted_year': None, 'assignee_countries': "['MC' 'IT']", 'original_assignee_countries': "['IT' 'MC']", 'current_assignee_countries': '[]', 'cited_by_ids': '[]', 'family_members_ids': "['EP-3889607-A1']", 'family_count': 2}, {'id': 'MA-49712-B1', 'title': "Système d'identification des milieux infectés par covid-19", 'abstract': '<p>Le syst&#232;me invent&#233; ci pr&#233;sent, est form&#233;e d&#8217;un aspirateur (1) et d&#8217;un filtre (2). Le filtre (2) est un cylindre &#233;vid&#233; (4) dans lequel se trouve log&#233;e une cartouche (7) charg&#233;e d&#8217;un produit fixateur (8) du covid-19. Le cylindre (4) est muni d&#8217;un bouchon (5) avec fentes (5&#8217;) et sa base circulaire (6) avec fentes (6&#8217;). Le filtre actif (2), ainsi d&#233;crit, est fix&#233; &#224; l&#8217;entr&#233;e d&#8217;air (9) de l&#8217;aspirateur (1). Le syst&#232;me est &#233;quip&#233; d&#8217;un filtre de s&#233;curit&#233; (11) qui est raccord&#233; &#224; la sortie d&#8217;air (10) de l&#8217;aspirateur (1). Au cours du fonctionnement du syst&#232;me, l&#8217;air ambiant infect&#233; (3) est drain&#233; par l&#8217;aspirateur (1), passe par le bouchon perfor&#233; (5,5&#8217;), traverse le cylindre (4) &#224; travers la cartouche (7) en d&#233;posant le covid-19, qu&#8217;il contenait, dans le lit du produit fixateur (8) puis il quitte l&#8217;aspirateur (1) par l&#8217;orifice de sortie d&#8217;air (10), &#224; travers le filtre de s&#233;curit&#233; (11), sous forme d&#8217;air d&#233;sinfect&#233;e (12).</p>', 'kind': 'B1', 'jurisdiction': 'MA', 'application_number': 'MA49712', 'publication_date': '2022-02-28', 'filing_date': '2020-05-07', 'priority_date': '2020-05-07', 'granted_date': None, 'expiration_date': None, 'family_id': '74669481', 'filing_status': 'N/A', 'inventor_names': "['CHERKAOUI OMAR' 'BELKBIR LARBI' 'ZERIOUH ABDELOUAHHAB']", 'researcher_ids': '[]', 'current_assignee': '[]', 'original_assignee': "[{'name': 'ECOLE SUPERIEURE DES IND DU TEXTILE ET DE LHABILLEMENT ESITH', 'grid_id': None, 'country': 'MA'}\n {'name': 'Ecole Navale Royale', 'grid_id': None, 'country': 'MA'}]", 'assignee_orgs': '[]', 'current_assignee_orgs': '[]', 'original_assignee_orgs': '[]', 'legal_status': 'N/A', 'legal_events': '[]', 'concepts': '[]', 'orange_book': None, 'federal_support': '[]', 'cpc': "['A61L2209/14' 'A61L2209/111' 'A61L2209/22' 'A61L9/014' 'G01N33/0036']", 'ipcr': "['G01N1/22']", 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': None}, 'reference_ids': '[]', 'funding_details': '[]', 'publication_ids': '[]', 'associated_grant_ids': '[]', 'funder_orgs': '[]', 'date_imported_gbq': '2022-08-30 03:20:23+00:00', 'expiration_year': None, 'publication_year': 2022, 'filing_year': 2020, 'priority_year': 2020, 'granted_year': None, 'assignee_countries': "['MA']", 'original_assignee_countries': "['MA']", 'current_assignee_countries': '[]', 'cited_by_ids': '[]', 'family_members_ids': "['MA-49712-A1' 'WO-2021225428-A1']", 'family_count': 3}, {'id': 'MA-49712-A1', 'title': "Système d'identification des milieux infectés par covid-19", 'abstract': '<p>Le syst&#232;me invent&#233; ci pr&#233;sent, est form&#233;e d&#8217;un aspirateur (1) et d&#8217;un filtre (2). Le filtre (2) est un cylindre &#233;vid&#233; (4) dans lequel se trouve log&#233;e une cartouche (7) charg&#233;e d&#8217;un produit fixateur (8) du covid-19. Le cylindre (4) est muni d&#8217;un bouchon (5) avec fentes (5&#8217;) et sa base circulaire (6) avec fentes (6&#8217;). Le filtre actif (2), ainsi d&#233;crit, est fix&#233; &#224; l&#8217;entr&#233;e d&#8217;air (9) de l&#8217;aspirateur (1). Le syst&#232;me est &#233;quip&#233; d&#8217;un filtre de s&#233;curit&#233; (11) qui est raccord&#233; &#224; la sortie d&#8217;air (10) de l&#8217;aspirateur (1). Au cours du fonctionnement du syst&#232;me, l&#8217;air ambiant infect&#233; (3) est drain&#233; par l&#8217;aspirateur (1), passe par le bouchon perfor&#233; (5,5&#8217;), traverse le cylindre (4) &#224; travers la cartouche (7) en d&#233;posant le covid-19, qu&#8217;il contenait, dans le lit du produit fixateur (8) puis il quitte l&#8217;aspirateur (1) par l&#8217;orifice de sortie d&#8217;air (10), &#224; travers le filtre de s&#233;curit&#233; (11), sous forme d&#8217;air d&#233;sinfect&#233;e (12).</p>', 'kind': 'A1', 'jurisdiction': 'MA', 'application_number': 'MA49712', 'publication_date': '2021-11-30', 'filing_date': '2020-05-07', 'priority_date': '2020-05-07', 'granted_date': None, 'expiration_date': None, 'family_id': '74669481', 'filing_status': 'N/A', 'inventor_names': "['CHERKAOUI OMAR' 'BELKBIR LARBI' 'ZERIOUH ABDELOUAHHAB']", 'researcher_ids': '[]', 'current_assignee': '[]', 'original_assignee': "[{'name': 'ECOLE SUPERIEURE DES IND DU TEXTILE ET DE LHABILLEMENT ESITH', 'grid_id': None, 'country': 'MA'}\n {'name': 'Ecole Navale Royale', 'grid_id': None, 'country': 'MA'}]", 'assignee_orgs': '[]', 'current_assignee_orgs': '[]', 'original_assignee_orgs': '[]', 'legal_status': 'N/A', 'legal_events': '[]', 'concepts': '[]', 'orange_book': None, 'federal_support': '[]', 'cpc': "['A61L2209/111' 'A61L9/014' 'G01N33/0036' 'A61L2209/14' 'A61L2209/22']", 'ipcr': "['G01N1/22']", 'category_bra': None, 'category_for': None, 'category_hra': None, 'category_hrcs_hc': None, 'category_hrcs_rac': None, 'category_icrp_cso': None, 'category_icrp_ct': None, 'category_rcdc': None, 'category_sdg': None, 'category_uoa': None, 'categories': {'bra_v1': None, 'for_v1': None, 'hra_v1': None, 'hrcs_hc_v1': None, 'hrcs_rac_v1': None, 'icrp_cso_v1': None, 'icrp_ct_v1': None, 'rcdc_v1': None, 'sdg_v1': None, 'uoa_v1': None, 'bra_v2020': None, 'for_v2020': None, 'hrcs_hc_v2020': None, 'hrcs_rac_v2020': None, 'icrp_cso_v2020': None, 'icrp_ct_v2020': None, 'rcdc_v2020': None, 'for_2020_v2022': None}, 'reference_ids': '[]', 'funding_details': '[]', 'publication_ids': '[]', 'associated_grant_ids': '[]', 'funder_orgs': '[]', 'date_imported_gbq': '2022-08-30 03:20:23+00:00', 'expiration_year': None, 'publication_year': 2021, 'filing_year': 2020, 'priority_year': 2020, 'granted_year': None, 'assignee_countries': "['MA']", 'original_assignee_countries': "['MA']", 'current_assignee_countries': '[]', 'cited_by_ids': '[]', 'family_members_ids': "['MA-49712-B1' 'WO-2021225428-A1']", 'family_count': 3}, {'id': 'MA-49784-A1', 'title': 'Masque modulaire permanent à lunettes intégrées pour vaincre covid-19 appelé « s2a »', 'abstract': '<p>Un dispositif pour se prot&#233;g&#233; contre les virus comme covid -19 sous forme de masque qui permet de couvrir tout le visage .Ce masque est modulaire permanent &#224; lunettes int&#233;gr&#233;es fabriqu&#233; par injection, menue de deux filtres &#233;changeables.</p>', 'kind': 'A1', 'jurisdiction': 'MA', 'application_number': 'MA49784', 'publication_date': '2021-11-30', 'filing_date': '2020-05-12', 'priority_date': '2020-05-12', 'granted_date': None, 'expiration_date': None, 'family_id': '78818904', 'filing_status': 'N/A', 'inventor_names': "['EL GHARAD ABDELLAH' 'ENNIMA SAAD' 'BOUTAMO Ahmed']", 'researcher_ids': '[]', 'current_assignee': '[]', 'original_assignee': "[{'name': 'UNIV MOHAMMED V RABAT', 'grid_id': 'grid.31143.34', 'country': 'MA'}]", 'assignee_orgs': "['grid.31143.34']", 'current_assignee_orgs': '[]', 'original_assignee_orgs': "['grid.31143.34']", 'legal_status': 'N/A', 'legal_events': '[]', 'concepts': '[]', 'orange_book': None, 'federal_support': '[]', 'cpc': '[]', 'ipcr': "['A41D13/11
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'dimensions_ai_covid19': ['clinical_trials', 'grid', 'grants', 'datasets', 'publications', 'patents']}}
+
+Task: Retrieve the venue titles of publications that have a `date_inserted` from the year 2021 onwards and are associated with a grid whose address city is 'Qianjiang'. For each publication, prioritize the venue title by selecting the journal title first if it exists; if not, then the proceedings title; if that's also unavailable, then the book title; and finally, if none of those are available, the book series title.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:12:18 - Thread-1452 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH qianjiang_grids AS (
+  SELECT id
+  FROM `bigquery-public-data.dimensions_ai_covid19.grid`
+  WHERE LOWER(address.city) = 'qianjiang'
+),
+pubs_with_qianjiang AS (
+  SELECT DISTINCT p.*
+  FROM `bigquery-public-data.dimensions_ai_covid19.publications` AS p
+  JOIN UNNEST(p.research_orgs) AS grid_id
+  ON grid_id IN (SELECT id FROM qianjiang_grids)
+  WHERE p.date_inserted >= '2021-01-01'
+)
+
+SELECT DISTINCT
+  COALESCE(
+    NULLIF(p.journal.title, ''),
+    NULLIF(p.proceedings_title.preferred, ''),
+    NULLIF(p.book_title.preferred, ''),
+    NULLIF(p.book_series_title.preferred, '')
+  ) AS venue_title
+FROM pubs_with_qianjiang AS p
+WHERE COALESCE(
+        NULLIF(p.journal.title, ''),
+        NULLIF(p.proceedings_title.preferred, ''),
+        NULLIF(p.book_title.preferred, ''),
+        NULLIF(p.book_series_title.preferred, '')
+      ) IS NOT NULL;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:12:19 - Thread-1452 (execute) - INFO - itercount: 1
+2025-11-14 23:12:19 - Thread-1452 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 08c9adb2-ac59-4f6f-acee-1bed09f66fbf\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:12:31 - Thread-1452 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Venue titles (journal ▸ proceedings ▸ book ▸ book-series) for publications (date_inserted ≥ 2021)
+-- whose associated research organisation has a GRID record with city = 'Qianjiang'
+
+WITH qianjiang_grids AS (
+  SELECT id
+  FROM `bigquery-public-data.dimensions_ai_covid19.grid`
+  WHERE LOWER(address.city) = 'qianjiang'
+)
+
+SELECT DISTINCT
+  COALESCE(
+      NULLIF(p.journal.title, ''),
+      NULLIF(p.proceedings_title.preferred, ''),
+      NULLIF(p.book_title.preferred, ''),
+      NULLIF(p.book_series_title.preferred, '')
+  ) AS venue_title
+FROM `bigquery-public-data.dimensions_ai_covid19.publications` AS p
+JOIN UNNEST(p.research_orgs) AS grid_id
+  ON grid_id IN (SELECT id FROM qianjiang_grids)
+WHERE p.date_inserted >= '2021-01-01'
+  AND COALESCE(
+        NULLIF(p.journal.title, ''),
+        NULLIF(p.proceedings_title.preferred, ''),
+        NULLIF(p.book_title.preferred, ''),
+        NULLIF(p.book_series_title.preferred, '')
+      ) IS NOT NULL;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:12:32 - Thread-1452 (execute) - INFO - itercount: 2
+2025-11-14 23:12:32 - Thread-1452 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 2b120b98-c249-4130-a6fe-e8892465392c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:12:50 - Thread-1452 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Venue titles of publications (inserted from 2021 onward) linked to GRID organisations
+-- whose city is exactly 'Qianjiang'.  Preference order: journal ▸ proceedings ▸ book ▸ book-series.
+
+WITH qianjiang_grids AS (
+  SELECT id
+  FROM `bigquery-public-data.dimensions_ai_covid19.grid`
+  WHERE LOWER(address.city) = 'qianjiang'
+)
+
+SELECT DISTINCT
+  COALESCE(
+      NULLIF(p.journal.title, ''),
+      NULLIF(p.proceedings_title.preferred, ''),
+      NULLIF(p.book_title.preferred, ''),
+      NULLIF(p.book_series_title.preferred, '')
+  ) AS venue_title
+FROM `bigquery-public-data.dimensions_ai_covid19.publications` AS p
+WHERE p.date_inserted >= '2021-01-01'
+  AND EXISTS (
+        SELECT 1
+        FROM UNNEST(p.research_orgs) AS grid_id
+        WHERE grid_id IN (SELECT id FROM qianjiang_grids)
+      )
+  AND COALESCE(
+        NULLIF(p.journal.title, ''),
+        NULLIF(p.proceedings_title.preferred, ''),
+        NULLIF(p.book_title.preferred, ''),
+        NULLIF(p.book_series_title.preferred, '')
+      ) IS NOT NULL;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:12:50 - Thread-1452 (execute) - INFO - itercount: 3
+2025-11-14 23:12:50 - Thread-1452 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 77c45f0d-6248-41ca-83bd-532d9ac608d8\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:13:14 - Thread-1452 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Venue titles of publications (inserted in 2021 or later) linked to organisations
+-- located in the city “Qianjiang”.  Preference order:
+-- journal title ▸ proceedings title ▸ book title ▸ book-series title.
+
+SELECT DISTINCT
+  COALESCE(
+      NULLIF(p.journal.title, ''),
+      NULLIF(p.proceedings_title.preferred, ''),
+      NULLIF(p.book_title.preferred, ''),
+      NULLIF(p.book_series_title.preferred, '')
+  ) AS venue_title
+FROM `bigquery-public-data.dimensions_ai_covid19.publications` AS p
+WHERE p.date_inserted >= '2021-01-01'
+  -- organisation city must contain “Qianjiang”
+  AND EXISTS (
+        SELECT 1
+        FROM UNNEST(p.research_org_city_names) AS city
+        WHERE LOWER(city) = 'qianjiang'
+      )
+  -- ensure at least one venue field is present
+  AND COALESCE(
+        NULLIF(p.journal.title, ''),
+        NULLIF(p.proceedings_title.preferred, ''),
+        NULLIF(p.book_title.preferred, ''),
+        NULLIF(p.book_series_title.preferred, '')
+      ) IS NOT NULL;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:13:15 - Thread-1452 (execute) - INFO - itercount: 4
+2025-11-14 23:13:15 - Thread-1452 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 1ee399dd-11c9-445e-a02a-cb4585ac35dd\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:13:28 - Thread-1452 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Retrieve venue titles (journal ▸ proceedings ▸ book ▸ book-series) for publications
+-- inserted from 2021 onwards that are linked to organisations in the city “Qianjiang”.
+-- The query reads only the necessary columns to minimise scanned bytes.
+
+SELECT DISTINCT
+  COALESCE(
+    NULLIF(journal.title, ''),
+    NULLIF(proceedings_title.preferred, ''),
+    NULLIF(book_title.preferred, ''),
+    NULLIF(book_series_title.preferred, '')
+  ) AS venue_title
+FROM (
+  SELECT
+    p.journal.title AS journal_title,         -- used only in COALESCE
+    p.journal AS journal,                     -- required to access nested field
+    p.proceedings_title,
+    p.book_title,
+    p.book_series_title,
+    p.research_org_city_names
+  FROM `bigquery-public-data.dimensions_ai_covid19.publications` AS p
+  WHERE p.year >= 2021                                 -- coarse filter
+    AND p.date_inserted >= '2021-01-01'                -- exact timestamp filter
+    AND EXISTS (
+          SELECT 1
+          FROM UNNEST(p.research_org_city_names) AS city
+          WHERE LOWER(city) = 'qianjiang'
+        )
+) AS pub
+-- final filter to keep only rows where at least one venue title exists
+WHERE COALESCE(
+        NULLIF(pub.journal.title, ''),
+        NULLIF(pub.proceedings_title.preferred, ''),
+        NULLIF(pub.book_title.preferred, ''),
+        NULLIF(pub.book_series_title.preferred, '')
+      ) IS NOT NULL;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:13:28 - Thread-1452 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:13:28 - Thread-1452 (execute) - INFO - Max Iter, remove file

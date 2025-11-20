@@ -1,0 +1,369 @@
+2025-11-14 23:14:17 - Thread-1614 (execute) - INFO - itercount: 0
+2025-11-14 23:14:17 - Thread-1614 (execute) - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: customers
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[(50042, 'The White Hart'), (50741, 'Hygge og Humle'), (51007, 'Boom Beer Bar')]
+--------------------------------------------------
+Table full name: conway_gen_zero
+Column name: x Type: INTEGER
+Column name: y Type: INTEGER
+Column name: alive Type: INTEGER
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: web_devices
+Column name: day Type: 
+Column name: pc Type: INTEGER
+Column name: tablet Type: INTEGER
+Column name: phone Type: INTEGER
+Sample rows:
+[('2019-05-01', 1042, 812, 1610), ('2019-05-02', 967, 1102, 2159)]
+--------------------------------------------------
+Table full name: web_demographics
+Column name: day Type: 
+Column name: m_tw_cnt Type: INTEGER
+Column name: m_tw_qty Type: INTEGER
+Column name: m_fb_cnt Type: INTEGER
+Column name: m_fb_qty Type: INTEGER
+Column name: f_tw_cnt Type: INTEGER
+Column name: f_tw_qty Type: INTEGER
+Column name: f_fb_cnt Type: INTEGER
+Column name: f_fb_qty Type: INTEGER
+Sample rows:
+[('2019-05-01', 1232, 86, 1017, 64, 651, 76, 564, 68), ('2019-05-02', 1438, 142, 1198, 70, 840, 92, 752, 78)]
+--------------------------------------------------
+Table full name: channels_dim
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Column name: shortcut Type: TEXT
+Sample rows:
+[(42, 'Twitter', 'tw'), (44, 'Facebook', 'fb')]
+--------------------------------------------------
+Table full name: gender_dim
+Column name: letter Type: TEXT
+Column name: name Type: TEXT
+Sample rows:
+[('F', 'Female'), ('M', 'Male')]
+--------------------------------------------------
+Table full name: packaging
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[(501, 'Bottle 330cl'), (502, 'Bottle 500cl'), (511, 'Gift Carton')]
+--------------------------------------------------
+Table full name: packaging_relations
+Column name: packaging_id Type: INTEGER
+Column name: contains_id Type: INTEGER
+Column name: qty Type: INTEGER
+Sample rows:
+[(511, 501, 3), (511, 502, 2), (521, 502, 72)]
+--------------------------------------------------
+Table full name: product_groups
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[(142, 'Stout'), (152, 'Belgian'), (202, 'Wheat')]
+--------------------------------------------------
+Table full name: products
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Column name: group_id Type: INTEGER
+Sample rows:
+[(4040, 'Coalminers Sweat', 142), (4160, 'Reindeer Fuel', 142), (4280, 'Hoppy Crude Oil', 142)]
+--------------------------------------------------
+Table full name: monthly_sales
+Column name: product_id Type: INTEGER
+Column name: mth Type: TEXT
+Column name: qty Type: INTEGER
+Sample rows:
+[(4040, '2016-01-01', 42), (4040, '2016-02-01', 37), (4040, '2016-03-01', 39)]
+--------------------------------------------------
+Table full name: breweries
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[(518, 'Balthazar Brauerei'), (523, 'Happy Hoppy Hippo'), (536, 'Brewing Barbarian')]
+--------------------------------------------------
+Table full name: purchases
+Column name: id Type: INTEGER
+Column name: purchased Type: TEXT
+Column name: brewery_id Type: INTEGER
+Column name: product_id Type: INTEGER
+Column name: qty Type: INTEGER
+Column name: cost Type: REAL
+Sample rows:
+[(601, '2016-01-01', 536, 4040, 52, 388.0), (602, '2016-01-03', 536, 4280, 17, 122.0), (603, '2016-01-07', 523, 6600, 34, 163.0)]
+--------------------------------------------------
+Table full name: product_alcohol
+Column name: product_id Type: INTEGER
+Column name: sales_volume Type: REAL
+Column name: abv Type: REAL
+Sample rows:
+[(4040, 330.0, 8.5), (4160, 500.0, 6.0), (4280, 330.0, 7.0)]
+--------------------------------------------------
+Table full name: customer_favorites
+Column name: customer_id Type: INTEGER
+Column name: favorite_list Type: TEXT
+Sample rows:
+[(50042, '4040,5310'), (50741, '5430,7790,7870'), (51007, None)]
+--------------------------------------------------
+Table full name: customer_reviews
+Column name: customer_id Type: INTEGER
+Column name: review_list Type: TEXT
+Sample rows:
+[(50042, '4040:A,6600:C,7950:B'), (50741, '4160:A'), (51007, None)]
+--------------------------------------------------
+Table full name: locations
+Column name: id Type: INTEGER
+Column name: warehouse Type: INTEGER
+Column name: aisle Type: TEXT
+Column name: position Type: INTEGER
+Sample rows:
+[(1, 1, 'A', 1), (2, 1, 'A', 2), (3, 1, 'A', 3)]
+--------------------------------------------------
+Table full name: inventory
+Column name: id Type: INTEGER
+Column name: location_id Type: INTEGER
+Column name: product_id Type: INTEGER
+Column name: purchase_id Type: INTEGER
+Column name: qty Type: REAL
+Sample rows:
+[(1148, 244, 7870, 719, 11.0), (1151, 23, 7870, 719, 48.0), (1154, 179, 7950, 720, 36.0)]
+--------------------------------------------------
+Table full name: orders
+Column name: id Type: INTEGER
+Column name: customer_id Type: INTEGER
+Column name: ordered Type: TEXT
+Column name: delivery Type: TEXT
+Sample rows:
+[(421, 50042, '2019-01-15', None), (422, 51069, '2019-01-17', None), (423, 50741, '2019-01-18', None)]
+--------------------------------------------------
+Table full name: orderlines
+Column name: id Type: INTEGER
+Column name: order_id Type: INTEGER
+Column name: product_id Type: INTEGER
+Column name: qty Type: REAL
+Column name: amount Type: REAL
+Sample rows:
+[(9120, 421, 4280, 110.0, 2400.0), (9122, 421, 6520, 140.0, 2250.0), (9233, 422, 4280, 80.0, 1750.0)]
+--------------------------------------------------
+Table full name: monthly_budget
+Column name: product_id Type: INTEGER
+Column name: mth Type: TEXT
+Column name: qty Type: REAL
+Sample rows:
+[(6520, '2018-01-01', 30.0), (6520, '2018-02-01', 30.0), (6520, '2018-03-01', 30.0)]
+--------------------------------------------------
+Table full name: product_minimums
+Column name: product_id Type: INTEGER
+Column name: qty_minimum Type: REAL
+Column name: qty_purchase Type: REAL
+Sample rows:
+[(6520, 100.0, 400.0), (6600, 30.0, 100.0)]
+--------------------------------------------------
+Table full name: stock
+Column name: symbol Type: TEXT
+Column name: company Type: TEXT
+Sample rows:
+[('BEER', 'Good Beer Trading Co')]
+--------------------------------------------------
+Table full name: ticker
+Column name: symbol Type: TEXT
+Column name: day Type: TEXT
+Column name: price Type: REAL
+Sample rows:
+[('BEER', '2019-04-01', 14.9), ('BEER', '2019-04-02', 14.2), ('BEER', '2019-04-03', 14.2)]
+--------------------------------------------------
+Table full name: web_apps
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[(542, 'Webshop')]
+--------------------------------------------------
+Table full name: web_pages
+Column name: app_id Type: INTEGER
+Column name: page_no Type: INTEGER
+Column name: friendly_url Type: TEXT
+Sample rows:
+[(542, 1, '/Shop'), (542, 2, '/Categories'), (542, 3, '/Breweries')]
+--------------------------------------------------
+Table full name: web_counter_hist
+Column name: app_id Type: INTEGER
+Column name: page_no Type: INTEGER
+Column name: day Type: TEXT
+Column name: counter Type: INTEGER
+Sample rows:
+[(542, 1, '2019-04-01', 5010), (542, 1, '2019-04-02', 5088), (542, 1, '2019-04-03', 5160)]
+--------------------------------------------------
+Table full name: server_heartbeat
+Column name: server Type: TEXT
+Column name: beat_time Type: TEXT
+Sample rows:
+[('10.0.0.100', '2019-04-10 13:00'), ('10.0.0.100', '2019-04-10 13:05'), ('10.0.0.100', '2019-04-10 13:10')]
+--------------------------------------------------
+Table full name: web_page_visits
+Column name: client_ip Type: TEXT
+Column name: visit_time Type: TEXT
+Column name: app_id Type: INTEGER
+Column name: page_no Type: INTEGER
+Sample rows:
+[('104.130.89.12', '2019-04-20 08:15:42', 542, 1), ('104.130.89.12', '2019-04-20 08:16:31', 542, 3), ('104.130.89.12', '2019-04-20 08:28:55', 542, 4)]
+--------------------------------------------------
+Table full name: employees
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Column name: title Type: TEXT
+Column name: supervisor_id Type: INTEGER
+Sample rows:
+[(142, 'Harold King', 'Managing Director', None), (143, 'Mogens Juel', 'IT Manager', 147), (144, 'Axel de Proef', 'Product Director', 142)]
+--------------------------------------------------
+Table full name: emp_hire_periods
+Column name: emp_id Type: INTEGER
+Column name: start_ Type: TEXT
+Column name: end_ Type: TEXT
+Column name: title Type: TEXT
+Sample rows:
+[(142, '2010-07-01', '2012-04-01', 'Product Director'), (142, '2012-04-01', None, 'Managing Director'), (143, '2010-07-01', '2014-01-01', 'IT Technician')]
+--------------------------------------------------
+Table full name: picking_list
+Column name: id Type: INTEGER
+Column name: created Type: TEXT
+Column name: picker_emp_id Type: INTEGER
+Sample rows:
+[(841, '2019-01-16 14:03:41', 149), (842, '2019-01-19 15:57:42', 152)]
+--------------------------------------------------
+Table full name: picking_line
+Column name: picklist_id Type: INTEGER
+Column name: line_no Type: INTEGER
+Column name: location_id Type: INTEGER
+Column name: order_id Type: INTEGER
+Column name: product_id Type: INTEGER
+Column name: qty Type: REAL
+Sample rows:
+[(841, 1, 16, 421, 6520, 42.0), (841, 2, 29, 421, 6520, 14.0), (841, 3, 77, 421, 6520, 20.0)]
+--------------------------------------------------
+Table full name: picking_log
+Column name: picklist_id Type: INTEGER
+Column name: log_time Type: TEXT
+Column name: activity Type: TEXT
+Column name: location_id Type: INTEGER
+Column name: pickline_no Type: INTEGER
+Sample rows:
+[(841, '2019-01-16 14:05:11', 'D', None, None), (841, '2019-01-16 14:05:44', 'A', 16, None), (841, '2019-01-16 14:05:52', 'P', 16, 1)]
+--------------------------------------------------
+Table full name: id_name_type
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: id_name_coll_type
+Column name: collection_id Type: INTEGER
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: id_name_coll_entries
+Column name: collection_id Type: INTEGER
+Column name: id Type: INTEGER
+Column name: name Type: TEXT
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: favorite_coll_type
+Column name: id Type: INTEGER
+Sample rows:
+[]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['customers', 'conway_gen_zero', 'web_devices', 'web_demographics', 'channels_dim', 'gender_dim', 'packaging', 'packaging_relations', 'product_groups', 'products', 'monthly_sales', 'breweries', 'purchases', 'product_alcohol', 'customer_favorites', 'customer_reviews', 'locations', 'inventory', 'orders', 'orderlines', 'monthly_budget', 'product_minimums', 'stock', 'ticker', 'web_apps', 'web_pages', 'web_counter_hist', 'server_heartbeat', 'web_page_visits', 'employees', 'emp_hire_periods', 'picking_list', 'picking_line', 'picking_log', 'id_name_type', 'id_name_coll_type', 'id_name_coll_entries', 'favorite_coll_type']
+
+Task: Using a recursive monthly inventory adjustment model starting from December 2018 inventory levels, where we restock a product if its ending inventory drops below the minimum required level, determine for each product the month in 2019 where the absolute difference between its ending inventory and the minimum required level is the smallest, and return the product_id, that month, and the absolute difference.
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:15:11 - Thread-1614 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH RECURSIVE
+-- 1) start every product at its minimum level on 2018-12-01
+inv AS (
+    SELECT
+        pm.product_id,
+        DATE('2018-12-01')                 AS mth,
+        pm.qty_minimum,
+        pm.qty_purchase,
+        pm.qty_minimum                     AS start_inv          -- opening stock for the month
+    FROM product_minimums pm
+
+    UNION ALL
+
+    -- 2) month-by-month inventory progression for 2019
+    SELECT
+        inv.product_id,
+        DATE(inv.mth, '+1 month')          AS mth,
+        inv.qty_minimum,
+        inv.qty_purchase,
+
+        /* opening stock for next month  = closing stock (before restock) plus
+           a purchase quantity when it falls below the minimum               */
+        CASE
+            WHEN (inv.start_inv - IFNULL(ms.qty,0)) < inv.qty_minimum
+            THEN (inv.start_inv - IFNULL(ms.qty,0)) + inv.qty_purchase
+            ELSE (inv.start_inv - IFNULL(ms.qty,0))
+        END                               AS start_inv
+    FROM inv
+    LEFT JOIN monthly_sales  ms
+           ON ms.product_id = inv.product_id
+          AND ms.mth        = inv.mth
+    WHERE inv.mth < '2019-12-01'          -- run until the row for 2019-12-01 is produced
+),
+
+-- 3) calculate end-of-month stock *before* any restock and its distance to the minimum
+calc AS (
+    SELECT
+        i.product_id,
+        i.mth,
+        i.qty_minimum,
+        i.start_inv                       AS opening_inv,
+        IFNULL(ms.qty,0)                  AS sales_qty,
+        (i.start_inv - IFNULL(ms.qty,0))  AS ending_inv_pre,
+        ABS(i.start_inv - IFNULL(ms.qty,0) - i.qty_minimum) AS diff_to_min
+    FROM inv i
+    LEFT JOIN monthly_sales ms
+           ON ms.product_id = i.product_id
+          AND ms.mth        = i.mth
+    WHERE i.mth BETWEEN '2019-01-01' AND '2019-12-01'
+),
+
+-- 4) pick, per product, the 2019 month with the smallest absolute difference
+ranked AS (
+    SELECT
+        c.*,
+        ROW_NUMBER() OVER (PARTITION BY c.product_id
+                           ORDER BY c.diff_to_min, c.mth) AS rn
+    FROM calc c
+)
+
+SELECT
+    product_id,
+    mth        AS month_with_min_difference,
+    diff_to_min
+FROM ranked
+WHERE rn = 1
+ORDER BY product_id;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:15:11 - Thread-1614 (execute) - INFO - Total iteration counts: 0

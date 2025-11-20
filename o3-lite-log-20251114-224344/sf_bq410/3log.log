@@ -1,0 +1,558 @@
+2025-11-14 23:01:55 - Thread-973 (execute) - INFO - itercount: 0
+2025-11-14 23:01:55 - Thread-973 (execute) - INFO - [Self-refine]
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.BLOCKGROUP_2010_5YR
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: geo_id Type: TEXT Description: US Census Block Groups_2015 Geoids
+Column name: unemployed_pop Type: FLOAT
+Sample rows:
+[{'geo_id': '261635941002', 'total_pop': 877.0, 'median_income': 73750.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'geo_id': '390852052001', 'total_pop': 1153.0, 'median_income': 59712.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'geo_id': '482939707001', 'total_pop': 814.0, 'median_income': 80041.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'geo_id': '550896603033', 'total_pop': 991.0, 'median_income': 147000.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'geo_id': '720757110022', 'total_pop': 1110.0, 'median_income': 14659.0, 'unemployed_pop': None, 'not_in_labor_force': None}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.CBSA_2007_1YR
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: unemployed_pop Type: FLOAT
+Column name: geo_id Type: TEXT Description: Core Based Statistical Area (CBSA)_2015 Geoids
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Some other tables have the similar structure: ['CBSA_2007_1YR', 'CBSA_2015_5YR', 'CBSA_2012_5YR', 'CBSA_2008_1YR', 'CBSA_2011_5YR', 'CBSA_2018_1YR', 'CBSA_2018_5YR', 'CBSA_2015_1YR', 'CBSA_2007_3YR', 'CBSA_2010_1YR', 'CBSA_2010_3YR', 'CBSA_2011_1YR', 'CBSA_2013_3YR', 'CBSA_2014_1YR', 'CBSA_2014_5YR', 'CBSA_2016_5YR', 'CBSA_2013_1YR', 'CBSA_2009_1YR', 'CBSA_2009_3YR', 'CBSA_2011_3YR', 'CBSA_2012_3YR', 'CBSA_2016_1YR', 'CBSA_2017_1YR', 'CBSA_2019_5YR', 'CBSA_2020_5YR', 'CBSA_2021_1YR', 'CBSA_2008_3YR']
+Sample rows:
+[{'geo_id': '17460', 'total_pop': 2096471.0, 'median_income': 48227.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 45748.0}, {'geo_id': '41620', 'total_pop': 1095693.0, 'median_income': 57294.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 17411.0}, {'geo_id': '19820', 'total_pop': 4467592.0, 'median_income': 52542.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 62251.0}, {'geo_id': '40900', 'total_pop': 2091120.0, 'median_income': 59694.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 41758.0}, {'geo_id': '47260', 'total_pop': 1658215.0, 'median_income': 54824.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 64396.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.CENSUSTRACT_2011_5YR
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: unemployed_pop Type: FLOAT
+Column name: geo_id Type: TEXT Description: US Census Tracts Geoids
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Some other tables have the similar structure: ['CENSUSTRACT_2011_5YR', 'CENSUSTRACT_2016_5YR', 'CENSUSTRACT_2010_5YR', 'CENSUSTRACT_2012_5YR', 'CENSUSTRACT_2013_5YR', 'CENSUSTRACT_2014_5YR', 'CENSUSTRACT_2020_5YR', 'CENSUSTRACT_2017_5YR', 'CENSUSTRACT_2015_5YR', 'CENSUSTRACT_2018_5YR', 'CENSUSTRACT_2019_5YR']
+Sample rows:
+[{'geo_id': '39031961400', 'total_pop': 3254.0, 'median_income': 22351.0, 'unemployed_pop': 256.0, 'not_in_labor_force': 1380.0, 'group_quarters': 86.0}, {'geo_id': '22061960800', 'total_pop': 3817.0, 'median_income': 19332.0, 'unemployed_pop': 163.0, 'not_in_labor_force': 1429.0, 'group_quarters': 99.0}, {'geo_id': '12127082406', 'total_pop': 2574.0, 'median_income': 61742.0, 'unemployed_pop': 36.0, 'not_in_labor_force': 760.0, 'group_quarters': 15.0}, {'geo_id': '18089041100', 'total_pop': 2573.0, 'median_income': 36327.0, 'unemployed_pop': 139.0, 'not_in_labor_force': 628.0, 'group_quarters': 4.0}, {'geo_id': '48085030202', 'total_pop': 2077.0, 'median_income': 86534.0, 'unemployed_pop': 28.0, 'not_in_labor_force': 628.0, 'group_quarters': 0.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.CONGRESSIONALDISTRICT_2010_5YR
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: unemployed_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Some other tables have the similar structure: ['CONGRESSIONALDISTRICT_2010_5YR', 'CONGRESSIONALDISTRICT_2013_3YR', 'CONGRESSIONALDISTRICT_2010_3YR', 'CONGRESSIONALDISTRICT_2012_1YR', 'CONGRESSIONALDISTRICT_2016_5YR', 'CONGRESSIONALDISTRICT_2019_1YR', 'CONGRESSIONALDISTRICT_2008_3YR', 'CONGRESSIONALDISTRICT_2011_3YR', 'CONGRESSIONALDISTRICT_2015_1YR', 'CONGRESSIONALDISTRICT_2017_1YR', 'CONGRESSIONALDISTRICT_2018_1YR', 'CONGRESSIONALDISTRICT_2019_5YR', 'CONGRESSIONALDISTRICT_2020_5YR', 'CONGRESSIONALDISTRICT_2009_1YR', 'CONGRESSIONALDISTRICT_2007_1YR', 'CONGRESSIONALDISTRICT_2011_5YR', 'CONGRESSIONALDISTRICT_2014_1YR', 'CONGRESSIONALDISTRICT_2015_5YR', 'CONGRESSIONALDISTRICT_2013_5YR', 'CONGRESSIONALDISTRICT_2012_5YR', 'CONGRESSIONALDISTRICT_2013_1YR', 'CONGRESSIONALDISTRICT_2014_5YR', 'CONGRESSIONALDISTRICT_2016_1YR', 'CONGRESSIONALDISTRICT_2017_5YR', 'CONGRESSIONALDISTRICT_2018_5YR', 'CONGRESSIONALDISTRICT_2021_1YR', 'CONGRESSIONALDISTRICT_2011_1YR']
+Sample rows:
+[{'total_pop': 658309.0, 'median_income': 47110.0, 'group_quarters': 8742.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 671527.0, 'median_income': 41298.0, 'group_quarters': 15523.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 938691.0, 'median_income': 52833.0, 'group_quarters': 12721.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 732630.0, 'median_income': 57797.0, 'group_quarters': 10854.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 718988.0, 'median_income': 42650.0, 'group_quarters': 30563.0, 'unemployed_pop': None, 'not_in_labor_force': None}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.STATE_2013_1YR
+Column name: unemployed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Some other tables have the similar structure: ['STATE_2013_1YR', 'STATE_2014_1YR', 'STATE_2016_5YR', 'STATE_2019_1YR', 'STATE_2017_1YR', 'STATE_2019_5YR', 'STATE_2007_1YR', 'STATE_2008_3YR', 'STATE_2011_3YR', 'STATE_2012_1YR', 'STATE_2015_1YR', 'STATE_2009_1YR', 'STATE_2009_3YR', 'STATE_2014_5YR', 'STATE_2020_5YR', 'STATE_2008_1YR', 'STATE_2012_5YR', 'STATE_2018_5YR', 'STATE_2016_1YR', 'STATE_2018_1YR', 'STATE_2013_5YR', 'STATE_2007_3YR', 'STATE_2011_5YR', 'STATE_2010_3YR', 'STATE_2021_1YR', 'STATE_2011_1YR', 'STATE_2017_5YR', 'STATE_2015_5YR']
+Sample rows:
+[{'total_pop': 723393.0, 'median_income': 55759.0, 'unemployed_pop': 10399.0, 'not_in_labor_force': 171500.0, 'group_quarters': 26953.0}, {'total_pop': 844877.0, 'median_income': 48947.0, 'unemployed_pop': 18111.0, 'not_in_labor_force': 204457.0, 'group_quarters': 34014.0}, {'total_pop': 735132.0, 'median_income': 72237.0, 'unemployed_pop': 33687.0, 'not_in_labor_force': 162882.0, 'group_quarters': 26599.0}, {'total_pop': 1854304.0, 'median_income': 41253.0, 'unemployed_pop': 69927.0, 'not_in_labor_force': 689451.0, 'group_quarters': 49679.0}, {'total_pop': 1328302.0, 'median_income': 46974.0, 'unemployed_pop': 47974.0, 'not_in_labor_force': 407133.0, 'group_quarters': 35602.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.COUNTY_2013_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Some other tables have the similar structure: ['COUNTY_2013_5YR', 'COUNTY_2016_5YR', 'COUNTY_2020_5YR', 'COUNTY_2008_3YR', 'COUNTY_2010_5YR', 'COUNTY_2017_1YR', 'COUNTY_2019_1YR', 'COUNTY_2014_5YR', 'COUNTY_2007_1YR', 'COUNTY_2011_1YR', 'COUNTY_2012_3YR', 'COUNTY_2013_1YR', 'COUNTY_2015_1YR', 'COUNTY_2009_1YR', 'COUNTY_2011_5YR', 'COUNTY_2015_5YR', 'COUNTY_2017_5YR', 'COUNTY_2018_1YR', 'COUNTY_2014_1YR', 'COUNTY_2021_1YR', 'COUNTY_2019_5YR', 'COUNTY_2007_3YR', 'COUNTY_2009_3YR', 'COUNTY_2018_5YR', 'COUNTY_2016_1YR', 'COUNTY_2010_3YR', 'COUNTY_2012_5YR', 'COUNTY_2013_3YR', 'COUNTY_2008_1YR']
+Sample rows:
+[{'total_pop': 8388.0, 'median_income': 31132.0, 'unemployed_pop': 411.0, 'not_in_labor_force': 2947.0, 'group_quarters': 114.0}, {'total_pop': 6076.0, 'median_income': 65750.0, 'unemployed_pop': 49.0, 'not_in_labor_force': 2598.0, 'group_quarters': 1506.0}, {'total_pop': 6078.0, 'median_income': 58396.0, 'unemployed_pop': 179.0, 'not_in_labor_force': 1547.0, 'group_quarters': 127.0}, {'total_pop': 2769.0, 'median_income': 35718.0, 'unemployed_pop': 112.0, 'not_in_labor_force': 913.0, 'group_quarters': 4.0}, {'total_pop': 3731.0, 'median_income': 34295.0, 'unemployed_pop': 95.0, 'not_in_labor_force': 1252.0, 'group_quarters': 142.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.PLACE_2011_3YR
+Column name: unemployed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Some other tables have the similar structure: ['PLACE_2011_3YR', 'PLACE_2018_1YR', 'PLACE_2012_5YR', 'PLACE_2009_1YR', 'PLACE_2017_5YR', 'PLACE_2014_5YR', 'PLACE_2010_5YR', 'PLACE_2015_5YR', 'PLACE_2007_3YR', 'PLACE_2012_3YR', 'PLACE_2021_1YR', 'PLACE_2013_3YR', 'PLACE_2007_1YR', 'PLACE_2019_5YR', 'PLACE_2010_3YR', 'PLACE_2013_1YR', 'PLACE_2020_5YR', 'PLACE_2009_3YR', 'PLACE_2008_3YR', 'PLACE_2013_5YR', 'PLACE_2017_1YR', 'PLACE_2019_1YR', 'PLACE_2014_1YR', 'PLACE_2011_5YR', 'PLACE_2016_5YR', 'PLACE_2008_1YR', 'PLACE_2016_1YR', 'PLACE_2015_1YR', 'PLACE_2012_1YR']
+Sample rows:
+[{'total_pop': 51880.0, 'median_income': 78384.0, 'unemployed_pop': 2361.0, 'not_in_labor_force': 9839.0, 'group_quarters': 374.0}, {'total_pop': 247938.0, 'median_income': 57830.0, 'unemployed_pop': 16886.0, 'not_in_labor_force': 61207.0, 'group_quarters': 2770.0}, {'total_pop': 97825.0, 'median_income': 38009.0, 'unemployed_pop': 5740.0, 'not_in_labor_force': 31591.0, 'group_quarters': 10567.0}, {'total_pop': 137274.0, 'median_income': 34844.0, 'unemployed_pop': 7081.0, 'not_in_labor_force': 45591.0, 'group_quarters': 6795.0}, {'total_pop': 114150.0, 'median_income': 35823.0, 'unemployed_pop': 9235.0, 'not_in_labor_force': 30016.0, 'group_quarters': 638.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.SCHOOLDISTRICTUNIFIED_2018_1YR
+Column name: group_quarters Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Column name: geo_id Type: TEXT
+Some other tables have the similar structure: ['SCHOOLDISTRICTUNIFIED_2018_1YR', 'SCHOOLDISTRICTUNIFIED_2020_5YR', 'SCHOOLDISTRICTUNIFIED_2014_1YR', 'SCHOOLDISTRICTUNIFIED_2017_5YR', 'SCHOOLDISTRICTUNIFIED_2019_1YR', 'SCHOOLDISTRICTUNIFIED_2019_5YR', 'SCHOOLDISTRICTUNIFIED_2018_5YR', 'SCHOOLDISTRICTUNIFIED_2015_1YR', 'SCHOOLDISTRICTUNIFIED_2016_1YR', 'SCHOOLDISTRICTUNIFIED_2017_1YR', 'SCHOOLDISTRICTUNIFIED_2014_5YR', 'SCHOOLDISTRICTUNIFIED_2016_5YR', 'SCHOOLDISTRICTUNIFIED_2015_5YR', 'SCHOOLDISTRICTUNIFIED_2021_1YR']
+Sample rows:
+[{'geo_id': '402920', 'group_quarters': 15521.0, 'median_income': 63583.0, 'not_in_labor_force': 38197.0, 'total_pop': 86910.0, 'unemployed_pop': 2360.0}, {'geo_id': '403780', 'group_quarters': 465.0, 'median_income': 98849.0, 'not_in_labor_force': 18486.0, 'total_pop': 86950.0, 'unemployed_pop': 1645.0}, {'geo_id': '600014', 'group_quarters': nan, 'median_income': 56835.0, 'not_in_labor_force': 33437.0, 'total_pop': 103055.0, 'unemployed_pop': 3706.0}, {'geo_id': '600036', 'group_quarters': nan, 'median_income': 89730.0, 'not_in_labor_force': 18714.0, 'total_pop': 88310.0, 'unemployed_pop': 2687.0}, {'geo_id': '601770', 'group_quarters': 1046.0, 'median_income': 114750.0, 'not_in_labor_force': 19640.0, 'total_pop': 78322.0, 'unemployed_pop': 1265.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.PUMA_2008_3YR
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: unemployed_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Some other tables have the similar structure: ['PUMA_2008_3YR', 'PUMA_2010_5YR', 'PUMA_2012_1YR', 'PUMA_2021_1YR', 'PUMA_2018_1YR', 'PUMA_2013_3YR', 'PUMA_2010_1YR', 'PUMA_2015_5YR', 'PUMA_2017_5YR', 'PUMA_2012_5YR', 'PUMA_2009_1YR', 'PUMA_2010_3YR', 'PUMA_2013_1YR', 'PUMA_2019_1YR', 'PUMA_2019_5YR', 'PUMA_2012_3YR', 'PUMA_2011_5YR', 'PUMA_2011_1YR', 'PUMA_2011_3YR', 'PUMA_2014_5YR', 'PUMA_2015_1YR', 'PUMA_2007_3YR', 'PUMA_2008_1YR', 'PUMA_2009_3YR', 'PUMA_2007_1YR', 'PUMA_2017_1YR', 'PUMA_2014_1YR', 'PUMA_2016_5YR', 'PUMA_2018_5YR', 'PUMA_2013_5YR', 'PUMA_2016_1YR']
+Sample rows:
+[{'total_pop': 234035.0, 'median_income': 78016.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 4435.0}, {'total_pop': 194051.0, 'median_income': 54432.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 2622.0}, {'total_pop': 242311.0, 'median_income': 80355.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 9955.0}, {'total_pop': 239824.0, 'median_income': 79820.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': nan}, {'total_pop': 176878.0, 'median_income': 89400.0, 'unemployed_pop': None, 'not_in_labor_force': None, 'group_quarters': 2392.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA_2019_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Sample rows:
+[{'group_quarters': 2908.0, 'median_income': -666666666.0, 'not_in_labor_force': 22.0, 'total_pop': 2975.0, 'unemployed_pop': 0.0}, {'group_quarters': 0.0, 'median_income': 13333.0, 'not_in_labor_force': 30.0, 'total_pop': 54.0, 'unemployed_pop': 0.0}, {'group_quarters': 0.0, 'median_income': 250001.0, 'not_in_labor_force': 2.0, 'total_pop': 22.0, 'unemployed_pop': 0.0}, {'group_quarters': 33.0, 'median_income': 51250.0, 'not_in_labor_force': 25.0, 'total_pop': 41.0, 'unemployed_pop': 0.0}, {'group_quarters': 0.0, 'median_income': -666666666.0, 'not_in_labor_force': 49.0, 'total_pop': 75.0, 'unemployed_pop': 1.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2016_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Sample rows:
+[{'total_pop': 9760.0, 'median_income': 58112.0, 'unemployed_pop': 218.0, 'not_in_labor_force': 3308.0, 'group_quarters': 16.0}, {'total_pop': 15991.0, 'median_income': 38668.0, 'unemployed_pop': 627.0, 'not_in_labor_force': 6633.0, 'group_quarters': 1852.0}, {'total_pop': 16820.0, 'median_income': 37275.0, 'unemployed_pop': 508.0, 'not_in_labor_force': 8179.0, 'group_quarters': 5.0}, {'total_pop': 13984.0, 'median_income': 80557.0, 'unemployed_pop': 363.0, 'not_in_labor_force': 3008.0, 'group_quarters': 68.0}, {'total_pop': 14689.0, 'median_income': 42838.0, 'unemployed_pop': 470.0, 'not_in_labor_force': 4772.0, 'group_quarters': 420.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.SCHOOLDISTRICTELEMENTARY_2021_1YR
+Column name: employed_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: geo_id Type: TEXT
+Column name: group_quarters Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Some other tables have the similar structure: ['SCHOOLDISTRICTELEMENTARY_2021_1YR', 'SCHOOLDISTRICTELEMENTARY_2016_1YR', 'SCHOOLDISTRICTELEMENTARY_2017_5YR', 'SCHOOLDISTRICTELEMENTARY_2016_5YR', 'SCHOOLDISTRICTELEMENTARY_2015_5YR', 'SCHOOLDISTRICTELEMENTARY_2018_5YR', 'SCHOOLDISTRICTELEMENTARY_2019_1YR', 'SCHOOLDISTRICTELEMENTARY_2018_1YR', 'SCHOOLDISTRICTELEMENTARY_2020_5YR', 'SCHOOLDISTRICTELEMENTARY_2014_1YR', 'SCHOOLDISTRICTELEMENTARY_2014_5YR', 'SCHOOLDISTRICTELEMENTARY_2019_5YR', 'SCHOOLDISTRICTELEMENTARY_2017_1YR']
+Sample rows:
+[{'geo_id': '601710', 'group_quarters': 8056.0, 'median_income': 74578.0, 'not_in_labor_force': 27154.0, 'total_pop': 72834.0, 'unemployed_pop': 2437.0}, {'geo_id': '605910', 'group_quarters': 131.0, 'median_income': 104655.0, 'not_in_labor_force': 21228.0, 'total_pop': 67387.0, 'unemployed_pop': 3504.0}, {'geo_id': '610290', 'group_quarters': 914.0, 'median_income': 185357.0, 'not_in_labor_force': 41395.0, 'total_pop': 137471.0, 'unemployed_pop': 2885.0}, {'geo_id': '612750', 'group_quarters': 566.0, 'median_income': 144366.0, 'not_in_labor_force': 21358.0, 'total_pop': 71713.0, 'unemployed_pop': 2018.0}, {'geo_id': '613140', 'group_quarters': 767.0, 'median_income': 150347.0, 'not_in_labor_force': 26895.0, 'total_pop': 91509.0, 'unemployed_pop': 4235.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.SCHOOLDISTRICTSECONDARY_2017_1YR
+Column name: not_in_labor_force Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Some other tables have the similar structure: ['SCHOOLDISTRICTSECONDARY_2017_1YR', 'SCHOOLDISTRICTSECONDARY_2017_5YR', 'SCHOOLDISTRICTSECONDARY_2019_5YR', 'SCHOOLDISTRICTSECONDARY_2015_5YR', 'SCHOOLDISTRICTSECONDARY_2018_1YR', 'SCHOOLDISTRICTSECONDARY_2019_1YR', 'SCHOOLDISTRICTSECONDARY_2015_1YR', 'SCHOOLDISTRICTSECONDARY_2020_5YR', 'SCHOOLDISTRICTSECONDARY_2018_5YR', 'SCHOOLDISTRICTSECONDARY_2021_1YR', 'SCHOOLDISTRICTSECONDARY_2016_1YR', 'SCHOOLDISTRICTSECONDARY_2016_5YR']
+Sample rows:
+[{'group_quarters': nan, 'not_in_labor_force': 30274.0, 'total_pop': 66287.0, 'unemployed_pop': 3072.0}, {'group_quarters': 489.0, 'not_in_labor_force': 21173.0, 'total_pop': 71610.0, 'unemployed_pop': 2100.0}, {'group_quarters': 397.0, 'not_in_labor_force': 28027.0, 'total_pop': 92345.0, 'unemployed_pop': 3636.0}, {'group_quarters': 1809.0, 'not_in_labor_force': 17453.0, 'total_pop': 65657.0, 'unemployed_pop': 703.0}, {'group_quarters': 3830.0, 'not_in_labor_force': 20965.0, 'total_pop': 73134.0, 'unemployed_pop': 3140.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA5_2014_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Column name: total_pop Type: FLOAT
+Sample rows:
+[{'total_pop': 1308.0, 'median_income': 34193.0, 'unemployed_pop': 45.0, 'not_in_labor_force': 564.0, 'group_quarters': 8.0}, {'total_pop': 1881.0, 'median_income': 59821.0, 'unemployed_pop': 71.0, 'not_in_labor_force': 462.0, 'group_quarters': 17.0}, {'total_pop': 3421.0, 'median_income': 53864.0, 'unemployed_pop': 87.0, 'not_in_labor_force': 838.0, 'group_quarters': 84.0}, {'total_pop': 6464.0, 'median_income': 46467.0, 'unemployed_pop': 436.0, 'not_in_labor_force': 1730.0, 'group_quarters': 43.0}, {'total_pop': 9434.0, 'median_income': 34716.0, 'unemployed_pop': 554.0, 'not_in_labor_force': 2832.0, 'group_quarters': 1155.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2015_5YR
+Column name: unemployed_pop Type: NUMBER
+Column name: not_in_labor_force Type: NUMBER Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: median_income Type: NUMBER Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: employed_pop Type: NUMBER Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: group_quarters Type: NUMBER Description: Population living in group quarters
+Column name: total_pop Type: NUMBER Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Sample rows:
+[{'total_pop': '189.000000000', 'median_income': '56471.000000000', 'unemployed_pop': '4.000000000', 'not_in_labor_force': '74.000000000', 'group_quarters': '0E-9'}, {'total_pop': '599.000000000', 'median_income': '62083.000000000', 'unemployed_pop': '53.000000000', 'not_in_labor_force': '319.000000000', 'group_quarters': '31.000000000'}, {'total_pop': '125.000000000', 'median_income': '27500.000000000', 'unemployed_pop': '0E-9', 'not_in_labor_force': '54.000000000', 'group_quarters': '0E-9'}, {'total_pop': '1947.000000000', 'median_income': '58894.000000000', 'unemployed_pop': '7.000000000', 'not_in_labor_force': '1640.000000000', 'group_quarters': '0E-9'}, {'total_pop': '157.000000000', 'median_income': None, 'unemployed_pop': '0E-9', 'not_in_labor_force': '55.000000000', 'group_quarters': '0E-9'}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA5_2015_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: geo_id Type: TEXT
+Column name: group_quarters Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT
+Sample rows:
+[{'geo_id': '91008', 'total_pop': 1132.0, 'median_income': 90000.0, 'unemployed_pop': 13.0, 'not_in_labor_force': 566.0, 'group_quarters': 48.0}, {'geo_id': '10510', 'total_pop': 10428.0, 'median_income': 146723.0, 'unemployed_pop': 205.0, 'not_in_labor_force': 3142.0, 'group_quarters': 666.0}, {'geo_id': '11557', 'total_pop': 6590.0, 'median_income': 120617.0, 'unemployed_pop': 247.0, 'not_in_labor_force': 1924.0, 'group_quarters': 10.0}, {'geo_id': '90402', 'total_pop': 11661.0, 'median_income': 134638.0, 'unemployed_pop': 480.0, 'not_in_labor_force': 3620.0, 'group_quarters': 0.0}, {'geo_id': '60045', 'total_pop': 20514.0, 'median_income': 159077.0, 'unemployed_pop': 552.0, 'not_in_labor_force': 7054.0, 'group_quarters': 1157.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.BLOCKGROUP_2015_5YR
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: unemployed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Sample rows:
+[{'total_pop': 1021.0, 'median_income': 54904.0, 'unemployed_pop': 29.0, 'not_in_labor_force': 171.0}, {'total_pop': 661.0, 'median_income': 36950.0, 'unemployed_pop': 32.0, 'not_in_labor_force': 153.0}, {'total_pop': 1412.0, 'median_income': 77500.0, 'unemployed_pop': 20.0, 'not_in_labor_force': 327.0}, {'total_pop': 719.0, 'median_income': 32143.0, 'unemployed_pop': 24.0, 'not_in_labor_force': 216.0}, {'total_pop': 1337.0, 'median_income': 36348.0, 'unemployed_pop': 77.0, 'not_in_labor_force': 384.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.BLOCKGROUP_2018_5YR
+Column name: total_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Sample rows:
+[{'total_pop': 1491.0, 'median_income': 129050.0, 'unemployed_pop': 0.0, 'not_in_labor_force': 446.0}, {'total_pop': 2139.0, 'median_income': 150688.0, 'unemployed_pop': 14.0, 'not_in_labor_force': 538.0}, {'total_pop': 1006.0, 'median_income': 83487.0, 'unemployed_pop': 0.0, 'not_in_labor_force': 294.0}, {'total_pop': 818.0, 'median_income': 87250.0, 'unemployed_pop': 0.0, 'not_in_labor_force': 159.0}, {'total_pop': 1028.0, 'median_income': 109904.0, 'unemployed_pop': 18.0, 'not_in_labor_force': 194.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.BLOCKGROUP_2017_5YR
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: unemployed_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Sample rows:
+[{'total_pop': 1924.0, 'median_income': 52574.0, 'unemployed_pop': 85.0, 'not_in_labor_force': 598.0}, {'total_pop': 2495.0, 'median_income': 84600.0, 'unemployed_pop': 45.0, 'not_in_labor_force': 715.0}, {'total_pop': 1256.0, 'median_income': 62645.0, 'unemployed_pop': 7.0, 'not_in_labor_force': 277.0}, {'total_pop': 1517.0, 'median_income': 154412.0, 'unemployed_pop': 0.0, 'not_in_labor_force': 308.0}, {'total_pop': 2083.0, 'median_income': 132782.0, 'unemployed_pop': 96.0, 'not_in_labor_force': 727.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2013_5YR
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: unemployed_pop Type: FLOAT
+Sample rows:
+[{'total_pop': 8672.0, 'median_income': 83171.0, 'unemployed_pop': 151.0, 'not_in_labor_force': 1934.0, 'group_quarters': 3.0}, {'total_pop': 9078.0, 'median_income': 34634.0, 'unemployed_pop': 721.0, 'not_in_labor_force': 2585.0, 'group_quarters': 1181.0}, {'total_pop': 9724.0, 'median_income': 54613.0, 'unemployed_pop': 349.0, 'not_in_labor_force': 2221.0, 'group_quarters': 128.0}, {'total_pop': 13572.0, 'median_income': 56000.0, 'unemployed_pop': 889.0, 'not_in_labor_force': 3349.0, 'group_quarters': 134.0}, {'total_pop': 25848.0, 'median_income': 61017.0, 'unemployed_pop': 949.0, 'not_in_labor_force': 5573.0, 'group_quarters': 195.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2011_5YR
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: unemployed_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Sample rows:
+[{'total_pop': 1606.0, 'median_income': 79844.0, 'unemployed_pop': 5.0, 'not_in_labor_force': 410.0, 'group_quarters': 0.0}, {'total_pop': 1808.0, 'median_income': 43088.0, 'unemployed_pop': 75.0, 'not_in_labor_force': 524.0, 'group_quarters': 0.0}, {'total_pop': 2275.0, 'median_income': 38027.0, 'unemployed_pop': 23.0, 'not_in_labor_force': 1111.0, 'group_quarters': 0.0}, {'total_pop': 2163.0, 'median_income': 34181.0, 'unemployed_pop': 56.0, 'not_in_labor_force': 781.0, 'group_quarters': 123.0}, {'total_pop': 2147.0, 'median_income': 33324.0, 'unemployed_pop': 27.0, 'not_in_labor_force': 663.0, 'group_quarters': 0.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2012_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Sample rows:
+[{'total_pop': 4788.0, 'median_income': 29350.0, 'unemployed_pop': 60.0, 'not_in_labor_force': 3695.0, 'group_quarters': 2952.0}, {'total_pop': 7783.0, 'median_income': 51142.0, 'unemployed_pop': 337.0, 'not_in_labor_force': 2437.0, 'group_quarters': 29.0}, {'total_pop': 7584.0, 'median_income': 86528.0, 'unemployed_pop': 274.0, 'not_in_labor_force': 1676.0, 'group_quarters': 20.0}, {'total_pop': 10784.0, 'median_income': 74556.0, 'unemployed_pop': 445.0, 'not_in_labor_force': 3629.0, 'group_quarters': 707.0}, {'total_pop': 23183.0, 'median_income': 29693.0, 'unemployed_pop': 983.0, 'not_in_labor_force': 8157.0, 'group_quarters': 1038.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2017_5YR
+Column name: geo_id Type: TEXT Description: US Census Zip Code Tabulation Areas Geoids
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: unemployed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Sample rows:
+[{'geo_id': '43942', 'total_pop': 2810.0, 'median_income': 44911.0, 'unemployed_pop': 63.0, 'not_in_labor_force': 1209.0, 'group_quarters': 0.0}, {'geo_id': '14837', 'total_pop': 5752.0, 'median_income': 49615.0, 'unemployed_pop': 210.0, 'not_in_labor_force': 1884.0, 'group_quarters': 120.0}, {'geo_id': '35218', 'total_pop': 7097.0, 'median_income': 24645.0, 'unemployed_pop': 532.0, 'not_in_labor_force': 2336.0, 'group_quarters': 70.0}, {'geo_id': '80924', 'total_pop': 8087.0, 'median_income': 124745.0, 'unemployed_pop': 258.0, 'not_in_labor_force': 1395.0, 'group_quarters': 0.0}, {'geo_id': '40210', 'total_pop': 13424.0, 'median_income': 22487.0, 'unemployed_pop': 929.0, 'not_in_labor_force': 4268.0, 'group_quarters': 466.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA5_2013_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: geo_id Type: TEXT
+Column name: group_quarters Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Sample rows:
+[{'geo_id': '02633', 'total_pop': 3868.0, 'unemployed_pop': 136.0, 'not_in_labor_force': 1484.0, 'group_quarters': 40.0}, {'geo_id': '04252', 'total_pop': 4807.0, 'unemployed_pop': 212.0, 'not_in_labor_force': 1088.0, 'group_quarters': 4.0}, {'geo_id': '53813', 'total_pop': 6077.0, 'unemployed_pop': 109.0, 'not_in_labor_force': 1665.0, 'group_quarters': 242.0}, {'geo_id': '75119', 'total_pop': 25867.0, 'unemployed_pop': 1122.0, 'not_in_labor_force': 6633.0, 'group_quarters': 292.0}, {'geo_id': '04093', 'total_pop': 8056.0, 'unemployed_pop': 355.0, 'not_in_labor_force': 1872.0, 'group_quarters': 16.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2018_5YR
+Column name: unemployed_pop Type: FLOAT
+Column name: not_in_labor_force Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Sample rows:
+[{'total_pop': 7882.0, 'median_income': 46265.0, 'group_quarters': 155.0, 'unemployed_pop': 183.0, 'not_in_labor_force': 2983.0}, {'total_pop': 15864.0, 'median_income': 36653.0, 'group_quarters': 712.0, 'unemployed_pop': 554.0, 'not_in_labor_force': 5550.0}, {'total_pop': 31952.0, 'median_income': 42243.0, 'group_quarters': 897.0, 'unemployed_pop': 1632.0, 'not_in_labor_force': 11092.0}, {'total_pop': 18147.0, 'median_income': 38891.0, 'group_quarters': 1513.0, 'unemployed_pop': 370.0, 'not_in_labor_force': 6083.0}, {'total_pop': 6277.0, 'median_income': 49755.0, 'group_quarters': 0.0, 'unemployed_pop': 145.0, 'not_in_labor_force': 2195.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA5_2017_5YR
+Column name: not_in_labor_force Type: FLOAT
+Column name: geo_id Type: TEXT
+Column name: median_income Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Sample rows:
+[{'geo_id': '38037', 'total_pop': 1610.0, 'median_income': 41250.0, 'unemployed_pop': 30.0, 'not_in_labor_force': 490.0, 'group_quarters': 0.0}, {'geo_id': '15558', 'total_pop': 2342.0, 'median_income': 41477.0, 'unemployed_pop': 59.0, 'not_in_labor_force': 703.0, 'group_quarters': 0.0}, {'geo_id': '01908', 'total_pop': 3488.0, 'median_income': 81384.0, 'unemployed_pop': 50.0, 'not_in_labor_force': 1014.0, 'group_quarters': 55.0}, {'geo_id': '52361', 'total_pop': 4440.0, 'median_income': 49574.0, 'unemployed_pop': 33.0, 'not_in_labor_force': 1234.0, 'group_quarters': 157.0}, {'geo_id': '34987', 'total_pop': 7897.0, 'median_income': 72724.0, 'unemployed_pop': 66.0, 'not_in_labor_force': 3390.0, 'group_quarters': 0.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA5_2018_5YR
+Column name: not_in_labor_force Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Sample rows:
+[{'total_pop': 133.0, 'median_income': None, 'group_quarters': 0.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 1237.0, 'median_income': None, 'group_quarters': 0.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 346.0, 'median_income': None, 'group_quarters': 0.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 3505.0, 'median_income': None, 'group_quarters': 41.0, 'unemployed_pop': None, 'not_in_labor_force': None}, {'total_pop': 2896.0, 'median_income': None, 'group_quarters': 7.0, 'unemployed_pop': None, 'not_in_labor_force': None}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.BLOCKGROUP_2012_5YR
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: unemployed_pop Type: FLOAT
+Sample rows:
+[{'total_pop': 628.0, 'median_income': 39750.0, 'unemployed_pop': 31.0, 'not_in_labor_force': 213.0}, {'total_pop': 954.0, 'median_income': 26121.0, 'unemployed_pop': 76.0, 'not_in_labor_force': 217.0}, {'total_pop': 638.0, 'median_income': 31250.0, 'unemployed_pop': 53.0, 'not_in_labor_force': 251.0}, {'total_pop': 492.0, 'median_income': 38698.0, 'unemployed_pop': 36.0, 'not_in_labor_force': 151.0}, {'total_pop': 891.0, 'median_income': 35718.0, 'unemployed_pop': 15.0, 'not_in_labor_force': 508.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA5_2012_5YR
+Column name: not_in_labor_force Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Column name: median_income Type: FLOAT
+Sample rows:
+[{'total_pop': 16658.0, 'median_income': 27446.0, 'unemployed_pop': 645.0, 'not_in_labor_force': 7636.0, 'group_quarters': 4033.0}, {'total_pop': 11490.0, 'median_income': 76250.0, 'unemployed_pop': 340.0, 'not_in_labor_force': 3078.0, 'group_quarters': 40.0}, {'total_pop': 20346.0, 'median_income': 68103.0, 'unemployed_pop': 558.0, 'not_in_labor_force': 5399.0, 'group_quarters': 317.0}, {'total_pop': 34585.0, 'median_income': 36682.0, 'unemployed_pop': 1124.0, 'not_in_labor_force': 10095.0, 'group_quarters': 512.0}, {'total_pop': 22515.0, 'median_income': 81177.0, 'unemployed_pop': 566.0, 'not_in_labor_force': 5920.0, 'group_quarters': 53.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZCTA_2020_5YR
+Column name: not_in_labor_force Type: FLOAT
+Column name: employed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT
+Column name: median_income Type: FLOAT
+Column name: unemployed_pop Type: FLOAT
+Column name: group_quarters Type: FLOAT
+Sample rows:
+[{'group_quarters': 0.0, 'median_income': -666666666.0, 'not_in_labor_force': 37.0, 'total_pop': 95.0, 'unemployed_pop': 0.0}, {'group_quarters': 0.0, 'median_income': 16250.0, 'not_in_labor_force': 28.0, 'total_pop': 34.0, 'unemployed_pop': 0.0}, {'group_quarters': 201.0, 'median_income': 13817.0, 'not_in_labor_force': 318.0, 'total_pop': 324.0, 'unemployed_pop': 6.0}, {'group_quarters': 59.0, 'median_income': 33418.0, 'not_in_labor_force': 166.0, 'total_pop': 179.0, 'unemployed_pop': 0.0}, {'group_quarters': 0.0, 'median_income': 77500.0, 'not_in_labor_force': 3.0, 'total_pop': 18.0, 'unemployed_pop': 0.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS.ZIP_CODES_2014_5YR
+Column name: employed_pop Type: FLOAT Description: Employed Population. The number of civilians 16 years old and over in each geography who either (1) were "at work," that is, those who did any work at all during the reference week as paid employees, worked in their own business or profession, worked on their own farm, or worked 15 hours or more as unpaid workers on a family farm or in a family business; or (2) were "with a job but not at work," that is, those who did not work during the reference week but had jobs or businesses from which they were temporarily absent due to illness, bad weather, industrial dispute, vacation, or other personal reasons. Excluded from the employed are people whose only activity consisted of work around the house or unpaid volunteer work for religious, charitable, and similar organizations; also excluded are all institutionalized people and people on active duty in the United States Armed Forces.
+Column name: not_in_labor_force Type: FLOAT Description: Population Not in Labor Force. The number of people in each geography who are 16 years old and over who are not classified as members of the labor force. This category consists mainly of students, homemakers, retired workers, seasonal workers interviewed in an off season who were not looking for work, institutionalized people, and people doing only incidental unpaid family work (less than 15 hours during the reference week).
+Column name: unemployed_pop Type: FLOAT
+Column name: total_pop Type: FLOAT Description: Total Population. The total number of all people living in a given geographic area.  This is a very useful catch-all denominator when calculating rates.
+Column name: group_quarters Type: FLOAT Description: Population living in group quarters
+Column name: median_income Type: FLOAT Description: Median Household Income in the past 12 Months. Within a geographic area, the median income received by every household on a regular basis before payments for personal income taxes, social security, union dues, medicare deductions, etc.  It includes income received from wages, salary, commissions, bonuses, and tips; self-employment income from own nonfarm or farm businesses, including proprietorships and partnerships; interest, dividends, net rental income, royalty income, or income from estates and trusts; Social Security or Railroad Retirement income; Supplemental Security Income (SSI); any cash public assistance or welfare payments from the state or local welfare office; retirement, survivor, or disability benefits; and any other sources of income received regularly such as Veterans' (VA) payments, unemployment and/or worker's compensation, child support, and alimony.
+Sample rows:
+[{'total_pop': 2348.0, 'median_income': 44063.0, 'unemployed_pop': 86.0, 'not_in_labor_force': 646.0, 'group_quarters': 7.0}, {'total_pop': 16159.0, 'median_income': 39567.0, 'unemployed_pop': 611.0, 'not_in_labor_force': 3432.0, 'group_quarters': 853.0}, {'total_pop': 8804.0, 'median_income': 21769.0, 'unemployed_pop': 946.0, 'not_in_labor_force': 2816.0, 'group_quarters': 59.0}, {'total_pop': 15480.0, 'median_income': 25753.0, 'unemployed_pop': 1191.0, 'not_in_labor_force': 4929.0, 'group_quarters': 3080.0}, {'total_pop': 10241.0, 'median_income': 45594.0, 'unemployed_pop': 197.0, 'not_in_labor_force': 2941.0, 'group_quarters': 385.0}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.GEO_US_BOUNDARIES.STATES
+Column name: state_fips_code Type: TEXT
+Column name: state Type: TEXT
+Column name: state_name Type: TEXT
+Sample rows:
+[{'state_fips_code': '69', 'state': 'MP', 'state_name': 'Commonwealth of the Northern Mariana Islands'}, {'state_fips_code': '44', 'state': 'RI', 'state_name': 'Rhode Island'}, {'state_fips_code': '09', 'state': 'CT', 'state_name': 'Connecticut'}, {'state_fips_code': '50', 'state': 'VT', 'state_name': 'Vermont'}, {'state_fips_code': '36', 'state': 'NY', 'state_name': 'New York'}]
+--------------------------------------------------
+Table full name: CENSUS_BUREAU_ACS_2.CYCLISTIC.STATE_FIPS
+Column name: state Type: TEXT
+Column name: postal_code Type: TEXT
+Column name: fips Type: NUMBER
+Sample rows:
+[{'state': 'Alabama', 'postal_code': 'AL', 'fips': 1}, {'state': 'Arkansas', 'postal_code': 'AR', 'fips': 5}, {'state': 'Hawaii', 'postal_code': 'HI', 'fips': 15}, {'state': 'Idaho', 'postal_code': 'ID', 'fips': 16}, {'state': 'Illinois', 'postal_code': 'IL', 'fips': 17}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'CENSUS_BUREAU_ACS_2': {'CENSUS_BUREAU_ACS': ['BLOCKGROUP_2010_5YR', 'CBSA_2007_1YR', 'CBSA_2015_5YR', 'CBSA_2012_5YR', 'CBSA_2008_1YR', 'CBSA_2011_5YR', 'CBSA_2018_1YR', 'CBSA_2018_5YR', 'CBSA_2015_1YR', 'CBSA_2007_3YR', 'CBSA_2010_1YR', 'CBSA_2010_3YR', 'CBSA_2011_1YR', 'CBSA_2013_3YR', 'CBSA_2014_1YR', 'CBSA_2014_5YR', 'CBSA_2016_5YR', 'CBSA_2013_1YR', 'CBSA_2009_1YR', 'CBSA_2009_3YR', 'CBSA_2011_3YR', 'CBSA_2012_3YR', 'CBSA_2016_1YR', 'CBSA_2017_1YR', 'CBSA_2019_5YR', 'CBSA_2020_5YR', 'CBSA_2021_1YR', 'CBSA_2008_3YR', 'CBSA_2007_1YR', 'CENSUSTRACT_2011_5YR', 'CENSUSTRACT_2016_5YR', 'CENSUSTRACT_2010_5YR', 'CENSUSTRACT_2012_5YR', 'CENSUSTRACT_2013_5YR', 'CENSUSTRACT_2014_5YR', 'CENSUSTRACT_2020_5YR', 'CENSUSTRACT_2017_5YR', 'CENSUSTRACT_2015_5YR', 'CENSUSTRACT_2018_5YR', 'CENSUSTRACT_2019_5YR', 'CENSUSTRACT_2011_5YR', 'CONGRESSIONALDISTRICT_2010_5YR', 'CONGRESSIONALDISTRICT_2013_3YR', 'CONGRESSIONALDISTRICT_2010_3YR', 'CONGRESSIONALDISTRICT_2012_1YR', 'CONGRESSIONALDISTRICT_2016_5YR', 'CONGRESSIONALDISTRICT_2019_1YR', 'CONGRESSIONALDISTRICT_2008_3YR', 'CONGRESSIONALDISTRICT_2011_3YR', 'CONGRESSIONALDISTRICT_2015_1YR', 'CONGRESSIONALDISTRICT_2017_1YR', 'CONGRESSIONALDISTRICT_2018_1YR', 'CONGRESSIONALDISTRICT_2019_5YR', 'CONGRESSIONALDISTRICT_2020_5YR', 'CONGRESSIONALDISTRICT_2009_1YR', 'CONGRESSIONALDISTRICT_2007_1YR', 'CONGRESSIONALDISTRICT_2011_5YR', 'CONGRESSIONALDISTRICT_2014_1YR', 'CONGRESSIONALDISTRICT_2015_5YR', 'CONGRESSIONALDISTRICT_2013_5YR', 'CONGRESSIONALDISTRICT_2012_5YR', 'CONGRESSIONALDISTRICT_2013_1YR', 'CONGRESSIONALDISTRICT_2014_5YR', 'CONGRESSIONALDISTRICT_2016_1YR', 'CONGRESSIONALDISTRICT_2017_5YR', 'CONGRESSIONALDISTRICT_2018_5YR', 'CONGRESSIONALDISTRICT_2021_1YR', 'CONGRESSIONALDISTRICT_2011_1YR', 'CONGRESSIONALDISTRICT_2010_5YR', 'STATE_2013_1YR', 'STATE_2014_1YR', 'STATE_2016_5YR', 'STATE_2019_1YR', 'STATE_2017_1YR', 'STATE_2019_5YR', 'STATE_2007_1YR', 'STATE_2008_3YR', 'STATE_2011_3YR', 'STATE_2012_1YR', 'STATE_2015_1YR', 'STATE_2009_1YR', 'STATE_2009_3YR', 'STATE_2014_5YR', 'STATE_2020_5YR', 'STATE_2008_1YR', 'STATE_2012_5YR', 'STATE_2018_5YR', 'STATE_2016_1YR', 'STATE_2018_1YR', 'STATE_2013_5YR', 'STATE_2007_3YR', 'STATE_2011_5YR', 'STATE_2010_3YR', 'STATE_2021_1YR', 'STATE_2011_1YR', 'STATE_2017_5YR', 'STATE_2015_5YR', 'STATE_2013_1YR', 'COUNTY_2013_5YR', 'COUNTY_2016_5YR', 'COUNTY_2020_5YR', 'COUNTY_2008_3YR', 'COUNTY_2010_5YR', 'COUNTY_2017_1YR', 'COUNTY_2019_1YR', 'COUNTY_2014_5YR', 'COUNTY_2007_1YR', 'COUNTY_2011_1YR', 'COUNTY_2012_3YR', 'COUNTY_2013_1YR', 'COUNTY_2015_1YR', 'COUNTY_2009_1YR', 'COUNTY_2011_5YR', 'COUNTY_2015_5YR', 'COUNTY_2017_5YR', 'COUNTY_2018_1YR', 'COUNTY_2014_1YR', 'COUNTY_2021_1YR', 'COUNTY_2019_5YR', 'COUNTY_2007_3YR', 'COUNTY_2009_3YR', 'COUNTY_2018_5YR', 'COUNTY_2016_1YR', 'COUNTY_2010_3YR', 'COUNTY_2012_5YR', 'COUNTY_2013_3YR', 'COUNTY_2008_1YR', 'COUNTY_2013_5YR', 'PLACE_2011_3YR', 'PLACE_2018_1YR', 'PLACE_2012_5YR', 'PLACE_2009_1YR', 'PLACE_2017_5YR', 'PLACE_2014_5YR', 'PLACE_2010_5YR', 'PLACE_2015_5YR', 'PLACE_2007_3YR', 'PLACE_2012_3YR', 'PLACE_2021_1YR', 'PLACE_2013_3YR', 'PLACE_2007_1YR', 'PLACE_2019_5YR', 'PLACE_2010_3YR', 'PLACE_2013_1YR', 'PLACE_2020_5YR', 'PLACE_2009_3YR', 'PLACE_2008_3YR', 'PLACE_2013_5YR', 'PLACE_2017_1YR', 'PLACE_2019_1YR', 'PLACE_2014_1YR', 'PLACE_2011_5YR', 'PLACE_2016_5YR', 'PLACE_2008_1YR', 'PLACE_2016_1YR', 'PLACE_2015_1YR', 'PLACE_2012_1YR', 'PLACE_2011_3YR', 'SCHOOLDISTRICTUNIFIED_2018_1YR', 'SCHOOLDISTRICTUNIFIED_2020_5YR', 'SCHOOLDISTRICTUNIFIED_2014_1YR', 'SCHOOLDISTRICTUNIFIED_2017_5YR', 'SCHOOLDISTRICTUNIFIED_2019_1YR', 'SCHOOLDISTRICTUNIFIED_2019_5YR', 'SCHOOLDISTRICTUNIFIED_2018_5YR', 'SCHOOLDISTRICTUNIFIED_2015_1YR', 'SCHOOLDISTRICTUNIFIED_2016_1YR', 'SCHOOLDISTRICTUNIFIED_2017_1YR', 'SCHOOLDISTRICTUNIFIED_2014_5YR', 'SCHOOLDISTRICTUNIFIED_2016_5YR', 'SCHOOLDISTRICTUNIFIED_2015_5YR', 'SCHOOLDISTRICTUNIFIED_2021_1YR', 'SCHOOLDISTRICTUNIFIED_2018_1YR', 'PUMA_2008_3YR', 'PUMA_2010_5YR', 'PUMA_2012_1YR', 'PUMA_2021_1YR', 'PUMA_2018_1YR', 'PUMA_2013_3YR', 'PUMA_2010_1YR', 'PUMA_2015_5YR', 'PUMA_2017_5YR', 'PUMA_2012_5YR', 'PUMA_2009_1YR', 'PUMA_2010_3YR', 'PUMA_2013_1YR', 'PUMA_2019_1YR', 'PUMA_2019_5YR', 'PUMA_2012_3YR', 'PUMA_2011_5YR', 'PUMA_2011_1YR', 'PUMA_2011_3YR', 'PUMA_2014_5YR', 'PUMA_2015_1YR', 'PUMA_2007_3YR', 'PUMA_2008_1YR', 'PUMA_2009_3YR', 'PUMA_2007_1YR', 'PUMA_2017_1YR', 'PUMA_2014_1YR', 'PUMA_2016_5YR', 'PUMA_2018_5YR', 'PUMA_2013_5YR', 'PUMA_2016_1YR', 'PUMA_2008_3YR', 'ZCTA_2019_5YR', 'ZIP_CODES_2016_5YR', 'SCHOOLDISTRICTELEMENTARY_2021_1YR', 'SCHOOLDISTRICTELEMENTARY_2016_1YR', 'SCHOOLDISTRICTELEMENTARY_2017_5YR', 'SCHOOLDISTRICTELEMENTARY_2016_5YR', 'SCHOOLDISTRICTELEMENTARY_2015_5YR', 'SCHOOLDISTRICTELEMENTARY_2018_5YR', 'SCHOOLDISTRICTELEMENTARY_2019_1YR', 'SCHOOLDISTRICTELEMENTARY_2018_1YR', 'SCHOOLDISTRICTELEMENTARY_2020_5YR', 'SCHOOLDISTRICTELEMENTARY_2014_1YR', 'SCHOOLDISTRICTELEMENTARY_2014_5YR', 'SCHOOLDISTRICTELEMENTARY_2019_5YR', 'SCHOOLDISTRICTELEMENTARY_2017_1YR', 'SCHOOLDISTRICTELEMENTARY_2021_1YR', 'SCHOOLDISTRICTSECONDARY_2017_1YR', 'SCHOOLDISTRICTSECONDARY_2017_5YR', 'SCHOOLDISTRICTSECONDARY_2019_5YR', 'SCHOOLDISTRICTSECONDARY_2015_5YR', 'SCHOOLDISTRICTSECONDARY_2018_1YR', 'SCHOOLDISTRICTSECONDARY_2019_1YR', 'SCHOOLDISTRICTSECONDARY_2015_1YR', 'SCHOOLDISTRICTSECONDARY_2020_5YR', 'SCHOOLDISTRICTSECONDARY_2018_5YR', 'SCHOOLDISTRICTSECONDARY_2021_1YR', 'SCHOOLDISTRICTSECONDARY_2016_1YR', 'SCHOOLDISTRICTSECONDARY_2016_5YR', 'SCHOOLDISTRICTSECONDARY_2017_1YR', 'ZCTA5_2014_5YR', 'ZIP_CODES_2015_5YR', 'ZCTA5_2015_5YR', 'BLOCKGROUP_2015_5YR', 'BLOCKGROUP_2018_5YR', 'BLOCKGROUP_2017_5YR', 'ZIP_CODES_2013_5YR', 'ZIP_CODES_2011_5YR', 'ZIP_CODES_2012_5YR', 'ZIP_CODES_2017_5YR', 'ZCTA5_2013_5YR', 'ZIP_CODES_2018_5YR', 'ZCTA5_2017_5YR', 'ZCTA5_2018_5YR', 'BLOCKGROUP_2012_5YR', 'ZCTA5_2012_5YR', 'ZCTA_2020_5YR', 'ZIP_CODES_2014_5YR'], 'GEO_US_BOUNDARIES': ['STATES'], 'CYCLISTIC': ['STATE_FIPS']}}
+
+Task: Find the top 3 states with the smallest adjusted non-labor force population using 2017 ACS tract-level data. Calculate the adjusted non-labor force population as (unemployed_pop + not_in_labor_force - group_quarters), clamping any negative values to zero. For each of these states, display the state abbreviation, the total median income change between 2015 and 2018 across all tracts, the total adjusted non-labor force population, and the average population-adjusted proportion (calculated as the ratio of adjusted non-labor force to total population at the tract level). Join tract data to states using FIPS code prefixes, exclude any tracts with null income differences, and sort results by the adjusted non-labor force population in ascending order.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'CENSUS_BUREAU_ACS_2': {'CENSUS_BUREAU_ACS': ['BLOCKGROUP_2010_5YR', 'CBSA_2007_1YR', 'CBSA_2015_5YR', 'CBSA_2012_5YR', 'CBSA_2008_1YR', 'CBSA_2011_5YR', 'CBSA_2018_1YR', 'CBSA_2018_5YR', 'CBSA_2015_1YR', 'CBSA_2007_3YR', 'CBSA_2010_1YR', 'CBSA_2010_3YR', 'CBSA_2011_1YR', 'CBSA_2013_3YR', 'CBSA_2014_1YR', 'CBSA_2014_5YR', 'CBSA_2016_5YR', 'CBSA_2013_1YR', 'CBSA_2009_1YR', 'CBSA_2009_3YR', 'CBSA_2011_3YR', 'CBSA_2012_3YR', 'CBSA_2016_1YR', 'CBSA_2017_1YR', 'CBSA_2019_5YR', 'CBSA_2020_5YR', 'CBSA_2021_1YR', 'CBSA_2008_3YR', 'CBSA_2007_1YR', 'CENSUSTRACT_2011_5YR', 'CENSUSTRACT_2016_5YR', 'CENSUSTRACT_2010_5YR', 'CENSUSTRACT_2012_5YR', 'CENSUSTRACT_2013_5YR', 'CENSUSTRACT_2014_5YR', 'CENSUSTRACT_2020_5YR', 'CENSUSTRACT_2017_5YR', 'CENSUSTRACT_2015_5YR', 'CENSUSTRACT_2018_5YR', 'CENSUSTRACT_2019_5YR', 'CENSUSTRACT_2011_5YR', 'CONGRESSIONALDISTRICT_2010_5YR', 'CONGRESSIONALDISTRICT_2013_3YR', 'CONGRESSIONALDISTRICT_2010_3YR', 'CONGRESSIONALDISTRICT_2012_1YR', 'CONGRESSIONALDISTRICT_2016_5YR', 'CONGRESSIONALDISTRICT_2019_1YR', 'CONGRESSIONALDISTRICT_2008_3YR', 'CONGRESSIONALDISTRICT_2011_3YR', 'CONGRESSIONALDISTRICT_2015_1YR', 'CONGRESSIONALDISTRICT_2017_1YR', 'CONGRESSIONALDISTRICT_2018_1YR', 'CONGRESSIONALDISTRICT_2019_5YR', 'CONGRESSIONALDISTRICT_2020_5YR', 'CONGRESSIONALDISTRICT_2009_1YR', 'CONGRESSIONALDISTRICT_2007_1YR', 'CONGRESSIONALDISTRICT_2011_5YR', 'CONGRESSIONALDISTRICT_2014_1YR', 'CONGRESSIONALDISTRICT_2015_5YR', 'CONGRESSIONALDISTRICT_2013_5YR', 'CONGRESSIONALDISTRICT_2012_5YR', 'CONGRESSIONALDISTRICT_2013_1YR', 'CONGRESSIONALDISTRICT_2014_5YR', 'CONGRESSIONALDISTRICT_2016_1YR', 'CONGRESSIONALDISTRICT_2017_5YR', 'CONGRESSIONALDISTRICT_2018_5YR', 'CONGRESSIONALDISTRICT_2021_1YR', 'CONGRESSIONALDISTRICT_2011_1YR', 'CONGRESSIONALDISTRICT_2010_5YR', 'STATE_2013_1YR', 'STATE_2014_1YR', 'STATE_2016_5YR', 'STATE_2019_1YR', 'STATE_2017_1YR', 'STATE_2019_5YR', 'STATE_2007_1YR', 'STATE_2008_3YR', 'STATE_2011_3YR', 'STATE_2012_1YR', 'STATE_2015_1YR', 'STATE_2009_1YR', 'STATE_2009_3YR', 'STATE_2014_5YR', 'STATE_2020_5YR', 'STATE_2008_1YR', 'STATE_2012_5YR', 'STATE_2018_5YR', 'STATE_2016_1YR', 'STATE_2018_1YR', 'STATE_2013_5YR', 'STATE_2007_3YR', 'STATE_2011_5YR', 'STATE_2010_3YR', 'STATE_2021_1YR', 'STATE_2011_1YR', 'STATE_2017_5YR', 'STATE_2015_5YR', 'STATE_2013_1YR', 'COUNTY_2013_5YR', 'COUNTY_2016_5YR', 'COUNTY_2020_5YR', 'COUNTY_2008_3YR', 'COUNTY_2010_5YR', 'COUNTY_2017_1YR', 'COUNTY_2019_1YR', 'COUNTY_2014_5YR', 'COUNTY_2007_1YR', 'COUNTY_2011_1YR', 'COUNTY_2012_3YR', 'COUNTY_2013_1YR', 'COUNTY_2015_1YR', 'COUNTY_2009_1YR', 'COUNTY_2011_5YR', 'COUNTY_2015_5YR', 'COUNTY_2017_5YR', 'COUNTY_2018_1YR', 'COUNTY_2014_1YR', 'COUNTY_2021_1YR', 'COUNTY_2019_5YR', 'COUNTY_2007_3YR', 'COUNTY_2009_3YR', 'COUNTY_2018_5YR', 'COUNTY_2016_1YR', 'COUNTY_2010_3YR', 'COUNTY_2012_5YR', 'COUNTY_2013_3YR', 'COUNTY_2008_1YR', 'COUNTY_2013_5YR', 'PLACE_2011_3YR', 'PLACE_2018_1YR', 'PLACE_2012_5YR', 'PLACE_2009_1YR', 'PLACE_2017_5YR', 'PLACE_2014_5YR', 'PLACE_2010_5YR', 'PLACE_2015_5YR', 'PLACE_2007_3YR', 'PLACE_2012_3YR', 'PLACE_2021_1YR', 'PLACE_2013_3YR', 'PLACE_2007_1YR', 'PLACE_2019_5YR', 'PLACE_2010_3YR', 'PLACE_2013_1YR', 'PLACE_2020_5YR', 'PLACE_2009_3YR', 'PLACE_2008_3YR', 'PLACE_2013_5YR', 'PLACE_2017_1YR', 'PLACE_2019_1YR', 'PLACE_2014_1YR', 'PLACE_2011_5YR', 'PLACE_2016_5YR', 'PLACE_2008_1YR', 'PLACE_2016_1YR', 'PLACE_2015_1YR', 'PLACE_2012_1YR', 'PLACE_2011_3YR', 'SCHOOLDISTRICTUNIFIED_2018_1YR', 'SCHOOLDISTRICTUNIFIED_2020_5YR', 'SCHOOLDISTRICTUNIFIED_2014_1YR', 'SCHOOLDISTRICTUNIFIED_2017_5YR', 'SCHOOLDISTRICTUNIFIED_2019_1YR', 'SCHOOLDISTRICTUNIFIED_2019_5YR', 'SCHOOLDISTRICTUNIFIED_2018_5YR', 'SCHOOLDISTRICTUNIFIED_2015_1YR', 'SCHOOLDISTRICTUNIFIED_2016_1YR', 'SCHOOLDISTRICTUNIFIED_2017_1YR', 'SCHOOLDISTRICTUNIFIED_2014_5YR', 'SCHOOLDISTRICTUNIFIED_2016_5YR', 'SCHOOLDISTRICTUNIFIED_2015_5YR', 'SCHOOLDISTRICTUNIFIED_2021_1YR', 'SCHOOLDISTRICTUNIFIED_2018_1YR', 'PUMA_2008_3YR', 'PUMA_2010_5YR', 'PUMA_2012_1YR', 'PUMA_2021_1YR', 'PUMA_2018_1YR', 'PUMA_2013_3YR', 'PUMA_2010_1YR', 'PUMA_2015_5YR', 'PUMA_2017_5YR', 'PUMA_2012_5YR', 'PUMA_2009_1YR', 'PUMA_2010_3YR', 'PUMA_2013_1YR', 'PUMA_2019_1YR', 'PUMA_2019_5YR', 'PUMA_2012_3YR', 'PUMA_2011_5YR', 'PUMA_2011_1YR', 'PUMA_2011_3YR', 'PUMA_2014_5YR', 'PUMA_2015_1YR', 'PUMA_2007_3YR', 'PUMA_2008_1YR', 'PUMA_2009_3YR', 'PUMA_2007_1YR', 'PUMA_2017_1YR', 'PUMA_2014_1YR', 'PUMA_2016_5YR', 'PUMA_2018_5YR', 'PUMA_2013_5YR', 'PUMA_2016_1YR', 'PUMA_2008_3YR', 'ZCTA_2019_5YR', 'ZIP_CODES_2016_5YR', 'SCHOOLDISTRICTELEMENTARY_2021_1YR', 'SCHOOLDISTRICTELEMENTARY_2016_1YR', 'SCHOOLDISTRICTELEMENTARY_2017_5YR', 'SCHOOLDISTRICTELEMENTARY_2016_5YR', 'SCHOOLDISTRICTELEMENTARY_2015_5YR', 'SCHOOLDISTRICTELEMENTARY_2018_5YR', 'SCHOOLDISTRICTELEMENTARY_2019_1YR', 'SCHOOLDISTRICTELEMENTARY_2018_1YR', 'SCHOOLDISTRICTELEMENTARY_2020_5YR', 'SCHOOLDISTRICTELEMENTARY_2014_1YR', 'SCHOOLDISTRICTELEMENTARY_2014_5YR', 'SCHOOLDISTRICTELEMENTARY_2019_5YR', 'SCHOOLDISTRICTELEMENTARY_2017_1YR', 'SCHOOLDISTRICTELEMENTARY_2021_1YR', 'SCHOOLDISTRICTSECONDARY_2017_1YR', 'SCHOOLDISTRICTSECONDARY_2017_5YR', 'SCHOOLDISTRICTSECONDARY_2019_5YR', 'SCHOOLDISTRICTSECONDARY_2015_5YR', 'SCHOOLDISTRICTSECONDARY_2018_1YR', 'SCHOOLDISTRICTSECONDARY_2019_1YR', 'SCHOOLDISTRICTSECONDARY_2015_1YR', 'SCHOOLDISTRICTSECONDARY_2020_5YR', 'SCHOOLDISTRICTSECONDARY_2018_5YR', 'SCHOOLDISTRICTSECONDARY_2021_1YR', 'SCHOOLDISTRICTSECONDARY_2016_1YR', 'SCHOOLDISTRICTSECONDARY_2016_5YR', 'SCHOOLDISTRICTSECONDARY_2017_1YR', 'ZCTA5_2014_5YR', 'ZIP_CODES_2015_5YR', 'ZCTA5_2015_5YR', 'BLOCKGROUP_2015_5YR', 'BLOCKGROUP_2018_5YR', 'BLOCKGROUP_2017_5YR', 'ZIP_CODES_2013_5YR', 'ZIP_CODES_2011_5YR', 'ZIP_CODES_2012_5YR', 'ZIP_CODES_2017_5YR', 'ZCTA5_2013_5YR', 'ZIP_CODES_2018_5YR', 'ZCTA5_2017_5YR', 'ZCTA5_2018_5YR', 'BLOCKGROUP_2012_5YR', 'ZCTA5_2012_5YR', 'ZCTA_2020_5YR', 'ZIP_CODES_2014_5YR'], 'GEO_US_BOUNDARIES': ['STATES'], 'CYCLISTIC': ['STATE_FIPS']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:02:22 - Thread-973 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH tract_metrics AS (
+    /*--------------------------------------------------------------------
+      1.  2017 tract-level metrics
+          – adjusted non-labor-force population
+          – population–adjusted proportion
+    --------------------------------------------------------------------*/
+    SELECT
+        t17."geo_id",
+        SUBSTR(t17."geo_id",1,2)                                       AS state_fips,
+        /* clamp negative values to zero */
+        GREATEST(
+            0,
+            COALESCE(t17."unemployed_pop",0)
+          + COALESCE(t17."not_in_labor_force",0)
+          - COALESCE(t17."group_quarters",0)
+        )                                                              AS adjusted_nlf,
+        t17."total_pop"                                                AS total_pop,
+        CASE 
+            WHEN t17."total_pop" > 0 THEN 
+                 GREATEST(
+                     0,
+                     COALESCE(t17."unemployed_pop",0)
+                   + COALESCE(t17."not_in_labor_force",0)
+                   - COALESCE(t17."group_quarters",0)
+                 ) / t17."total_pop"
+        END                                                            AS adj_prop
+    FROM CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2017_5YR"  t17
+), income_change AS (
+    /*--------------------------------------------------------------------
+      2.  Median-income change per tract between 2015 and 2018
+          (tracts with   NULL  income in either year are excluded)
+    --------------------------------------------------------------------*/
+    SELECT
+        t18."geo_id",
+        ( t18."median_income" - t15."median_income" ) AS inc_diff
+    FROM CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2018_5YR"  t18
+    JOIN CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2015_5YR"  t15
+          ON t18."geo_id" = t15."geo_id"
+    WHERE t18."median_income" IS NOT NULL
+      AND t15."median_income" IS NOT NULL
+), combined AS (
+    /*--------------------------------------------------------------------
+      3.  Merge 2017 tract metrics with income change, keep only
+          tracts that have non-NULL income differences
+    --------------------------------------------------------------------*/
+    SELECT
+        m.state_fips,
+        m.adjusted_nlf,
+        m.total_pop,
+        m.adj_prop,
+        ic.inc_diff
+    FROM tract_metrics m
+    JOIN income_change ic
+          ON m."geo_id" = ic."geo_id"
+)
+SELECT
+    s."state"                                          AS state_abbreviation,
+    ROUND( SUM(c.inc_diff)              , 4 )          AS total_median_income_change,
+    ROUND( SUM(c.adjusted_nlf)          , 4 )          AS total_adjusted_non_labor_force,
+    ROUND( AVG(c.adj_prop)              , 4 )          AS avg_population_adjusted_proportion
+FROM combined c
+JOIN CENSUS_BUREAU_ACS_2.GEO_US_BOUNDARIES."STATES" s
+      ON c.state_fips = s.state_fips_code
+GROUP BY s."state"
+ORDER BY total_adjusted_non_labor_force ASC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:02:25 - Thread-973 (execute) - INFO - itercount: 1
+2025-11-14 23:02:25 - Thread-973 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##000904 (42000): SQL compilation error: error line 63 at position 24\ninvalid identifier 'S.STATE_FIPS_CODE'"}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:02:37 - Thread-973 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH tract_metrics AS (
+    /* 1. 2017 tract-level adjusted non-labor-force metrics */
+    SELECT
+        t17."geo_id",
+        SUBSTR(t17."geo_id", 1, 2) AS state_fips,
+        /* Adjusted non-labor-force population, clamped at zero */
+        GREATEST(
+            0,
+            COALESCE(t17."unemployed_pop", 0)
+          + COALESCE(t17."not_in_labor_force", 0)
+          - COALESCE(t17."group_quarters", 0)
+        )                                            AS adjusted_nlf,
+        t17."total_pop",
+        CASE
+            WHEN t17."total_pop" > 0 THEN
+                 GREATEST(
+                     0,
+                     COALESCE(t17."unemployed_pop", 0)
+                   + COALESCE(t17."not_in_labor_force", 0)
+                   - COALESCE(t17."group_quarters", 0)
+                 ) / t17."total_pop"
+        END                                          AS adj_prop
+    FROM CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2017_5YR" AS t17
+), income_change AS (
+    /* 2. Median-income change between 2015 and 2018 per tract */
+    SELECT
+        t18."geo_id",
+        (t18."median_income" - t15."median_income") AS inc_diff
+    FROM CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2018_5YR" AS t18
+    JOIN CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2015_5YR" AS t15
+      ON t18."geo_id" = t15."geo_id"
+    WHERE t18."median_income" IS NOT NULL
+      AND t15."median_income" IS NOT NULL
+), combined AS (
+    /* 3. Join metrics with income change, keep valid income diffs */
+    SELECT
+        tm.state_fips,
+        tm.adjusted_nlf,
+        tm.total_pop,
+        tm.adj_prop,
+        ic.inc_diff
+    FROM tract_metrics tm
+    JOIN income_change ic
+      ON tm."geo_id" = ic."geo_id"
+)
+SELECT
+    s."state"                                           AS "state_abbreviation",
+    ROUND(SUM(c.inc_diff), 4)                           AS "total_median_income_change",
+    ROUND(SUM(c.adjusted_nlf), 4)                       AS "total_adjusted_non_labor_force",
+    ROUND(AVG(c.adj_prop), 4)                           AS "avg_population_adjusted_proportion"
+FROM combined AS c
+JOIN CENSUS_BUREAU_ACS_2.GEO_US_BOUNDARIES."STATES" AS s
+  ON c.state_fips = s."state_fips_code"
+GROUP BY s."state"
+ORDER BY total_adjusted_non_labor_force ASC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:02:37 - Thread-973 (execute) - INFO - itercount: 2
+2025-11-14 23:02:37 - Thread-973 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##000904 (42000): SQL compilation error: error line 39 at position 8\ninvalid identifier 'TM.TOTAL_POP'"}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:02:57 - Thread-973 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH tract_metrics AS (
+    /* 1. 2017 tract-level adjusted non-labor-force metrics */
+    SELECT
+        t17."geo_id"                                                         AS GEO_ID,
+        SUBSTR(t17."geo_id", 1, 2)                                           AS STATE_FIPS,
+        /* adjusted non-labor-force population (clamped at zero) */
+        GREATEST(
+            0,
+            COALESCE(t17."unemployed_pop", 0)
+          + COALESCE(t17."not_in_labor_force", 0)
+          - COALESCE(t17."group_quarters", 0)
+        )                                                                    AS ADJUSTED_NLF,
+        t17."total_pop"                                                      AS TOTAL_POP,
+        CASE
+            WHEN t17."total_pop" > 0 THEN
+                 GREATEST(
+                     0,
+                     COALESCE(t17."unemployed_pop", 0)
+                   + COALESCE(t17."not_in_labor_force", 0)
+                   - COALESCE(t17."group_quarters", 0)
+                 ) / t17."total_pop"
+        END                                                                  AS ADJ_PROP
+    FROM CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2017_5YR" AS t17
+), income_change AS (
+    /* 2. Median-income change between 2015 and 2018 per tract */
+    SELECT
+        t18."geo_id"                                                         AS GEO_ID,
+        (t18."median_income" - t15."median_income")                          AS INC_DIFF
+    FROM CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2018_5YR" AS t18
+    JOIN CENSUS_BUREAU_ACS_2.CENSUS_BUREAU_ACS."CENSUSTRACT_2015_5YR" AS t15
+      ON t18."geo_id" = t15."geo_id"
+    WHERE t18."median_income" IS NOT NULL
+      AND t15."median_income" IS NOT NULL
+), combined AS (
+    /* 3. Merge metrics with income change */
+    SELECT
+        tm.STATE_FIPS,
+        tm.ADJUSTED_NLF,
+        tm.TOTAL_POP,
+        tm.ADJ_PROP,
+        ic.INC_DIFF
+    FROM tract_metrics tm
+    JOIN income_change ic
+      ON tm.GEO_ID = ic.GEO_ID
+)
+SELECT
+    s."state"                                            AS STATE_ABBREVIATION,
+    ROUND(SUM(c.INC_DIFF), 4)                            AS TOTAL_MEDIAN_INCOME_CHANGE,
+    ROUND(SUM(c.ADJUSTED_NLF), 4)                        AS TOTAL_ADJUSTED_NON_LABOR_FORCE,
+    ROUND(AVG(c.ADJ_PROP), 4)                            AS AVG_POPULATION_ADJUSTED_PROPORTION
+FROM combined c
+JOIN CENSUS_BUREAU_ACS_2.GEO_US_BOUNDARIES."STATES" AS s
+  ON c.STATE_FIPS = s."state_fips_code"
+GROUP BY s."state"
+ORDER BY TOTAL_ADJUSTED_NON_LABOR_FORCE ASC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:05:21 - Thread-973 (execute) - INFO - Total iteration counts: 2

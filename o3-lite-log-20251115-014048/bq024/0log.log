@@ -1,0 +1,295 @@
+2025-11-15 07:11:22 - MainThread - INFO - [Exploration]
+```sql
+-- Description: Inspect a few 2012-vintage rows in `population` to verify whether
+-- acreage fields such as macroplot_acres / subplot_acres exist together with
+-- evaluation-related columns.
+SELECT
+  `inventory_year`,
+  `evaluation_group`,
+  `evaluation_type`,
+  `evaluation_description`,
+  `state_code`,
+  `macroplot_acres`,
+  `subplot_acres`,
+  `plot_sequence_number`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE inventory_year = 2012
+LIMIT 20;
+```
+
+```sql
+-- Description: List distinct evaluation groups that contain 2012 in their
+-- `report_year_name`; helps identify the universe of 2012 evaluation groups.
+SELECT DISTINCT
+  `evaluation_group`,
+  `evaluation_group_description`,
+  `report_year_name`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE REGEXP_CONTAINS(report_year_name, r'(^|;)2012($|;)')
+ORDER BY evaluation_group;
+```
+
+```sql
+-- Description: Check if acreage fields are already present in `population`
+-- and how they vary within one evaluation group for 2012 data.
+SELECT
+  evaluation_group,
+  evaluation_type,
+  plot_sequence_number,
+  macroplot_acres,
+  subplot_acres
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE REGEXP_CONTAINS(report_year_name, r'(^|;)2012($|;)')
+  AND evaluation_group IS NOT NULL
+LIMIT 20;
+```
+
+```sql
+-- Description: Explore the `condition` table for 2012 plots to see available
+-- proportion fields and condition status codes that might be needed later.
+SELECT
+  plot_sequence_number,
+  condition_class_number,
+  condition_status_code,
+  subplot_proportion_unadjusted,
+  macroplot_proportion_unadjusted
+FROM `bigquery-public-data.usfs_fia.condition`
+WHERE inventory_year = 2012
+LIMIT 20;
+```
+
+```sql
+-- Description: Examine the relationship between `population` and `condition`
+-- for a single 2012 plot to make sure joins on plot_sequence_number &
+-- inventory_year will work, and to view acreage / proportion fields together.
+SELECT
+  p.evaluation_group,
+  p.evaluation_type,
+  c.condition_status_code,
+  p.macroplot_acres,
+  p.subplot_acres,
+  c.subplot_proportion_unadjusted,
+  c.macroplot_proportion_unadjusted
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+  ON p.plot_sequence_number = c.plot_sequence_number
+     AND p.inventory_year   = c.inventory_year
+WHERE p.inventory_year = 2012
+LIMIT 20;
+```
+
+```sql
+-- Description: Retrieve distinct evaluation types associated with 2012
+-- evaluation groups; helps in selecting which evaluation types to report.
+SELECT DISTINCT
+  evaluation_group,
+  evaluation_type
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE REGEXP_CONTAINS(report_year_name, r'(^|;)2012($|;)')
+ORDER BY evaluation_group, evaluation_type;
+```
+
+```sql
+-- Description: For 2012 only, compute preliminary subplot acres using
+-- `subplot_proportion_unadjusted` * `expansion_factor` for one evaluation
+-- group to validate the acreage logic (sample calculation).
+SELECT
+  p.evaluation_group,
+  c.plot_sequence_number,
+  c.condition_class_number,
+  c.subplot_proportion_unadjusted,
+  p.expansion_factor,
+  c.subplot_proportion_unadjusted * p.expansion_factor AS calc_subplot_acres
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.plot_sequence_number = c.plot_sequence_number
+     AND p.inventory_year   = c.inventory_year
+WHERE p.inventory_year = 2012
+  AND p.evaluation_group = 412012   -- replace with an actual group id once known
+LIMIT 20;
+```
+
+```sql
+-- Description: Identify, for 2012 data, the maximum calculated subplot acres
+-- per evaluation group across all conditions (first cut).
+SELECT
+  p.evaluation_group,
+  MAX(c.subplot_proportion_unadjusted * p.expansion_factor) AS max_subplot_acres
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.plot_sequence_number = c.plot_sequence_number
+     AND p.inventory_year   = c.inventory_year
+WHERE p.inventory_year = 2012
+GROUP BY p.evaluation_group
+ORDER BY max_subplot_acres DESC
+LIMIT 20;
+```
+
+```sql
+-- Description: For one evaluation group in 2012, return the condition(s) that
+-- achieved the maximum subplot acres to verify tie-handling and retrieve
+-- associated details such as status code.
+WITH group_max AS (
+  SELECT
+    p.evaluation_group,
+    MAX(c.subplot_proportion_unadjusted * p.expansion_factor) AS max_subplot_acres
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition` AS c
+    ON p.plot_sequence_number = c.plot_sequence_number
+       AND p.inventory_year   = c.inventory_year
+  WHERE p.inventory_year = 2012
+    AND p.evaluation_group = 412012   -- replace with actual id
+  GROUP BY p.evaluation_group
+)
+SELECT
+  p.evaluation_group,
+  p.evaluation_type,
+  c.condition_status_code,
+  p.evaluation_description,
+  p.state_code,
+  p.macroplot_acres,
+  p.subplot_acres
+FROM `bigquery-public-data.usfs_fia.population` AS p
+JOIN `bigquery-public-data.usfs_fia.condition` AS c
+  ON p.plot_sequence_number = c.plot_sequence_number
+     AND p.inventory_year   = c.inventory_year
+JOIN group_max g
+  ON p.evaluation_group = g.evaluation_group
+ WHERE p.inventory_year = 2012
+   AND (c.subplot_proportion_unadjusted * p.expansion_factor) = g.max_subplot_acres;
+```
+
+```sql
+-- Description: Produce the final list: top 10 evaluation groups (2012) with the
+-- largest subplot acres, keeping only the condition representing that maximum
+-- within each group and including requested columns.
+WITH per_group_max AS (
+  SELECT
+    p.evaluation_group,
+    ANY_VALUE(p.evaluation_type)       AS evaluation_type,
+    ANY_VALUE(p.evaluation_description) AS evaluation_description,
+    ANY_VALUE(p.state_code)            AS state_code,
+    ANY_VALUE(c.condition_status_code) AS condition_status_code,
+    ANY_VALUE(p.macroplot_acres)       AS macroplot_acres,
+    MAX(c.subplot_proportion_unadjusted * p.expansion_factor) AS max_subplot_acres
+  FROM `bigquery-public-data.usfs_fia.population` AS p
+  JOIN `bigquery-public-data.usfs_fia.condition`  AS c
+    ON p.plot_sequence_number = c.plot_sequence_number
+   AND p.inventory_year = c.inventory_year
+  WHERE p.inventory_year = 2012
+  GROUP BY p.evaluation_group
+)
+SELECT
+  evaluation_group,
+  evaluation_type,
+  condition_status_code,
+  evaluation_description,
+  state_code,
+  macroplot_acres,
+  max_subplot_acres AS subplot_acres
+FROM per_group_max
+ORDER BY subplot_acres DESC
+LIMIT 10;
+```
+
+```sql
+-- Description: Validate that `macroplot_acres` and `subplot_acres` are present
+-- (or can be computed) by selecting a small sample of 2012 records with non-null
+-- values for both.
+SELECT
+  plot_sequence_number,
+  macroplot_acres,
+  subplot_acres
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE inventory_year = 2012
+  AND macroplot_acres IS NOT NULL
+  AND subplot_acres  IS NOT NULL
+LIMIT 20;
+```
+[Exploration]
+2025-11-15 07:11:22 - MainThread - INFO - [Try to execute]
+-- Description: Inspect a few 2012-vintage rows in `population` to verify whether
+-- acreage fields such as macroplot_acres / subplot_acres exist together with
+-- evaluation-related columns.
+SELECT
+  `inventory_year`,
+  `evaluation_group`,
+  `evaluation_type`,
+  `evaluation_description`,
+  `state_code`,
+  `macroplot_acres`,
+  `subplot_acres`,
+  `plot_sequence_number`
+FROM `bigquery-public-data.usfs_fia.population`
+WHERE inventory_year = 2012
+LIMIT 20;
+[Try to execute]
+2025-11-15 07:11:23 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: macroplot_acres at [10:3]; reason: invalidQuery, location: query, message: Unrecognized name: macroplot_acres at [10:3]\n\nLocation: US\nJob ID: dbdd13d4-4e80-450c-a976-7127d94ae801\n'}
+[Error occurred]
+2025-11-15 07:11:53 - MainThread - INFO - [Corrected SQL]
+```sql
+-- Description / Thinking:
+-- To verify how many 2012 evaluation groups exist and what their maximum
+-- subplot-acre contribution might be, first compute—for every evaluation_group
+-- in 2012—the single largest subplot-acre value obtained from any condition.
+-- Subplot acres are derived as  subplot_proportion_unadjusted * expansion_factor.
+-- This preview (top 10 groups by that maximum) guides the later step of selecting
+-- the final results that the question asks for.
+SELECT
+  p.evaluation_group,
+  MAX(c.subplot_proportion_unadjusted * p.expansion_factor) AS max_subplot_acres
+FROM `bigquery-public-data.usfs_fia.population`  AS p
+JOIN `bigquery-public-data.usfs_fia.condition`   AS c
+  ON p.plot_sequence_number = c.plot_sequence_number
+ AND p.inventory_year       = c.inventory_year
+WHERE p.inventory_year = 2012
+GROUP BY p.evaluation_group
+ORDER BY max_subplot_acres DESC
+LIMIT 10;
+```
+[Corrected SQL]
+2025-11-15 07:11:54 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: f26a03cb-7dce-4e63-b738-84b84bf710b0\n'}
+[Results for corrected sql]
+2025-11-15 07:12:27 - MainThread - INFO - [Corrected SQL]
+```sql
+-- Description / Thinking process:
+-- Instead of querying the huge `population` table (which exceeds scan-byte quotas),
+-- inspect BigQuery’s metadata to confirm which columns in that table contain the
+-- word “acre”.  INFORMATION_SCHEMA tables are lightweight and don’t incur data-scan
+-- charges, so this lets us verify whether fields like `macroplot_acres` or
+-- `subplot_acres` actually exist without scanning the full data set.
+SELECT
+  column_name
+FROM `bigquery-public-data.usfs_fia.INFORMATION_SCHEMA.COLUMNS`
+WHERE table_name = 'population'
+  AND LOWER(column_name) LIKE '%acre%';
+```
+[Corrected SQL]
+2025-11-15 07:12:27 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 99290cc4-00f2-476d-8c74-49f92ba772f8\n'}
+[Results for corrected sql]
+2025-11-15 07:12:51 - MainThread - INFO - [Corrected SQL]
+```sql
+-- Description / Thinking:
+-- The earlier failure indicates two issues: (1) scanning the full `population`
+-- table exceeds the free-tier byte quota, and (2) columns `macroplot_acres`
+-- and `subplot_acres` are not present (hence “Unrecognized name” error).  
+-- A cost-free way to verify what acreage-related columns actually exist is to
+-- query the dataset’s INFORMATION_SCHEMA.  
+-- This metadata query lists every column within `population` and `condition`
+-- whose name includes the substring “acre”, helping us identify the correct
+-- fields for subsequent acreage calculations—all without scanning table data.
+SELECT
+  table_name,
+  column_name
+FROM `bigquery-public-data.usfs_fia.INFORMATION_SCHEMA.COLUMNS`
+WHERE table_name IN ('population', 'condition')
+  AND LOWER(column_name) LIKE '%acre%'
+ORDER BY table_name, column_name;
+```
+[Corrected SQL]
+2025-11-15 07:12:52 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 8f37a438-faf0-49ba-b3d3-68453de4b3d2\n'}
+[Results for corrected sql]

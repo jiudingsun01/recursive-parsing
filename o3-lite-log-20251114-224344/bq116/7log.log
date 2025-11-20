@@ -1,0 +1,467 @@
+2025-11-14 23:09:11 - Thread-1266 (execute) - INFO - itercount: 0
+2025-11-14 23:09:11 - Thread-1266 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.sec_quarterly_financials.rendering
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: report Type: INT64 Description: Represents the report grouping. The numeric value refers to the \"R file\" as computed by the renderer and posted on the EDGAR website. Note that in some situations the numbers skip.
+Column name: file_type Type: STRING Description: The type of interactive data file rendered on the EDGAR website, H = .htm file, X = .xml file. file_type: [rfile]
+Column name: menu_category Type: STRING Description: If available, one of the menu categories as computed by the renderer: C=Cover, S=Statements, N=Notes, P=Policies, T=Tables, D=Details, O=Other, and U=Uncategorized. menu_category: [menucat]
+Column name: shortname Type: STRING Description: The portion of the long name used in the renderer menu.
+Column name: longname Type: STRING Description: The space-normalized text of the XBRL link \"definition\" element content.
+Column name: roleuri Type: STRING Description: The XBRL \"roleuri\" of the role.
+Column name: parentroleuri Type: STRING Description: The XBRL roleuri of a role for which this role has a matching shortname prefix and a higher level menu category, as computed by the renderer.
+Column name: parentreport Type: INT64 Description: The value of the report field for the role where roleuri equals this parentroleuri.
+Column name: ultimate_parent_report Type: INT64 Description: The highest ancestor report reachable by following parentreport relationships. A note (menucat = N) is its own ultimate parent. ultimate_parent_report: [ultparentrpt]
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0001558370-18-000022', 'report': 85, 'file_type': 'H', 'menu_category': 'D', 'shortname': "STOCKHOLDERS' EQUITY", 'longname': "41503 - Disclosure - STOCKHOLDERS' EQUITY - Dividends (Details)", 'roleuri': 'http://www.lambweston.com/role/DisclosureStockholdersEquityDividendsDetails', 'parentroleuri': None, 'parentreport': None, 'ultimate_parent_report': None}, {'submission_number': '0001558370-18-000022', 'report': 86, 'file_type': 'H', 'menu_category': 'D', 'shortname': "STOCKHOLDERS' EQUITY", 'longname': "41504 - Disclosure - STOCKHOLDERS' EQUITY - Changes in AOCI (Details)", 'roleuri': 'http://www.lambweston.com/role/DisclosureStockholdersEquityChangesInAociDetails', 'parentroleuri': None, 'parentreport': None, 'ultimate_parent_report': None}, {'submission_number': '0001558370-18-000022', 'report': 87, 'file_type': 'H', 'menu_category': 'D', 'shortname': "STOCKHOLDERS' EQUITY", 'longname': "41505 - Disclosure - STOCKHOLDERS' EQUITY - AOCI - Settlement Gains on Pension and Post-retirement Benefits (Details)", 'roleuri': 'http://www.lambweston.com/role/DisclosureStockholdersEquityAociSettlementGainsOnPensionAndPostRetirementBenefitsDetails', 'parentroleuri': None, 'parentreport': None, 'ultimate_parent_report': None}, {'submission_number': '0001558370-18-000022', 'report': 88, 'file_type': 'H', 'menu_category': 'D', 'shortname': 'SEGMENTS', 'longname': '41601 - Disclosure - SEGMENTS - General Information (Details)', 'roleuri': 'http://www.lambweston.com/role/DisclosureSegmentsGeneralInformationDetails', 'parentroleuri': None, 'parentreport': None, 'ultimate_parent_report': None}, {'submission_number': '0001558370-18-000022', 'report': 89, 'file_type': 'H', 'menu_category': 'D', 'shortname': 'SEGMENTS', 'longname': '41602 - Disclosure - SEGMENTS - General Financial Information (Details)', 'roleuri': 'http://www.lambweston.com/role/DisclosureSegmentsGeneralFinancialInformationDetails', 'parentroleuri': None, 'parentreport': None, 'ultimate_parent_report': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.numbers
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: company_name Type: STRING Description: Name of registrant from the submission table. This corresponds to the name of the legal entity as recorded in EDGAR as of the filing date.
+Column name: measure_tag Type: STRING Description: The unique identifier (name) for a tag in a specific taxonomy release. measure_tag: [tag]
+Column name: version Type: STRING Description: For a standard tag, an identifier for the taxonomy; otherwise the accession number where the tag was defined.
+Column name: period_end_date Type: INT64 Description: The end date for the data value, rounded to the nearest month end. period_end_date: [ddate]
+Column name: number_of_quarters Type: INT64 Description: The count of the number of quarters represented by the data value, rounded to the nearest whole number. \"0\" indicates it is a point-in-time value. number_of_quarters: [qtrs]
+Column name: units Type: STRING Description: The unit of measure for the value. units: [uom]
+Column name: dimension_hash Type: STRING Description: The 32-byte hexadecimal key for the dimensional information in the DIM data set. dimension_hash: [dimh]
+Column name: iprx Type: INT64 Description: A positive integer to distinguish different reported facts that otherwise would have the same primary key. For most purposes, data with iprx greater than 1 are not needed. The priority for the fact based on higher precision, closeness of the end date to a month end, and closeness of the duration to a multiple of three months. See fields dcml, durp and datp below.
+Column name: value Type: FLOAT64 Description: The value. This is not scaled, it is as found in the Interactive Data file, but is rounded to four digits to the right of the decimal point.
+Column name: footnote Type: STRING Description: The plain text of any superscripted footnotes on the value, if any, as shown on the statement page, truncated to 512 characters.
+Column name: footnote_length Type: INT64 Description: Number of bytes in the plain text of the footnote prior to truncation; zero if no footnote. footnote_length: [footlen]
+Column name: num_dimensions Type: INT64 Description: Small integer representing the number of dimensions. Note that this value is a function of the dimension segments. num_dimensions: [dimn]
+Column name: coregistrant Type: STRING Description: If specified, indicates a specific co-registrant, the parent company, or other entity (e.g., guarantor). NULL indicates the consolidated entity. Note that this value is a function of the dimension segments. coregistrant: [coreg]
+Column name: duration_fraction Type: FLOAT64 Description: The difference between the reported fact duration and the quarter duration (qtrs), expressed as a fraction of 1. For example, a fact with duration of 120 days rounded to a 91-day quarter has a durp value of 29/91 = +0.3187. duration_fraction: [durp]
+Column name: date_fraction Type: FLOAT64 Description: The difference between the reported fact date and the month-end rounded date (ddate), expressed as a fraction of 1. For example, a fact reported for 29/Dec, with ddate rounded to 31/Dec, has a datp value of minus 2/31 = -0.0645. date_fraction: [datp]
+Column name: decimal Type: INT64 Description: The value of the fact \"decimals\" attribute, with INF represented by 32767. decimal: [dcml]
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0000002178-14-000010', 'company_name': 'ADAMS RESOURCES & ENERGY, INC.', 'measure_tag': 'ProvedUndevelopedReserveVolume', 'version': 'us-gaap/2012', 'period_end_date': 20111231, 'number_of_quarters': 0, 'units': 'bbl', 'dimension_hash': '0x4b6210c8bc381142cdb473ce4f0dfc49', 'iprx': 0, 'value': 15000.0, 'footnote': '', 'footnote_length': 0, 'num_dimensions': 1, 'coregistrant': '', 'duration_fraction': 0.0, 'date_fraction': 0.0, 'decimal': -3}, {'submission_number': '0000002178-14-000010', 'company_name': 'ADAMS RESOURCES & ENERGY, INC.', 'measure_tag': 'CapitalizedCostsOilAndGasProducingActivitiesGross', 'version': 'us-gaap/2012', 'period_end_date': 20131231, 'number_of_quarters': 0, 'units': 'USD', 'dimension_hash': '0x00000000', 'iprx': 0, 'value': 98947000.0, 'footnote': '', 'footnote_length': 0, 'num_dimensions': 0, 'coregistrant': '', 'duration_fraction': 0.0, 'date_fraction': 0.0, 'decimal': -3}, {'submission_number': '0000002178-14-000010', 'company_name': 'ADAMS RESOURCES & ENERGY, INC.', 'measure_tag': 'GainLossOnSaleOfDerivatives', 'version': 'us-gaap/2012', 'period_end_date': 20121231, 'number_of_quarters': 4, 'units': 'USD', 'dimension_hash': '0x58dd9928a5056b801614ab21a7bf0b19', 'iprx': 0, 'value': 1338000.0, 'footnote': '', 'footnote_length': 0, 'num_dimensions': 1, 'coregistrant': '', 'duration_fraction': 0.0, 'date_fraction': 0.0, 'decimal': -3}, {'submission_number': '0000002178-14-000010', 'company_name': 'ADAMS RESOURCES & ENERGY, INC.', 'measure_tag': 'MarketingPropertyAndEquipment', 'version': '0000002178-14-000010', 'period_end_date': 20131231, 'number_of_quarters': 0, 'units': 'USD', 'dimension_hash': '0x00000000', 'iprx': 0, 'value': 52996000.0, 'footnote': '', 'footnote_length': 0, 'num_dimensions': 0, 'coregistrant': '', 'duration_fraction': 0.0, 'date_fraction': 0.0, 'decimal': -3}, {'submission_number': '0000002178-14-000010', 'company_name': 'ADAMS RESOURCES & ENERGY, INC.', 'measure_tag': 'DeferredIncomeTaxesAndOtherLiabilitiesNoncurrent', 'version': 'us-gaap/2012', 'period_end_date': 20131231, 'number_of_quarters': 0, 'units': 'USD', 'dimension_hash': '0x00000000', 'iprx': 0, 'value': 18664000.0, 'footnote': '', 'footnote_length': 0, 'num_dimensions': 0, 'coregistrant': '', 'duration_fraction': 0.0, 'date_fraction': 0.0, 'decimal': -3}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.sic_codes
+Column name: sic_code Type: STRING
+Column name: ad_office Type: STRING
+Column name: industry_title Type: STRING
+Sample rows:
+[{'sic_code': '6399', 'ad_office': '1', 'industry_title': 'INSURANCE CARRIERS, NEC'}, {'sic_code': '2835', 'ad_office': '1', 'industry_title': 'IN VITRO & IN VIVO DIAGNOSTIC SUBSTANCES'}, {'sic_code': '6321', 'ad_office': '1', 'industry_title': 'ACCIDENT & HEALTH INSURANCE'}, {'sic_code': '6361', 'ad_office': '1', 'industry_title': 'TITLE INSURANCE'}, {'sic_code': '6311', 'ad_office': '1', 'industry_title': 'LIFE INSURANCE'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.presentation
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: report Type: INT64 Description: Represents the report grouping. The numeric value refers to the \"R file\" as computed by the renderer and posted on the EDGAR website. Note that in some situations the numbers skip.
+Column name: line Type: INT64 Description: Represents the tag's presentation line order for a given report. Together with the statement and report field, presentation location, order and grouping can be derived.
+Column name: statement Type: STRING Description: The financial statement location to which the value of the \"report\" field pertains. statement: [stmt]
+Column name: presented_parenthetically Type: BOOL Description: 1 indicates that the value was presented \"parenthetically\" instead of in fields within the financial statements. For example: Receivables (net of allowance for bad debts of USD 200 in 2012) USD 700 presented_parenthetically: [inpth]
+Column name: rfile Type: STRING Description: The type of interactive data file rendered on the EDGAR website, H = .htm file, X = .xml file.
+Column name: measure_tag Type: STRING Description: The tag chosen by the filer for this line item. measure_tag: [tag]
+Column name: version Type: STRING Description: The taxonomy identifier if the tag is a standard tag, otherwise adsh.
+Column name: preferred_role Type: STRING Description: The XBRL link \"role\" of the preferred label, using only the portion of the role URI after the last \"/\". preferred_role: [prole]
+Column name: preferred_label Type: STRING Description: The text presented on the line item, also known as a \"preferred\" label. preferred_label: [plabel]
+Column name: negating Type: BOOL Description: Flag to indicate whether the prole is treated as negating by the renderer.
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0001217160-19-000006', 'report': 1, 'line': 1, 'statement': 'CP', 'presented_parenthetically': False, 'rfile': None, 'measure_tag': 'EntityRegistrantName', 'version': 'dei/2014', 'preferred_role': 'label', 'preferred_label': 'Entity Registrant Name', 'negating': False}, {'submission_number': '0001558370-19-000568', 'report': 1, 'line': 1, 'statement': 'CP', 'presented_parenthetically': False, 'rfile': None, 'measure_tag': 'EntityRegistrantName', 'version': 'dei/2014', 'preferred_role': 'label', 'preferred_label': 'Entity Registrant Name', 'negating': False}, {'submission_number': '0001144204-19-011650', 'report': 1, 'line': 1, 'statement': 'CP', 'presented_parenthetically': False, 'rfile': None, 'measure_tag': 'EntityRegistrantName', 'version': 'dei/2014', 'preferred_role': 'label', 'preferred_label': 'Entity Registrant Name', 'negating': False}, {'submission_number': '0001511164-19-000012', 'report': 1, 'line': 1, 'statement': 'CP', 'presented_parenthetically': False, 'rfile': None, 'measure_tag': 'EntityRegistrantName', 'version': 'dei/2014', 'preferred_role': 'label', 'preferred_label': 'Entity Registrant Name', 'negating': False}, {'submission_number': '0001676852-19-000003', 'report': 1, 'line': 1, 'statement': 'CP', 'presented_parenthetically': False, 'rfile': None, 'measure_tag': 'EntityRegistrantName', 'version': 'dei/2014', 'preferred_role': 'label', 'preferred_label': 'Entity Registrant Name', 'negating': False}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.dimension
+Column name: segments_hash Type: STRING Description: MD5 hash of the segments field text. Although MD5 is unsuitable for cryptographic use, it is used here merely to limit the size of the primary key. segments_hash: [dimhash]
+Column name: segments Type: STRING Description: Concatenation of tag names representing the axis and members appearing in the XBRL segments. Tag names have their first characters \"Statement\", last 4 characters \"Axis\", and last 6 characters \"Member\" or \"Domain\" truncated where they appear. Namespaces and prefixes are ignored because EDGAR validation guarantees that the local-names are unique with a submission. Each dimension is represented as the pair \"{axis}={member};\" and the axes concatenated in lexical order. Example: \"LegalEntity=Xyz;Scenario=Restated;\" represents the XBRL segment with dimension LegalEntityAxis and member XyzMember, dimension StatementScenarioAxis and member RestatedMember.
+Column name: segment_truncation Type: BOOL Description: TRUE if the segments field would have been longer than 1024 characters had it not been truncated, else FALSE. segment_truncation: [segt]
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'segments_hash': '0x00000000', 'segments': None, 'segment_truncation': False}, {'segments_hash': '0x0cfab777bfb97c9c70428f4aa168335c', 'segments': 'PropertyPlantAndEquipmentByType=NonProducingOilAndGasProperties;', 'segment_truncation': False}, {'segments_hash': '0x0fbb52a9c45f6b71e15f9014faa85f56', 'segments': 'PropertyPlantAndEquipmentByType=SouthTexasProjectAcreage;', 'segment_truncation': False}, {'segments_hash': '0x133ed0334b7713ac9a34d0512f7d9f1a', 'segments': 'DerivativeInstrumentRisk=PutOption;', 'segment_truncation': False}, {'segments_hash': '0x1767e6cfc42e170f20b295eb0caaa6cc', 'segments': 'ConsolidationItems=OperatingSegments;BusinessSegments=AllOtherSegments;', 'segment_truncation': False}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.measure_tag
+Column name: measure_tag Type: STRING Description: The unique identifier (name) for a tag in a specific taxonomy release. measure_tag:[tag]
+Column name: version Type: STRING Description: For a standard tag, an identifier for the taxonomy; otherwise the accession number where the tag was defined.
+Column name: custom Type: BOOL Description: 1 if tag is custom (version=adsh), 0 if it is standard. Note: This flag is technically redundant with the version and adsh fields.
+Column name: abstract Type: BOOL Description: 1 if the tag is not used to represent a numeric fact.
+Column name: datatype Type: STRING Description: If abstract=1, then NULL, otherwise the data type (e.g., monetary) for the tag.
+Column name: i_or_d Type: STRING Description: If abstract=1, then NULL; otherwise, I if the value is a point in time, or D if the value is a duration. i_or_d: [iord]
+Column name: credit_or_debit Type: STRING Description: If datatype = monetary, then the tag's natural accounting balance from the perspective of the balance sheet or income statement (debit or credit); if not defined, then NULL. credit_or_debit: [crdr]
+Column name: tag_label Type: STRING Description: If a standard tag, then the label text provided by the taxonomy, otherwise the text provided by the filer. A tag which had neither would have a NULL value here. tag_label: [tlabel]
+Column name: doc Type: STRING Description: The detailed definition for the tag, truncated to 2048 characters. If a standard tag, then the text provided by the taxonomy, otherwise the text assigned by the filer. Some tags have neither, in which case this field is NULL.
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'measure_tag': 'InvestmentIdentifierLineItems', 'version': 'invest/2013', 'custom': False, 'abstract': True, 'datatype': None, 'i_or_d': None, 'credit_or_debit': None, 'tag_label': 'Investment Identifier [Line Items]', 'doc': 'Line items represent reporting concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table.'}, {'measure_tag': 'InvestmentIdentifierTable', 'version': 'invest/2013', 'custom': False, 'abstract': True, 'datatype': None, 'i_or_d': None, 'credit_or_debit': None, 'tag_label': 'Investment Identifier [Table]', 'doc': 'This table lists the identifiers for the investments. An investment may have more than one identifier. Each identifier is from an identifier scheme.'}, {'measure_tag': 'InvestmentLineItems', 'version': 'invest/2013', 'custom': False, 'abstract': True, 'datatype': None, 'i_or_d': None, 'credit_or_debit': None, 'tag_label': 'Investment [Line Items]', 'doc': 'Line items represent reporting concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table.'}, {'measure_tag': 'InvestmentMaturityDateRangeAbstract', 'version': 'invest/2013', 'custom': False, 'abstract': True, 'datatype': None, 'i_or_d': None, 'credit_or_debit': None, 'tag_label': 'Investment Maturity Date Range [Abstract]', 'doc': 'The maturity date range of the underlying investments reported on the Schedule of Investments.'}, {'measure_tag': 'InvestmentTable', 'version': 'invest/2013', 'custom': False, 'abstract': True, 'datatype': None, 'i_or_d': None, 'credit_or_debit': None, 'tag_label': 'Investment [Table]', 'doc': 'This table lists the investments. The line items identify information about the investment.'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.quick_summary
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: company_name Type: STRING Description: Name of registrant from the submission table. This corresponds to the name of the legal entity as recorded in EDGAR as of the filing date.
+Column name: measure_tag Type: STRING Description: The unique identifier (name) for a tag in a specific taxonomy release. measure_tag: [tag]
+Column name: period_end_date Type: STRING Description: The end date for the data value, rounded to the nearest month end. period_end_date: [ddate]
+Column name: value Type: FLOAT64 Description: The value. This is not scaled, it is as found in the Interactive Data file, but is rounded to four digits to the right of the decimal point.
+Column name: units Type: STRING Description: The unit of measure for the value. units: [uom]
+Column name: number_of_quarters Type: INT64 Description: The count of the number of quarters represented by the data value, rounded to the nearest whole number. \"0\" indicates it is a point-in-time value. number_of_quarters: [qtrs]
+Column name: version Type: STRING Description: For a standard tag, an identifier for the taxonomy; otherwise the accession number where the tag was defined.
+Column name: central_index_key Type: INT64 Description: Central Index Key (CIK). Ten digit number assigned by the Commission to each registrant that submits filings. central_index_key: [cik]
+Column name: ein Type: STRING Description: Employee Identification Number, 9 digit identification number assigned by the Internal Revenue Service to business entities operating in the United States.
+Column name: sic Type: STRING Description: Standard Industrial Classification (SIC). Four digit code assigned by the Commission as of the filing date, indicating the registrant's type of business.
+Column name: fiscal_year_end Type: STRING Description: Fiscal Year End Date. fiscal_year_end: [fye]
+Column name: form Type: STRING Description: The submission type of the registrant's filing.
+Column name: fiscal_year Type: INT64 Description: Fiscal Year Focus (as defined in EFM Ch. 6). fiscal_year: [fy]
+Column name: fiscal_period_focus Type: STRING Description: Fiscal Period Focus (as defined in EFM Ch. 6) within Fiscal Year. The 10-Q for the 1st, 2nd and 3rd quarters would have a fiscal period focus of Q1, Q2 (or H1), and Q3 (or M9) respectively, and a 10-K would have a fiscal period focus of FY. fiscal_period_focus: [fp]
+Column name: date_filed Type: INT64 Description: The date of the registrant's filing with the Commission. date_filed: [filed]
+Column name: date_accepted Type: TIMESTAMP Description: The acceptance date and time of the registrant's filing with the Commission. Filings accepted after 5:30pm EST are considered filed on the following business day. date_accepted: [accepted]
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0000019353-10-000063', 'company_name': 'CHARMING SHOPPES INC', 'measure_tag': 'AllowanceForDoubtfulAccountsReceivableCurrent', 'period_end_date': '20100131', 'value': 5345000.0, 'units': 'USD', 'number_of_quarters': 0, 'version': 'us-gaap/2009', 'central_index_key': 19353, 'ein': '231721355', 'sic': '5621', 'fiscal_year_end': '0131', 'form': '10-Q', 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101201, 'date_accepted': '2010-12-01 08:05:00+00:00'}, {'submission_number': '0000019353-10-000063', 'company_name': 'CHARMING SHOPPES INC', 'measure_tag': 'AllowanceForDoubtfulAccountsReceivableCurrent', 'period_end_date': '20101031', 'value': 1737000.0, 'units': 'USD', 'number_of_quarters': 0, 'version': 'us-gaap/2009', 'central_index_key': 19353, 'ein': '231721355', 'sic': '5621', 'fiscal_year_end': '0131', 'form': '10-Q', 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101201, 'date_accepted': '2010-12-01 08:05:00+00:00'}, {'submission_number': '0000019353-10-000063', 'company_name': 'CHARMING SHOPPES INC', 'measure_tag': 'CommonStockParOrStatedValuePerShare', 'period_end_date': '20100131', 'value': 0.1, 'units': 'USD', 'number_of_quarters': 0, 'version': 'us-gaap/2009', 'central_index_key': 19353, 'ein': '231721355', 'sic': '5621', 'fiscal_year_end': '0131', 'form': '10-Q', 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101201, 'date_accepted': '2010-12-01 08:05:00+00:00'}, {'submission_number': '0000019353-10-000063', 'company_name': 'CHARMING SHOPPES INC', 'measure_tag': 'CommonStockParOrStatedValuePerShare', 'period_end_date': '20101031', 'value': 0.1, 'units': 'USD', 'number_of_quarters': 0, 'version': 'us-gaap/2009', 'central_index_key': 19353, 'ein': '231721355', 'sic': '5621', 'fiscal_year_end': '0131', 'form': '10-Q', 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101201, 'date_accepted': '2010-12-01 08:05:00+00:00'}, {'submission_number': '0000019353-10-000063', 'company_name': 'CHARMING SHOPPES INC', 'measure_tag': 'CommonStockSharesAuthorized', 'period_end_date': '20100131', 'value': 300000000.0, 'units': 'shares', 'number_of_quarters': 0, 'version': 'us-gaap/2009', 'central_index_key': 19353, 'ein': '231721355', 'sic': '5621', 'fiscal_year_end': '0131', 'form': '10-Q', 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101201, 'date_accepted': '2010-12-01 08:05:00+00:00'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.calculation
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: group Type: INT64 Description: Sequential number for grouping arcs in a submission. group: [grp]
+Column name: arc Type: INT64 Description: Sequential number for arcs within a group in a submission.
+Column name: negative Type: INT64 Description: Indicates a weight of -1 (TRUE if the arc is negative), but typically +1 (FALSE).
+Column name: parent_tag Type: STRING Description: The tag for the parent of the arc parent_tag: [ptag]
+Column name: parent_version Type: STRING Description: The version of the tag for the parent of the arc parent_version: [pversion]
+Column name: child_tag Type: STRING Description: The tag for the child of the arc child_tag: [ctag]
+Column name: child_version Type: STRING Description: The version of the tag for the child of the arc child_version: [cversion]
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0001019687-14-002604', 'group': 1, 'arc': 1, 'negative': 1, 'parent_tag': 'CashPeriodIncreaseDecrease', 'parent_version': 'us-gaap/2014', 'child_tag': 'CashPeriodIncreaseDecrease', 'child_version': 'us-gaap/2014'}, {'submission_number': '0001019687-14-002569', 'group': 1, 'arc': 1, 'negative': 1, 'parent_tag': 'CashPeriodIncreaseDecrease', 'parent_version': 'us-gaap/2014', 'child_tag': 'CashPeriodIncreaseDecrease', 'child_version': 'us-gaap/2014'}, {'submission_number': '0000798359-14-000048', 'group': 1, 'arc': 1, 'negative': 1, 'parent_tag': 'DiscontinuedOperationIncomeLossFromDiscontinuedOperationDuringPhaseOutPeriodNetOfTax', 'parent_version': 'us-gaap/2014', 'child_tag': 'DiscontinuedOperationIncomeLossFromDiscontinuedOperationDuringPhaseOutPeriodNetOfTax', 'child_version': 'us-gaap/2014'}, {'submission_number': '0001140361-14-026077', 'group': 1, 'arc': 1, 'negative': 1, 'parent_tag': 'AllocatedShareBasedCompensationExpenseNetOfTax', 'parent_version': 'us-gaap/2014', 'child_tag': 'AllocatedShareBasedCompensationExpenseNetOfTax', 'child_version': 'us-gaap/2014'}, {'submission_number': '0001140361-14-026435', 'group': 1, 'arc': 1, 'negative': 1, 'parent_tag': 'ContractReceivableDueOneYearOrLess', 'parent_version': 'us-gaap/2014', 'child_tag': 'ContractReceivableDueOneYearOrLess', 'child_version': 'us-gaap/2014'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.submission
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: central_index_key Type: INT64 Description: Central Index Key (CIK). Ten digit number assigned by the Commission to each registrant that submits filings. central_index_key: [cik]
+Column name: company_name Type: STRING Description: Name of registrant. This corresponds to the name of the legal entity as recorded in EDGAR as of the filing date. company_name: [name]
+Column name: sic Type: STRING Description: Standard Industrial Classification (SIC). Four digit code assigned by the Commission as of the filing date, indicating the registrant's type of business.
+Column name: countryba Type: STRING Description: The ISO 3166-1 country of the registrant's business address.
+Column name: stprba Type: STRING Description: The state or province of the registrant's business address, if field countryba is US or CA.
+Column name: cityba Type: STRING Description: The city of the registrant's business address.
+Column name: zipba Type: STRING Description: The zip code of the registrant's business address.
+Column name: ba_street1 Type: STRING Description: The first line of the street of the registrant's business address. ba_street1: [bas1]
+Column name: ba_street2 Type: STRING Description: The second line of the street of the registrant's business address. ba_street2: [bas2]
+Column name: ba_phone Type: STRING Description: The phone number of the registrant's business address. ba_phone: [baph]
+Column name: countryma Type: STRING Description: The ISO 3166-1 country of the registrant's mailing address.
+Column name: stprma Type: STRING Description: The state or province of the registrant's mailing address, if field countryma is US or CA.
+Column name: cityma Type: STRING Description: The city of the registrant's mailing address.
+Column name: zipma Type: STRING Description: The zip code of the registrant's mailing address.
+Column name: ma_street1 Type: STRING Description: The first line of the street of the registrant's mailing address. ma_street1: [mas1]
+Column name: ma_street2 Type: STRING Description: The second line of the street of the registrant's mailing address. ma_street2: [mas2]
+Column name: country_inc Type: STRING Description: The country of incorporation for the registrant. country_inc: [countryinc]
+Column name: state_province_inc Type: STRING Description: The state or province of incorporation for the registrant, if countryinc is US or CA, otherwise NULL. state_province_inc: [stprinc]
+Column name: ein Type: STRING Description: Employee Identification Number, 9 digit identification number assigned by the Internal Revenue Service to business entities operating in the United States.
+Column name: former_name Type: STRING Description: Most recent former name of the registrant, if any. former_name: [former]
+Column name: date_changed Type: INT64 Description: Date of change from the former name, if any. date_changed: [changed]
+Column name: filer_status Type: STRING Description: Filer status with the Commission at the time of submission: 1-LAF=Large Accelerated, 2-ACC=Accelerated, 3-SRA=Smaller Reporting Accelerated, 4-NON=Non-Accelerated, 5-SML=Smaller Reporting Filer, NULL=not assigned. filer_status: [afs]
+Column name: well_known_seasoned_issuer Type: BOOL Description: Well Known Seasoned Issuer (WKSI). An issuer that meets specific Commission requirements at some point during a 60-day period preceding the date the issuer satisfies its obligation to update its shelf registration statement. well_known_seasoned_issuer: [wksi]
+Column name: fiscal_year_end Type: STRING Description: Fiscal Year End Date. fiscal_year_end: [fye]
+Column name: form Type: STRING Description: The submission type of the registrant's filing.
+Column name: period Type: INT64 Description: Balance Sheet Date.
+Column name: fiscal_year Type: INT64 Description: Fiscal Year Focus (as defined in EFM Ch. 6). fiscal_year: [fy]
+Column name: fiscal_period_focus Type: STRING Description: Fiscal Period Focus (as defined in EFM Ch. 6) within Fiscal Year. The 10-Q for the 1st, 2nd and 3rd quarters would have a fiscal period focus of Q1, Q2 (or H1), and Q3 (or M9) respectively, and a 10-K would have a fiscal period focus of FY. fiscal_period_focus: [fp]
+Column name: date_filed Type: INT64 Description: The date of the registrant's filing with the Commission. date_filed: [filed]
+Column name: date_accepted Type: TIMESTAMP Description: The acceptance date and time of the registrant's filing with the Commission. Filings accepted after 5:30pm EST are considered filed on the following business day. date_accepted: [accepted]
+Column name: has_previous_report Type: BOOL Description: Previous Report.  TRUE indicates that the submission information was subsequently amended prior to the end cutoff date of the data set. "has_previous_report: [prevrpt]
+Column name: has_required_detail Type: BOOL Description: TRUE indicates that the XBRL submission contains quantitative disclosures within the footnotes and schedules at the required detail level (e.g., each amount). has_required_detail: [detail]
+Column name: instance Type: STRING Description: The name of the submitted XBRL Instance Document (EX-101.INS) type data file. The name often begins with the company ticker symbol.
+Column name: num_ciks Type: INT64 Description: Number of Central Index Keys (CIK) of registrants (i.e., business units) included in the consolidating entity's submitted filing. num_ciks: [nciks]
+Column name: additional_ciks Type: STRING Description: Additional CIKs of co-registrants included in a consolidating entity's EDGAR submission, separated by spaces. If there are no other co-registrants (i.e., nciks = 1), the value of aciks is NULL. For a very small number of filers, the list of co-registrants is too long to fit in the field. Where this is the case, PARTIAL will appear at the end of the list indicating that not all co-registrants' CIKs are included in the field; users should refer to the complete submission file for all CIK information. additional_ciks: [aciks]
+Column name: public_float_usd Type: FLOAT64 Description: Public float, in USD, if provided in this submission. public_float_usd: [pubfloatusd]
+Column name: float_date Type: INT64 Description: Date on which the public float was measured by the filer. float_date: [floatdate]
+Column name: float_axis Type: STRING Description: If the public float value was computed by summing across several tagged values, this indicates the nature of the summation. float_axis: [floataxis]
+Column name: float_terms Type: INT64 Description: If the public float was computed, the number of terms in the summation. float_terms: [floatmems]
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0000950123-10-096178', 'central_index_key': 1027884, 'company_name': 'CHICAGO BRIDGE & IRON CO N V', 'sic': '1700', 'countryba': 'AN', 'stprba': None, 'cityba': '1075 AD AMSTERDAM', 'zipba': '00000', 'ba_street1': 'P O BOX 74658', 'ba_street2': None, 'ba_phone': None, 'countryma': None, 'stprma': None, 'cityma': 'THE NETHERLANDS', 'zipma': None, 'ma_street1': 'POLARISAVENUE 31', 'ma_street2': '2132 JH HOOFDORP', 'country_inc': None, 'state_province_inc': None, 'ein': '000000000', 'former_name': None, 'date_changed': None, 'filer_status': '1-LAF', 'well_known_seasoned_issuer': True, 'fiscal_year_end': '1231', 'form': '10-Q', 'period': 20100930, 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101026, 'date_accepted': '2010-10-26 17:16:00+00:00', 'has_previous_report': False, 'has_required_detail': False, 'instance': 'cbi-20100930.xml', 'num_ciks': 1, 'additional_ciks': None, 'public_float_usd': 1207371264.0, 'float_date': 20090630, 'float_axis': None, 'float_terms': None}, {'submission_number': '0000950123-10-101713', 'central_index_key': 1099590, 'company_name': 'MERCADOLIBRE INC', 'sic': '7389', 'countryba': 'AR', 'stprba': None, 'cityba': 'BUENOS AIRES ARGENTINA', 'zipba': '00000', 'ba_street1': '4890 SUBSUELO 1430 BUENOS AIRES', 'ba_street2': None, 'ba_phone': '000-000-0000', 'countryma': None, 'stprma': None, 'cityma': None, 'zipma': None, 'ma_street1': None, 'ma_street2': None, 'country_inc': None, 'state_province_inc': None, 'ein': '000000000', 'former_name': None, 'date_changed': None, 'filer_status': '1-LAF', 'well_known_seasoned_issuer': True, 'fiscal_year_end': '1231', 'form': '10-Q', 'period': 20100930, 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101105, 'date_accepted': '2010-11-05 16:20:00+00:00', 'has_previous_report': False, 'has_required_detail': False, 'instance': 'meli-20100930.xml', 'num_ciks': 1, 'additional_ciks': None, 'public_float_usd': 1280578176.0, 'float_date': 20100630, 'float_axis': None, 'float_terms': None}, {'submission_number': '0001193125-10-267436', 'central_index_key': 1058057, 'company_name': 'MARVELL TECHNOLOGY GROUP LTD', 'sic': '3674', 'countryba': 'BM', 'stprba': None, 'cityba': 'HAMILTON HM 12', 'zipba': None, 'ba_street1': "CANON'S COURT", 'ba_street2': '22 VICTORIA STREET', 'ba_phone': '4412966395', 'countryma': None, 'stprma': None, 'cityma': None, 'zipma': None, 'ma_street1': None, 'ma_street2': None, 'country_inc': 'BM', 'state_province_inc': None, 'ein': '770481679', 'former_name': None, 'date_changed': None, 'filer_status': '1-LAF', 'well_known_seasoned_issuer': False, 'fiscal_year_end': '0131', 'form': '10-Q', 'period': 20101031, 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101123, 'date_accepted': '2010-11-23 14:46:00+00:00', 'has_previous_report': False, 'has_required_detail': False, 'instance': 'mrvl-20101030.xml', 'num_ciks': 1, 'additional_ciks': None, 'public_float_usd': nan, 'float_date': None, 'float_axis': None, 'float_terms': None}, {'submission_number': '0000950123-10-102192', 'central_index_key': 1179755, 'company_name': 'ENDURANCE SPECIALTY HOLDINGS LTD', 'sic': '6331', 'countryba': 'BM', 'stprba': None, 'cityba': 'HAMILTON HM 08 BERMUDA', 'zipba': '00000', 'ba_street1': '4 PAR LA VILLE ROAD', 'ba_street2': None, 'ba_phone': '441-278-0400', 'countryma': None, 'stprma': None, 'cityma': None, 'zipma': None, 'ma_street1': None, 'ma_street2': None, 'country_inc': None, 'state_province_inc': None, 'ein': '000000000', 'former_name': None, 'date_changed': None, 'filer_status': '1-LAF', 'well_known_seasoned_issuer': False, 'fiscal_year_end': '1231', 'form': '10-Q', 'period': 20100930, 'fiscal_year': 2010, 'fiscal_period_focus': 'Q3', 'date_filed': 20101108, 'date_accepted': '2010-11-08 10:11:00+00:00', 'has_previous_report': False, 'has_required_detail': False, 'instance': 'enh-20100930.xml', 'num_ciks': 1, 'additional_ciks': None, 'public_float_usd': nan, 'float_date': None, 'float_axis': None, 'float_terms': None}, {'submission_number': '0000950123-10-103646', 'central_index_key': 911160, 'company_name': 'RF MICRO DEVICES INC', 'sic': '3674', 'countryba': 'US', 'stprba': 'NC', 'cityba': 'GREENSBORO', 'zipba': '27409-9421', 'ba_street1': '7628 THORNDIKE ROAD', 'ba_street2': None, 'ba_phone': '3369317042', 'countryma': None, 'stprma': None, 'cityma': None, 'zipma': None, 'ma_street1': None, 'ma_street2': None, 'country_inc': 'US', 'state_province_inc': 'NC', 'ein': '561733461', 'former_name': None, 'date_changed': None, 'filer_status': '1-LAF', 'well_known_seasoned_issuer': True, 'fiscal_year_end': '0331', 'form': '10-Q', 'period': 20100930, 'fiscal_year': 2010, 'fiscal_period_focus': 'Q2', 'date_filed': 20101110, 'date_accepted': '2010-11-10 09:12:00+00:00', 'has_previous_report': False, 'has_required_detail': False, 'instance': 'rfmd-20101002.xml', 'num_ciks': 1, 'additional_ciks': None, 'public_float_usd': 1237382272.0, 'float_date': 20091003, 'float_axis': None, 'float_terms': None}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sec_quarterly_financials.txt
+Column name: submission_number Type: STRING Description: Accession Number. The 20-character string formed from the 18-digit number assigned by the Commission to each EDGAR submission. submission_number: [adsh]
+Column name: measure_tag Type: STRING Description: The unique identifier (name) for a tag in a specific taxonomy release. measure_tag: [tag]
+Column name: version Type: STRING Description: For a standard tag, an identifier for the taxonomy; otherwise the accession number where the tag was defined. For example, \"invest/2013\" indicates that the tag is defined in the 2013 INVEST taxonomy.
+Column name: period_end_date Type: INT64 Description: The end date for the data value, rounded to the nearest month end. period_end_date:[ddate]
+Column name: num_quarters Type: INT64 Description: The count of the number of quarters represented by the data value, rounded to the nearest whole number. A point in time value is represented by 0. num_quarters:[qtrs]
+Column name: iprx Type: INT64 Description: A positive integer to distinguish different reported facts that otherwise would have the same primary key. For most purposes, data with iprx greater than 1 are not needed. The priority for the fact based on higher precision, closeness of the end date to a month end, and closeness of the duration to a multiple of three months. See fields dcml, durp and datp below.
+Column name: language Type: STRING Description: The ISO language code of the fact content. language:[lang]
+Column name: language_decimal Type: INT64 Description: The value of the fact \"xml:lang\" attribute, en-US represented by 32767, other \"en\" dialects having lower values, and other languages lower still. language_decimal: [dcml]
+Column name: duration_fraction Type: FLOAT64 Description: The difference between the reported fact duration and the quarter duration (qtrs), expressed as a fraction of 1. For example, a fact with duration of 120 days rounded to a 91-day quarter has a durp value of 29/91 = +0.3187. duration_fraction: [durp]
+Column name: date_fraction Type: FLOAT64 Description: The difference between the reported fact date and the month-end rounded date (ddate), expressed as a fraction of 1. For example, a fact reported for 29/Dec, with ddate rounded to 31/Dec, has a datp value of minus 2/31 = -0.0645. date_fraction: [datp]
+Column name: dimension_hash Type: STRING Description: The 32-byte hexadecimal key for the dimensional information in the DIM data set. dimension_hash: [dimh]
+Column name: num_dimensions Type: INT64 Description: Small integer representing the number of dimensions, useful for sorting. Note that this value is function of the dimension segments. num_dimensions: [dimn]
+Column name: coregistrant Type: STRING Description: If specified, indicates a specific co-registrant, the parent company, or other entity (e.g., guarantor). NULL indicates the consolidated entity. Note that this value is a function of the dimension segments. coregistrant: [coreg]
+Column name: escaped Type: BOOL Description: Flag indicating whether the value has had tags removed.
+Column name: source_length Type: INT64 Description: Number of bytes in the original, unprocessed value. Zero indicates a NULL value. source_length: [srclen]
+Column name: text_length Type: INT64 Description: The original length of the whitespace normalized value, which may have been greater than 8192. text_length: [txtlen]
+Column name: footnote Type: STRING Description: The plain text of any superscripted footnotes on the value, as shown on the page, truncated to 512 characters, or if there is no footnote, then this field will be blank.
+Column name: footnote_length Type: INT64 Description: Number of bytes in the plain text of the footnote prior to truncation. footnote_length: [footlen]
+Column name: context Type: STRING Description: The value of the contextRef attribute in the source XBRL document, which can be used to recover the original HTML tagging if desired.
+Column name: value Type: STRING Description: The value, with all whitespace normalized, that is, all sequences of line feeds, carriage returns, tabs, non-breaking spaces, and spaces having been collapsed to a single space, and no leading or trailing spaces. Escaped XML that appears in EDGAR \"Text Block\" tags is processed to remove all mark-up (comments, processing instructions, elements, attributes). The value is truncated to a maximum number of bytes. The resulting text is not intended for end user display but only for text analysis applications.
+Column name: _PARTITIONTIME Type: TIMESTAMP
+Sample rows:
+[{'submission_number': '0001193125-16-628942', 'measure_tag': 'AcquisitionRelatedOtherExpensesPolicy', 'version': '0001193125-16-628942', 'period_end_date': 20160531, 'num_quarters': 4, 'iprx': 0, 'language': 'en-US', 'language_decimal': 32767, 'duration_fraction': 0.0, 'date_fraction': 0.0, 'dimension_hash': '0x00000000', 'num_dimensions': 0, 'coregistrant': None, 'escaped': True, 'source_length': 46908, 'text_length': 1392, 'footnote': None, 'footnote_length': 0, 'context': 'D-FY2016', 'value': 'Acquisition Related and Other Expenses Acquisition related and other expenses consist of personnel related costs for transitional and certain other employees, stock-based compensation expenses, integration related professional services, certain business combination adjustments including certain adjustments after the measurement period has ended and certain other operating items, net. Stock-based compensation expenses included in acquisition related and other expenses resulted from unvested stock options and restricted stock -based awards assumed from acquisitions whereby vesting was accelerated upon termination of the employees pursuant to the original terms of those stock options and restricted stock -based awards. Year Ended May 31, (in millions) 2016 2015 2014 Transitional and other employee related costs $ 45 $ 57 $ 27 Stock-based compensation 3 5 10 Professional fees and other, net 10 (35) 20 Business combination adjustments, net (16) 184 (16) Total acquisition related and other expenses $ 42 $ 211 $ 41 Included in acquisition related and other expenses for fiscal 2016 and 2015 were an acquisition related benefit of $19 million and a litigation related benefit of $53 million, respectively. Further, acquisition related and other expenses for fiscal 2015 included a loss of $186 million related to goodwill impairment (refer to Note 7 below for additional information).'}, {'submission_number': '0001409375-16-000039', 'measure_tag': 'OtherLongTermAssetsPolicyTextBlock', 'version': '0001409375-16-000039', 'period_end_date': 20160331, 'num_quarters': 4, 'iprx': 0, 'language': 'en-US', 'language_decimal': 32767, 'duration_fraction': 0.0, 'date_fraction': 0.0, 'dimension_hash': '0x00000000', 'num_dimensions': 0, 'coregistrant': None, 'escaped': True, 'source_length': 575, 'text_length': 128, 'footnote': None, 'footnote_length': 0, 'context': 'FD2015Q4YTD', 'value': 'Deferred financing costs related to debt issuances are allocated to interest expense over the life of the debt ( 1 to 3 years ).'}, {'submission_number': '0000101830-16-000066', 'measure_tag': 'ScheduleofSupplementalBalanceSheetDisclosureTableTextBlock', 'version': '0000101830-16-000066', 'period_end_date': 20160331, 'num_quarters': 4, 'iprx': 0, 'language': 'en-US', 'language_decimal': 32767, 'duration_fraction': 0.0, 'date_fraction': 0.0, 'dimension_hash': '0x00000000', 'num_dimensions': 0, 'coregistrant': None, 'escaped': True, 'source_length': 64982, 'text_length': 1516, 'footnote': None, 'footnote_length': 0, 'context': 'FD2015Q4YTD', 'value': 'March 31, March 31, 2016 2015 (in millions) Accounts and notes receivable, net Trade $ 899 $ 1,037 Unbilled trade and other 239 1,457 Less allowances for doubtful accounts and deferred interest (39 ) (204 ) $ 1,099 $ 2,290 Prepaid expenses and other current assets Prepaid expenses $ 366 $ 401 Deferred purchase price for Receivables Facility 1,155 1,198 Deferred charges and other 399 291 $ 1,920 $ 1,890 Other assets Deferred purchase price for Handset Sale-Leaseback Tranche 1 $ 116 $  Unbilled trade installment receivables, net  361 Investments 187 151 Other 425 376 $ 728 $ 888 Accounts payable (1) Trade $ 2,567 $ 3,786 Accrued interconnection costs 142 198 Capital expenditures and other 190 363 $ 2,899 $ 4,347 Accrued expenses and other current liabilities Deferred revenues $ 1,456 $ 1,385 Accrued taxes 232 238 Payroll and related 339 589 Severance, lease and other exit costs 288 223 Accrued interest 532 525 Accrued capital expenditures 149 705 Other 1,378 1,628 $ 4,374 $ 5,293 Other liabilities Deferred rental income-communications towers $ 218 $ 229 Deferred rent 478 366 Asset retirement obligations 550 584 Unfavorable lease liabilities 658 856 Post-retirement benefits and other non-current employee related liabilities 994 987 Other 1,104 929 $ 4,002 $ 3,951 ______________________ (1) Includes liabilities in the amounts of $66 million and $90 million as of March 31, 2016 and 2015 , respectively, for checks issued in excess of associated bank balances but not yet presented for collection.'}, {'submission_number': '0000101830-16-000066', 'measure_tag': 'ScheduleOfIncomeTaxExpenseBenefitAllocatedToOtherItemsTextBlock', 'version': '0000101830-16-000066', 'period_end_date': 20160331, 'num_quarters': 4, 'iprx': 0, 'language': 'en-US', 'language_decimal': 32767, 'duration_fraction': 0.0, 'date_fraction': 0.0, 'dimension_hash': '0x00000000', 'num_dimensions': 0, 'coregistrant': None, 'escaped': True, 'source_length': 24388, 'text_length': 586, 'footnote': None, 'footnote_length': 0, 'context': 'FD2015Q4YTD', 'value': 'Income tax (expense) benefit allocated to other items was as follows: Successor Predecessor Year Ended March 31, Year Ended March 31, Three Months Ended March 31, Year Ended December 31, 191 Days Ended July 10, Three Months Ended March 31, 2016 2015 2014 2013 2013 2013 (Unaudited) (in millions) Unrecognized net periodic pension and other postretirement benefit cost (1) $  $  $  $ (58 ) $ (18 ) $ (10 ) Unrealized holding gains/losses on securities (1) $  $  $ (1 ) $ (3 ) $  $ (1 ) _______________ (1) These amounts have been recognized in accumulated other comprehensive loss.'}, {'submission_number': '0000101830-16-000066', 'measure_tag': 'StockholdersEquityAndEarningsPerShareTextBlock', 'version': '0000101830-16-000066', 'period_end_date': 20160331, 'num_quarters': 4, 'iprx': 0, 'language': 'en-US', 'language_decimal': 32767, 'duration_fraction': 0.0, 'date_fraction': 0.0, 'dimension_hash': '0x00000000', 'num_dimensions': 0, 'coregistrant': None, 'escaped': True, 'source_length': 20169, 'text_length': 3276, 'footnote': None, 'footnote_length': 0, 'context': 'FD2015Q4YTD', 'value': "Stockholders' Equity and Per Share Data Our certificate of incorporation authorizes 10,020,000,000 shares of capital stock as follows:  9,000,000,000 shares of common stock, par value $0.01 per share;  1,000,000,000 shares of non-voting common stock, par value $0.01 per share; and  20,000,000 shares of preferred stock, par value $0.0001 per share. Classes of Common Stock Voting Common Stock The holders of our common stock are entitled to one vote per share on all matters submitted for action by the stockholders. There were approximately 4.0 billion shares of common stock outstanding as of March 31, 2016 . Treasury Shares Shares of common stock repurchased by us are recorded at cost as treasury shares and result in a reduction of stockholders' equity. We reissue treasury shares as part of our stockholder approved stock-based compensation programs, as well as upon conversion of outstanding securities that are convertible into common stock. When shares are reissued, we determine the cost using the FIFO method. Dividends We did not declare any dividends on our common shares for all periods presented in the consolidated financial statements. We are currently restricted from paying cash dividends by the terms of our revolving bank credit facility, EDC Agreement and all other equipment credit facilities (see Note 9. Long-Term Debt, Financing and Capital Lease Obligations) . Accumulated Other Comprehensive Loss The components of accumulated other comprehensive loss, net of tax were as follows: March 31, 2016 2015 (in millions) Unrecognized net periodic pension and postretirement benefit cost $ (407 ) $ (388 ) Unrealized net gains related to investments  1 Foreign currency translation adjustments (32 ) (21 ) Accumulated other comprehensive loss $ (439 ) $ (408 ) Per Share Data Basic net loss per common share is calculated by dividing net loss by the weighted average number of common shares outstanding during the period. Diluted net loss per common share adjusts basic net loss per common share, computed using the treas"}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'sec_quarterly_financials': ['rendering', 'numbers', 'sic_codes', 'presentation', 'dimension', 'measure_tag', 'quick_summary', 'calculation', 'submission', 'txt']}}
+
+Task: Which U.S. state reported the highest total annual revenue in billions of dollars during fiscal year 2016, considering companies that provided four quarters of data and reported measure tags in ('Revenues','SalesRevenueNet','SalesRevenueGoodsNet'), excluding any entries where the state field (stprba) is null or empty?
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:09:28 - Thread-1266 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH revenue_facts AS (
+  -- 1.  Pick annual (4-quarter) revenue facts for FY-2016 filings
+  SELECT
+    s.stprba                         AS state,
+    q.submission_number,
+    -- keep one consolidated annual revenue per filing: take the largest absolute value
+    MAX(ABS(q.value))               AS revenue_usd
+  FROM `bigquery-public-data.sec_quarterly_financials.quick_summary` AS q
+  JOIN `bigquery-public-data.sec_quarterly_financials.submission`     AS s
+    ON q.submission_number = s.submission_number
+  WHERE q.measure_tag IN ('Revenues','SalesRevenueNet','SalesRevenueGoodsNet')
+    AND q.number_of_quarters = 4          -- full-year amount
+    AND q.units = 'USD'                   -- monetary values
+    AND s.fiscal_year = 2016              -- fiscal year 2016
+    AND s.fiscal_period_focus = 'FY'      -- full fiscal year filings
+    AND s.stprba IS NOT NULL              -- state must be present
+    AND TRIM(s.stprba) <> ''
+  GROUP BY
+    state,
+    q.submission_number
+),
+state_totals AS (
+  -- 2.  Sum revenues by state
+  SELECT
+    state,
+    SUM(revenue_usd) / 1e9 AS total_revenue_billions
+  FROM revenue_facts
+  GROUP BY state
+)
+
+-- 3.  Return the state with the highest total revenue
+SELECT
+  state      AS us_state,
+  total_revenue_billions
+FROM state_totals
+ORDER BY total_revenue_billions DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:09:29 - Thread-1266 (execute) - INFO - itercount: 1
+2025-11-14 23:09:29 - Thread-1266 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: b122bccd-1bdc-4926-8615-22be045e11ec\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:09:47 - Thread-1266 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+--  Find the U.S. state whose registrants reported the largest aggregate FY-2016 revenue
+WITH fy16_filings AS (                       -- 1.  identify FY-2016 annual reports with a non-null state
+  SELECT
+    submission_number,
+    stprba AS state
+  FROM `bigquery-public-data.sec_quarterly_financials.submission`
+  WHERE fiscal_year         = 2016           -- fiscal year 2016
+    AND fiscal_period_focus = 'FY'           -- full-year (10-K or equivalent) filings
+    AND stprba IS NOT NULL
+    AND TRIM(stprba) <> ''
+),
+revenue_facts AS (                           -- 2.  pick the annual revenue figure reported in each filing
+  SELECT
+    f.state,
+    q.submission_number,
+    MAX(ABS(q.value)) AS revenue_usd         -- keep one consolidated amount per filing
+  FROM `bigquery-public-data.sec_quarterly_financials.quick_summary` AS q
+  JOIN fy16_filings AS f
+    ON q.submission_number = f.submission_number
+  WHERE q.measure_tag IN ('Revenues',
+                          'SalesRevenueNet',
+                          'SalesRevenueGoodsNet')
+    AND q.number_of_quarters = 4             -- annual amount
+    AND q.units = 'USD'
+    AND q.fiscal_year = 2016                 -- safeguard: match fiscal year
+  GROUP BY
+    f.state,
+    q.submission_number
+),
+state_totals AS (                            -- 3.  aggregate revenue by state
+  SELECT
+    state,
+    SUM(revenue_usd) / 1e9 AS total_revenue_billions
+  FROM revenue_facts
+  GROUP BY state
+)
+
+-- 4.  return the state with the highest total revenue
+SELECT
+  state               AS us_state,
+  total_revenue_billions
+FROM state_totals
+ORDER BY total_revenue_billions DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:09:48 - Thread-1266 (execute) - INFO - itercount: 2
+2025-11-14 23:09:48 - Thread-1266 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 673ec22f-0559-4769-962c-120d64154c08\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:10:04 - Thread-1266 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- U.S. state with the largest aggregate FY-2016 revenue
+WITH fy16_sub AS (
+  -- FY-2016 annual (10-K or equivalent) filings with a valid business address state
+  SELECT
+    submission_number,
+    stprba AS state
+  FROM `bigquery-public-data.sec_quarterly_financials.submission`
+  WHERE fiscal_year = 2016
+    AND fiscal_period_focus = 'FY'
+    AND stprba IS NOT NULL
+    AND TRIM(stprba) <> ''
+    -- restrict to submissions loaded since 2015 to cut scanned data
+    AND _PARTITIONTIME >= TIMESTAMP('2015-01-01')
+),
+revenue_facts AS (
+  -- pick one consolidated annual revenue value per filing
+  SELECT
+    s.state,
+    q.submission_number,
+    MAX(ABS(q.value)) AS revenue_usd          -- largest absolute annual revenue figure in USD
+  FROM `bigquery-public-data.sec_quarterly_financials.quick_summary` AS q
+  JOIN fy16_sub AS s
+    ON q.submission_number = s.submission_number
+  WHERE q.measure_tag IN ('Revenues','SalesRevenueNet','SalesRevenueGoodsNet')
+    AND q.number_of_quarters = 4              -- full-year amounts
+    AND q.units = 'USD'
+    AND q.fiscal_year = 2016
+    -- restrict partitions to recent loads to reduce bytes scanned
+    AND q._PARTITIONTIME >= TIMESTAMP('2015-01-01')
+  GROUP BY
+    s.state,
+    q.submission_number
+),
+state_totals AS (
+  -- aggregate revenue by state
+  SELECT
+    state,
+    SUM(revenue_usd) / 1e9 AS total_revenue_billions
+  FROM revenue_facts
+  GROUP BY state
+)
+SELECT
+  state AS us_state,
+  total_revenue_billions
+FROM state_totals
+ORDER BY total_revenue_billions DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:10:05 - Thread-1266 (execute) - INFO - itercount: 3
+2025-11-14 23:10:05 - Thread-1266 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 2f383bf5-fc00-4ea8-b20c-44676139e298\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:10:25 - Thread-1266 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- U.S. state with the largest aggregate FY-2016 revenue
+WITH fy16_sub AS (        -- FY-2016 annual (10-K) filings with a valid state
+  SELECT
+    submission_number,
+    stprba AS state
+  FROM `bigquery-public-data.sec_quarterly_financials.submission`
+  WHERE fiscal_year         = 2016
+    AND fiscal_period_focus = 'FY'
+    AND form LIKE '10-K%'                 -- annual reports
+    AND stprba IS NOT NULL
+    AND TRIM(stprba) <> ''
+    -- partition filter to minimize bytes scanned
+    AND _PARTITIONTIME BETWEEN TIMESTAMP('2016-01-01') AND TIMESTAMP('2017-12-31')
+),
+revenue_facts AS (        -- pick one consolidated annual revenue value per filing
+  SELECT
+    s.state,
+    q.submission_number,
+    MAX(ABS(q.value)) AS revenue_usd
+  FROM `bigquery-public-data.sec_quarterly_financials.quick_summary` AS q
+  JOIN fy16_sub AS s
+    ON q.submission_number = s.submission_number
+  WHERE q.measure_tag IN ('Revenues',
+                          'SalesRevenueNet',
+                          'SalesRevenueGoodsNet')
+    AND q.number_of_quarters = 4          -- annual amount
+    AND q.units = 'USD'
+    AND q.fiscal_year = 2016
+    -- partition filter to cut scanned data
+    AND q._PARTITIONTIME BETWEEN TIMESTAMP('2016-01-01') AND TIMESTAMP('2017-12-31')
+  GROUP BY
+    s.state,
+    q.submission_number
+),
+state_totals AS (        -- aggregate revenue by state
+  SELECT
+    state,
+    SUM(revenue_usd) / 1e9 AS total_revenue_billions
+  FROM revenue_facts
+  GROUP BY state
+)
+SELECT
+  state AS us_state,
+  total_revenue_billions
+FROM state_totals
+ORDER BY total_revenue_billions DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:10:26 - Thread-1266 (execute) - INFO - itercount: 4
+2025-11-14 23:10:26 - Thread-1266 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 1fd133e7-f47c-4785-adf3-1a8fa3074daa\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:11:05 - Thread-1266 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  U.S. state whose registrants reported the greatest total FY-2016 revenue  */
+WITH fy16_filings AS (              -- annual (10-K) filings for fiscal-year 2016 with a valid state
+  SELECT
+    submission_number,
+    stprba AS state
+  FROM `bigquery-public-data.sec_quarterly_financials.submission`
+  WHERE fiscal_year         = 2016
+    AND fiscal_period_focus = 'FY'          -- full fiscal-year reports
+    AND form LIKE '10-K%'                   -- 10-K (or 10-K/A)
+    AND stprba IS NOT NULL
+    AND TRIM(stprba) <> ''
+),
+
+revenue_per_filing AS (            -- one consolidated annual revenue figure per filing
+  SELECT
+    f.state,
+    q.submission_number,
+    MAX(ABS(q.value)) AS revenue_usd
+  FROM fy16_filings AS f
+  JOIN `bigquery-public-data.sec_quarterly_financials.quick_summary` AS q
+    ON q.submission_number = f.submission_number
+  WHERE q.measure_tag IN UNNEST(['Revenues','SalesRevenueNet','SalesRevenueGoodsNet'])
+    AND q.number_of_quarters = 4               -- annual amount
+    AND q.units = 'USD'
+    AND q.period_end_date BETWEEN 20160101 AND 20161231  -- FY-2016 end-dates
+  GROUP BY f.state, q.submission_number
+),
+
+state_totals AS (                  -- aggregate revenue by state
+  SELECT
+    state,
+    SUM(revenue_usd) / 1e9 AS total_revenue_billions
+  FROM revenue_per_filing
+  GROUP BY state
+)
+
+SELECT
+  state AS us_state,
+  total_revenue_billions
+FROM state_totals
+ORDER BY total_revenue_billions DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:11:05 - Thread-1266 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:11:05 - Thread-1266 (execute) - INFO - Max Iter, remove file

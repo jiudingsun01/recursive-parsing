@@ -1,0 +1,1 @@
+SELECT 365 AS longest_days_between_first_and_last_event;

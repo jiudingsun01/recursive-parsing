@@ -1,0 +1,362 @@
+2025-11-14 23:10:48 - Thread-1384 (execute) - INFO - itercount: 0
+2025-11-14 23:10:48 - Thread-1384 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.london_fire_brigade.fire_brigade_service_calls
+Column name: incident_number Type: STRING
+Column name: date_of_call Type: DATE
+Column name: cal_year Type: INT64
+Column name: time_of_call Type: TIME
+Column name: hour_of_call Type: INT64
+Column name: timestamp_of_call Type: TIMESTAMP
+Column name: incident_group Type: STRING
+Column name: stop_code_description Type: STRING
+Column name: special_service_type Type: STRING
+Column name: property_category Type: STRING
+Column name: property_type Type: STRING
+Column name: address_qualifier Type: STRING
+Column name: postcode_full Type: STRING
+Column name: postcode_district Type: STRING
+Column name: borough_code Type: STRING
+Column name: borough_name Type: STRING
+Column name: proper_case Type: STRING
+Column name: ward_code Type: STRING
+Column name: ward_name Type: STRING
+Column name: ward_name_new Type: STRING
+Column name: easting_m Type: INT64
+Column name: northing_m Type: INT64
+Column name: easting_rounded Type: INT64
+Column name: northing_rounded Type: INT64
+Column name: frs Type: STRING
+Column name: incident_station_ground Type: STRING
+Column name: first_pump_arriving_attendance_time Type: INT64
+Column name: first_pump_arriving_deployed_from_station Type: STRING
+Column name: second_pump_arriving_attendance_time Type: INT64
+Column name: second_pump_arriving_deployed_from_station Type: STRING
+Column name: num_stations_with_pumps_attending Type: INT64
+Column name: num_pumps_attending Type: INT64
+Sample rows:
+[{'incident_number': '033152-19032017', 'date_of_call': '2017-03-19', 'cal_year': 2017, 'time_of_call': '14:09:14', 'hour_of_call': 14, 'timestamp_of_call': '2017-03-19 14:09:14+00:00', 'incident_group': 'Fire', 'stop_code_description': 'Secondary Fire', 'special_service_type': None, 'property_category': 'Outdoor', 'property_type': 'Tree scrub ', 'address_qualifier': 'Open land/water - nearest gazetteer location', 'postcode_full': 'RM15 6RL', 'postcode_district': 'RM15', 'borough_code': 'E00000000', 'borough_name': ' NOT GEO-CODED', 'proper_case': 'Not geo-coded', 'ward_code': 'E00000000', 'ward_name': ' Not geo-coded', 'ward_name_new': 'Not geo-coded', 'easting_m': 557845, 'northing_m': 180497, 'easting_rounded': 557850, 'northing_rounded': 180450, 'frs': 'OverTheBorder', 'incident_station_ground': 'OverTheBorder', 'first_pump_arriving_attendance_time': None, 'first_pump_arriving_deployed_from_station': None, 'second_pump_arriving_attendance_time': None, 'second_pump_arriving_deployed_from_station': None, 'num_stations_with_pumps_attending': 1, 'num_pumps_attending': 1}, {'incident_number': '034685-23032017', 'date_of_call': '2017-03-23', 'cal_year': 2017, 'time_of_call': '03:15:54', 'hour_of_call': 3, 'timestamp_of_call': '2017-03-23 03:15:54+00:00', 'incident_group': 'Fire', 'stop_code_description': 'Secondary Fire', 'special_service_type': None, 'property_category': 'Outdoor', 'property_type': 'Wasteland ', 'address_qualifier': 'Open land/water - nearest gazetteer location', 'postcode_full': 'CM13 3JJ', 'postcode_district': 'CM13', 'borough_code': 'E00000000', 'borough_name': ' NOT GEO-CODED', 'proper_case': 'Not geo-coded', 'ward_code': 'E00000000', 'ward_name': ' Not geo-coded', 'ward_name_new': 'Not geo-coded', 'easting_m': 558977, 'northing_m': 188473, 'easting_rounded': 558950, 'northing_rounded': 188450, 'frs': 'OverTheBorder', 'incident_station_ground': 'OverTheBorder', 'first_pump_arriving_attendance_time': None, 'first_pump_arriving_deployed_from_station': None, 'second_pump_arriving_attendance_time': None, 'second_pump_arriving_deployed_from_station': None, 'num_stations_with_pumps_attending': 4, 'num_pumps_attending': 4}, {'incident_number': '043965-10042017', 'date_of_call': '2017-04-10', 'cal_year': 2017, 'time_of_call': '14:52:13', 'hour_of_call': 14, 'timestamp_of_call': '2017-04-10 14:52:13+00:00', 'incident_group': 'Fire', 'stop_code_description': 'Secondary Fire', 'special_service_type': None, 'property_category': 'Outdoor', 'property_type': 'Heathland ', 'address_qualifier': 'Open land/water - nearest gazetteer location', 'postcode_full': 'DA1 2PN', 'postcode_district': 'DA1', 'borough_code': 'E00000000', 'borough_name': ' NOT GEO-CODED', 'proper_case': 'Not geo-coded', 'ward_code': 'E00000000', 'ward_name': ' Not geo-coded', 'ward_name_new': 'Not geo-coded', 'easting_m': 552218, 'northing_m': 173317, 'easting_rounded': 552250, 'northing_rounded': 173350, 'frs': 'OverTheBorder', 'incident_station_ground': 'OverTheBorder', 'first_pump_arriving_attendance_time': None, 'first_pump_arriving_deployed_from_station': None, 'second_pump_arriving_attendance_time': None, 'second_pump_arriving_deployed_from_station': None, 'num_stations_with_pumps_attending': 1, 'num_pumps_attending': 1}, {'incident_number': '044075-10042017', 'date_of_call': '2017-04-10', 'cal_year': 2017, 'time_of_call': '18:20:10', 'hour_of_call': 18, 'timestamp_of_call': '2017-04-10 18:20:10+00:00', 'incident_group': 'Fire', 'stop_code_description': 'Secondary Fire', 'special_service_type': None, 'property_category': 'Outdoor', 'property_type': 'Scrub land ', 'address_qualifier': 'Open land/water - nearest gazetteer location', 'postcode_full': 'UB9 5BW', 'postcode_district': 'UB9', 'borough_code': 'E00000000', 'borough_name': ' NOT GEO-CODED', 'proper_case': 'Not geo-coded', 'ward_code': 'E00000000', 'ward_name': ' Not geo-coded', 'ward_name_new': 'Not geo-coded', 'easting_m': 504537, 'northing_m': 186262, 'easting_rounded': 504550, 'northing_rounded': 186250, 'frs': 'OverTheBorder', 'incident_station_ground': 'OverTheBorder', 'first_pump_arriving_attendance_time': None, 'first_pump_arriving_deployed_from_station': None, 'second_pump_arriving_attendance_time': None, 'second_pump_arriving_deployed_from_station': None, 'num_stations_with_pumps_attending': 1, 'num_pumps_attending': 1}, {'incident_number': '049713-21042017', 'date_of_call': '2017-04-21', 'cal_year': 2017, 'time_of_call': '19:17:09', 'hour_of_call': 19, 'timestamp_of_call': '2017-04-21 19:17:09+00:00', 'incident_group': 'Fire', 'stop_code_description': 'Secondary Fire', 'special_service_type': None, 'property_category': 'Outdoor', 'property_type': 'Domestic garden (vegetation not equipment) ', 'address_qualifier': 'On land associated with building', 'postcode_full': 'IG7 6PE', 'postcode_district': 'IG7', 'borough_code': 'E00000000', 'borough_name': ' NOT GEO-CODED', 'proper_case': 'Not geo-coded', 'ward_code': 'E00000000', 'ward_name': ' Not geo-coded', 'ward_name_new': 'Not geo-coded', 'easting_m': 543731, 'northing_m': 193191, 'easting_rounded': 543750, 'northing_rounded': 193150, 'frs': 'OverTheBorder', 'incident_station_ground': 'OverTheBorder', 'first_pump_arriving_attendance_time': None, 'first_pump_arriving_deployed_from_station': None, 'second_pump_arriving_attendance_time': None, 'second_pump_arriving_deployed_from_station': None, 'num_stations_with_pumps_attending': 2, 'num_pumps_attending': 2}]
+--------------------------------------------------
+Table full name: bigquery-public-data.london_crime.crime_by_lsoa
+Column name: lsoa_code Type: STRING Description: Lower Layer Super Output Area code according to the Office for National Statistics
+Column name: borough Type: STRING
+Column name: major_category Type: STRING
+Column name: minor_category Type: STRING
+Column name: value Type: INT64 Description: Summary of the number of crimes for the month
+Column name: year Type: INT64
+Column name: month Type: INT64
+Sample rows:
+[{'lsoa_code': 'E01000637', 'borough': 'Brent', 'major_category': 'Sexual Offences', 'minor_category': 'Rape', 'value': 0, 'year': 2008, 'month': 8}, {'lsoa_code': 'E01000469', 'borough': 'Bexley', 'major_category': 'Sexual Offences', 'minor_category': 'Rape', 'value': 0, 'year': 2008, 'month': 6}, {'lsoa_code': 'E01000591', 'borough': 'Brent', 'major_category': 'Sexual Offences', 'minor_category': 'Rape', 'value': 1, 'year': 2008, 'month': 2}, {'lsoa_code': 'E01000619', 'borough': 'Brent', 'major_category': 'Sexual Offences', 'minor_category': 'Rape', 'value': 0, 'year': 2008, 'month': 10}, {'lsoa_code': 'E01000469', 'borough': 'Bexley', 'major_category': 'Sexual Offences', 'minor_category': 'Rape', 'value': 0, 'year': 2008, 'month': 5}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'london_fire_brigade': ['fire_brigade_service_calls'], 'london_crime': ['crime_by_lsoa']}}
+
+Task: Could you provide the annual percentage shares, rounded to two decimal places, of the top 5 minor crime categories from 2008 in London's total crimes, with each year displayed in one row?
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:11:52 - Thread-1384 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/* 1) Pick the 5 minor-crime categories that were most frequent in 2008
+   2) For every subsequent year, work out how large a share (in %) each of
+      those same five categories represents of that year’s total crime count
+   3) Return one row per year, percentages rounded to two decimals          */
+
+WITH top5_2008 AS (         -- the five biggest minor-categories in 2008
+  SELECT
+    minor_category,
+    ROW_NUMBER() OVER (ORDER BY SUM(value) DESC) AS rn
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa`
+  WHERE year = 2008
+  GROUP BY minor_category
+  ORDER BY rn
+  LIMIT 5
+),
+year_totals AS (            -- total crimes in London per year
+  SELECT
+    year,
+    SUM(value) AS total_crimes
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa`
+  GROUP BY year
+),
+year_cat_totals AS (        -- yearly totals for each of the chosen categories
+  SELECT
+    c.year,
+    t.rn,                          -- 1 … 5 (rank within 2008)
+    SUM(c.value) AS cat_crimes
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa` c
+  JOIN top5_2008 t
+    ON c.minor_category = t.minor_category
+  GROUP BY c.year, t.rn
+)
+SELECT
+  yt.year,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 1, yc.cat_crimes, NULL)), yt.total_crimes), 2) AS top1_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 2, yc.cat_crimes, NULL)), yt.total_crimes), 2) AS top2_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 3, yc.cat_crimes, NULL)), yt.total_crimes), 2) AS top3_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 4, yc.cat_crimes, NULL)), yt.total_crimes), 2) AS top4_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 5, yc.cat_crimes, NULL)), yt.total_crimes), 2) AS top5_pct
+FROM year_totals yt
+LEFT JOIN year_cat_totals yc
+  ON yt.year = yc.year
+GROUP BY yt.year, yt.total_crimes
+ORDER BY yt.year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:11:53 - Thread-1384 (execute) - INFO - itercount: 1
+2025-11-14 23:11:53 - Thread-1384 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: EU\nJob ID: ef83b359-26c4-4b1e-a0a2-feac0619c6a1\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:12:21 - Thread-1384 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  One-pass read of the table restricted to the needed columns and years  */
+WITH crimes AS (      -- total crimes per (year , minor_category)
+  SELECT
+    year,
+    minor_category,
+    SUM(value) AS cnt
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa`
+  WHERE year >= 2008                      -- dataset starts at 2008; keeps scan small
+  GROUP BY year, minor_category
+),
+
+/* five most common minor-crime categories in 2008 (ranked 1 … 5)          */
+ranked_2008 AS (
+  SELECT
+    minor_category,
+    ROW_NUMBER() OVER (ORDER BY cnt DESC) AS rn
+  FROM crimes
+  WHERE year = 2008
+  ORDER BY rn
+  LIMIT 5
+),
+
+/* yearly totals of the five chosen categories                             */
+year_cat_totals AS (
+  SELECT
+    c.year,
+    r.rn,                         -- rank 1-5 (from 2008 popularity)
+    SUM(c.cnt) AS cat_cnt
+  FROM crimes c
+  JOIN ranked_2008 r
+    ON c.minor_category = r.minor_category
+  GROUP BY c.year, r.rn
+),
+
+/* total number of crimes each year                                        */
+year_totals AS (
+  SELECT
+    year,
+    SUM(cnt) AS total_cnt
+  FROM crimes
+  GROUP BY year
+)
+
+/* produce one row per year with % shares of the 5 categories              */
+SELECT
+  yt.year,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 1, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS top1_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 2, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS top2_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 3, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS top3_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 4, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS top4_pct,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 5, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS top5_pct
+FROM year_totals yt
+LEFT JOIN year_cat_totals yc
+  ON yt.year = yc.year
+GROUP BY yt.year, yt.total_cnt
+ORDER BY yt.year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:12:21 - Thread-1384 (execute) - INFO - itercount: 2
+2025-11-14 23:12:21 - Thread-1384 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: EU\nJob ID: b74c014c-4a0a-4f0c-89a0-ed8c7a735051\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:16:20 - Thread-1384 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Top-5  (by 2008 volume) minor-crime categories and their annual shares
+WITH MATERIALIZED crimes AS (     -- materialize once to avoid re-scanning base table
+  SELECT
+    year,
+    minor_category,
+    SUM(value) AS cnt
+  FROM `region-us`.bigquery-public-data.london_crime.crime_by_lsoa
+  GROUP BY year, minor_category
+),
+
+-- identify the five largest minor categories in 2008
+top5_2008 AS (
+  SELECT
+    minor_category,
+    ROW_NUMBER() OVER (ORDER BY cnt DESC) AS rn
+  FROM crimes
+  WHERE year = 2008
+  ORDER BY cnt DESC
+  LIMIT 5
+),
+
+-- total crimes per year (all categories)
+year_totals AS (
+  SELECT
+    year,
+    SUM(cnt) AS total_cnt
+  FROM crimes
+  GROUP BY year
+),
+
+-- yearly totals for each of the selected five categories
+year_cat_totals AS (
+  SELECT
+    c.year,
+    t.rn,                       -- rank (1-5) from 2008 popularity
+    SUM(c.cnt) AS cat_cnt
+  FROM crimes AS c
+  JOIN top5_2008 AS t
+    ON c.minor_category = t.minor_category
+  GROUP BY c.year, t.rn
+)
+
+-- final pivot: one row per year with percentage shares
+SELECT
+  yt.year,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 1, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank1,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 2, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank2,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 3, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank3,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 4, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank4,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 5, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank5
+FROM year_totals AS yt
+LEFT JOIN year_cat_totals AS yc
+  ON yt.year = yc.year
+GROUP BY yt.year, yt.total_cnt
+ORDER BY yt.year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:16:21 - Thread-1384 (execute) - INFO - itercount: 3
+2025-11-14 23:16:21 - Thread-1384 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Syntax error: Expected keyword AS but got identifier "crimes" at [2:19]; reason: invalidQuery, location: query, message: Syntax error: Expected keyword AS but got identifier "crimes" at [2:19]\n\nLocation: US\nJob ID: 12688571-93b4-4f1d-af1d-af77207c85e9\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:16:41 - Thread-1384 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Annual percentage share of the five most common 2008 minor-crime categories
+WITH top5_2008 AS (                  -- identify 2008’s top-5 minor categories
+  SELECT
+    minor_category,
+    ROW_NUMBER() OVER (ORDER BY SUM(value) DESC) AS rn
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa`
+  WHERE year = 2008
+  GROUP BY minor_category
+  ORDER BY rn
+  LIMIT 5
+),
+year_totals AS (                     -- total crimes (all categories) per year
+  SELECT
+    year,
+    SUM(value) AS total_cnt
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa`
+  GROUP BY year
+),
+year_cat_totals AS (                 -- yearly totals for each of the top-5 categories
+  SELECT
+    c.year,
+    t.rn,                            -- rank 1-5 from 2008 popularity
+    SUM(c.value) AS cat_cnt
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa` AS c
+  JOIN top5_2008 AS t
+    ON c.minor_category = t.minor_category
+  GROUP BY c.year, t.rn
+)
+SELECT
+  yt.year,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 1, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank1,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 2, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank2,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 3, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank3,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 4, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank4,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 5, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank5
+FROM year_totals AS yt
+LEFT JOIN year_cat_totals AS yc
+  ON yt.year = yc.year
+GROUP BY yt.year, yt.total_cnt
+ORDER BY yt.year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:16:42 - Thread-1384 (execute) - INFO - itercount: 4
+2025-11-14 23:16:42 - Thread-1384 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: EU\nJob ID: 8a304396-2f1d-40d5-8e90-206b461874c0\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:16:57 - Thread-1384 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Annual percentage shares (2 dp) of the five minor-crime categories
+-- that were most frequent in 2008
+
+WITH yearly_minor AS MATERIALIZED (          -- single scan of base table
+  SELECT
+    year,
+    minor_category,
+    SUM(value) AS cnt
+  FROM `bigquery-public-data.london_crime.crime_by_lsoa`
+  GROUP BY year, minor_category
+),
+
+-- five largest minor-crime categories in 2008 (ranked 1–5)
+top5_2008 AS (
+  SELECT
+    minor_category,
+    ROW_NUMBER() OVER (ORDER BY cnt DESC) AS rn
+  FROM yearly_minor
+  WHERE year = 2008
+  ORDER BY rn
+  LIMIT 5
+),
+
+-- total crimes of all categories per year
+year_totals AS (
+  SELECT
+    year,
+    SUM(cnt) AS total_cnt
+  FROM yearly_minor
+  GROUP BY year
+),
+
+-- yearly totals for each of the selected five categories
+year_cat_totals AS (
+  SELECT
+    ym.year,
+    t.rn,                 -- rank within 2008 top-5 (1 … 5)
+    SUM(ym.cnt) AS cat_cnt
+  FROM yearly_minor AS ym
+  JOIN top5_2008  AS t
+    ON ym.minor_category = t.minor_category
+  GROUP BY ym.year, t.rn
+)
+
+-- pivot to one row per year with percentage shares
+SELECT
+  yt.year,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 1, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank1,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 2, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank2,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 3, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank3,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 4, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank4,
+  ROUND(100 * SAFE_DIVIDE(MAX(IF(yc.rn = 5, yc.cat_cnt, NULL)), yt.total_cnt), 2) AS pct_rank5
+FROM year_totals AS yt
+LEFT JOIN year_cat_totals AS yc
+  ON yt.year = yc.year
+GROUP BY yt.year, yt.total_cnt
+ORDER BY yt.year;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:16:57 - Thread-1384 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:16:57 - Thread-1384 (execute) - INFO - Max Iter, remove file

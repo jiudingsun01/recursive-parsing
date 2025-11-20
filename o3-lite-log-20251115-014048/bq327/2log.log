@@ -1,0 +1,138 @@
+2025-11-15 08:30:47 - MainThread - INFO - [Exploration]
+```sql
+--Description: Preview 20 debt records for Russia to understand the data layout and typical values
+SELECT *
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+LIMIT 20;
+```
+
+```sql
+--Description: List all distinct indicator codes for Russia whose recorded value equals 0 (excluding NULLs)
+SELECT DISTINCT indicator_code
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+
+```sql
+--Description: Retrieve the indicator names (human-readable) that have at least one zero value for Russia
+SELECT DISTINCT indicator_name
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+
+```sql
+--Description: Count of distinct debt indicators for Russia that have at least one non-NULL value equal to 0
+SELECT COUNT(DISTINCT indicator_code) AS zero_value_indicator_count
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+
+```sql
+--Description: Total number of data rows (all years) where Russia’s debt indicator values are exactly 0
+SELECT COUNT(*) AS total_zero_records
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0;
+```
+
+```sql
+--Description: Count of distinct debt indicators reported for Russia (regardless of value) for comparison
+SELECT COUNT(DISTINCT indicator_code) AS total_russia_indicators
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS';
+```
+
+```sql
+--Description: Check if any Russia debt indicators have all their reported values NULL across years
+SELECT indicator_code
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+GROUP BY indicator_code
+HAVING COUNTIF(value IS NOT NULL) = 0;
+```
+
+```sql
+--Description: For each zero-valued indicator of Russia, list the years when the value was 0 (to inspect frequency)
+SELECT indicator_code,
+       ARRAY_AGG(year ORDER BY year) AS years_with_zero_value
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+  AND value = 0
+GROUP BY indicator_code;
+```
+[Exploration]
+2025-11-15 08:30:47 - MainThread - INFO - [Try to execute]
+--Description: Preview 20 debt records for Russia to understand the data layout and typical values
+SELECT *
+FROM `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE country_code = 'RUS'
+LIMIT 20;
+[Try to execute]
+2025-11-15 08:30:48 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 0c678c03-2401-4610-b03d-3d1f5ac95178\n'}
+[Error occurred]
+2025-11-15 08:31:07 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: To find how many debt indicators for Russia (country_code = 'RUS') ever take the exact value 0
+-- (ignoring NULLs), we need to:
+--   1. Filter the international_debt table to Russia’s records.
+--   2. Keep only rows where `value = 0` (this automatically excludes NULLs).
+--   3. Count the number of distinct `indicator_code` values that meet this condition.
+-- The result is the count of unique debt indicators whose value is zero for at least one year.
+SELECT
+  COUNT(DISTINCT indicator_code) AS zero_debt_indicators_for_russia
+FROM
+  `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE
+  country_code = 'RUS'
+  AND value = 0;
+```
+[Corrected SQL]
+2025-11-15 08:31:08 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: bc4dbbc7-8531-4ada-84d7-b3fcaff606c8\n'}
+[Results for corrected sql]
+2025-11-15 08:31:31 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Objective – determine the count of distinct debt indicators for Russia whose value is exactly 0
+--(excluding NULLs).  Strategy / thinking process:
+--  • Read as little data as possible to stay within free-tier scan limits ⇒ project only the column we need
+--    (`indicator_code`) instead of using SELECT *.
+--  • Apply highly selective filters first (`country_code = 'RUS'` AND `value = 0`) so BigQuery prunes
+--    partitions and minimises I/O.
+--  • Use COUNT(DISTINCT …) to return the number of unique indicators that satisfy the filter.
+SELECT
+  COUNT(DISTINCT indicator_code) AS zero_debt_indicators_for_russia
+FROM
+  `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE
+  country_code = 'RUS'
+  AND value = 0;
+```
+[Corrected SQL]
+2025-11-15 08:31:32 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 81df8dac-0e7b-495a-991d-5ca01f68151d\n'}
+[Results for corrected sql]
+2025-11-15 08:31:54 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description:  We need the number of distinct debt indicators that ever take the exact
+--value 0 for Russia.  The plan is:
+-- 1) Select only the necessary column (`indicator_code`) to keep the scan small.
+-- 2) Apply restrictive filters first (`country_code = 'RUS'` AND `value = 0`)
+--    so BigQuery prunes as many partitions/rows as possible, avoiding quota issues.
+-- 3) Use COUNT(DISTINCT ...) to return the unique count of such indicators.
+SELECT
+  COUNT(DISTINCT indicator_code) AS zero_debt_indicators_for_russia
+FROM
+  `bigquery-public-data.world_bank_intl_debt.international_debt`
+WHERE
+  country_code = 'RUS'
+  AND value = 0;
+```
+[Corrected SQL]
+2025-11-15 08:31:55 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 1c27820b-4b86-4bc6-baff-b36cfad7fd46\n'}
+[Results for corrected sql]

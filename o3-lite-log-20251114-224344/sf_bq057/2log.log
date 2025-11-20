@@ -1,0 +1,287 @@
+2025-11-14 23:02:25 - Thread-988 (execute) - INFO - itercount: 0
+2025-11-14 23:02:25 - Thread-988 (execute) - INFO - [Self-refine]
+Table full name: CRYPTO.CRYPTO_BITCOIN_CASH.OUTPUTS
+Column name: block_timestamp Type: NUMBER
+Column name: index Type: NUMBER
+Column name: value Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Sample rows:
+[{'transaction_hash': '746dc1f7266897ac047acda6cee2ab97bb7bea7c76f330e51bd557f9a97a5000', 'block_timestamp': 1582183140000000, 'index': 1, 'value': '2858.000000000'}, {'transaction_hash': '48d76f258b83d6aff8fd05073d61b353b87755cdb7f5a015cb3788920d3def23', 'block_timestamp': 1497401226000000, 'index': 2, 'value': '467719733.000000000'}, {'transaction_hash': '4be25dacc786858fc8fef0ce4708d5d715fe90b1f4978adbe640e0bf7adcad68', 'block_timestamp': 1614668599000000, 'index': 0, 'value': '8025.000000000'}, {'transaction_hash': 'dc76690f572dc2a21a21f0a36716b0bd275c8938c8598a75e40754b8beb28c3f', 'block_timestamp': 1496356283000000, 'index': 1, 'value': '4149800.000000000'}, {'transaction_hash': '99bf4b790b9c198ff9c4f793bd332959047865cca57379f989f0ac2948d4b3f6', 'block_timestamp': 1494247825000000, 'index': 1, 'value': '904900.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN_CASH.TRANSACTIONS
+Column name: output_count Type: NUMBER Description: The number of outputs in the transaction
+Column name: block_timestamp Type: NUMBER Description: Timestamp of the block which contains this transaction
+Column name: block_timestamp_month Type: DATE Description: Month of the block which contains this transaction
+Column name: output_value Type: NUMBER Description: Total value of outputs in the transaction
+Column name: input_value Type: NUMBER Description: Total value of inputs in the transaction
+Column name: lock_time Type: NUMBER Description: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain
+Sample rows:
+[{'block_timestamp_month': '2014-03-01', 'output_count': 2, 'input_value': '1082460011.000000000', 'output_value': '1082100011.000000000'}, {'block_timestamp_month': '2014-03-01', 'output_count': 1, 'input_value': '1554778291.000000000', 'output_value': '1554348291.000000000'}, {'block_timestamp_month': '2017-06-01', 'output_count': 2, 'input_value': '307453572.000000000', 'output_value': '300411610.000000000'}, {'block_timestamp_month': '2014-03-01', 'output_count': 1, 'input_value': '1160000.000000000', 'output_value': '800000.000000000'}, {'block_timestamp_month': '2014-11-01', 'output_count': 1, 'input_value': '339849450.000000000', 'output_value': '339459448.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN.OUTPUTS
+Column name: block_timestamp Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Column name: index Type: NUMBER
+Column name: value Type: NUMBER
+Sample rows:
+[{'transaction_hash': '34d8931632a117f53c6db9c54f70b61b0fbf67b4a10bfbe24e8f0a372c8fbd0a', 'block_timestamp': 1582800007000000, 'index': 0, 'value': '24630092.000000000'}, {'transaction_hash': '69e0b0062f498e4859fcababf847b841c77540e13d81af1e8bc5cc305f16c521', 'block_timestamp': 1580885897000000, 'index': 1, 'value': '100000000.000000000'}, {'transaction_hash': '2741d85e689a1df30558ac6b9d95a5a393f6164282ac6d296d1f7f269db4db34', 'block_timestamp': 1635175811000000, 'index': 1, 'value': '694973.000000000'}, {'transaction_hash': 'c3f216314c7de8a0408f6f92100a68ef7248566f4cb122f5bc314c0681c3bf13', 'block_timestamp': 1634167649000000, 'index': 86, 'value': '34682.000000000'}, {'transaction_hash': 'f6fb1e90ff3bf92ca83a428e76b8dd1e41217767e32d15a96f7c5ee55ea9cf34', 'block_timestamp': 1633966637000000, 'index': 1, 'value': '896618132.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_BITCOIN.TRANSACTIONS
+Column name: block_timestamp_month Type: DATE Description: Month of the block which contains this transaction
+Column name: lock_time Type: NUMBER Description: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain
+Column name: block_timestamp Type: NUMBER Description: Timestamp of the block which contains this transaction
+Column name: input_value Type: NUMBER Description: Total value of inputs in the transaction
+Column name: output_count Type: NUMBER Description: The number of outputs in the transaction
+Column name: output_value Type: NUMBER Description: Total value of outputs in the transaction
+Column name: input_count Type: NUMBER Description: The number of inputs in the transaction
+Sample rows:
+[{'block_timestamp_month': '2017-04-01', 'input_count': 1, 'output_count': 2, 'input_value': '1274238.000000000', 'output_value': '1224518.000000000'}, {'block_timestamp_month': '2017-04-01', 'input_count': 1, 'output_count': 2, 'input_value': '6330760.000000000', 'output_value': '6303640.000000000'}, {'block_timestamp_month': '2017-04-01', 'input_count': 1, 'output_count': 2, 'input_value': '10376690.000000000', 'output_value': '10349570.000000000'}, {'block_timestamp_month': '2017-04-01', 'input_count': 1, 'output_count': 2, 'input_value': '163182000.000000000', 'output_value': '163133400.000000000'}, {'block_timestamp_month': '2017-04-01', 'input_count': 1, 'output_count': 2, 'input_value': '970210.000000000', 'output_value': '939565.000000000'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_DASH.TRANSACTIONS
+Column name: block_timestamp_month Type: DATE Description: Month of the block which contains this transaction
+Column name: output_count Type: NUMBER Description: The number of outputs in the transaction
+Column name: input_value Type: NUMBER Description: Total value of inputs in the transaction
+Column name: lock_time Type: NUMBER Description: Earliest time that miners can include the transaction in their hashing of the Merkle root to attach it in the latest block of the blockchain
+Column name: outputs Type: VARIANT Description: 0-indexed number of an input within a transaction
+Column name: output_value Type: NUMBER Description: Total value of outputs in the transaction
+Column name: block_timestamp Type: NUMBER Description: Timestamp of the block which contains this transaction
+Sample rows:
+[{'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248733942.000000000', 'outputs': '[\n  {\n    "addresses": [\n      "XxEcuVw1rbDkRePTHnqtRwMTWqL42Tg9kK"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 ec5d2957c6407c8915003ad478ca459fac1b0d42 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914ec5d2957c6407c8915003ad478ca459fac1b0d4288ac",\n    "type": "pubkeyhash",\n    "value": 142275814\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106458128\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248733942.000000000', 'outputs': '[\n  {\n    "addresses": [\n      "XcmZt2DMBb8BesoHu4C4HfmJ7nMPmDgKYM"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 16d503dd0215251b0eec1c5fc0e608d509c4f116 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a91416d503dd0215251b0eec1c5fc0e608d509c4f11688ac",\n    "type": "pubkeyhash",\n    "value": 142275814\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106458128\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248733942.000000000', 'outputs': '[\n  {\n    "addresses": [\n      "XhWop5XBMrSKdhiuRdy4jG8mR62GuKyiqw"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 4ae308d170665da8ce5dde48ef78d4d1cf3aa710 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a9144ae308d170665da8ce5dde48ef78d4d1cf3aa71088ac",\n    "type": "pubkeyhash",\n    "value": 142275814\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106458128\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248744170.000000000', 'outputs': '[\n  {\n    "addresses": [\n      "XypQwFFZaG7FVsMzkx4pjR9qTSSyPTao3K"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 fdb9702282bf7be11f4afc4540036b13e7d2b882 OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914fdb9702282bf7be11f4afc4540036b13e7d2b88288ac",\n    "type": "pubkeyhash",\n    "value": 142281665\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106462505\n  }\n]'}, {'block_timestamp_month': '2023-04-01', 'output_count': 2, 'input_value': None, 'output_value': '248752764.000000000', 'outputs': '[\n  {\n    "addresses": [\n      "XnkPjguuoHjiQdMKdPYJ8bgdhNC5viEQmN"\n    ],\n    "index": 0,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 844d63b396b55af08136f38c8ccd74d76bff958e OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914844d63b396b55af08136f38c8ccd74d76bff958e88ac",\n    "type": "pubkeyhash",\n    "value": 142286581\n  },\n  {\n    "addresses": [\n      "Xr5ZkoaLAeoFw7GGiNvuwTYZFeDcM9knMg"\n    ],\n    "index": 1,\n    "required_signatures": 1,\n    "script_asm": "OP_DUP OP_HASH160 a8d608a131a5fd9c0ac063b33629da422adab17f OP_EQUALVERIFY OP_CHECKSIG",\n    "script_hex": "76a914a8d608a131a5fd9c0ac063b33629da422adab17f88ac",\n    "type": "pubkeyhash",\n    "value": 106466183\n  }\n]'}]
+--------------------------------------------------
+Table full name: CRYPTO.CRYPTO_DASH.OUTPUTS
+Column name: value Type: NUMBER
+Column name: block_timestamp Type: NUMBER
+Column name: index Type: NUMBER
+Column name: transaction_hash Type: TEXT
+Sample rows:
+[{'transaction_hash': 'd8e3ee4b126fcea18d82af9945370d8db4e4bf08d884bbb6b38f6fae97483790', 'block_timestamp': 1519952693000000, 'index': 1, 'value': '1564464353.000000000'}, {'transaction_hash': '592f9f9565b0c97460e52f125165fe9332e8ba93fcff93cb8bc3c9f7189d2e06', 'block_timestamp': 1521155610000000, 'index': 185, 'value': '969722.000000000'}, {'transaction_hash': 'debccd4ce5b3571570d12c5d9e2ddb6243d5b44cfb1e70aa37f788344490e0b3', 'block_timestamp': 1622632577000000, 'index': 0, 'value': '193504.000000000'}, {'transaction_hash': '95b71c1892d5996d183fa6cb91f93186816cd918394b34074c4aaeec32e3fbb2', 'block_timestamp': 1521769945000000, 'index': 289, 'value': '3365818.000000000'}, {'transaction_hash': '730990b243b594df64080c813772c34b05572037f99a7778b92207aab8f68d18', 'block_timestamp': 1622664357000000, 'index': 0, 'value': '10000100.000000000'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'CRYPTO': {'CRYPTO_BITCOIN_CASH': ['OUTPUTS', 'TRANSACTIONS'], 'CRYPTO_BITCOIN': ['OUTPUTS', 'TRANSACTIONS'], 'CRYPTO_DASH': ['TRANSACTIONS', 'OUTPUTS']}}
+
+Task: Which month (e.g., 3 for March) in 2021 witnessed the highest percentage of Bitcoin transaction volume occurring in CoinJoin transactions (defined as transactions with >2 outputs, output value ≤ input value, and having multiple equal-value outputs)? Also provide the percentage of all Bitcoin transactions that were CoinJoins, the percentage of UTXOs involved in CoinJoin transactions (average of input and output percentages), and the percentage of total Bitcoin volume that occurred in CoinJoin transactions for that month. Round all percentages to 1 decimal place.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'CRYPTO': {'CRYPTO_BITCOIN_CASH': ['OUTPUTS', 'TRANSACTIONS'], 'CRYPTO_BITCOIN': ['OUTPUTS', 'TRANSACTIONS'], 'CRYPTO_DASH': ['TRANSACTIONS', 'OUTPUTS']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:03:11 - Thread-988 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH duplicate_outputs AS (   -- txs that have ≥2 equal–value outputs
+    SELECT 
+        "TRANSACTION_HASH"
+    FROM CRYPTO.CRYPTO_BITCOIN."OUTPUTS"
+    GROUP BY "TRANSACTION_HASH"
+    HAVING COUNT(*) > COUNT(DISTINCT "VALUE")
+),  
+
+tx_2021 AS (                  -- 2021 BTC transactions & CoinJoin flag
+    SELECT
+        t."TRANSACTION_HASH",
+        t."block_timestamp_month",
+        t."input_value",
+        t."output_value",
+        t."input_count",
+        t."output_count",
+        CASE
+            WHEN t."output_count" > 2                      -- more than 2 outputs
+                 AND t."output_value" <= t."input_value"   -- no output > input
+                 AND d."TRANSACTION_HASH" IS NOT NULL      -- has dup output values
+            THEN 1 ELSE 0
+        END AS is_coinjoin
+    FROM CRYPTO.CRYPTO_BITCOIN."TRANSACTIONS" t
+    LEFT JOIN duplicate_outputs d
+           ON t."TRANSACTION_HASH" = d."TRANSACTION_HASH"
+    WHERE YEAR(t."block_timestamp_month") = 2021           -- only year 2021
+      AND t."input_value" IS NOT NULL                      -- exclude coinbase
+),  
+
+monthly_stats AS (            -- aggregate totals & CoinJoin subtotals
+    SELECT
+        MONTH("block_timestamp_month")                               AS month_num,
+        COUNT(*)                                                      AS total_txns,
+        SUM(is_coinjoin)                                              AS cj_txns,
+        SUM("input_count")                                            AS total_inputs,
+        SUM("output_count")                                           AS total_outputs,
+        SUM(CASE WHEN is_coinjoin = 1 THEN "input_count"  END)        AS cj_inputs,
+        SUM(CASE WHEN is_coinjoin = 1 THEN "output_count" END)        AS cj_outputs,
+        SUM("output_value")                                           AS total_out_val,
+        SUM(CASE WHEN is_coinjoin = 1 THEN "output_value" END)        AS cj_out_val
+    FROM tx_2021
+    GROUP BY MONTH("block_timestamp_month")
+),  
+
+metrics AS (                   -- calculate required percentages
+    SELECT
+        month_num                                                   AS month,
+        ROUND(100.0 * cj_txns      / NULLIF(total_txns ,0),1)       AS pct_txns_coinjoin,
+        ROUND(100.0 * ( (cj_inputs / NULLIF(total_inputs ,0) 
+                       + cj_outputs/ NULLIF(total_outputs,0) )/2 )
+             ,1)                                                    AS pct_utxos_coinjoin,
+        ROUND(100.0 * cj_out_val   / NULLIF(total_out_val,0),1)     AS pct_volume_coinjoin
+    FROM monthly_stats
+)
+
+SELECT 
+    month                                           AS month_number,
+    pct_txns_coinjoin,
+    pct_utxos_coinjoin,
+    pct_volume_coinjoin
+FROM metrics
+ORDER BY pct_volume_coinjoin DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:03:14 - Thread-988 (execute) - INFO - itercount: 1
+2025-11-14 23:03:14 - Thread-988 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##000904 (42000): SQL compilation error: error line 3 at position 8\ninvalid identifier 'TRANSACTION_HASH'"}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:04:09 - Thread-988 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH duplicate_outputs AS (          -- transactions that have ≥2 outputs with the same value  
+    SELECT 
+        "transaction_hash"
+    FROM CRYPTO.CRYPTO_BITCOIN.OUTPUTS
+    GROUP BY "transaction_hash"
+    HAVING COUNT(*) > COUNT(DISTINCT "value")            -- at least one duplicate value
+),  
+
+tx_2021 AS (                         -- 2021 transactions, flag CoinJoin
+    SELECT
+        t."transaction_hash",
+        t."block_timestamp_month",
+        t."input_value",
+        t."output_value",
+        t."input_count",
+        t."output_count",
+        CASE
+            WHEN t."output_count" > 2                       -- >2 outputs
+                 AND t."output_value" <= t."input_value"    -- output value ≤ input value
+                 AND d."transaction_hash" IS NOT NULL       -- duplicate-valued outputs
+            THEN 1 ELSE 0
+        END AS "is_coinjoin"
+    FROM CRYPTO.CRYPTO_BITCOIN.TRANSACTIONS t
+    LEFT JOIN duplicate_outputs d
+           ON t."transaction_hash" = d."transaction_hash"
+    WHERE EXTRACT(year FROM t."block_timestamp_month") = 2021
+      AND t."input_value" IS NOT NULL                       -- exclude coinbase txs
+),  
+
+monthly_totals AS (                  -- totals and CoinJoin subtotals per month
+    SELECT
+        EXTRACT(month FROM "block_timestamp_month")                    AS month_num,
+        COUNT(*)                                                       AS total_txns,
+        SUM("is_coinjoin")                                             AS cj_txns,
+        SUM("input_count")                                             AS total_inputs,
+        SUM("output_count")                                            AS total_outputs,
+        SUM(CASE WHEN "is_coinjoin" = 1 THEN "input_count"  END)       AS cj_inputs,
+        SUM(CASE WHEN "is_coinjoin" = 1 THEN "output_count" END)       AS cj_outputs,
+        SUM("output_value")                                            AS total_output_val,
+        SUM(CASE WHEN "is_coinjoin" = 1 THEN "output_value" END)       AS cj_output_val
+    FROM tx_2021
+    GROUP BY EXTRACT(month FROM "block_timestamp_month")
+),  
+
+metrics AS (                         -- compute requested percentages
+    SELECT
+        month_num                                AS month,
+        ROUND(100.0 * cj_txns / NULLIF(total_txns,0), 1)                        AS pct_txns_coinjoin,
+        ROUND(100.0 * ((cj_inputs / NULLIF(total_inputs,0) + 
+                        cj_outputs/ NULLIF(total_outputs,0)) / 2), 1)           AS pct_utxos_coinjoin,
+        ROUND(100.0 * cj_output_val / NULLIF(total_output_val,0), 1)            AS pct_volume_coinjoin
+    FROM monthly_totals
+)
+
+SELECT 
+    month                      AS month_number,
+    pct_txns_coinjoin,
+    pct_utxos_coinjoin,
+    pct_volume_coinjoin
+FROM metrics
+ORDER BY pct_volume_coinjoin DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:04:10 - Thread-988 (execute) - INFO - itercount: 2
+2025-11-14 23:04:10 - Thread-988 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##000904 (42000): SQL compilation error: error line 11 at position 8\ninvalid identifier \'T."transaction_hash"\''}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:04:36 - Thread-988 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH duplicate_outputs AS (             -- transactions that have ≥2 outputs of the same value
+    SELECT 
+        "transaction_hash"
+    FROM CRYPTO.CRYPTO_BITCOIN.OUTPUTS
+    GROUP BY "transaction_hash"
+    HAVING COUNT(*) > COUNT(DISTINCT "value")           -- at least one duplicate output value
+),  
+
+tx_2021 AS (                          -- 2021 transactions, flag CoinJoin
+    SELECT
+        t."hash"                                            AS tx_hash,
+        t."block_timestamp_month",
+        t."input_value",
+        t."output_value",
+        t."input_count",
+        t."output_count",
+        CASE
+            WHEN t."output_count" > 2                        -- more than 2 outputs
+                 AND t."output_value" <= t."input_value"     -- no over-spend
+                 AND d."transaction_hash" IS NOT NULL        -- duplicated output values exist
+            THEN 1 ELSE 0
+        END AS is_coinjoin
+    FROM CRYPTO.CRYPTO_BITCOIN.TRANSACTIONS t
+    LEFT JOIN duplicate_outputs d
+           ON t."hash" = d."transaction_hash"
+    WHERE EXTRACT(year FROM t."block_timestamp_month") = 2021
+      AND t."input_value" IS NOT NULL                        -- exclude coinbase txs
+),  
+
+monthly_totals AS (                   -- totals and CoinJoin subtotals per month
+    SELECT
+        EXTRACT(month FROM "block_timestamp_month")                      AS month_num,
+        COUNT(*)                                                         AS total_txns,
+        SUM(is_coinjoin)                                                 AS cj_txns,
+        SUM("input_count")                                               AS total_inputs,
+        SUM("output_count")                                              AS total_outputs,
+        SUM(CASE WHEN is_coinjoin = 1 THEN "input_count"  END)           AS cj_inputs,
+        SUM(CASE WHEN is_coinjoin = 1 THEN "output_count" END)           AS cj_outputs,
+        SUM("output_value")                                              AS total_output_val,
+        SUM(CASE WHEN is_coinjoin = 1 THEN "output_value" END)           AS cj_output_val
+    FROM tx_2021
+    GROUP BY EXTRACT(month FROM "block_timestamp_month")
+),  
+
+metrics AS (                           -- compute requested percentages
+    SELECT
+        month_num                                                    AS month,
+        ROUND(100.0 * cj_txns / NULLIF(total_txns, 0), 1)            AS pct_txns_coinjoin,
+        ROUND(100.0 * ( (cj_inputs / NULLIF(total_inputs, 0) + 
+                         cj_outputs/ NULLIF(total_outputs,0)) / 2 ), 1) AS pct_utxos_coinjoin,
+        ROUND(100.0 * cj_output_val / NULLIF(total_output_val,0), 1) AS pct_volume_coinjoin
+    FROM monthly_totals
+)
+
+SELECT 
+    month                               AS month_number,
+    pct_txns_coinjoin,
+    pct_utxos_coinjoin,
+    pct_volume_coinjoin
+FROM metrics
+ORDER BY pct_volume_coinjoin DESC
+LIMIT 1;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:05:42 - Thread-988 (execute) - INFO - Total iteration counts: 2

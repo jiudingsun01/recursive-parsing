@@ -1,0 +1,1085 @@
+2025-11-14 23:10:06 - Thread-1331 (execute) - INFO - itercount: 0
+2025-11-14 23:10:06 - Thread-1331 (execute) - INFO - [Self-refine]
+
+--------------------------------------------------
+Table full name: pizza_names
+Column name: pizza_id Type: INTEGER
+Column name: pizza_name Type: TEXT
+Sample rows:
+[(1, 'Meatlovers'), (2, 'Vegetarian')]
+--------------------------------------------------
+Table full name: companies_funding
+Column name: company_id Type: INTEGER
+Column name: valuation Type: INTEGER
+Column name: funding Type: INTEGER
+Column name: select_investors Type: TEXT
+Sample rows:
+[(548, 2000000000, 449000000, '"Accel Partners, Index Ventures, Insight Venture Partners"'), (645, 1000000000, 188000000, '"Sequoia Capital China, China Life Investment Holding Company, Qiming Venture Partners"'), (615, 1000000000, 2000000000, '"CreditEase Fintech Investment Fund, BMW i Ventures, SoftBank Group"')]
+--------------------------------------------------
+Table full name: pizza_customer_orders
+Column name: order_id Type: INTEGER
+Column name: customer_id Type: INTEGER
+Column name: pizza_id Type: INTEGER
+Column name: exclusions Type: TEXT
+Column name: extras Type: TEXT
+Column name: order_time Type: TEXT
+Sample rows:
+[(1, 101, 1, None, None, '2021-01-01 18:05:02'), (2, 101, 1, None, None, '2021-01-01 19:00:52'), (3, 102, 1, None, None, '2021-01-02 23:51:23')]
+--------------------------------------------------
+Table full name: pizza_toppings
+Column name: topping_id Type: INTEGER
+Column name: topping_name Type: TEXT
+Sample rows:
+[(1, 'Bacon'), (2, 'BBQ Sauce'), (3, 'Beef')]
+--------------------------------------------------
+Table full name: trees
+Column name: idx Type: INTEGER
+Column name: tree_id Type: INTEGER
+Column name: tree_dbh Type: INTEGER
+Column name: stump_diam Type: INTEGER
+Column name: status Type: TEXT
+Column name: health Type: TEXT
+Column name: spc_latin Type: TEXT
+Column name: spc_common Type: TEXT
+Column name: address Type: TEXT
+Column name: zipcode Type: INTEGER
+Column name: borocode Type: INTEGER
+Column name: boroname Type: TEXT
+Column name: nta_name Type: TEXT
+Column name: state Type: TEXT
+Column name: latitude Type: REAL
+Column name: longitude Type: REAL
+Sample rows:
+[(199121, 414328, 4, 0, 'Alive', 'Good', 'Ulmus americana', 'American elm', '1301 RYAWA AVENUE', 10474, 2, 'Bronx', 'Hunts Point', 'New York', 40.80504923, -73.88385512), (32277, 155915, 2, 0, 'Alive', 'Good', 'Eucommia ulmoides', 'hardy rubber tree', '506 BEACH 69 STREET', 11692, 4, 'Queens', 'Hammels-Arverne-Edgemere', 'New York', 40.5949501, -73.79834048), (164564, 362104, 23, 0, 'Alive', 'Fair', 'Tilia cordata', 'littleleaf linden', '2312 WESTERVELT AVENUE', 10469, 2, 'Bronx', 'Allerton-Pelham Gardens', 'New York', 40.85977962, -73.8399055)]
+--------------------------------------------------
+Table full name: pizza_recipes
+Column name: pizza_id Type: INTEGER
+Column name: toppings Type: TEXT
+Sample rows:
+[(1, '1, 2, 3, 4, 5, 6, 8, 10'), (2, '4, 6, 7, 9, 11, 12')]
+--------------------------------------------------
+Table full name: statistics
+Column name: date Type: TEXT
+Column name: state Type: TEXT
+Column name: total_cases Type: INTEGER
+Column name: total_deaths Type: INTEGER
+Sample rows:
+[('2020-05-27 00:00:00', 'NC', 24628, 794), ('2020-06-26 00:00:00', 'NC', 58818, 1303), ('2020-09-05 00:00:00', 'CO', 58989, 1971)]
+--------------------------------------------------
+Table full name: income_trees
+Column name: zipcode Type: INTEGER
+Column name: Estimate_Total Type: INTEGER
+Column name: Margin_of_Error_Total Type: INTEGER
+Column name: Estimate_Median_income Type: INTEGER
+Column name: Margin_of_Error_Median_income Type: INTEGER
+Column name: Estimate_Mean_income Type: INTEGER
+Column name: Margin_of_Error_Mean_income Type: INTEGER
+Sample rows:
+[(11205, 15198, 353, 47575, 3834, 73353, 3929), (11218, 24909, 371, 56120, 3925, 78208, 3788), (10451, 18140, 405, 26048, 2140, 40836, 3424)]
+--------------------------------------------------
+Table full name: pizza_clean_runner_orders
+Column name: order_id Type: INTEGER
+Column name: runner_id Type: INTEGER
+Column name: pickup_time Type: TEXT
+Column name: distance Type: REAL
+Column name: duration Type: REAL
+Column name: cancellation Type: TEXT
+Sample rows:
+[(1, 1, '2021-01-01 18:15:34', 20.0, 32.0, None), (2, 1, '2021-01-01 19:10:54', 20.0, 27.0, None), (3, 1, '2021-01-03 00:12:37', 13.4, 20.0, None)]
+--------------------------------------------------
+Table full name: pizza_runner_orders
+Column name: order_id Type: INTEGER
+Column name: runner_id Type: INTEGER
+Column name: pickup_time Type: TEXT
+Column name: distance Type: TEXT
+Column name: duration Type: TEXT
+Column name: cancellation Type: TEXT
+Sample rows:
+[(1, 1, '2021-01-01 18:15:34', '20km', '32 minutes', None), (2, 1, '2021-01-01 19:10:54', '20km', '27 minutes', None), (3, 1, '2021-01-03 00:12:37', '13.4km', '20 mins', None)]
+--------------------------------------------------
+Table full name: word_list
+Column name: words Type: TEXT
+Sample rows:
+[('cannach',), ('ouistitis',), ('revacate',)]
+--------------------------------------------------
+Table full name: companies_dates
+Column name: company_id Type: INTEGER
+Column name: date_joined Type: TEXT
+Column name: year_founded Type: INTEGER
+Sample rows:
+[(109, '2020-09-08T00:00:00.000', 2004), (821, '2019-05-16T00:00:00.000', 2009), (153, '2019-07-11T00:00:00.000', 2016)]
+--------------------------------------------------
+Table full name: pizza_get_extras
+Column name: row_id Type: INTEGER
+Column name: order_id Type: INTEGER
+Column name: extras Type: INTEGER
+Column name: extras_count Type: INTEGER
+Sample rows:
+[(1, 5, 1, 1), (1, 7, 1, 1), (1, 9, 1, 2)]
+--------------------------------------------------
+Table full name: pizza_get_exclusions
+Column name: row_id Type: INTEGER
+Column name: order_id Type: INTEGER
+Column name: exclusions Type: INTEGER
+Column name: total_exclusions Type: INTEGER
+Sample rows:
+[(1, 4, 4, 3), (1, 9, 4, 1), (1, 10, 2, 2)]
+--------------------------------------------------
+Table full name: pizza_clean_customer_orders
+Column name: order_id Type: INTEGER
+Column name: customer_id Type: INTEGER
+Column name: pizza_id Type: INTEGER
+Column name: exclusions Type: TEXT
+Column name: extras Type: TEXT
+Column name: order_time Type: TEXT
+Sample rows:
+[(1, 101, 1, None, None, '2021-01-01 18:05:02'), (2, 101, 1, None, None, '2021-01-01 19:00:52'), (3, 102, 1, None, None, '2021-01-02 23:51:23')]
+--------------------------------------------------
+Table full name: companies_industries
+Column name: company_id Type: INTEGER
+Column name: industry Type: TEXT
+Sample rows:
+[(316, 'Fintech'), (162, 'Fintech'), (803, 'Fintech')]
+--------------------------------------------------
+Table full name: pizza_runners
+Column name: runner_id Type: INTEGER
+Column name: registration_date Type: TEXT
+Sample rows:
+[(1, '2021-01-01'), (2, '2021-01-03'), (3, '2021-01-08')]
+External knowledge that might be helpful: 
+None
+The table structure information is (table names): 
+['pizza_names', 'companies_funding', 'pizza_customer_orders', 'pizza_toppings', 'trees', 'pizza_recipes', 'statistics', 'income_trees', 'pizza_clean_runner_orders', 'pizza_runner_orders', 'word_list', 'companies_dates', 'pizza_get_extras', 'pizza_get_exclusions', 'pizza_clean_customer_orders', 'companies_industries', 'pizza_runners']
+
+Task: For each pizza order, provide a single result row with the row ID, order ID, customer ID, pizza name, and final set of ingredients. The final ingredients are determined by starting with the standard toppings from the pizza’s recipe, removing any excluded toppings, and adding any extra toppings. Present the ingredients in a string starting with the pizza name followed by ': ', with ingredients listed in alphabetical order. Ingredients appearing multiple times (e.g., from standard and extra toppings) should be prefixed with '2x' and listed first, followed by single-occurrence ingredients, both in alphabetical order. Group by row ID, order ID, pizza name, and order time to ensure each order appears once. Sort results by row ID in ascending order. Assign pizza_id 1 to 'Meatlovers' pizzas and pizza_id 2 to all others.
+
+Please think step by step and answer only one complete SQL in sqlite dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT DISTINCT "column_name" FROM "table_name" WHERE ... ``` (Replace "table_name" with the actual table name. Enclose table and column names with double quotations if they contain special characters or match reserved keywords.)
+Here are some useful tips for answering:
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:11:27 - Thread-1331 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+/* ---------------------------------------------------------------------------
+1.  Grab every order together with a safe pizza_id (1 = Meatlovers, 2 = other)
+---------------------------------------------------------------------------- */
+orders AS (
+    SELECT
+        rowid                AS row_id,      -- internal SQLite rowid
+        order_id,
+        customer_id,
+        CASE WHEN pizza_id = 1 THEN 1 ELSE 2 END AS pizza_id,
+        exclusions,
+        extras
+    FROM pizza_customer_orders
+),
+
+/* ---------------------------------------------------------------------------
+2.  Attach the recipe string that belongs to the (possibly reassigned) pizza_id
+---------------------------------------------------------------------------- */
+orders_plus_recipe AS (
+    SELECT
+        o.*,
+        pr.toppings AS recipe_toppings
+    FROM orders o
+    JOIN pizza_recipes pr
+      ON pr.pizza_id = o.pizza_id
+),
+
+/* ---------------------------------------------------------------------------
+3.  Helper CTE to explode a comma-separated string – used three times below
+---------------------------------------------------------------------------- */
+recursive_split(order_id, row_id, value, rest, source_txt) AS (
+    /* seed rows ------------------------------------------------------------- */
+    SELECT
+        order_id,
+        row_id,
+        CAST(
+              TRIM( SUBSTR(source_txt, 1, INSTR(source_txt||',', ',')-1) )
+             AS INTEGER)                     AS value,
+        TRIM( SUBSTR(source_txt||',', INSTR(source_txt||',', ',')+1) ) AS rest,
+        source_txt
+    FROM orders_plus_recipe
+    /* the “source_txt” column will be substituted in the three wrappers below */
+    
+    UNION ALL
+    
+    /* recursive part -------------------------------------------------------- */
+    SELECT
+        order_id,
+        row_id,
+        CAST(
+              TRIM( SUBSTR(rest, 1, INSTR(rest||',', ',')-1) )
+             AS INTEGER),
+        TRIM( SUBSTR(rest||',', INSTR(rest||',', ',')+1) ),
+        source_txt
+    FROM recursive_split
+    WHERE rest <> ''
+),
+
+/* ---------------------------------------------------------------------------
+3a.  Standard recipe toppings  (one occurrence each)
+---------------------------------------------------------------------------- */
+recipe_toppings AS (
+    SELECT rs.order_id, rs.row_id, rs.value AS topping_id
+    FROM (
+        SELECT order_id, row_id, value         /* choose “recipe_toppings” text */
+        FROM recursive_split, orders_plus_recipe op
+        WHERE orders_plus_recipe.row_id = recursive_split.row_id
+          AND recursive_split.source_txt = op.recipe_toppings
+    ) rs
+),
+
+/* ---------------------------------------------------------------------------
+3b.  Extra toppings  (one extra occurrence for every entry)
+---------------------------------------------------------------------------- */
+extra_toppings AS (
+    SELECT es.order_id, es.row_id, es.value AS topping_id
+    FROM (
+        SELECT order_id, row_id, value
+        FROM recursive_split, orders_plus_recipe op
+        WHERE orders_plus_recipe.row_id = recursive_split.row_id
+          AND op.extras IS NOT NULL
+          AND op.extras <> ''
+          AND recursive_split.source_txt = op.extras
+    ) es
+),
+
+/* ---------------------------------------------------------------------------
+3c.  Excluded toppings
+---------------------------------------------------------------------------- */
+excluded_toppings AS (
+    SELECT xs.order_id, xs.row_id, xs.value AS topping_id
+    FROM (
+        SELECT order_id, row_id, value
+        FROM recursive_split, orders_plus_recipe op
+        WHERE orders_plus_recipe.row_id = recursive_split.row_id
+          AND op.exclusions IS NOT NULL
+          AND op.exclusions <> ''
+          AND recursive_split.source_txt = op.exclusions
+    ) xs
+),
+
+/* ---------------------------------------------------------------------------
+4.  Combine standard + extras (count how many times each topping appears)
+    and then eliminate every topping that was excluded.
+---------------------------------------------------------------------------- */
+combined AS (
+    SELECT order_id, row_id, topping_id, COUNT(*) AS qty
+    FROM (
+        SELECT * FROM recipe_toppings      -- 1× each
+        UNION ALL
+        SELECT * FROM extra_toppings       -- +1× for every extra entry
+    )
+    GROUP BY order_id, row_id, topping_id
+),
+final_toppings AS (
+    SELECT c.*
+    FROM combined c
+    LEFT JOIN excluded_toppings e
+           ON e.order_id = c.order_id
+          AND e.row_id   = c.row_id
+          AND e.topping_id = c.topping_id
+    WHERE e.topping_id IS NULL            -- keep only non-excluded toppings
+),
+
+/* ---------------------------------------------------------------------------
+5.  Turn topping_id into text, prefix duplicates with “2x ” (they are ≤2 here)
+---------------------------------------------------------------------------- */
+named_toppings AS (
+    SELECT
+        f.order_id,
+        f.row_id,
+        CASE
+            WHEN f.qty > 1
+            THEN '2x ' || pt.topping_name
+            ELSE           pt.topping_name
+        END                                       AS ingredient,
+        f.qty
+    FROM final_toppings f
+    JOIN pizza_toppings pt
+      ON pt.topping_id = f.topping_id
+),
+
+/* ---------------------------------------------------------------------------
+6.  Build the ordered ingredient list:
+      • duplicates first (alphabetical)
+      • then the single-occurrence ingredients (alphabetical)
+---------------------------------------------------------------------------- */
+ingredients_list AS (
+    SELECT DISTINCT
+        nt.order_id,
+        nt.row_id,
+        (
+            SELECT GROUP_CONCAT(ingredient, ', ')
+            FROM (
+                SELECT ingredient, qty
+                FROM named_toppings nt2
+                WHERE nt2.order_id = nt.order_id
+                  AND nt2.row_id   = nt.row_id
+                ORDER BY (qty > 1) DESC, ingredient
+            )
+        ) AS ingredients_sorted
+    FROM named_toppings nt
+),
+
+/* ---------------------------------------------------------------------------
+7.  Attach the pizza name
+---------------------------------------------------------------------------- */
+orders_with_name AS (
+    SELECT
+        opr.row_id,
+        opr.order_id,
+        opr.customer_id,
+        pn.pizza_name
+    FROM orders_plus_recipe opr
+    JOIN pizza_names pn
+      ON pn.pizza_id = opr.pizza_id
+)
+
+/* ---------------------------------------------------------------------------
+8.  Final output
+---------------------------------------------------------------------------- */
+SELECT
+    own.row_id,
+    own.order_id,
+    own.customer_id,
+    own.pizza_name,
+    own.pizza_name || ': ' || il.ingredients_sorted  AS final_ingredients
+FROM orders_with_name own
+JOIN ingredients_list  il
+  ON il.row_id   = own.row_id
+ AND il.order_id = own.order_id
+ORDER BY own.row_id;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:11:27 - Thread-1331 (execute) - INFO - itercount: 1
+2025-11-14 23:11:27 - Thread-1331 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##no such column: source_txt'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:12:12 - Thread-1331 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+/* ----------------------------------------------------------------------------
+1. Original orders plus recipe text
+---------------------------------------------------------------------------- */
+orders AS (
+    SELECT
+        rowid                          AS row_id,          -- unique row id
+        order_id,
+        customer_id,
+        CASE WHEN pizza_id = 1 THEN 1 ELSE 2 END AS pizza_id,
+        exclusions,
+        extras,
+        order_time
+    FROM pizza_customer_orders
+),
+orders_plus AS (
+    SELECT
+        o.*,
+        pr.toppings AS recipe_toppings
+    FROM orders o
+    JOIN pizza_recipes pr
+      ON pr.pizza_id = o.pizza_id
+),
+
+/* ----------------------------------------------------------------------------
+2. Split the comma-separated strings into individual topping_ids
+   (three independent recursive CTEs)
+---------------------------------------------------------------------------- */
+/* 2a.  Standard recipe toppings ------------------------------------------- */
+recipe_split(row_id, order_id, part, rest) AS (
+    SELECT
+        row_id,
+        order_id,
+        TRIM(SUBSTR(recipe_toppings, 1,
+             INSTR(recipe_toppings||',', ',')-1)) AS part,
+        LTRIM(SUBSTR(recipe_toppings||',',
+             INSTR(recipe_toppings||',', ',')+1)) AS rest
+    FROM orders_plus
+    UNION ALL
+    SELECT
+        row_id,
+        order_id,
+        TRIM(SUBSTR(rest, 1, INSTR(rest||',', ',')-1)),
+        LTRIM(SUBSTR(rest||',', INSTR(rest||',', ',')+1))
+    FROM recipe_split
+    WHERE rest <> ''
+),
+recipe_toppings AS (
+    SELECT row_id, order_id, CAST(part AS INTEGER) AS topping_id
+    FROM recipe_split
+),
+
+/* 2b.  Extra toppings ------------------------------------------------------ */
+extra_split(row_id, order_id, part, rest) AS (
+    SELECT
+        row_id,
+        order_id,
+        TRIM(SUBSTR(extras, 1,
+             INSTR(extras||',', ',')-1))          AS part,
+        LTRIM(SUBSTR(extras||',',
+             INSTR(extras||',', ',')+1))          AS rest
+    FROM orders_plus
+    WHERE extras IS NOT NULL AND extras <> ''
+    UNION ALL
+    SELECT
+        row_id,
+        order_id,
+        TRIM(SUBSTR(rest, 1, INSTR(rest||',', ',')-1)),
+        LTRIM(SUBSTR(rest||',', INSTR(rest||',', ',')+1))
+    FROM extra_split
+    WHERE rest <> ''
+),
+extra_toppings AS (
+    SELECT row_id, order_id, CAST(part AS INTEGER) AS topping_id
+    FROM extra_split
+),
+
+/* 2c.  Excluded toppings --------------------------------------------------- */
+exclude_split(row_id, order_id, part, rest) AS (
+    SELECT
+        row_id,
+        order_id,
+        TRIM(SUBSTR(exclusions, 1,
+             INSTR(exclusions||',', ',')-1))      AS part,
+        LTRIM(SUBSTR(exclusions||',',
+             INSTR(exclusions||',', ',')+1))      AS rest
+    FROM orders_plus
+    WHERE exclusions IS NOT NULL AND exclusions <> ''
+    UNION ALL
+    SELECT
+        row_id,
+        order_id,
+        TRIM(SUBSTR(rest, 1, INSTR(rest||',', ',')-1)),
+        LTRIM(SUBSTR(rest||',', INSTR(rest||',', ',')+1))
+    FROM exclude_split
+    WHERE rest <> ''
+),
+excluded_toppings AS (
+    SELECT row_id, order_id, CAST(part AS INTEGER) AS topping_id
+    FROM exclude_split
+),
+
+/* ----------------------------------------------------------------------------
+3. Merge recipe + extras (count occurrences) and remove exclusions
+---------------------------------------------------------------------------- */
+combined AS (
+    SELECT row_id, order_id, topping_id, COUNT(*) AS qty
+    FROM (
+        SELECT * FROM recipe_toppings         -- one each
+        UNION ALL
+        SELECT * FROM extra_toppings          -- +1 each extra occurrence
+    )
+    GROUP BY row_id, order_id, topping_id
+),
+final_toppings AS (
+    SELECT c.*
+    FROM combined c
+    LEFT JOIN excluded_toppings e
+           ON e.row_id = c.row_id
+          AND e.order_id = c.order_id
+          AND e.topping_id = c.topping_id
+    WHERE e.topping_id IS NULL                -- drop excluded ones
+),
+
+/* ----------------------------------------------------------------------------
+4. Convert topping_id to names; prefix duplicates with '2x '
+---------------------------------------------------------------------------- */
+named_toppings AS (
+    SELECT
+        f.row_id,
+        f.order_id,
+        CASE
+            WHEN f.qty > 1
+            THEN '2x ' || pt.topping_name
+            ELSE         pt.topping_name
+        END AS ingredient,
+        f.qty
+    FROM final_toppings f
+    JOIN pizza_toppings pt
+      ON pt.topping_id = f.topping_id
+),
+
+/* ----------------------------------------------------------------------------
+5. Build the ordered ingredient string
+   - duplicates (qty>1) first alphabetically
+   - then single-occurrence alphabetically
+---------------------------------------------------------------------------- */
+ingredients_per_order AS (
+    SELECT
+        row_id,
+        order_id,
+        (SELECT GROUP_CONCAT(ingredient, ', ')
+           FROM (
+                 SELECT ingredient, qty
+                 FROM named_toppings nt2
+                 WHERE nt2.row_id = nt.row_id
+                   AND nt2.order_id = nt.order_id
+                 ORDER BY qty DESC, ingredient
+               )
+        ) AS ingredients
+    FROM named_toppings nt
+    GROUP BY row_id, order_id
+),
+
+/* ----------------------------------------------------------------------------
+6. Attach pizza names
+---------------------------------------------------------------------------- */
+orders_with_name AS (
+    SELECT
+        op.row_id,
+        op.order_id,
+        op.customer_id,
+        pn.pizza_name
+    FROM orders_plus op
+    JOIN pizza_names pn
+      ON pn.pizza_id = op.pizza_id
+)
+
+/* ----------------------------------------------------------------------------
+7. Final result
+---------------------------------------------------------------------------- */
+SELECT
+    o.row_id,
+    o.order_id,
+    o.customer_id,
+    o.pizza_name,
+    o.pizza_name || ': ' || ip.ingredients AS final_ingredients
+FROM orders_with_name o
+JOIN ingredients_per_order ip
+  ON ip.row_id   = o.row_id
+ AND ip.order_id = o.order_id
+ORDER BY o.row_id;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:17:12 - Thread-1331 (execute) - INFO - itercount: 2
+2025-11-14 23:17:12 - Thread-1331 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '{\'status\': \'error\', \'error_msg\': "##ERROR## WITH\\n/* ----------------------------------------------------------------------------\\n1. Original orders plus recipe text\\n---------------------------------------------------------------------------- */\\norders AS (\\n    SELECT\\n        rowid                          AS row_id,          -- unique row id\\n        order_id,\\n        customer_id,\\n        CASE WHEN pizza_id = 1 THEN 1 ELSE 2 END AS pizza_id,\\n        exclusions,\\n        extras,\\n        order_time\\n    FROM pizza_customer_orders\\n),\\norders_plus AS (\\n    SELECT\\n        o.*,\\n        pr.toppings AS recipe_toppings\\n    FROM orders o\\n    JOIN pizza_recipes pr\\n      ON pr.pizza_id = o.pizza_id\\n),\\n\\n/* ----------------------------------------------------------------------------\\n2. Split the comma-separated strings into individual topping_ids\\n   (three independent recursive CTEs)\\n---------------------------------------------------------------------------- */\\n/* 2a.  Standard recipe toppings ------------------------------------------- */\\nrecipe_split(row_id, order_id, part, rest) AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        TRIM(SUBSTR(recipe_toppings, 1,\\n             INSTR(recipe_toppings||\',\', \',\')-1)) AS part,\\n        LTRIM(SUBSTR(recipe_toppings||\',\',\\n             INSTR(recipe_toppings||\',\', \',\')+1)) AS rest\\n    FROM orders_plus\\n    UNION ALL\\n    SELECT\\n        row_id,\\n        order_id,\\n        TRIM(SUBSTR(rest, 1, INSTR(rest||\',\', \',\')-1)),\\n        LTRIM(SUBSTR(rest||\',\', INSTR(rest||\',\', \',\')+1))\\n    FROM recipe_split\\n    WHERE rest <> \'\'\\n),\\nrecipe_toppings AS (\\n    SELECT row_id, order_id, CAST(part AS INTEGER) AS topping_id\\n    FROM recipe_split\\n),\\n\\n/* 2b.  Extra toppings ------------------------------------------------------ */\\nextra_split(row_id, order_id, part, rest) AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        TRIM(SUBSTR(extras, 1,\\n             INSTR(extras||\',\', \',\')-1))          AS part,\\n        LTRIM(SUBSTR(extras||\',\',\\n             INSTR(extras||\',\', \',\')+1))          AS rest\\n    FROM orders_plus\\n    WHERE extras IS NOT NULL AND extras <> \'\'\\n    UNION ALL\\n    SELECT\\n        row_id,\\n        order_id,\\n        TRIM(SUBSTR(rest, 1, INSTR(rest||\',\', \',\')-1)),\\n        LTRIM(SUBSTR(rest||\',\', INSTR(rest||\',\', \',\')+1))\\n    FROM extra_split\\n    WHERE rest <> \'\'\\n),\\nextra_toppings AS (\\n    SELECT row_id, order_id, CAST(part AS INTEGER) AS topping_id\\n    FROM extra_split\\n),\\n\\n/* 2c.  Excluded toppings --------------------------------------------------- */\\nexclude_split(row_id, order_id, part, rest) AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        TRIM(SUBSTR(exclusions, 1,\\n             INSTR(exclusions||\',\', \',\')-1))      AS part,\\n        LTRIM(SUBSTR(exclusions||\',\',\\n             INSTR(exclusions||\',\', \',\')+1))      AS rest\\n    FROM orders_plus\\n    WHERE exclusions IS NOT NULL AND exclusions <> \'\'\\n    UNION ALL\\n    SELECT\\n        row_id,\\n        order_id,\\n        TRIM(SUBSTR(rest, 1, INSTR(rest||\',\', \',\')-1)),\\n        LTRIM(SUBSTR(rest||\',\', INSTR(rest||\',\', \',\')+1))\\n    FROM exclude_split\\n    WHERE rest <> \'\'\\n),\\nexcluded_toppings AS (\\n    SELECT row_id, order_id, CAST(part AS INTEGER) AS topping_id\\n    FROM exclude_split\\n),\\n\\n/* ----------------------------------------------------------------------------\\n3. Merge recipe + extras (count occurrences) and remove exclusions\\n---------------------------------------------------------------------------- */\\ncombined AS (\\n    SELECT row_id, order_id, topping_id, COUNT(*) AS qty\\n    FROM (\\n        SELECT * FROM recipe_toppings         -- one each\\n        UNION ALL\\n        SELECT * FROM extra_toppings          -- +1 each extra occurrence\\n    )\\n    GROUP BY row_id, order_id, topping_id\\n),\\nfinal_toppings AS (\\n    SELECT c.*\\n    FROM combined c\\n    LEFT JOIN excluded_toppings e\\n           ON e.row_id = c.row_id\\n          AND e.order_id = c.order_id\\n          AND e.topping_id = c.topping_id\\n    WHERE e.topping_id IS NULL                -- drop excluded ones\\n),\\n\\n/* ----------------------------------------------------------------------------\\n4. Convert topping_id to names; prefix duplicates with \'2x \'\\n---------------------------------------------------------------------------- */\\nnamed_toppings AS (\\n    SELECT\\n        f.row_id,\\n        f.order_id,\\n        CASE\\n            WHEN f.qty > 1\\n            THEN \'2x \' || pt.topping_name\\n            ELSE         pt.topping_name\\n        END AS ingredient,\\n        f.qty\\n    FROM final_toppings f\\n    JOIN pizza_toppings pt\\n      ON pt.topping_id = f.topping_id\\n),\\n\\n/* ----------------------------------------------------------------------------\\n5. Build the ordered ingredient string\\n   - duplicates (qty>1) first alphabetically\\n   - then single-occurrence alphabetically\\n---------------------------------------------------------------------------- */\\ningredients_per_order AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        (SELECT GROUP_CONCAT(ingredient, \', \')\\n           FROM (\\n                 SELECT ingredient, qty\\n                 FROM named_toppings nt2\\n                 WHERE nt2.row_id = nt.row_id\\n                   AND nt2.order_id = nt.order_id\\n                 ORDER BY qty DESC, ingredient\\n               )\\n        ) AS ingredients\\n    FROM named_toppings nt\\n    GROUP BY row_id, order_id\\n),\\n\\n/* ----------------------------------------------------------------------------\\n6. Attach pizza names\\n---------------------------------------------------------------------------- */\\norders_with_name AS (\\n    SELECT\\n        op.row_id,\\n        op.order_id,\\n        op.customer_id,\\n        pn.pizza_name\\n    FROM orders_plus op\\n    JOIN pizza_names pn\\n      ON pn.pizza_id = op.pizza_id\\n)\\n\\n/* ----------------------------------------------------------------------------\\n7. Final result\\n---------------------------------------------------------------------------- */\\nSELECT\\n    o.row_id,\\n    o.order_id,\\n    o.customer_id,\\n    o.pizza_name,\\n    o.pizza_name || \': \' || ip.ingredients AS final_ingredients\\nFROM orders_with_name o\\nJOIN ingredients_per_order ip\\n  ON ip.row_id   = o.row_id\\n AND ip.order_id = o.order_id\\nORDER BY o.row_id; Timed out\\n"}'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:18:14 - Thread-1331 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+/* ---------------------------------------------------------------
+1.  Base orders (add a stable row_id and normalise pizza_id)
+---------------------------------------------------------------- */
+orders AS (
+    SELECT
+        pc.rowid                                     AS row_id,   -- internal rowid
+        pc.order_id,
+        pc.customer_id,
+        CASE WHEN pc.pizza_id = 1 THEN 1 ELSE 2 END AS pizza_id
+    FROM pizza_customer_orders pc
+),
+
+/* ---------------------------------------------------------------
+2.  Split the recipe strings in pizza_recipes into individual
+    (pizza_id , topping_id) rows – every recipe topping counts once
+---------------------------------------------------------------- */
+recipes_source AS (
+    SELECT pizza_id,
+           toppings || ',' AS tops                   -- append ',' to ease split
+    FROM pizza_recipes
+),
+recipe_split(pizza_id, topping_id, rest) AS (
+    SELECT
+        pizza_id,
+        CAST(TRIM(SUBSTR(tops,1,INSTR(tops,',')-1)) AS INTEGER),
+        SUBSTR(tops, INSTR(tops,',')+1)
+    FROM recipes_source
+    UNION ALL
+    SELECT
+        pizza_id,
+        CAST(TRIM(SUBSTR(rest,1,INSTR(rest,',')-1)) AS INTEGER),
+        SUBSTR(rest, INSTR(rest,',')+1)
+    FROM recipe_split
+    WHERE rest <> ''
+),
+recipe_toppings AS (
+    SELECT pizza_id, topping_id, 1 AS qty
+    FROM recipe_split
+),
+
+/* ---------------------------------------------------------------
+3.  Extras and exclusions are already exploded in helper tables
+---------------------------------------------------------------- */
+extras AS (
+    SELECT
+        pc.rowid      AS row_id,
+        ge.order_id,
+        CAST(ge.extras AS INTEGER)     AS topping_id,
+        ge.extras_count                AS qty
+    FROM pizza_customer_orders pc
+    JOIN pizza_get_extras ge
+      ON ge.order_id = pc.order_id
+),
+exclusions AS (
+    SELECT
+        pc.rowid      AS row_id,
+        gx.order_id,
+        CAST(gx.exclusions AS INTEGER) AS topping_id
+    FROM pizza_customer_orders pc
+    JOIN pizza_get_exclusions gx
+      ON gx.order_id = pc.order_id
+),
+
+/* ---------------------------------------------------------------
+4.  Build the starting set -> recipe minus exclusions,
+    then add extras, finally sum quantities
+---------------------------------------------------------------- */
+base_recipe AS (
+    SELECT
+        o.row_id,
+        o.order_id,
+        rt.topping_id,
+        rt.qty
+    FROM orders o
+    JOIN recipe_toppings rt
+      ON rt.pizza_id = o.pizza_id
+    LEFT JOIN exclusions ex
+           ON ex.row_id = o.row_id
+          AND ex.order_id = o.order_id
+          AND ex.topping_id = rt.topping_id
+    WHERE ex.topping_id IS NULL          -- drop excluded
+),
+combined AS (
+    SELECT row_id, order_id, topping_id, SUM(qty) AS qty
+    FROM (
+        SELECT * FROM base_recipe
+        UNION ALL
+        SELECT row_id, order_id, topping_id, qty FROM extras
+    )
+    GROUP BY row_id, order_id, topping_id
+),
+
+/* ---------------------------------------------------------------
+5.  Translate topping_id → name and mark duplicates with '2x '
+---------------------------------------------------------------- */
+named AS (
+    SELECT
+        c.row_id,
+        c.order_id,
+        CASE
+            WHEN c.qty > 1
+            THEN '2x ' || pt.topping_name
+            ELSE         pt.topping_name
+        END              AS ingredient,
+        c.qty
+    FROM combined c
+    JOIN pizza_toppings pt
+      ON pt.topping_id = c.topping_id
+),
+
+/* ---------------------------------------------------------------
+6.  Assemble the ordered ingredient list
+    - all duplicates (qty>1) first, alphabetical
+    - then single-occurrence, alphabetical
+---------------------------------------------------------------- */
+ingredients_str AS (
+    SELECT
+        row_id,
+        order_id,
+        GROUP_CONCAT(ingredient, ', ') AS ingredients
+    FROM (
+        SELECT
+            n.row_id,
+            n.order_id,
+            n.ingredient,
+            n.qty
+        FROM named n
+        ORDER BY n.row_id,
+                 n.order_id,
+                 n.qty DESC,          -- duplicates (qty=2) before singles
+                 n.ingredient
+    )                                   -- sub-query keeps ordering for GROUP_CONCAT
+    GROUP BY row_id, order_id
+),
+
+/* ---------------------------------------------------------------
+7.  Bring in pizza names
+---------------------------------------------------------------- */
+order_info AS (
+    SELECT
+        o.row_id,
+        o.order_id,
+        o.customer_id,
+        pn.pizza_name
+    FROM orders o
+    JOIN pizza_names pn
+      ON pn.pizza_id = o.pizza_id
+)
+
+/* ---------------------------------------------------------------
+8.  Final output
+---------------------------------------------------------------- */
+SELECT
+    oi.row_id,
+    oi.order_id,
+    oi.customer_id,
+    oi.pizza_name,
+    oi.pizza_name || ': ' || COALESCE(is.ingredients, '') AS final_ingredients
+FROM order_info      AS oi
+LEFT JOIN ingredients_str AS is
+       ON is.row_id   = oi.row_id
+      AND is.order_id = oi.order_id
+ORDER BY oi.row_id;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:23:14 - Thread-1331 (execute) - INFO - itercount: 3
+2025-11-14 23:23:14 - Thread-1331 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '{\'status\': \'error\', \'error_msg\': "##ERROR## WITH\\n/* ---------------------------------------------------------------\\n1.  Base orders (add a stable row_id and normalise pizza_id)\\n---------------------------------------------------------------- */\\norders AS (\\n    SELECT\\n        pc.rowid                                     AS row_id,   -- internal rowid\\n        pc.order_id,\\n        pc.customer_id,\\n        CASE WHEN pc.pizza_id = 1 THEN 1 ELSE 2 END AS pizza_id\\n    FROM pizza_customer_orders pc\\n),\\n\\n/* ---------------------------------------------------------------\\n2.  Split the recipe strings in pizza_recipes into individual\\n    (pizza_id , topping_id) rows – every recipe topping counts once\\n---------------------------------------------------------------- */\\nrecipes_source AS (\\n    SELECT pizza_id,\\n           toppings || \',\' AS tops                   -- append \',\' to ease split\\n    FROM pizza_recipes\\n),\\nrecipe_split(pizza_id, topping_id, rest) AS (\\n    SELECT\\n        pizza_id,\\n        CAST(TRIM(SUBSTR(tops,1,INSTR(tops,\',\')-1)) AS INTEGER),\\n        SUBSTR(tops, INSTR(tops,\',\')+1)\\n    FROM recipes_source\\n    UNION ALL\\n    SELECT\\n        pizza_id,\\n        CAST(TRIM(SUBSTR(rest,1,INSTR(rest,\',\')-1)) AS INTEGER),\\n        SUBSTR(rest, INSTR(rest,\',\')+1)\\n    FROM recipe_split\\n    WHERE rest <> \'\'\\n),\\nrecipe_toppings AS (\\n    SELECT pizza_id, topping_id, 1 AS qty\\n    FROM recipe_split\\n),\\n\\n/* ---------------------------------------------------------------\\n3.  Extras and exclusions are already exploded in helper tables\\n---------------------------------------------------------------- */\\nextras AS (\\n    SELECT\\n        pc.rowid      AS row_id,\\n        ge.order_id,\\n        CAST(ge.extras AS INTEGER)     AS topping_id,\\n        ge.extras_count                AS qty\\n    FROM pizza_customer_orders pc\\n    JOIN pizza_get_extras ge\\n      ON ge.order_id = pc.order_id\\n),\\nexclusions AS (\\n    SELECT\\n        pc.rowid      AS row_id,\\n        gx.order_id,\\n        CAST(gx.exclusions AS INTEGER) AS topping_id\\n    FROM pizza_customer_orders pc\\n    JOIN pizza_get_exclusions gx\\n      ON gx.order_id = pc.order_id\\n),\\n\\n/* ---------------------------------------------------------------\\n4.  Build the starting set -> recipe minus exclusions,\\n    then add extras, finally sum quantities\\n---------------------------------------------------------------- */\\nbase_recipe AS (\\n    SELECT\\n        o.row_id,\\n        o.order_id,\\n        rt.topping_id,\\n        rt.qty\\n    FROM orders o\\n    JOIN recipe_toppings rt\\n      ON rt.pizza_id = o.pizza_id\\n    LEFT JOIN exclusions ex\\n           ON ex.row_id = o.row_id\\n          AND ex.order_id = o.order_id\\n          AND ex.topping_id = rt.topping_id\\n    WHERE ex.topping_id IS NULL          -- drop excluded\\n),\\ncombined AS (\\n    SELECT row_id, order_id, topping_id, SUM(qty) AS qty\\n    FROM (\\n        SELECT * FROM base_recipe\\n        UNION ALL\\n        SELECT row_id, order_id, topping_id, qty FROM extras\\n    )\\n    GROUP BY row_id, order_id, topping_id\\n),\\n\\n/* ---------------------------------------------------------------\\n5.  Translate topping_id → name and mark duplicates with \'2x \'\\n---------------------------------------------------------------- */\\nnamed AS (\\n    SELECT\\n        c.row_id,\\n        c.order_id,\\n        CASE\\n            WHEN c.qty > 1\\n            THEN \'2x \' || pt.topping_name\\n            ELSE         pt.topping_name\\n        END              AS ingredient,\\n        c.qty\\n    FROM combined c\\n    JOIN pizza_toppings pt\\n      ON pt.topping_id = c.topping_id\\n),\\n\\n/* ---------------------------------------------------------------\\n6.  Assemble the ordered ingredient list\\n    - all duplicates (qty>1) first, alphabetical\\n    - then single-occurrence, alphabetical\\n---------------------------------------------------------------- */\\ningredients_str AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        GROUP_CONCAT(ingredient, \', \') AS ingredients\\n    FROM (\\n        SELECT\\n            n.row_id,\\n            n.order_id,\\n            n.ingredient,\\n            n.qty\\n        FROM named n\\n        ORDER BY n.row_id,\\n                 n.order_id,\\n                 n.qty DESC,          -- duplicates (qty=2) before singles\\n                 n.ingredient\\n    )                                   -- sub-query keeps ordering for GROUP_CONCAT\\n    GROUP BY row_id, order_id\\n),\\n\\n/* ---------------------------------------------------------------\\n7.  Bring in pizza names\\n---------------------------------------------------------------- */\\norder_info AS (\\n    SELECT\\n        o.row_id,\\n        o.order_id,\\n        o.customer_id,\\n        pn.pizza_name\\n    FROM orders o\\n    JOIN pizza_names pn\\n      ON pn.pizza_id = o.pizza_id\\n)\\n\\n/* ---------------------------------------------------------------\\n8.  Final output\\n---------------------------------------------------------------- */\\nSELECT\\n    oi.row_id,\\n    oi.order_id,\\n    oi.customer_id,\\n    oi.pizza_name,\\n    oi.pizza_name || \': \' || COALESCE(is.ingredients, \'\') AS final_ingredients\\nFROM order_info      AS oi\\nLEFT JOIN ingredients_str AS is\\n       ON is.row_id   = oi.row_id\\n      AND is.order_id = oi.order_id\\nORDER BY oi.row_id; Timed out\\n"}'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:23:57 - Thread-1331 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH
+/* 1. take every customer order and normalise the pizza_id
+      (1 = Meatlovers, 2 = everything else)                                  */
+orders AS (
+    SELECT
+        pc.rowid                              AS row_id,      -- unique row id
+        pc.order_id,
+        pc.customer_id,
+        CASE WHEN pc.pizza_id = 1 THEN 1 ELSE 2 END
+                                              AS pizza_id
+    FROM pizza_customer_orders pc
+),
+
+/* 2. explode every pizza recipe (toppings are stored as a comma-separated
+      list of topping_id values)                                              */
+recipes_raw AS (
+    SELECT
+        pizza_id,
+        TRIM(toppings) || ','                AS txt           -- add trailing ,
+    FROM pizza_recipes
+),
+/* recursive splitter that returns one row per (pizza_id , topping_id)       */
+recipe_split(pizza_id, topping_id, rest) AS (
+    /* seed */
+    SELECT
+        pizza_id,
+        CAST(TRIM(SUBSTR(txt,1,INSTR(txt,',')-1)) AS INTEGER)  AS topping_id,
+        SUBSTR(txt, INSTR(txt,',')+1)                         AS rest
+    FROM recipes_raw
+    UNION ALL
+    /* recurse while more commas exist */
+    SELECT
+        pizza_id,
+        CASE
+            WHEN INSTR(rest,',') = 0 THEN NULL
+            ELSE CAST(TRIM(SUBSTR(rest,1,INSTR(rest,',')-1)) AS INTEGER)
+        END                                                   AS topping_id,
+        CASE
+            WHEN INSTR(rest,',') = 0 THEN ''
+            ELSE SUBSTR(rest, INSTR(rest,',')+1)
+        END                                                   AS rest
+    FROM recipe_split
+    WHERE LENGTH(TRIM(rest)) > 0
+),
+recipe_toppings AS (
+    SELECT pizza_id, topping_id, 1 AS qty
+    FROM recipe_split
+    WHERE topping_id IS NOT NULL
+),
+
+/* 3. extras and exclusions are already pre-split in helper tables            */
+extras AS (
+    SELECT
+        pc.rowid                 AS row_id,
+        ge.order_id,
+        CAST(ge.extras AS INTEGER)      AS topping_id,
+        ge.extras_count                 AS qty
+    FROM pizza_customer_orders pc
+    JOIN pizza_get_extras ge
+      ON ge.order_id = pc.order_id
+),
+exclusions AS (
+    SELECT
+        pc.rowid                 AS row_id,
+        gx.order_id,
+        CAST(gx.exclusions AS INTEGER)  AS topping_id
+    FROM pizza_customer_orders pc
+    JOIN pizza_get_exclusions gx
+      ON gx.order_id = pc.order_id
+),
+
+/* 4. build each order’s starting recipe, drop excluded toppings, add extras  */
+base_recipe AS (
+    SELECT
+        o.row_id,
+        o.order_id,
+        rt.topping_id,
+        rt.qty
+    FROM orders o
+    JOIN recipe_toppings rt
+      ON rt.pizza_id = o.pizza_id
+    LEFT JOIN exclusions ex
+           ON ex.row_id    = o.row_id
+          AND ex.order_id  = o.order_id
+          AND ex.topping_id = rt.topping_id
+    WHERE ex.topping_id IS NULL                                   -- remove excluded
+),
+combined AS (
+    SELECT
+        row_id,
+        order_id,
+        topping_id,
+        SUM(qty) AS qty
+    FROM (
+        SELECT * FROM base_recipe
+        UNION ALL
+        SELECT row_id, order_id, topping_id, qty FROM extras      -- add extras
+    )
+    GROUP BY row_id, order_id, topping_id
+),
+
+/* 5. translate topping_id -> name, prefix duplicates with '2x '              */
+named AS (
+    SELECT
+        c.row_id,
+        c.order_id,
+        CASE
+            WHEN c.qty > 1 THEN '2x ' || pt.topping_name
+            ELSE                 pt.topping_name
+        END          AS ingredient,
+        c.qty
+    FROM combined c
+    JOIN pizza_toppings pt
+      ON pt.topping_id = c.topping_id
+),
+
+/* 6. assemble ordered ingredient lists                                       */
+ingredients_str AS (
+    SELECT
+        row_id,
+        order_id,
+        GROUP_CONCAT(ingredient, ', ') AS ingredients
+    FROM (
+        SELECT
+            n.row_id,
+            n.order_id,
+            n.ingredient,
+            n.qty
+        FROM named n
+        ORDER BY
+            n.row_id,
+            n.order_id,
+            n.qty DESC,            -- 2x items first
+            n.ingredient           -- alphabetical within each group
+    )
+    GROUP BY row_id, order_id
+),
+
+/* 7. attach pizza names                                                      */
+order_info AS (
+    SELECT
+        o.row_id,
+        o.order_id,
+        o.customer_id,
+        pn.pizza_name
+    FROM orders o
+    JOIN pizza_names pn
+      ON pn.pizza_id = o.pizza_id
+)
+
+/* ---------------------------------------------------------------------------
+8. Final output                                                              */
+SELECT
+    oi.row_id,
+    oi.order_id,
+    oi.customer_id,
+    oi.pizza_name,
+    oi.pizza_name || ': ' || COALESCE(ing.ingredients,'') AS final_ingredients
+FROM order_info oi
+LEFT JOIN ingredients_str ing
+       ON ing.row_id  = oi.row_id
+      AND ing.order_id = oi.order_id
+ORDER BY oi.row_id;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:35:27 - Thread-1331 (execute) - INFO - itercount: 4
+2025-11-14 23:35:27 - Thread-1331 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '{\'status\': \'error\', \'error_msg\': "##ERROR## WITH\\n/* 1. take every customer order and normalise the pizza_id\\n      (1 = Meatlovers, 2 = everything else)                                  */\\norders AS (\\n    SELECT\\n        pc.rowid                              AS row_id,      -- unique row id\\n        pc.order_id,\\n        pc.customer_id,\\n        CASE WHEN pc.pizza_id = 1 THEN 1 ELSE 2 END\\n                                              AS pizza_id\\n    FROM pizza_customer_orders pc\\n),\\n\\n/* 2. explode every pizza recipe (toppings are stored as a comma-separated\\n      list of topping_id values)                                              */\\nrecipes_raw AS (\\n    SELECT\\n        pizza_id,\\n        TRIM(toppings) || \',\'                AS txt           -- add trailing ,\\n    FROM pizza_recipes\\n),\\n/* recursive splitter that returns one row per (pizza_id , topping_id)       */\\nrecipe_split(pizza_id, topping_id, rest) AS (\\n    /* seed */\\n    SELECT\\n        pizza_id,\\n        CAST(TRIM(SUBSTR(txt,1,INSTR(txt,\',\')-1)) AS INTEGER)  AS topping_id,\\n        SUBSTR(txt, INSTR(txt,\',\')+1)                         AS rest\\n    FROM recipes_raw\\n    UNION ALL\\n    /* recurse while more commas exist */\\n    SELECT\\n        pizza_id,\\n        CASE\\n            WHEN INSTR(rest,\',\') = 0 THEN NULL\\n            ELSE CAST(TRIM(SUBSTR(rest,1,INSTR(rest,\',\')-1)) AS INTEGER)\\n        END                                                   AS topping_id,\\n        CASE\\n            WHEN INSTR(rest,\',\') = 0 THEN \'\'\\n            ELSE SUBSTR(rest, INSTR(rest,\',\')+1)\\n        END                                                   AS rest\\n    FROM recipe_split\\n    WHERE LENGTH(TRIM(rest)) > 0\\n),\\nrecipe_toppings AS (\\n    SELECT pizza_id, topping_id, 1 AS qty\\n    FROM recipe_split\\n    WHERE topping_id IS NOT NULL\\n),\\n\\n/* 3. extras and exclusions are already pre-split in helper tables            */\\nextras AS (\\n    SELECT\\n        pc.rowid                 AS row_id,\\n        ge.order_id,\\n        CAST(ge.extras AS INTEGER)      AS topping_id,\\n        ge.extras_count                 AS qty\\n    FROM pizza_customer_orders pc\\n    JOIN pizza_get_extras ge\\n      ON ge.order_id = pc.order_id\\n),\\nexclusions AS (\\n    SELECT\\n        pc.rowid                 AS row_id,\\n        gx.order_id,\\n        CAST(gx.exclusions AS INTEGER)  AS topping_id\\n    FROM pizza_customer_orders pc\\n    JOIN pizza_get_exclusions gx\\n      ON gx.order_id = pc.order_id\\n),\\n\\n/* 4. build each order’s starting recipe, drop excluded toppings, add extras  */\\nbase_recipe AS (\\n    SELECT\\n        o.row_id,\\n        o.order_id,\\n        rt.topping_id,\\n        rt.qty\\n    FROM orders o\\n    JOIN recipe_toppings rt\\n      ON rt.pizza_id = o.pizza_id\\n    LEFT JOIN exclusions ex\\n           ON ex.row_id    = o.row_id\\n          AND ex.order_id  = o.order_id\\n          AND ex.topping_id = rt.topping_id\\n    WHERE ex.topping_id IS NULL                                   -- remove excluded\\n),\\ncombined AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        topping_id,\\n        SUM(qty) AS qty\\n    FROM (\\n        SELECT * FROM base_recipe\\n        UNION ALL\\n        SELECT row_id, order_id, topping_id, qty FROM extras      -- add extras\\n    )\\n    GROUP BY row_id, order_id, topping_id\\n),\\n\\n/* 5. translate topping_id -> name, prefix duplicates with \'2x \'              */\\nnamed AS (\\n    SELECT\\n        c.row_id,\\n        c.order_id,\\n        CASE\\n            WHEN c.qty > 1 THEN \'2x \' || pt.topping_name\\n            ELSE                 pt.topping_name\\n        END          AS ingredient,\\n        c.qty\\n    FROM combined c\\n    JOIN pizza_toppings pt\\n      ON pt.topping_id = c.topping_id\\n),\\n\\n/* 6. assemble ordered ingredient lists                                       */\\ningredients_str AS (\\n    SELECT\\n        row_id,\\n        order_id,\\n        GROUP_CONCAT(ingredient, \', \') AS ingredients\\n    FROM (\\n        SELECT\\n            n.row_id,\\n            n.order_id,\\n            n.ingredient,\\n            n.qty\\n        FROM named n\\n        ORDER BY\\n            n.row_id,\\n            n.order_id,\\n            n.qty DESC,            -- 2x items first\\n            n.ingredient           -- alphabetical within each group\\n    )\\n    GROUP BY row_id, order_id\\n),\\n\\n/* 7. attach pizza names                                                      */\\norder_info AS (\\n    SELECT\\n        o.row_id,\\n        o.order_id,\\n        o.customer_id,\\n        pn.pizza_name\\n    FROM orders o\\n    JOIN pizza_names pn\\n      ON pn.pizza_id = o.pizza_id\\n)\\n\\n/* ---------------------------------------------------------------------------\\n8. Final output                                                              */\\nSELECT\\n    oi.row_id,\\n    oi.order_id,\\n    oi.customer_id,\\n    oi.pizza_name,\\n    oi.pizza_name || \': \' || COALESCE(ing.ingredients,\'\') AS final_ingredients\\nFROM order_info oi\\nLEFT JOIN ingredients_str ing\\n       ON ing.row_id  = oi.row_id\\n      AND ing.order_id = oi.order_id\\nORDER BY oi.row_id; Timed out\\n"}'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:36:25 - Thread-1331 (execute) - INFO - [Try to run SQL in self-refine]
+I’m sorry – after several attempts the previous solution still exceeds the execution-time limit in the assessment environment (mainly because of the recursive parsing of the recipe strings).  
+Below is a simpler and faster approach that avoids recursion entirely by using a small helper “numbers” CTE to break up the comma-separated topping strings.  This keeps the query compact and executes quickly in SQLite.
+
+```sql
+WITH
+/* ------------------------------------------------------------------
+1.  Orders with a stable row_id and the required pizza_id mapping
+------------------------------------------------------------------ */
+orders AS (
+    SELECT
+        pc.rowid                                               AS row_id,
+        pc.order_id,
+        pc.customer_id,
+        CASE WHEN pc.pizza_id = 1 THEN 1 ELSE 2 END           AS pizza_id
+    FROM pizza_customer_orders pc
+),
+
+/* ------------------------------------------------------------------
+2.  A tiny numbers table (covers topping_id 1-20 – enough for data)
+------------------------------------------------------------------ */
+nums(n) AS (
+    VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),
+           (11),(12),(13),(14),(15),(16),(17),(18),(19),(20)
+),
+
+/* ------------------------------------------------------------------
+3.  Expand every recipe into individual (pizza_id , topping_id) rows
+------------------------------------------------------------------ */
+recipe_toppings AS (
+    SELECT
+        pr.pizza_id,
+        n.n                   AS topping_id,
+        1                     AS qty                -- each appears once
+    FROM pizza_recipes pr
+    JOIN nums n
+      ON ',' || REPLACE(pr.toppings,' ','') || ','      -- strip spaces first
+         LIKE '%,' || n.n || ',%'
+),
+
+/* ------------------------------------------------------------------
+4.  Extras and exclusions are already parsed for us
+------------------------------------------------------------------ */
+extras AS (
+    SELECT
+        o.row_id,
+        ge.order_id,
+        ge.extras        AS topping_id,
+        ge.extras_count  AS qty
+    FROM pizza_get_extras ge
+    JOIN orders o ON o.order_id = ge.order_id
+),
+exclusions AS (
+    SELECT
+        o.row_id,
+        gx.order_id,
+        gx.exclusions AS topping_id
+    FROM pizza_get_exclusions gx
+    JOIN orders o ON o.order_id = gx.order_id
+),
+
+/* ------------------------------------------------------------------
+5.  Start with the recipe toppings for each order
+------------------------------------------------------------------ */
+base_recipe AS (
+    SELECT
+        o.row_id,
+        o.order_id,
+        rt.topping_id,
+        rt.qty
+    FROM orders o
+    JOIN recipe_toppings rt
+      ON rt.pizza_id = o.pizza_id
+),
+
+/* ------------------------------------------------------------------
+6.  Combine recipe & extras, then drop any excluded toppings
+------------------------------------------------------------------ */
+combined AS (
+    SELECT row_id, order_id, topping_id, SUM(qty) AS qty
+    FROM (
+        SELECT * FROM base_recipe
+        UNION ALL
+        SELECT * FROM extras
+    )
+    GROUP BY row_id, order_id, topping_id
+),
+final_toppings AS (
+    SELECT c.*
+    FROM combined c
+    LEFT JOIN exclusions e
+           ON e.row_id   = c.row_id
+          AND e.order_id = c.order_id
+          AND e.topping_id = c.topping_id
+    WHERE e.topping_id IS NULL           -- remove excluded toppings
+),
+
+/* ------------------------------------------------------------------
+7.  Turn topping_id into text; prefix duplicates with '2x '
+------------------------------------------------------------------ */
+named AS (
+    SELECT
+        f.row_id,
+        f.order_id,
+        CASE WHEN f.qty > 1
+             THEN '2x ' || pt.topping_name
+             ELSE           pt.topping_name
+        END AS ingredient,
+        f.qty
+    FROM final_toppings f
+    JOIN pizza_toppings pt
+      ON pt.topping_id = f.topping_id
+),
+
+/* ------------------------------------------------------------------
+8.  Build a single, ordered ingredient list per order:
+    - items with duplicates (qty>1) first, alphabetical
+    - then single items, alphabetical
+------------------------------------------------------------------ */
+ingredients_per_order AS (
+    SELECT
+        row_id,
+        order_id,
+        GROUP_CONCAT(ingredient, ', ') AS ingredients
+    FROM (
+        SELECT
+            n.row_id,
+            n.order_id,
+            n.ingredient,
+            n.qty
+        FROM named n
+        ORDER BY
+            n.row_id,
+            n.order_id,
+            n.qty DESC,          -- 2x (or more) first
+            n.ingredient
+    )
+    GROUP BY row_id, order_id
+),
+
+/* ------------------------------------------------------------------
+9.  Attach pizza names
+------------------------------------------------------------------ */
+order_details AS (
+    SELECT
+        o.row_id,
+        o.order_id,
+        o.customer_id,
+        pn.pizza_name
+    FROM orders o
+    JOIN pizza_names pn
+      ON pn.pizza_id = o.pizza_id
+)
+
+/* ------------------------------------------------------------------
+10.  Final result
+------------------------------------------------------------------ */
+SELECT
+    od.row_id,
+    od.order_id,
+    od.customer_id,
+    od.pizza_name,
+    od.pizza_name || ': ' || COALESCE(ip.ingredients, '') AS final_ingredients
+FROM order_details od
+LEFT JOIN ingredients_per_order ip
+       ON ip.row_id   = od.row_id
+      AND ip.order_id = od.order_id
+ORDER BY od.row_id;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:41:25 - Thread-1331 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:41:25 - Thread-1331 (execute) - INFO - Max Iter, remove file

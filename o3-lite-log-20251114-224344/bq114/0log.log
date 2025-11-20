@@ -1,0 +1,1328 @@
+2025-11-15 00:24:03 - Thread-4267 (execute) - INFO - itercount: 0
+2025-11-15 00:24:03 - Thread-4267 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.epa_historical_air_quality.pressure_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '22', 'county_code': '033', 'site_num': '0009', 'parameter_code': 64101, 'poc': 1, 'latitude': 30.461981, 'longitude': -91.179219, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2023-01-01', 'units_of_measure': 'Millibars', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1002.791667, 'first_max_value': 1005.0, 'first_max_hour': 9, 'aqi': None, 'method_code': 11, 'method_name': 'INSTRUMENTAL - ANEROID', 'local_site_name': 'Capitol', 'address': '1061-A Leesville Ave', 'state_name': 'Louisiana', 'county_name': 'East Baton Rouge', 'city_name': 'Baton Rouge', 'cbsa_name': 'Baton Rouge, LA', 'date_of_last_change': '2023-04-24'}, {'state_code': '22', 'county_code': '033', 'site_num': '0009', 'parameter_code': 64101, 'poc': 1, 'latitude': 30.461981, 'longitude': -91.179219, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2023-01-02', 'units_of_measure': 'Millibars', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1001.208333, 'first_max_value': 1004.0, 'first_max_hour': 9, 'aqi': None, 'method_code': 11, 'method_name': 'INSTRUMENTAL - ANEROID', 'local_site_name': 'Capitol', 'address': '1061-A Leesville Ave', 'state_name': 'Louisiana', 'county_name': 'East Baton Rouge', 'city_name': 'Baton Rouge', 'cbsa_name': 'Baton Rouge, LA', 'date_of_last_change': '2023-04-24'}, {'state_code': '22', 'county_code': '033', 'site_num': '0009', 'parameter_code': 64101, 'poc': 1, 'latitude': 30.461981, 'longitude': -91.179219, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2023-01-03', 'units_of_measure': 'Millibars', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 997.458333, 'first_max_value': 999.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 11, 'method_name': 'INSTRUMENTAL - ANEROID', 'local_site_name': 'Capitol', 'address': '1061-A Leesville Ave', 'state_name': 'Louisiana', 'county_name': 'East Baton Rouge', 'city_name': 'Baton Rouge', 'cbsa_name': 'Baton Rouge, LA', 'date_of_last_change': '2023-04-24'}, {'state_code': '22', 'county_code': '033', 'site_num': '0009', 'parameter_code': 64101, 'poc': 1, 'latitude': 30.461981, 'longitude': -91.179219, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2023-01-04', 'units_of_measure': 'Millibars', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1001.875, 'first_max_value': 1006.0, 'first_max_hour': 23, 'aqi': None, 'method_code': 11, 'method_name': 'INSTRUMENTAL - ANEROID', 'local_site_name': 'Capitol', 'address': '1061-A Leesville Ave', 'state_name': 'Louisiana', 'county_name': 'East Baton Rouge', 'city_name': 'Baton Rouge', 'cbsa_name': 'Baton Rouge, LA', 'date_of_last_change': '2023-04-24'}, {'state_code': '22', 'county_code': '033', 'site_num': '0009', 'parameter_code': 64101, 'poc': 1, 'latitude': 30.461981, 'longitude': -91.179219, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2023-01-05', 'units_of_measure': 'Millibars', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1008.416667, 'first_max_value': 1010.0, 'first_max_hour': 9, 'aqi': None, 'method_code': 11, 'method_name': 'INSTRUMENTAL - ANEROID', 'local_site_name': 'Capitol', 'address': '1061-A Leesville Ave', 'state_name': 'Louisiana', 'county_name': 'East Baton Rouge', 'city_name': 'Baton Rouge', 'cbsa_name': 'Baton Rouge, LA', 'date_of_last_change': '2023-04-24'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.no2_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '06', 'county_code': '079', 'site_num': '4001', 'parameter_code': 42602, 'poc': 1, 'latitude': 35.041667, 'longitude': -120.5, 'datum': 'NAD27', 'parameter_name': 'Nitrogen dioxide (NO2)', 'date_local': '1992-01-06', 'time_local': '16:00', 'date_gmt': '1992-01-07', 'time_gmt': '00:00', 'sample_measurement': 10.0, 'units_of_measure': 'Parts per billion', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'state_name': 'California', 'county_name': 'San Luis Obispo', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '079', 'site_num': '4001', 'parameter_code': 42602, 'poc': 1, 'latitude': 35.041667, 'longitude': -120.5, 'datum': 'NAD27', 'parameter_name': 'Nitrogen dioxide (NO2)', 'date_local': '1992-03-25', 'time_local': '16:00', 'date_gmt': '1992-03-26', 'time_gmt': '00:00', 'sample_measurement': 10.0, 'units_of_measure': 'Parts per billion', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'state_name': 'California', 'county_name': 'San Luis Obispo', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '079', 'site_num': '4001', 'parameter_code': 42602, 'poc': 1, 'latitude': 35.041667, 'longitude': -120.5, 'datum': 'NAD27', 'parameter_name': 'Nitrogen dioxide (NO2)', 'date_local': '1992-06-12', 'time_local': '16:00', 'date_gmt': '1992-06-13', 'time_gmt': '00:00', 'sample_measurement': 0.0, 'units_of_measure': 'Parts per billion', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'state_name': 'California', 'county_name': 'San Luis Obispo', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '079', 'site_num': '4001', 'parameter_code': 42602, 'poc': 1, 'latitude': 35.041667, 'longitude': -120.5, 'datum': 'NAD27', 'parameter_name': 'Nitrogen dioxide (NO2)', 'date_local': '1992-07-13', 'time_local': '16:00', 'date_gmt': '1992-07-14', 'time_gmt': '00:00', 'sample_measurement': 10.0, 'units_of_measure': 'Parts per billion', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'state_name': 'California', 'county_name': 'San Luis Obispo', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '079', 'site_num': '4001', 'parameter_code': 42602, 'poc': 1, 'latitude': 35.041667, 'longitude': -120.5, 'datum': 'NAD27', 'parameter_name': 'Nitrogen dioxide (NO2)', 'date_local': '1992-09-13', 'time_local': '16:00', 'date_gmt': '1992-09-14', 'time_gmt': '00:00', 'sample_measurement': 10.0, 'units_of_measure': 'Parts per billion', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'state_name': 'California', 'county_name': 'San Luis Obispo', 'date_of_last_change': 'NaT'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.lead_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '16', 'county_code': '001', 'site_num': '0010', 'parameter_code': 85129, 'poc': 1, 'latitude': 43.600699, 'longitude': -116.347853, 'datum': 'WGS84', 'parameter_name': 'Lead PM10 LC FRM/FEM', 'sample_duration': '24 HOUR', 'pollutant_standard': 'Lead 3-Month PM10 Surrogate 2009', 'date_local': '2011-12-29', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.001, 'first_max_value': 0.001, 'first_max_hour': 0, 'aqi': None, 'method_code': 811, 'method_name': 'Thermo/R & P 2025 PM10 - X-ray Fluorescence (EDXRF) FRM', 'local_site_name': "Meridian - St. Luke's", 'address': '520 S. EAGLE ROAD,  MERIDIAN', 'state_name': 'Idaho', 'county_name': 'Ada', 'city_name': 'Not in a city', 'cbsa_name': 'Boise City, ID', 'date_of_last_change': '2021-11-08'}, {'state_code': '16', 'county_code': '001', 'site_num': '0010', 'parameter_code': 85129, 'poc': 2, 'latitude': 43.600699, 'longitude': -116.347853, 'datum': 'WGS84', 'parameter_name': 'Lead PM10 LC FRM/FEM', 'sample_duration': '24 HOUR', 'pollutant_standard': 'Lead 3-Month PM10 Surrogate 2009', 'date_local': '2011-12-29', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.001, 'first_max_value': 0.001, 'first_max_hour': 0, 'aqi': None, 'method_code': 811, 'method_name': 'Thermo/R & P 2025 PM10 - X-ray Fluorescence (EDXRF) FRM', 'local_site_name': "Meridian - St. Luke's", 'address': '520 S. EAGLE ROAD,  MERIDIAN', 'state_name': 'Idaho', 'county_name': 'Ada', 'city_name': 'Not in a city', 'cbsa_name': 'Boise City, ID', 'date_of_last_change': '2021-11-08'}, {'state_code': '16', 'county_code': '001', 'site_num': '0010', 'parameter_code': 85129, 'poc': 1, 'latitude': 43.600699, 'longitude': -116.347853, 'datum': 'WGS84', 'parameter_name': 'Lead PM10 LC FRM/FEM', 'sample_duration': '24 HOUR', 'pollutant_standard': 'Lead 3-Month PM10 Surrogate 2009', 'date_local': '2012-01-04', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.018, 'first_max_value': 0.018, 'first_max_hour': 0, 'aqi': None, 'method_code': 811, 'method_name': 'Thermo/R & P 2025 PM10 - X-ray Fluorescence (EDXRF) FRM', 'local_site_name': "Meridian - St. Luke's", 'address': '520 S. EAGLE ROAD,  MERIDIAN', 'state_name': 'Idaho', 'county_name': 'Ada', 'city_name': 'Not in a city', 'cbsa_name': 'Boise City, ID', 'date_of_last_change': '2021-11-08'}, {'state_code': '16', 'county_code': '001', 'site_num': '0010', 'parameter_code': 85129, 'poc': 1, 'latitude': 43.600699, 'longitude': -116.347853, 'datum': 'WGS84', 'parameter_name': 'Lead PM10 LC FRM/FEM', 'sample_duration': '24 HOUR', 'pollutant_standard': 'Lead 3-Month PM10 Surrogate 2009', 'date_local': '2012-01-10', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.003, 'first_max_value': 0.003, 'first_max_hour': 0, 'aqi': None, 'method_code': 811, 'method_name': 'Thermo/R & P 2025 PM10 - X-ray Fluorescence (EDXRF) FRM', 'local_site_name': "Meridian - St. Luke's", 'address': '520 S. EAGLE ROAD,  MERIDIAN', 'state_name': 'Idaho', 'county_name': 'Ada', 'city_name': 'Not in a city', 'cbsa_name': 'Boise City, ID', 'date_of_last_change': '2021-11-08'}, {'state_code': '16', 'county_code': '001', 'site_num': '0010', 'parameter_code': 85129, 'poc': 1, 'latitude': 43.600699, 'longitude': -116.347853, 'datum': 'WGS84', 'parameter_name': 'Lead PM10 LC FRM/FEM', 'sample_duration': '24 HOUR', 'pollutant_standard': 'Lead 3-Month PM10 Surrogate 2009', 'date_local': '2012-01-16', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.001, 'first_max_value': 0.001, 'first_max_hour': 0, 'aqi': None, 'method_code': 811, 'method_name': 'Thermo/R & P 2025 PM10 - X-ray Fluorescence (EDXRF) FRM', 'local_site_name': "Meridian - St. Luke's", 'address': '520 S. EAGLE ROAD,  MERIDIAN', 'state_name': 'Idaho', 'county_name': 'Ada', 'city_name': 'Not in a city', 'cbsa_name': 'Boise City, ID', 'date_of_last_change': '2021-11-08'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pressure_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '06', 'county_code': '071', 'site_num': '0306', 'parameter_code': 64101, 'poc': 1, 'latitude': 34.510961, 'longitude': -117.32554, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'date_local': '2014-05-03', 'time_local': '01:00', 'date_gmt': '2014-05-03', 'time_gmt': '09:00', 'sample_measurement': 910.9, 'units_of_measure': 'Millibars', 'mdl': 0.7000000000000001, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - BAROMETRIC SENSOR', 'state_name': 'California', 'county_name': 'San Bernardino', 'date_of_last_change': '2014-11-10'}, {'state_code': '06', 'county_code': '071', 'site_num': '0306', 'parameter_code': 64101, 'poc': 1, 'latitude': 34.510961, 'longitude': -117.32554, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'date_local': '2014-05-04', 'time_local': '14:00', 'date_gmt': '2014-05-04', 'time_gmt': '22:00', 'sample_measurement': 907.9, 'units_of_measure': 'Millibars', 'mdl': 0.7000000000000001, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - BAROMETRIC SENSOR', 'state_name': 'California', 'county_name': 'San Bernardino', 'date_of_last_change': '2014-11-10'}, {'state_code': '06', 'county_code': '071', 'site_num': '0306', 'parameter_code': 64101, 'poc': 1, 'latitude': 34.510961, 'longitude': -117.32554, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'date_local': '2014-05-10', 'time_local': '09:00', 'date_gmt': '2014-05-10', 'time_gmt': '17:00', 'sample_measurement': 907.2, 'units_of_measure': 'Millibars', 'mdl': 0.7000000000000001, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - BAROMETRIC SENSOR', 'state_name': 'California', 'county_name': 'San Bernardino', 'date_of_last_change': '2014-11-10'}, {'state_code': '06', 'county_code': '071', 'site_num': '0306', 'parameter_code': 64101, 'poc': 1, 'latitude': 34.510961, 'longitude': -117.32554, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'date_local': '2014-05-19', 'time_local': '05:00', 'date_gmt': '2014-05-19', 'time_gmt': '13:00', 'sample_measurement': 907.6, 'units_of_measure': 'Millibars', 'mdl': 0.7000000000000001, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - BAROMETRIC SENSOR', 'state_name': 'California', 'county_name': 'San Bernardino', 'date_of_last_change': '2014-11-10'}, {'state_code': '06', 'county_code': '071', 'site_num': '0306', 'parameter_code': 64101, 'poc': 1, 'latitude': 34.510961, 'longitude': -117.32554, 'datum': 'NAD83', 'parameter_name': 'Barometric pressure', 'date_local': '2014-05-21', 'time_local': '19:00', 'date_gmt': '2014-05-22', 'time_gmt': '03:00', 'sample_measurement': 908.6, 'units_of_measure': 'Millibars', 'mdl': 0.7000000000000001, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '14', 'method_name': 'INSTRUMENTAL - BAROMETRIC SENSOR', 'state_name': 'California', 'county_name': 'San Bernardino', 'date_of_last_change': '2014-11-10'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm10_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '01', 'county_code': '073', 'site_num': '0023', 'parameter_code': 81102, 'poc': 4, 'latitude': 33.553056, 'longitude': -86.815, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM10 24-hour 2006', 'date_local': '1995-01-01', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 15.0, 'first_max_value': 15.0, 'first_max_hour': 23, 'aqi': 14, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'North Birmingham', 'address': "NO. B'HAM,SOU R.R., 3009 28TH ST. NO.", 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0023', 'parameter_code': 81102, 'poc': 4, 'latitude': 33.553056, 'longitude': -86.815, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM10 24-hour 2006', 'date_local': '1995-01-02', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 9.0, 'first_max_value': 9.0, 'first_max_hour': 23, 'aqi': 8, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'North Birmingham', 'address': "NO. B'HAM,SOU R.R., 3009 28TH ST. NO.", 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0023', 'parameter_code': 81102, 'poc': 4, 'latitude': 33.553056, 'longitude': -86.815, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM10 24-hour 2006', 'date_local': '1995-01-03', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 15.0, 'first_max_value': 15.0, 'first_max_hour': 23, 'aqi': 14, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'North Birmingham', 'address': "NO. B'HAM,SOU R.R., 3009 28TH ST. NO.", 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0023', 'parameter_code': 81102, 'poc': 4, 'latitude': 33.553056, 'longitude': -86.815, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM10 24-hour 2006', 'date_local': '1995-01-04', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 11.0, 'first_max_value': 11.0, 'first_max_hour': 23, 'aqi': 10, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'North Birmingham', 'address': "NO. B'HAM,SOU R.R., 3009 28TH ST. NO.", 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0023', 'parameter_code': 81102, 'poc': 4, 'latitude': 33.553056, 'longitude': -86.815, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM10 24-hour 2006', 'date_local': '1995-01-05', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 22.0, 'first_max_value': 22.0, 'first_max_hour': 23, 'aqi': 20, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'North Birmingham', 'address': "NO. B'HAM,SOU R.R., 3009 28TH ST. NO.", 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm25_frm_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '53', 'county_code': '063', 'site_num': '0021', 'parameter_code': 88101, 'poc': 5, 'latitude': 47.672482, 'longitude': -117.364852, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'date_local': '2017-05-09', 'time_local': '04:00', 'date_gmt': '2017-05-09', 'time_gmt': '12:00', 'sample_measurement': 9.0, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '170', 'method_name': 'Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation', 'state_name': 'Washington', 'county_name': 'Spokane', 'date_of_last_change': '2017-08-30'}, {'state_code': '53', 'county_code': '063', 'site_num': '0021', 'parameter_code': 88101, 'poc': 5, 'latitude': 47.672482, 'longitude': -117.364852, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'date_local': '2017-05-09', 'time_local': '18:00', 'date_gmt': '2017-05-10', 'time_gmt': '02:00', 'sample_measurement': 2.0, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '170', 'method_name': 'Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation', 'state_name': 'Washington', 'county_name': 'Spokane', 'date_of_last_change': '2017-08-30'}, {'state_code': '53', 'county_code': '063', 'site_num': '0021', 'parameter_code': 88101, 'poc': 5, 'latitude': 47.672482, 'longitude': -117.364852, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'date_local': '2017-05-15', 'time_local': '23:00', 'date_gmt': '2017-05-16', 'time_gmt': '07:00', 'sample_measurement': 6.0, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '170', 'method_name': 'Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation', 'state_name': 'Washington', 'county_name': 'Spokane', 'date_of_last_change': '2017-08-30'}, {'state_code': '53', 'county_code': '063', 'site_num': '0021', 'parameter_code': 88101, 'poc': 5, 'latitude': 47.672482, 'longitude': -117.364852, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'date_local': '2017-05-28', 'time_local': '01:00', 'date_gmt': '2017-05-28', 'time_gmt': '09:00', 'sample_measurement': 15.0, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '170', 'method_name': 'Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation', 'state_name': 'Washington', 'county_name': 'Spokane', 'date_of_last_change': '2017-08-30'}, {'state_code': '53', 'county_code': '063', 'site_num': '0021', 'parameter_code': 88101, 'poc': 5, 'latitude': 47.672482, 'longitude': -117.364852, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'date_local': '2017-05-03', 'time_local': '06:00', 'date_gmt': '2017-05-03', 'time_gmt': '14:00', 'sample_measurement': 6.0, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 5.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '170', 'method_name': 'Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation', 'state_name': 'Washington', 'county_name': 'Spokane', 'date_of_last_change': '2017-08-30'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.voc_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '25', 'county_code': '009', 'site_num': '2006', 'parameter_code': 43000, 'poc': 1, 'latitude': 42.474642, 'longitude': -70.970816, 'datum': 'WGS84', 'parameter_name': 'Sum of PAMS target compounds', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2015-08-08', 'units_of_measure': 'Parts per billion Carbon', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 22.275, 'first_max_value': 38.7, 'first_max_hour': 0, 'aqi': None, 'method_code': 200, 'method_name': 'INSTRUMENTAL - SUM OF PEAKS', 'local_site_name': 'LYNN WATER TREATMENT PLANT', 'address': '390 PARKLAND', 'state_name': 'Massachusetts', 'county_name': 'Essex', 'city_name': 'Lynn', 'cbsa_name': 'Boston-Cambridge-Newton, MA-NH', 'date_of_last_change': '2016-12-20'}, {'state_code': '25', 'county_code': '009', 'site_num': '2006', 'parameter_code': 43000, 'poc': 3, 'latitude': 42.474642, 'longitude': -70.970816, 'datum': 'WGS84', 'parameter_name': 'Sum of PAMS target compounds', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '2015-09-03', 'units_of_measure': 'Parts per billion Carbon', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 41.7, 'first_max_value': 41.7, 'first_max_hour': 0, 'aqi': None, 'method_code': 200, 'method_name': 'INSTRUMENTAL - SUM OF PEAKS', 'local_site_name': 'LYNN WATER TREATMENT PLANT', 'address': '390 PARKLAND', 'state_name': 'Massachusetts', 'county_name': 'Essex', 'city_name': 'Lynn', 'cbsa_name': 'Boston-Cambridge-Newton, MA-NH', 'date_of_last_change': '2016-12-20'}, {'state_code': '25', 'county_code': '009', 'site_num': '2006', 'parameter_code': 43000, 'poc': 1, 'latitude': 42.474642, 'longitude': -70.970816, 'datum': 'WGS84', 'parameter_name': 'Sum of PAMS target compounds', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2015-08-18', 'units_of_measure': 'Parts per billion Carbon', 'event_type': 'None', 'observation_count': 19, 'observation_percent': 79.0, 'arithmetic_mean': 38.889474, 'first_max_value': 71.7, 'first_max_hour': 10, 'aqi': None, 'method_code': 200, 'method_name': 'INSTRUMENTAL - SUM OF PEAKS', 'local_site_name': 'LYNN WATER TREATMENT PLANT', 'address': '390 PARKLAND', 'state_name': 'Massachusetts', 'county_name': 'Essex', 'city_name': 'Lynn', 'cbsa_name': 'Boston-Cambridge-Newton, MA-NH', 'date_of_last_change': '2016-12-20'}, {'state_code': '25', 'county_code': '009', 'site_num': '2006', 'parameter_code': 43102, 'poc': 1, 'latitude': 42.474642, 'longitude': -70.970816, 'datum': 'WGS84', 'parameter_name': 'Total NMOC (non-methane organic compound)', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2015-08-22', 'units_of_measure': 'Parts per billion Carbon', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 29.524167, 'first_max_value': 48.85, 'first_max_hour': 6, 'aqi': None, 'method_code': 200, 'method_name': 'INSTRUMENTAL - SUM OF PEAKS', 'local_site_name': 'LYNN WATER TREATMENT PLANT', 'address': '390 PARKLAND', 'state_name': 'Massachusetts', 'county_name': 'Essex', 'city_name': 'Lynn', 'cbsa_name': 'Boston-Cambridge-Newton, MA-NH', 'date_of_last_change': '2016-12-20'}, {'state_code': '25', 'county_code': '009', 'site_num': '2006', 'parameter_code': 43102, 'poc': 2, 'latitude': 42.474642, 'longitude': -70.970816, 'datum': 'WGS84', 'parameter_name': 'Total NMOC (non-methane organic compound)', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '2015-08-26', 'units_of_measure': 'Parts per billion Carbon', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 37.1, 'first_max_value': 37.1, 'first_max_hour': 0, 'aqi': None, 'method_code': 200, 'method_name': 'INSTRUMENTAL - SUM OF PEAKS', 'local_site_name': 'LYNN WATER TREATMENT PLANT', 'address': '390 PARKLAND', 'state_name': 'Massachusetts', 'county_name': 'Essex', 'city_name': 'Lynn', 'cbsa_name': 'Boston-Cambridge-Newton, MA-NH', 'date_of_last_change': '2016-12-20'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.co_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '06', 'county_code': '001', 'site_num': '0005', 'parameter_code': 42101, 'poc': 1, 'latitude': 37.7986, 'longitude': -122.2684, 'datum': 'NAD83', 'parameter_name': 'Carbon monoxide', 'date_local': '2002-01-06', 'time_local': '02:00', 'date_gmt': '2002-01-06', 'time_gmt': '10:00', 'sample_measurement': 1.5, 'units_of_measure': 'Parts per million', 'mdl': 0.5, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FRM', 'method_code': '008', 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'state_name': 'California', 'county_name': 'Alameda', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '001', 'site_num': '0005', 'parameter_code': 42101, 'poc': 1, 'latitude': 37.7986, 'longitude': -122.2684, 'datum': 'NAD83', 'parameter_name': 'Carbon monoxide', 'date_local': '2002-01-09', 'time_local': '04:00', 'date_gmt': '2002-01-09', 'time_gmt': '12:00', 'sample_measurement': 0.5, 'units_of_measure': 'Parts per million', 'mdl': 0.5, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FRM', 'method_code': '008', 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'state_name': 'California', 'county_name': 'Alameda', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '001', 'site_num': '0005', 'parameter_code': 42101, 'poc': 1, 'latitude': 37.7986, 'longitude': -122.2684, 'datum': 'NAD83', 'parameter_name': 'Carbon monoxide', 'date_local': '2002-02-04', 'time_local': '07:00', 'date_gmt': '2002-02-04', 'time_gmt': '15:00', 'sample_measurement': 2.1, 'units_of_measure': 'Parts per million', 'mdl': 0.5, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FRM', 'method_code': '008', 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'state_name': 'California', 'county_name': 'Alameda', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '001', 'site_num': '0005', 'parameter_code': 42101, 'poc': 1, 'latitude': 37.7986, 'longitude': -122.2684, 'datum': 'NAD83', 'parameter_name': 'Carbon monoxide', 'date_local': '2002-02-06', 'time_local': '05:00', 'date_gmt': '2002-02-06', 'time_gmt': '13:00', 'sample_measurement': 1.2, 'units_of_measure': 'Parts per million', 'mdl': 0.5, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FRM', 'method_code': '008', 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'state_name': 'California', 'county_name': 'Alameda', 'date_of_last_change': 'NaT'}, {'state_code': '06', 'county_code': '001', 'site_num': '0005', 'parameter_code': 42101, 'poc': 1, 'latitude': 37.7986, 'longitude': -122.2684, 'datum': 'NAD83', 'parameter_name': 'Carbon monoxide', 'date_local': '2002-02-10', 'time_local': '07:00', 'date_gmt': '2002-02-10', 'time_gmt': '15:00', 'sample_measurement': 1.7, 'units_of_measure': 'Parts per million', 'mdl': 0.5, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FRM', 'method_code': '008', 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'state_name': 'California', 'county_name': 'Alameda', 'date_of_last_change': 'NaT'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.nonoxnoy_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '17', 'county_code': '019', 'site_num': '1001', 'parameter_code': 42600, 'poc': 1, 'latitude': 40.05278, 'longitude': -88.37251, 'datum': 'WGS84', 'parameter_name': 'Reactive oxides of nitrogen (NOy)', 'date_local': '2019-02-04', 'time_local': '20:00', 'date_gmt': '2019-02-05', 'time_gmt': '02:00', 'sample_measurement': 4.6, 'units_of_measure': 'Parts per billion', 'mdl': 0.05, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '699', 'method_name': 'Instrumental - Chemiluminescence Teledyne API 200 EU/501', 'state_name': 'Illinois', 'county_name': 'Champaign', 'date_of_last_change': '2019-05-01'}, {'state_code': '17', 'county_code': '019', 'site_num': '1001', 'parameter_code': 42600, 'poc': 1, 'latitude': 40.05278, 'longitude': -88.37251, 'datum': 'WGS84', 'parameter_name': 'Reactive oxides of nitrogen (NOy)', 'date_local': '2019-02-13', 'time_local': '05:00', 'date_gmt': '2019-02-13', 'time_gmt': '11:00', 'sample_measurement': 3.1, 'units_of_measure': 'Parts per billion', 'mdl': 0.05, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '699', 'method_name': 'Instrumental - Chemiluminescence Teledyne API 200 EU/501', 'state_name': 'Illinois', 'county_name': 'Champaign', 'date_of_last_change': '2019-05-01'}, {'state_code': '17', 'county_code': '019', 'site_num': '1001', 'parameter_code': 42600, 'poc': 1, 'latitude': 40.05278, 'longitude': -88.37251, 'datum': 'WGS84', 'parameter_name': 'Reactive oxides of nitrogen (NOy)', 'date_local': '2019-02-19', 'time_local': '06:00', 'date_gmt': '2019-02-19', 'time_gmt': '12:00', 'sample_measurement': 10.8, 'units_of_measure': 'Parts per billion', 'mdl': 0.05, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '699', 'method_name': 'Instrumental - Chemiluminescence Teledyne API 200 EU/501', 'state_name': 'Illinois', 'county_name': 'Champaign', 'date_of_last_change': '2019-05-01'}, {'state_code': '17', 'county_code': '019', 'site_num': '1001', 'parameter_code': 42600, 'poc': 1, 'latitude': 40.05278, 'longitude': -88.37251, 'datum': 'WGS84', 'parameter_name': 'Reactive oxides of nitrogen (NOy)', 'date_local': '2019-02-28', 'time_local': '10:00', 'date_gmt': '2019-02-28', 'time_gmt': '16:00', 'sample_measurement': 9.7, 'units_of_measure': 'Parts per billion', 'mdl': 0.05, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '699', 'method_name': 'Instrumental - Chemiluminescence Teledyne API 200 EU/501', 'state_name': 'Illinois', 'county_name': 'Champaign', 'date_of_last_change': '2019-05-01'}, {'state_code': '17', 'county_code': '019', 'site_num': '1001', 'parameter_code': 42600, 'poc': 1, 'latitude': 40.05278, 'longitude': -88.37251, 'datum': 'WGS84', 'parameter_name': 'Reactive oxides of nitrogen (NOy)', 'date_local': '2019-02-28', 'time_local': '21:00', 'date_gmt': '2019-03-01', 'time_gmt': '03:00', 'sample_measurement': 7.7, 'units_of_measure': 'Parts per billion', 'mdl': 0.05, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '699', 'method_name': 'Instrumental - Chemiluminescence Teledyne API 200 EU/501', 'state_name': 'Illinois', 'county_name': 'Champaign', 'date_of_last_change': '2019-05-01'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.temperature_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '38', 'county_code': '057', 'site_num': '0102', 'parameter_code': 62101, 'poc': 1, 'latitude': 47.325, 'longitude': -101.765833, 'datum': 'NAD27', 'parameter_name': 'Outdoor Temperature', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1990-01-02', 'units_of_measure': 'Degrees Fahrenheit', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 31.041667, 'first_max_value': 41.0, 'first_max_hour': 5, 'aqi': None, 'method_code': 41, 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'local_site_name': '609 60TH AVE. SW', 'address': 'DGC #12', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0102', 'parameter_code': 62101, 'poc': 1, 'latitude': 47.325, 'longitude': -101.765833, 'datum': 'NAD27', 'parameter_name': 'Outdoor Temperature', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1990-01-03', 'units_of_measure': 'Degrees Fahrenheit', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 23.375, 'first_max_value': 28.0, 'first_max_hour': 2, 'aqi': None, 'method_code': 41, 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'local_site_name': '609 60TH AVE. SW', 'address': 'DGC #12', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0102', 'parameter_code': 62101, 'poc': 1, 'latitude': 47.325, 'longitude': -101.765833, 'datum': 'NAD27', 'parameter_name': 'Outdoor Temperature', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1990-01-15', 'units_of_measure': 'Degrees Fahrenheit', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 29.416667, 'first_max_value': 32.0, 'first_max_hour': 2, 'aqi': None, 'method_code': 41, 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'local_site_name': '609 60TH AVE. SW', 'address': 'DGC #12', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0102', 'parameter_code': 62101, 'poc': 1, 'latitude': 47.325, 'longitude': -101.765833, 'datum': 'NAD27', 'parameter_name': 'Outdoor Temperature', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1990-01-18', 'units_of_measure': 'Degrees Fahrenheit', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 21.625, 'first_max_value': 29.0, 'first_max_hour': 4, 'aqi': None, 'method_code': 41, 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'local_site_name': '609 60TH AVE. SW', 'address': 'DGC #12', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0102', 'parameter_code': 62101, 'poc': 1, 'latitude': 47.325, 'longitude': -101.765833, 'datum': 'NAD27', 'parameter_name': 'Outdoor Temperature', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1990-02-23', 'units_of_measure': 'Degrees Fahrenheit', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 31.291667, 'first_max_value': 40.0, 'first_max_hour': 4, 'aqi': None, 'method_code': 41, 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'local_site_name': '609 60TH AVE. SW', 'address': 'DGC #12', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.o3_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 44201, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Ozone', 'date_local': '2009-01-02', 'time_local': '02:00', 'date_gmt': '2009-01-02', 'time_gmt': '11:00', 'sample_measurement': 0.032, 'units_of_measure': 'Parts per million', 'mdl': 0.005, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '47', 'method_name': 'INSTRUMENTAL - ULTRA VIOLET', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2015-12-11'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 44201, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Ozone', 'date_local': '2009-01-08', 'time_local': '12:00', 'date_gmt': '2009-01-08', 'time_gmt': '21:00', 'sample_measurement': 0.037, 'units_of_measure': 'Parts per million', 'mdl': 0.005, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '47', 'method_name': 'INSTRUMENTAL - ULTRA VIOLET', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2015-12-11'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 44201, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Ozone', 'date_local': '2009-01-09', 'time_local': '21:00', 'date_gmt': '2009-01-10', 'time_gmt': '06:00', 'sample_measurement': 0.039, 'units_of_measure': 'Parts per million', 'mdl': 0.005, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '47', 'method_name': 'INSTRUMENTAL - ULTRA VIOLET', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2015-12-11'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 44201, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Ozone', 'date_local': '2009-01-10', 'time_local': '06:00', 'date_gmt': '2009-01-10', 'time_gmt': '15:00', 'sample_measurement': 0.04, 'units_of_measure': 'Parts per million', 'mdl': 0.005, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '47', 'method_name': 'INSTRUMENTAL - ULTRA VIOLET', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2015-12-11'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 44201, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Ozone', 'date_local': '2009-01-24', 'time_local': '19:00', 'date_gmt': '2009-01-25', 'time_gmt': '04:00', 'sample_measurement': 0.039, 'units_of_measure': 'Parts per million', 'mdl': 0.005, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '47', 'method_name': 'INSTRUMENTAL - ULTRA VIOLET', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2015-12-11'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.no2_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '39', 'county_code': '049', 'site_num': '0034', 'parameter_code': 42602, 'poc': 1, 'latitude': 40.002707, 'longitude': -82.994424, 'datum': 'NAD83', 'parameter_name': 'Nitrogen dioxide (NO2)', 'sample_duration': '1 HOUR', 'pollutant_standard': 'NO2 1-hour 2010', 'date_local': '2023-02-01', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 21, 'observation_percent': 88.0, 'arithmetic_mean': 14.333333, 'first_max_value': 25.0, 'first_max_hour': 6, 'aqi': 24, 'method_code': 99, 'method_name': 'INSTRUMENTAL - GAS PHASE CHEMILUMINESCENCE', 'local_site_name': 'Fairgrounds', 'address': 'KORBEL AVE.', 'state_name': 'Ohio', 'county_name': 'Franklin', 'city_name': 'Columbus', 'cbsa_name': 'Columbus, OH', 'date_of_last_change': '2023-04-12'}, {'state_code': '39', 'county_code': '049', 'site_num': '0034', 'parameter_code': 42602, 'poc': 1, 'latitude': 40.002707, 'longitude': -82.994424, 'datum': 'NAD83', 'parameter_name': 'Nitrogen dioxide (NO2)', 'sample_duration': '1 HOUR', 'pollutant_standard': 'NO2 1-hour 2010', 'date_local': '2023-02-15', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 21, 'observation_percent': 88.0, 'arithmetic_mean': 7.761905, 'first_max_value': 22.0, 'first_max_hour': 23, 'aqi': 21, 'method_code': 99, 'method_name': 'INSTRUMENTAL - GAS PHASE CHEMILUMINESCENCE', 'local_site_name': 'Fairgrounds', 'address': 'KORBEL AVE.', 'state_name': 'Ohio', 'county_name': 'Franklin', 'city_name': 'Columbus', 'cbsa_name': 'Columbus, OH', 'date_of_last_change': '2023-04-12'}, {'state_code': '39', 'county_code': '049', 'site_num': '0034', 'parameter_code': 42602, 'poc': 1, 'latitude': 40.002707, 'longitude': -82.994424, 'datum': 'NAD83', 'parameter_name': 'Nitrogen dioxide (NO2)', 'sample_duration': '1 HOUR', 'pollutant_standard': 'NO2 1-hour 2010', 'date_local': '2023-02-28', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 21, 'observation_percent': 88.0, 'arithmetic_mean': 9.52381, 'first_max_value': 35.0, 'first_max_hour': 19, 'aqi': 33, 'method_code': 99, 'method_name': 'INSTRUMENTAL - GAS PHASE CHEMILUMINESCENCE', 'local_site_name': 'Fairgrounds', 'address': 'KORBEL AVE.', 'state_name': 'Ohio', 'county_name': 'Franklin', 'city_name': 'Columbus', 'cbsa_name': 'Columbus, OH', 'date_of_last_change': '2023-04-12'}, {'state_code': '39', 'county_code': '049', 'site_num': '0034', 'parameter_code': 42602, 'poc': 1, 'latitude': 40.002707, 'longitude': -82.994424, 'datum': 'NAD83', 'parameter_name': 'Nitrogen dioxide (NO2)', 'sample_duration': '1 HOUR', 'pollutant_standard': 'NO2 1-hour 2010', 'date_local': '2023-01-01', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 23, 'observation_percent': 96.0, 'arithmetic_mean': 11.347826, 'first_max_value': 21.0, 'first_max_hour': 3, 'aqi': 20, 'method_code': 99, 'method_name': 'INSTRUMENTAL - GAS PHASE CHEMILUMINESCENCE', 'local_site_name': 'Fairgrounds', 'address': 'KORBEL AVE.', 'state_name': 'Ohio', 'county_name': 'Franklin', 'city_name': 'Columbus', 'cbsa_name': 'Columbus, OH', 'date_of_last_change': '2023-04-12'}, {'state_code': '39', 'county_code': '049', 'site_num': '0034', 'parameter_code': 42602, 'poc': 1, 'latitude': 40.002707, 'longitude': -82.994424, 'datum': 'NAD83', 'parameter_name': 'Nitrogen dioxide (NO2)', 'sample_duration': '1 HOUR', 'pollutant_standard': 'NO2 1-hour 2010', 'date_local': '2023-01-02', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 23, 'observation_percent': 96.0, 'arithmetic_mean': 14.521739, 'first_max_value': 26.0, 'first_max_hour': 19, 'aqi': 25, 'method_code': 99, 'method_name': 'INSTRUMENTAL - GAS PHASE CHEMILUMINESCENCE', 'local_site_name': 'Fairgrounds', 'address': 'KORBEL AVE.', 'state_name': 'Ohio', 'county_name': 'Franklin', 'city_name': 'Columbus', 'cbsa_name': 'Columbus, OH', 'date_of_last_change': '2023-04-12'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.air_quality_annual_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: metric_used Type: STRING 
+Column name: method_name Type: STRING 
+Column name: year Type: INT64 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: completeness_indicator Type: STRING 
+Column name: valid_day_count Type: INT64 
+Column name: required_day_count Type: INT64 
+Column name: exceptional_data_count Type: INT64 
+Column name: null_data_count Type: INT64 
+Column name: primary_exceedance_count Type: INT64 
+Column name: secondary_exceedance_count Type: INT64 
+Column name: certification_indicator Type: STRING 
+Column name: num_obs_below_mdl Type: INT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: arithmetic_standard_dev Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_datetime Type: TIMESTAMP 
+Column name: second_max_value Type: FLOAT64 
+Column name: second_max_datetime Type: TIMESTAMP 
+Column name: third_max_value Type: FLOAT64 
+Column name: third_max_datetime Type: TIMESTAMP 
+Column name: fourth_max_value Type: FLOAT64 
+Column name: fourth_max_datetime Type: TIMESTAMP 
+Column name: first_max_non_overlapping_value Type: FLOAT64 
+Column name: first_no_max_datetime Type: TIMESTAMP 
+Column name: second_max_non_overlapping_value Type: FLOAT64 
+Column name: second_no_max_datetime Type: TIMESTAMP 
+Column name: ninety_nine_percentile Type: FLOAT64 
+Column name: ninety_eight_percentile Type: FLOAT64 
+Column name: ninety_five_percentile Type: FLOAT64 
+Column name: ninety_percentile Type: FLOAT64 
+Column name: seventy_five_percentile Type: FLOAT64 
+Column name: fifty_percentile Type: FLOAT64 
+Column name: ten_percentile Type: FLOAT64 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '02', 'county_code': '185', 'site_num': '0041', 'parameter_code': 61101, 'poc': 1, 'latitude': 70.263611, 'longitude': -148.756938, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Scalar', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'metric_used': 'Observed Values', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'year': 1980, 'units_of_measure': 'Knots', 'event_type': 'No Events', 'observation_count': 1911, 'observation_percent': 88.0, 'completeness_indicator': 'Y', 'valid_day_count': 78, 'required_day_count': 91, 'exceptional_data_count': 0, 'null_data_count': 0, 'primary_exceedance_count': None, 'secondary_exceedance_count': None, 'certification_indicator': 'Certification not required', 'num_obs_below_mdl': 0, 'arithmetic_mean': 11.814914, 'arithmetic_standard_dev': 6.874623, 'first_max_value': 33.6, 'first_max_datetime': '1980-01-08 10:00:00+00:00', 'second_max_value': 32.9, 'second_max_datetime': '1980-02-23 11:00:00+00:00', 'third_max_value': 32.7, 'third_max_datetime': '1980-03-15 12:00:00+00:00', 'fourth_max_value': 32.2, 'fourth_max_datetime': '1980-01-07 18:00:00+00:00', 'first_max_non_overlapping_value': nan, 'first_no_max_datetime': 'NaT', 'second_max_non_overlapping_value': nan, 'second_no_max_datetime': 'NaT', 'ninety_nine_percentile': 30.0, 'ninety_eight_percentile': 28.1, 'ninety_five_percentile': 25.4, 'ninety_percentile': 21.6, 'seventy_five_percentile': 15.8, 'fifty_percentile': 10.8, 'ten_percentile': 4.0, 'local_site_name': None, 'address': 'SOHIO DRILL PAD A', 'state_name': 'Alaska', 'county_name': 'North Slope ', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2020-05-21'}, {'state_code': '08', 'county_code': '005', 'site_num': '1002', 'parameter_code': 61103, 'poc': 1, 'latitude': 39.71721, 'longitude': -104.84192, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'metric_used': 'Observed Values', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'year': 1980, 'units_of_measure': 'Knots', 'event_type': 'No Events', 'observation_count': 1166, 'observation_percent': 40.0, 'completeness_indicator': 'N', 'valid_day_count': 44, 'required_day_count': 122, 'exceptional_data_count': 0, 'null_data_count': 0, 'primary_exceedance_count': None, 'secondary_exceedance_count': None, 'certification_indicator': 'Certification not required', 'num_obs_below_mdl': 0, 'arithmetic_mean': 5.548885, 'arithmetic_standard_dev': 3.002533, 'first_max_value': 18.0, 'first_max_datetime': '1980-11-28 10:00:00+00:00', 'second_max_value': 16.0, 'second_max_datetime': '1980-11-12 19:00:00+00:00', 'third_max_value': 16.0, 'third_max_datetime': '1980-11-28 11:00:00+00:00', 'fourth_max_value': 16.0, 'fourth_max_datetime': '1980-12-04 13:00:00+00:00', 'first_max_non_overlapping_value': nan, 'first_no_max_datetime': 'NaT', 'second_max_non_overlapping_value': nan, 'second_no_max_datetime': 'NaT', 'ninety_nine_percentile': 13.0, 'ninety_eight_percentile': 12.0, 'ninety_five_percentile': 10.0, 'ninety_percentile': 9.0, 'seventy_five_percentile': 8.0, 'fifty_percentile': 5.0, 'ten_percentile': 2.0, 'local_site_name': None, 'address': '50 S. PEORIA AVE.', 'state_name': 'Colorado', 'county_name': 'Arapahoe', 'city_name': 'Aurora', 'cbsa_name': 'Denver-Aurora-Lakewood, CO', 'date_of_last_change': '2020-05-21'}, {'state_code': '12', 'county_code': '099', 'site_num': '0006', 'parameter_code': 61101, 'poc': 2, 'latitude': 26.702842, 'longitude': -80.383384, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Scalar', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'metric_used': 'Observed Values', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'year': 1980, 'units_of_measure': 'Knots', 'event_type': 'No Events', 'observation_count': 2114, 'observation_percent': 97.0, 'completeness_indicator': 'Y', 'valid_day_count': 87, 'required_day_count': 91, 'exceptional_data_count': 0, 'null_data_count': 0, 'primary_exceedance_count': None, 'secondary_exceedance_count': None, 'certification_indicator': 'Certification not required', 'num_obs_below_mdl': 0, 'arithmetic_mean': 3.603217, 'arithmetic_standard_dev': 3.318368, 'first_max_value': 19.1, 'first_max_datetime': '1980-03-02 17:00:00+00:00', 'second_max_value': 17.4, 'second_max_datetime': '1980-03-02 15:00:00+00:00', 'third_max_value': 16.5, 'third_max_datetime': '1980-03-02 12:00:00+00:00', 'fourth_max_value': 16.5, 'fourth_max_datetime': '1980-03-02 13:00:00+00:00', 'first_max_non_overlapping_value': nan, 'first_no_max_datetime': 'NaT', 'second_max_non_overlapping_value': nan, 'second_no_max_datetime': 'NaT', 'ninety_nine_percentile': 13.0, 'ninety_eight_percentile': 12.2, 'ninety_five_percentile': 10.4, 'ninety_percentile': 8.7, 'seventy_five_percentile': 6.1, 'fifty_percentile': 2.6, 'ten_percentile': 0.0, 'local_site_name': None, 'address': 'STATE ROAD 80 AT TWENTY MILE BEND', 'state_name': 'Florida', 'county_name': 'Palm Beach', 'city_name': 'Not in a city', 'cbsa_name': 'Miami-Fort Lauderdale-West Palm Beach, FL', 'date_of_last_change': '2020-05-21'}, {'state_code': '17', 'county_code': '167', 'site_num': '0007', 'parameter_code': 61103, 'poc': 1, 'latitude': 39.839494, 'longitude': -89.636211, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'metric_used': 'Observed Values', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'year': 1980, 'units_of_measure': 'Knots', 'event_type': 'No Events', 'observation_count': 4534, 'observation_percent': 93.0, 'completeness_indicator': 'Y', 'valid_day_count': 183, 'required_day_count': 204, 'exceptional_data_count': 0, 'null_data_count': 0, 'primary_exceedance_count': None, 'secondary_exceedance_count': None, 'certification_indicator': 'Certification not required', 'num_obs_below_mdl': 0, 'arithmetic_mean': 3.223952, 'arithmetic_standard_dev': 2.158406, 'first_max_value': 14.5, 'first_max_datetime': '1980-06-09 17:00:00+00:00', 'second_max_value': 14.4, 'second_max_datetime': '1980-06-09 16:00:00+00:00', 'third_max_value': 13.5, 'third_max_datetime': '1980-06-09 18:00:00+00:00', 'fourth_max_value': 12.1, 'fourth_max_datetime': '1980-02-25 10:00:00+00:00', 'first_max_non_overlapping_value': nan, 'first_no_max_datetime': 'NaT', 'second_max_non_overlapping_value': nan, 'second_no_max_datetime': 'NaT', 'ninety_nine_percentile': 9.4, 'ninety_eight_percentile': 8.4, 'ninety_five_percentile': 7.4, 'ninety_percentile': 6.3, 'seventy_five_percentile': 4.5, 'fifty_percentile': 2.9, 'ten_percentile': 0.7, 'local_site_name': None, 'address': 'STATE FAIRGROUNDS', 'state_name': 'Illinois', 'county_name': 'Sangamon', 'city_name': 'Springfield', 'cbsa_name': 'Springfield, IL', 'date_of_last_change': '2020-05-21'}, {'state_code': '18', 'county_code': '057', 'site_num': '0001', 'parameter_code': 61101, 'poc': 1, 'latitude': 40.110864, 'longitude': -85.954961, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Scalar', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'metric_used': 'Observed Values', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'year': 1980, 'units_of_measure': 'Knots', 'event_type': 'No Events', 'observation_count': 4130, 'observation_percent': 63.0, 'completeness_indicator': 'N', 'valid_day_count': 168, 'required_day_count': 274, 'exceptional_data_count': 0, 'null_data_count': 0, 'primary_exceedance_count': None, 'secondary_exceedance_count': None, 'certification_indicator': 'Certification not required', 'num_obs_below_mdl': 0, 'arithmetic_mean': 4.054358, 'arithmetic_standard_dev': 2.783081, 'first_max_value': 19.3, 'first_max_datetime': '1980-05-13 15:00:00+00:00', 'second_max_value': 18.8, 'second_max_datetime': '1980-05-13 16:00:00+00:00', 'third_max_value': 18.7, 'third_max_datetime': '1980-05-13 14:00:00+00:00', 'fourth_max_value': 18.1, 'fourth_max_datetime': '1980-05-13 18:00:00+00:00', 'first_max_non_overlapping_value': nan, 'first_no_max_datetime': 'NaT', 'second_max_non_overlapping_value': nan, 'second_no_max_datetime': 'NaT', 'ninety_nine_percentile': 14.0, 'ninety_eight_percentile': 12.3, 'ninety_five_percentile': 9.8, 'ninety_percentile': 7.7, 'seventy_five_percentile': 5.2, 'fifty_percentile': 3.2, 'ten_percentile': 1.5, 'local_site_name': None, 'address': 'NEAR LIVESTOCK AUCTION, STATE RD. 37', 'state_name': 'Indiana', 'county_name': 'Hamilton', 'city_name': None, 'cbsa_name': 'Indianapolis-Carmel-Anderson, IN', 'date_of_last_change': '2020-05-21'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.so2_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '01', 'county_code': '033', 'site_num': '0044', 'parameter_code': 42401, 'poc': 1, 'latitude': 34.690647, 'longitude': -87.821422, 'datum': 'WGS84', 'parameter_name': 'Sulfur dioxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'SO2 1-hour 2010', 'date_local': '1996-01-01', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1.0, 'first_max_value': 1.0, 'first_max_hour': 0, 'aqi': 1, 'method_code': 20, 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'local_site_name': None, 'address': 'TVA COLBERT 14___3.98 MI SE COLBERT FP', 'state_name': 'Alabama', 'county_name': 'Colbert', 'city_name': 'Not in a city', 'cbsa_name': 'Florence-Muscle Shoals, AL', 'date_of_last_change': '2021-11-10'}, {'state_code': '01', 'county_code': '033', 'site_num': '0044', 'parameter_code': 42401, 'poc': 1, 'latitude': 34.690647, 'longitude': -87.821422, 'datum': 'WGS84', 'parameter_name': 'Sulfur dioxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'SO2 1-hour 2010', 'date_local': '1996-01-02', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1.583333, 'first_max_value': 3.0, 'first_max_hour': 7, 'aqi': 4, 'method_code': 20, 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'local_site_name': None, 'address': 'TVA COLBERT 14___3.98 MI SE COLBERT FP', 'state_name': 'Alabama', 'county_name': 'Colbert', 'city_name': 'Not in a city', 'cbsa_name': 'Florence-Muscle Shoals, AL', 'date_of_last_change': '2021-11-10'}, {'state_code': '01', 'county_code': '033', 'site_num': '0044', 'parameter_code': 42401, 'poc': 1, 'latitude': 34.690647, 'longitude': -87.821422, 'datum': 'WGS84', 'parameter_name': 'Sulfur dioxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'SO2 1-hour 2010', 'date_local': '1996-01-03', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 2.333333, 'first_max_value': 4.0, 'first_max_hour': 14, 'aqi': 6, 'method_code': 20, 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'local_site_name': None, 'address': 'TVA COLBERT 14___3.98 MI SE COLBERT FP', 'state_name': 'Alabama', 'county_name': 'Colbert', 'city_name': 'Not in a city', 'cbsa_name': 'Florence-Muscle Shoals, AL', 'date_of_last_change': '2021-11-10'}, {'state_code': '01', 'county_code': '033', 'site_num': '0044', 'parameter_code': 42401, 'poc': 1, 'latitude': 34.690647, 'longitude': -87.821422, 'datum': 'WGS84', 'parameter_name': 'Sulfur dioxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'SO2 1-hour 2010', 'date_local': '1996-01-04', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1.416667, 'first_max_value': 4.0, 'first_max_hour': 22, 'aqi': 6, 'method_code': 20, 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'local_site_name': None, 'address': 'TVA COLBERT 14___3.98 MI SE COLBERT FP', 'state_name': 'Alabama', 'county_name': 'Colbert', 'city_name': 'Not in a city', 'cbsa_name': 'Florence-Muscle Shoals, AL', 'date_of_last_change': '2021-11-10'}, {'state_code': '01', 'county_code': '033', 'site_num': '0044', 'parameter_code': 42401, 'poc': 1, 'latitude': 34.690647, 'longitude': -87.821422, 'datum': 'WGS84', 'parameter_name': 'Sulfur dioxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'SO2 1-hour 2010', 'date_local': '1996-01-05', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 2.958333, 'first_max_value': 6.0, 'first_max_hour': 9, 'aqi': 9, 'method_code': 20, 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'local_site_name': None, 'address': 'TVA COLBERT 14___3.98 MI SE COLBERT FP', 'state_name': 'Alabama', 'county_name': 'Colbert', 'city_name': 'Not in a city', 'cbsa_name': 'Florence-Muscle Shoals, AL', 'date_of_last_change': '2021-11-10'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.o3_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '01', 'county_code': '003', 'site_num': '0010', 'parameter_code': 44201, 'poc': 1, 'latitude': 30.497478, 'longitude': -87.880258, 'datum': 'NAD83', 'parameter_name': 'Ozone', 'sample_duration': '8-HR RUN AVG BEGIN HOUR', 'pollutant_standard': 'Ozone 8-hour 2015', 'date_local': '2018-02-28', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 6.0, 'arithmetic_mean': 0.023, 'first_max_value': 0.023, 'first_max_hour': 23, 'aqi': 21, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'FAIRHOPE, Alabama', 'address': 'FAIRHOPE HIGH SCHOOL, 1 PIRATE DRIVE, FAIRHOPE,  ALABAMA', 'state_name': 'Alabama', 'county_name': 'Baldwin', 'city_name': 'Fairhope', 'cbsa_name': 'Daphne-Fairhope-Foley, AL', 'date_of_last_change': '2021-11-03'}, {'state_code': '01', 'county_code': '003', 'site_num': '0010', 'parameter_code': 44201, 'poc': 1, 'latitude': 30.497478, 'longitude': -87.880258, 'datum': 'NAD83', 'parameter_name': 'Ozone', 'sample_duration': '8-HR RUN AVG BEGIN HOUR', 'pollutant_standard': 'Ozone 8-hour 2015', 'date_local': '2018-03-01', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 17, 'observation_percent': 100.0, 'arithmetic_mean': 0.029, 'first_max_value': 0.032, 'first_max_hour': 9, 'aqi': 30, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'FAIRHOPE, Alabama', 'address': 'FAIRHOPE HIGH SCHOOL, 1 PIRATE DRIVE, FAIRHOPE,  ALABAMA', 'state_name': 'Alabama', 'county_name': 'Baldwin', 'city_name': 'Fairhope', 'cbsa_name': 'Daphne-Fairhope-Foley, AL', 'date_of_last_change': '2021-11-03'}, {'state_code': '01', 'county_code': '003', 'site_num': '0010', 'parameter_code': 44201, 'poc': 1, 'latitude': 30.497478, 'longitude': -87.880258, 'datum': 'NAD83', 'parameter_name': 'Ozone', 'sample_duration': '8-HR RUN AVG BEGIN HOUR', 'pollutant_standard': 'Ozone 8-hour 2015', 'date_local': '2018-03-02', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 17, 'observation_percent': 100.0, 'arithmetic_mean': 0.039, 'first_max_value': 0.044, 'first_max_hour': 10, 'aqi': 41, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'FAIRHOPE, Alabama', 'address': 'FAIRHOPE HIGH SCHOOL, 1 PIRATE DRIVE, FAIRHOPE,  ALABAMA', 'state_name': 'Alabama', 'county_name': 'Baldwin', 'city_name': 'Fairhope', 'cbsa_name': 'Daphne-Fairhope-Foley, AL', 'date_of_last_change': '2021-11-03'}, {'state_code': '01', 'county_code': '003', 'site_num': '0010', 'parameter_code': 44201, 'poc': 1, 'latitude': 30.497478, 'longitude': -87.880258, 'datum': 'NAD83', 'parameter_name': 'Ozone', 'sample_duration': '8-HR RUN AVG BEGIN HOUR', 'pollutant_standard': 'Ozone 8-hour 2015', 'date_local': '2018-03-03', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 17, 'observation_percent': 100.0, 'arithmetic_mean': 0.039647, 'first_max_value': 0.051, 'first_max_hour': 11, 'aqi': 47, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'FAIRHOPE, Alabama', 'address': 'FAIRHOPE HIGH SCHOOL, 1 PIRATE DRIVE, FAIRHOPE,  ALABAMA', 'state_name': 'Alabama', 'county_name': 'Baldwin', 'city_name': 'Fairhope', 'cbsa_name': 'Daphne-Fairhope-Foley, AL', 'date_of_last_change': '2021-11-03'}, {'state_code': '01', 'county_code': '003', 'site_num': '0010', 'parameter_code': 44201, 'poc': 1, 'latitude': 30.497478, 'longitude': -87.880258, 'datum': 'NAD83', 'parameter_name': 'Ozone', 'sample_duration': '8-HR RUN AVG BEGIN HOUR', 'pollutant_standard': 'Ozone 8-hour 2015', 'date_local': '2018-03-04', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 17, 'observation_percent': 100.0, 'arithmetic_mean': 0.036, 'first_max_value': 0.049, 'first_max_hour': 10, 'aqi': 45, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'FAIRHOPE, Alabama', 'address': 'FAIRHOPE HIGH SCHOOL, 1 PIRATE DRIVE, FAIRHOPE,  ALABAMA', 'state_name': 'Alabama', 'county_name': 'Baldwin', 'city_name': 'Fairhope', 'cbsa_name': 'Daphne-Fairhope-Foley, AL', 'date_of_last_change': '2021-11-03'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.so2_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '80', 'county_code': '002', 'site_num': '0005', 'parameter_code': 42401, 'poc': 1, 'latitude': 32.5, 'longitude': -117.116667, 'datum': 'NAD27', 'parameter_name': 'Sulfur dioxide', 'date_local': '2001-01-12', 'time_local': '16:00', 'date_gmt': '2001-01-13', 'time_gmt': '00:00', 'sample_measurement': 0.0, 'units_of_measure': 'Parts per billion', 'mdl': 2.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '9', 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'state_name': 'Country Of Mexico', 'county_name': 'BAJA CALIFORNIA NORTE', 'date_of_last_change': 'NaT'}, {'state_code': '80', 'county_code': '002', 'site_num': '0005', 'parameter_code': 42401, 'poc': 1, 'latitude': 32.5, 'longitude': -117.116667, 'datum': 'NAD27', 'parameter_name': 'Sulfur dioxide', 'date_local': '2001-01-19', 'time_local': '05:00', 'date_gmt': '2001-01-19', 'time_gmt': '13:00', 'sample_measurement': 4.0, 'units_of_measure': 'Parts per billion', 'mdl': 2.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '9', 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'state_name': 'Country Of Mexico', 'county_name': 'BAJA CALIFORNIA NORTE', 'date_of_last_change': 'NaT'}, {'state_code': '80', 'county_code': '002', 'site_num': '0005', 'parameter_code': 42401, 'poc': 1, 'latitude': 32.5, 'longitude': -117.116667, 'datum': 'NAD27', 'parameter_name': 'Sulfur dioxide', 'date_local': '2001-01-24', 'time_local': '02:00', 'date_gmt': '2001-01-24', 'time_gmt': '10:00', 'sample_measurement': 1.0, 'units_of_measure': 'Parts per billion', 'mdl': 2.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '9', 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'state_name': 'Country Of Mexico', 'county_name': 'BAJA CALIFORNIA NORTE', 'date_of_last_change': 'NaT'}, {'state_code': '80', 'county_code': '002', 'site_num': '0005', 'parameter_code': 42401, 'poc': 1, 'latitude': 32.5, 'longitude': -117.116667, 'datum': 'NAD27', 'parameter_name': 'Sulfur dioxide', 'date_local': '2001-03-05', 'time_local': '17:00', 'date_gmt': '2001-03-06', 'time_gmt': '01:00', 'sample_measurement': 14.0, 'units_of_measure': 'Parts per billion', 'mdl': 2.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '9', 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'state_name': 'Country Of Mexico', 'county_name': 'BAJA CALIFORNIA NORTE', 'date_of_last_change': 'NaT'}, {'state_code': '80', 'county_code': '002', 'site_num': '0005', 'parameter_code': 42401, 'poc': 1, 'latitude': 32.5, 'longitude': -117.116667, 'datum': 'NAD27', 'parameter_name': 'Sulfur dioxide', 'date_local': '2001-03-20', 'time_local': '14:00', 'date_gmt': '2001-03-20', 'time_gmt': '22:00', 'sample_measurement': 1.0, 'units_of_measure': 'Parts per billion', 'mdl': 2.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '9', 'method_name': 'INSTRUMENTAL - PULSED FLUORESCENT', 'state_name': 'Country Of Mexico', 'county_name': 'BAJA CALIFORNIA NORTE', 'date_of_last_change': 'NaT'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm25_speciation_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '23', 'county_code': '009', 'site_num': '0103', 'parameter_code': 88305, 'poc': 1, 'latitude': 44.37705, 'longitude': -68.2609, 'datum': 'WGS84', 'parameter_name': 'OC CSN Unadjusted PM2.5 LC TOT', 'sample_duration': '2 HOUR', 'pollutant_standard': None, 'date_local': '2021-05-11', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 12, 'observation_percent': 100.0, 'arithmetic_mean': 1.715, 'first_max_value': 2.78, 'first_max_hour': 10, 'aqi': None, 'method_code': 867, 'method_name': 'Sunset Labs - TOT', 'local_site_name': 'MCFARLAND HILL Air Pollutant Research Site', 'address': '567 Eagle Lake Road', 'state_name': 'Maine', 'county_name': 'Hancock', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2022-01-10'}, {'state_code': '23', 'county_code': '009', 'site_num': '0103', 'parameter_code': 88305, 'poc': 1, 'latitude': 44.37705, 'longitude': -68.2609, 'datum': 'WGS84', 'parameter_name': 'OC CSN Unadjusted PM2.5 LC TOT', 'sample_duration': '2 HOUR', 'pollutant_standard': None, 'date_local': '2021-10-22', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 12, 'observation_percent': 100.0, 'arithmetic_mean': 4.803333, 'first_max_value': 5.95, 'first_max_hour': 10, 'aqi': None, 'method_code': 867, 'method_name': 'Sunset Labs - TOT', 'local_site_name': 'MCFARLAND HILL Air Pollutant Research Site', 'address': '567 Eagle Lake Road', 'state_name': 'Maine', 'county_name': 'Hancock', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2022-01-10'}, {'state_code': '23', 'county_code': '009', 'site_num': '0103', 'parameter_code': 88312, 'poc': 2, 'latitude': 44.37705, 'longitude': -68.2609, 'datum': 'WGS84', 'parameter_name': 'Total Carbon PM2.5 LC TOT', 'sample_duration': '2 HOUR', 'pollutant_standard': None, 'date_local': '2021-01-15', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 12, 'observation_percent': 100.0, 'arithmetic_mean': 1.256667, 'first_max_value': 1.48, 'first_max_hour': 18, 'aqi': None, 'method_code': 867, 'method_name': 'Sunset Labs - TOT', 'local_site_name': 'MCFARLAND HILL Air Pollutant Research Site', 'address': '567 Eagle Lake Road', 'state_name': 'Maine', 'county_name': 'Hancock', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2022-01-10'}, {'state_code': '23', 'county_code': '009', 'site_num': '0103', 'parameter_code': 88312, 'poc': 2, 'latitude': 44.37705, 'longitude': -68.2609, 'datum': 'WGS84', 'parameter_name': 'Total Carbon PM2.5 LC TOT', 'sample_duration': '2 HOUR', 'pollutant_standard': None, 'date_local': '2021-04-25', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 12, 'observation_percent': 100.0, 'arithmetic_mean': 2.124167, 'first_max_value': 2.65, 'first_max_hour': 8, 'aqi': None, 'method_code': 867, 'method_name': 'Sunset Labs - TOT', 'local_site_name': 'MCFARLAND HILL Air Pollutant Research Site', 'address': '567 Eagle Lake Road', 'state_name': 'Maine', 'county_name': 'Hancock', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2022-01-10'}, {'state_code': '23', 'county_code': '009', 'site_num': '0103', 'parameter_code': 88307, 'poc': 1, 'latitude': 44.37705, 'longitude': -68.2609, 'datum': 'WGS84', 'parameter_name': 'EC CSN PM2.5 LC TOT', 'sample_duration': '2 HOUR', 'pollutant_standard': None, 'date_local': '2021-02-23', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 11, 'observation_percent': 92.0, 'arithmetic_mean': 0.093636, 'first_max_value': 0.27, 'first_max_hour': 20, 'aqi': None, 'method_code': 867, 'method_name': 'Sunset Labs - TOT', 'local_site_name': 'MCFARLAND HILL Air Pollutant Research Site', 'address': '567 Eagle Lake Road', 'state_name': 'Maine', 'county_name': 'Hancock', 'city_name': 'Not in a city', 'cbsa_name': None, 'date_of_last_change': '2022-01-10'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.wind_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 61103, 'poc': 2, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2018-01-01', 'units_of_measure': 'Knots', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 10.8875, 'first_max_value': 14.7, 'first_max_hour': 7, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION LEVEL 2', 'local_site_name': 'NIPSCO Dunes Acres', 'address': 'DUNE ACRES SUBSTATION- NIPSCO Dunes Acres', 'state_name': 'Indiana', 'county_name': 'Porter', 'city_name': 'Dune Acres', 'cbsa_name': 'Chicago-Naperville-Elgin, IL-IN-WI', 'date_of_last_change': '2019-02-04'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 61103, 'poc': 2, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2018-01-02', 'units_of_measure': 'Knots', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 11.029167, 'first_max_value': 16.3, 'first_max_hour': 18, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION LEVEL 2', 'local_site_name': 'NIPSCO Dunes Acres', 'address': 'DUNE ACRES SUBSTATION- NIPSCO Dunes Acres', 'state_name': 'Indiana', 'county_name': 'Porter', 'city_name': 'Dune Acres', 'cbsa_name': 'Chicago-Naperville-Elgin, IL-IN-WI', 'date_of_last_change': '2019-02-04'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 61103, 'poc': 2, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2018-01-03', 'units_of_measure': 'Knots', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 13.241667, 'first_max_value': 16.3, 'first_max_hour': 20, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION LEVEL 2', 'local_site_name': 'NIPSCO Dunes Acres', 'address': 'DUNE ACRES SUBSTATION- NIPSCO Dunes Acres', 'state_name': 'Indiana', 'county_name': 'Porter', 'city_name': 'Dune Acres', 'cbsa_name': 'Chicago-Naperville-Elgin, IL-IN-WI', 'date_of_last_change': '2019-02-04'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 61103, 'poc': 2, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2018-01-04', 'units_of_measure': 'Knots', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 15.179167, 'first_max_value': 18.1, 'first_max_hour': 11, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION LEVEL 2', 'local_site_name': 'NIPSCO Dunes Acres', 'address': 'DUNE ACRES SUBSTATION- NIPSCO Dunes Acres', 'state_name': 'Indiana', 'county_name': 'Porter', 'city_name': 'Dune Acres', 'cbsa_name': 'Chicago-Naperville-Elgin, IL-IN-WI', 'date_of_last_change': '2019-02-04'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 61103, 'poc': 2, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Wind Speed - Resultant', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '2018-01-05', 'units_of_measure': 'Knots', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 16.070833, 'first_max_value': 18.8, 'first_max_hour': 9, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION LEVEL 2', 'local_site_name': 'NIPSCO Dunes Acres', 'address': 'DUNE ACRES SUBSTATION- NIPSCO Dunes Acres', 'state_name': 'Indiana', 'county_name': 'Porter', 'city_name': 'Dune Acres', 'cbsa_name': 'Chicago-Naperville-Elgin, IL-IN-WI', 'date_of_last_change': '2019-02-04'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.rh_and_dp_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '04', 'county_code': '015', 'site_num': '9000', 'parameter_code': 62201, 'poc': 1, 'latitude': 36.019302, 'longitude': -114.069205, 'datum': 'WGS84', 'parameter_name': 'Relative Humidity ', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1992-01-04', 'units_of_measure': 'Percent relative humidity', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 56.0, 'first_max_value': 56.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 899, 'method_name': 'Unknown-Unknown - #', 'local_site_name': None, 'address': 'Meadview', 'state_name': 'Arizona', 'county_name': 'Mohave', 'city_name': 'Not in a city', 'cbsa_name': 'Lake Havasu City-Kingman, AZ', 'date_of_last_change': '2014-07-30'}, {'state_code': '04', 'county_code': '015', 'site_num': '9000', 'parameter_code': 62201, 'poc': 1, 'latitude': 36.019302, 'longitude': -114.069205, 'datum': 'WGS84', 'parameter_name': 'Relative Humidity ', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1992-01-08', 'units_of_measure': 'Percent relative humidity', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 56.0, 'first_max_value': 56.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 899, 'method_name': 'Unknown-Unknown - #', 'local_site_name': None, 'address': 'Meadview', 'state_name': 'Arizona', 'county_name': 'Mohave', 'city_name': 'Not in a city', 'cbsa_name': 'Lake Havasu City-Kingman, AZ', 'date_of_last_change': '2014-07-30'}, {'state_code': '04', 'county_code': '015', 'site_num': '9000', 'parameter_code': 62201, 'poc': 1, 'latitude': 36.019302, 'longitude': -114.069205, 'datum': 'WGS84', 'parameter_name': 'Relative Humidity ', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1992-01-11', 'units_of_measure': 'Percent relative humidity', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 56.0, 'first_max_value': 56.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 899, 'method_name': 'Unknown-Unknown - #', 'local_site_name': None, 'address': 'Meadview', 'state_name': 'Arizona', 'county_name': 'Mohave', 'city_name': 'Not in a city', 'cbsa_name': 'Lake Havasu City-Kingman, AZ', 'date_of_last_change': '2014-07-30'}, {'state_code': '04', 'county_code': '015', 'site_num': '9000', 'parameter_code': 62201, 'poc': 1, 'latitude': 36.019302, 'longitude': -114.069205, 'datum': 'WGS84', 'parameter_name': 'Relative Humidity ', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1992-02-22', 'units_of_measure': 'Percent relative humidity', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 53.0, 'first_max_value': 53.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 899, 'method_name': 'Unknown-Unknown - #', 'local_site_name': None, 'address': 'Meadview', 'state_name': 'Arizona', 'county_name': 'Mohave', 'city_name': 'Not in a city', 'cbsa_name': 'Lake Havasu City-Kingman, AZ', 'date_of_last_change': '2014-07-30'}, {'state_code': '04', 'county_code': '015', 'site_num': '9000', 'parameter_code': 62201, 'poc': 1, 'latitude': 36.019302, 'longitude': -114.069205, 'datum': 'WGS84', 'parameter_name': 'Relative Humidity ', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1992-03-04', 'units_of_measure': 'Percent relative humidity', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 46.0, 'first_max_value': 46.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 899, 'method_name': 'Unknown-Unknown - #', 'local_site_name': None, 'address': 'Meadview', 'state_name': 'Arizona', 'county_name': 'Mohave', 'city_name': 'Not in a city', 'cbsa_name': 'Lake Havasu City-Kingman, AZ', 'date_of_last_change': '2014-07-30'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm10_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '42', 'county_code': '003', 'site_num': '3006', 'parameter_code': 81102, 'poc': 5, 'latitude': 40.326008, 'longitude': -79.881703, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'date_local': '2004-02-21', 'time_local': '19:00', 'date_gmt': '2004-02-22', 'time_gmt': '00:00', 'sample_measurement': 8.0, 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'mdl': -50.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '79', 'method_name': 'INSTRUMENTAL-R&P SA246B-INLET - TEOM-GRAVIMETRIC', 'state_name': 'Pennsylvania', 'county_name': 'Allegheny', 'date_of_last_change': 'NaT'}, {'state_code': '42', 'county_code': '003', 'site_num': '3006', 'parameter_code': 81102, 'poc': 5, 'latitude': 40.326008, 'longitude': -79.881703, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'date_local': '2004-04-23', 'time_local': '19:00', 'date_gmt': '2004-04-24', 'time_gmt': '00:00', 'sample_measurement': 26.0, 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'mdl': -50.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '79', 'method_name': 'INSTRUMENTAL-R&P SA246B-INLET - TEOM-GRAVIMETRIC', 'state_name': 'Pennsylvania', 'county_name': 'Allegheny', 'date_of_last_change': 'NaT'}, {'state_code': '42', 'county_code': '003', 'site_num': '3006', 'parameter_code': 81102, 'poc': 5, 'latitude': 40.326008, 'longitude': -79.881703, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'date_local': '2004-06-08', 'time_local': '19:00', 'date_gmt': '2004-06-09', 'time_gmt': '00:00', 'sample_measurement': 49.0, 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'mdl': -50.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '79', 'method_name': 'INSTRUMENTAL-R&P SA246B-INLET - TEOM-GRAVIMETRIC', 'state_name': 'Pennsylvania', 'county_name': 'Allegheny', 'date_of_last_change': 'NaT'}, {'state_code': '42', 'county_code': '003', 'site_num': '3006', 'parameter_code': 81102, 'poc': 5, 'latitude': 40.326008, 'longitude': -79.881703, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'date_local': '2004-06-28', 'time_local': '19:00', 'date_gmt': '2004-06-29', 'time_gmt': '00:00', 'sample_measurement': 4.0, 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'mdl': -50.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '79', 'method_name': 'INSTRUMENTAL-R&P SA246B-INLET - TEOM-GRAVIMETRIC', 'state_name': 'Pennsylvania', 'county_name': 'Allegheny', 'date_of_last_change': 'NaT'}, {'state_code': '42', 'county_code': '003', 'site_num': '3006', 'parameter_code': 81102, 'poc': 5, 'latitude': 40.326008, 'longitude': -79.881703, 'datum': 'WGS84', 'parameter_name': 'PM10 Total 0-10um STP', 'date_local': '2004-07-17', 'time_local': '19:00', 'date_gmt': '2004-07-18', 'time_gmt': '00:00', 'sample_measurement': 36.0, 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'mdl': -50.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'FEM', 'method_code': '79', 'method_name': 'INSTRUMENTAL-R&P SA246B-INLET - TEOM-GRAVIMETRIC', 'state_name': 'Pennsylvania', 'county_name': 'Allegheny', 'date_of_last_change': 'NaT'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.voc_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '24', 'county_code': '005', 'site_num': '3001', 'parameter_code': 43202, 'poc': 1, 'latitude': 39.310833, 'longitude': -76.474444, 'datum': 'WGS84', 'parameter_name': 'Ethane', 'date_local': '2020-06-06', 'time_local': '06:00', 'date_gmt': '2020-06-06', 'time_gmt': '11:00', 'sample_measurement': 7.7609, 'units_of_measure': 'Parts per billion Carbon', 'mdl': 0.103, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '228', 'method_name': 'preconcentrator trap/thermal desorber - electronic drier - Markes CIA TD/Agilent GC dual FID - carbon response', 'state_name': 'Maryland', 'county_name': 'Baltimore', 'date_of_last_change': '2021-01-04'}, {'state_code': '24', 'county_code': '005', 'site_num': '3001', 'parameter_code': 43202, 'poc': 1, 'latitude': 39.310833, 'longitude': -76.474444, 'datum': 'WGS84', 'parameter_name': 'Ethane', 'date_local': '2020-06-16', 'time_local': '12:00', 'date_gmt': '2020-06-16', 'time_gmt': '17:00', 'sample_measurement': 3.6405, 'units_of_measure': 'Parts per billion Carbon', 'mdl': 0.103, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '228', 'method_name': 'preconcentrator trap/thermal desorber - electronic drier - Markes CIA TD/Agilent GC dual FID - carbon response', 'state_name': 'Maryland', 'county_name': 'Baltimore', 'date_of_last_change': '2021-01-04'}, {'state_code': '24', 'county_code': '005', 'site_num': '3001', 'parameter_code': 43202, 'poc': 1, 'latitude': 39.310833, 'longitude': -76.474444, 'datum': 'WGS84', 'parameter_name': 'Ethane', 'date_local': '2020-06-23', 'time_local': '12:00', 'date_gmt': '2020-06-23', 'time_gmt': '17:00', 'sample_measurement': 3.2568, 'units_of_measure': 'Parts per billion Carbon', 'mdl': 0.103, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '228', 'method_name': 'preconcentrator trap/thermal desorber - electronic drier - Markes CIA TD/Agilent GC dual FID - carbon response', 'state_name': 'Maryland', 'county_name': 'Baltimore', 'date_of_last_change': '2021-01-04'}, {'state_code': '24', 'county_code': '005', 'site_num': '3001', 'parameter_code': 43202, 'poc': 1, 'latitude': 39.310833, 'longitude': -76.474444, 'datum': 'WGS84', 'parameter_name': 'Ethane', 'date_local': '2020-07-18', 'time_local': '18:00', 'date_gmt': '2020-07-18', 'time_gmt': '23:00', 'sample_measurement': 4.0849, 'units_of_measure': 'Parts per billion Carbon', 'mdl': 0.103, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '228', 'method_name': 'preconcentrator trap/thermal desorber - electronic drier - Markes CIA TD/Agilent GC dual FID - carbon response', 'state_name': 'Maryland', 'county_name': 'Baltimore', 'date_of_last_change': '2021-01-13'}, {'state_code': '24', 'county_code': '005', 'site_num': '3001', 'parameter_code': 43202, 'poc': 1, 'latitude': 39.310833, 'longitude': -76.474444, 'datum': 'WGS84', 'parameter_name': 'Ethane', 'date_local': '2020-07-29', 'time_local': '17:00', 'date_gmt': '2020-07-29', 'time_gmt': '22:00', 'sample_measurement': 4.7844, 'units_of_measure': 'Parts per billion Carbon', 'mdl': 0.103, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '228', 'method_name': 'preconcentrator trap/thermal desorber - electronic drier - Markes CIA TD/Agilent GC dual FID - carbon response', 'state_name': 'Maryland', 'county_name': 'Baltimore', 'date_of_last_change': '2021-01-13'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.hap_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '06', 'county_code': '001', 'site_num': '1001', 'parameter_code': 12115, 'poc': 1, 'latitude': 37.535833, 'longitude': -121.961823, 'datum': 'WGS84', 'parameter_name': 'Chromium VI (TSP) STP', 'sample_duration': 'COMPOSITE DATA', 'pollutant_standard': None, 'date_local': '2008-01-01', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 6e-05, 'first_max_value': 6e-05, 'first_max_hour': 0, 'aqi': None, 'method_code': 920, 'method_name': 'LO-VOL-XONTECH 920 or 924 - ION CHROMATOGRAPH UV VISIBLE', 'local_site_name': 'Fremont - Chapel Way', 'address': '40733 CHAPEL WAY., FREMONT', 'state_name': 'California', 'county_name': 'Alameda', 'city_name': 'Fremont', 'cbsa_name': 'San Francisco-Oakland-Hayward, CA', 'date_of_last_change': '2015-07-22'}, {'state_code': '06', 'county_code': '001', 'site_num': '1001', 'parameter_code': 12115, 'poc': 1, 'latitude': 37.535833, 'longitude': -121.961823, 'datum': 'WGS84', 'parameter_name': 'Chromium VI (TSP) STP', 'sample_duration': 'COMPOSITE DATA', 'pollutant_standard': None, 'date_local': '2008-04-01', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.0, 'first_max_value': 0.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 920, 'method_name': 'LO-VOL-XONTECH 920 or 924 - ION CHROMATOGRAPH UV VISIBLE', 'local_site_name': 'Fremont - Chapel Way', 'address': '40733 CHAPEL WAY., FREMONT', 'state_name': 'California', 'county_name': 'Alameda', 'city_name': 'Fremont', 'cbsa_name': 'San Francisco-Oakland-Hayward, CA', 'date_of_last_change': '2015-07-22'}, {'state_code': '06', 'county_code': '001', 'site_num': '1001', 'parameter_code': 12115, 'poc': 1, 'latitude': 37.535833, 'longitude': -121.961823, 'datum': 'WGS84', 'parameter_name': 'Chromium VI (TSP) STP', 'sample_duration': 'COMPOSITE DATA', 'pollutant_standard': None, 'date_local': '2008-07-01', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.0, 'first_max_value': 0.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 920, 'method_name': 'LO-VOL-XONTECH 920 or 924 - ION CHROMATOGRAPH UV VISIBLE', 'local_site_name': 'Fremont - Chapel Way', 'address': '40733 CHAPEL WAY., FREMONT', 'state_name': 'California', 'county_name': 'Alameda', 'city_name': 'Fremont', 'cbsa_name': 'San Francisco-Oakland-Hayward, CA', 'date_of_last_change': '2015-07-22'}, {'state_code': '06', 'county_code': '001', 'site_num': '1001', 'parameter_code': 12115, 'poc': 1, 'latitude': 37.535833, 'longitude': -121.961823, 'datum': 'WGS84', 'parameter_name': 'Chromium VI (TSP) STP', 'sample_duration': 'COMPOSITE DATA', 'pollutant_standard': None, 'date_local': '2008-10-01', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.0, 'first_max_value': 0.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 920, 'method_name': 'LO-VOL-XONTECH 920 or 924 - ION CHROMATOGRAPH UV VISIBLE', 'local_site_name': 'Fremont - Chapel Way', 'address': '40733 CHAPEL WAY., FREMONT', 'state_name': 'California', 'county_name': 'Alameda', 'city_name': 'Fremont', 'cbsa_name': 'San Francisco-Oakland-Hayward, CA', 'date_of_last_change': '2015-07-22'}, {'state_code': '06', 'county_code': '007', 'site_num': '0002', 'parameter_code': 12115, 'poc': 1, 'latitude': 39.757371, 'longitude': -121.843286, 'datum': 'WGS84', 'parameter_name': 'Chromium VI (TSP) STP', 'sample_duration': 'COMPOSITE DATA', 'pollutant_standard': None, 'date_local': '2008-01-01', 'units_of_measure': 'Micrograms/cubic meter (25 C)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 0.0, 'first_max_value': 0.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 920, 'method_name': 'LO-VOL-XONTECH 920 or 924 - ION CHROMATOGRAPH UV VISIBLE', 'local_site_name': 'Chico-Manzanita Ave.', 'address': '468 MANZANITA AVE, CHICO', 'state_name': 'California', 'county_name': 'Butte', 'city_name': 'Not in a city', 'cbsa_name': 'Chico, CA', 'date_of_last_change': '2013-06-10'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm25_speciation_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '09', 'county_code': '001', 'site_num': '1123', 'parameter_code': 88313, 'poc': 1, 'latitude': 41.399167, 'longitude': -73.443056, 'datum': 'WGS84', 'parameter_name': 'Black Carbon PM2.5 at 880 nm', 'date_local': '2024-01-01', 'time_local': '01:00', 'date_gmt': '2024-01-01', 'time_gmt': '06:00', 'sample_measurement': 1.41, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 0.2, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '894', 'method_name': 'Magee AE33/ TAPI M633 Aethalometer - Optical absorption', 'state_name': 'Connecticut', 'county_name': 'Fairfield', 'date_of_last_change': '2024-07-01'}, {'state_code': '09', 'county_code': '001', 'site_num': '1123', 'parameter_code': 88313, 'poc': 1, 'latitude': 41.399167, 'longitude': -73.443056, 'datum': 'WGS84', 'parameter_name': 'Black Carbon PM2.5 at 880 nm', 'date_local': '2024-01-01', 'time_local': '02:00', 'date_gmt': '2024-01-01', 'time_gmt': '07:00', 'sample_measurement': 1.35, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 0.2, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '894', 'method_name': 'Magee AE33/ TAPI M633 Aethalometer - Optical absorption', 'state_name': 'Connecticut', 'county_name': 'Fairfield', 'date_of_last_change': '2024-07-01'}, {'state_code': '09', 'county_code': '001', 'site_num': '1123', 'parameter_code': 88313, 'poc': 1, 'latitude': 41.399167, 'longitude': -73.443056, 'datum': 'WGS84', 'parameter_name': 'Black Carbon PM2.5 at 880 nm', 'date_local': '2024-01-01', 'time_local': '03:00', 'date_gmt': '2024-01-01', 'time_gmt': '08:00', 'sample_measurement': 0.77, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 0.2, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '894', 'method_name': 'Magee AE33/ TAPI M633 Aethalometer - Optical absorption', 'state_name': 'Connecticut', 'county_name': 'Fairfield', 'date_of_last_change': '2024-07-01'}, {'state_code': '09', 'county_code': '001', 'site_num': '1123', 'parameter_code': 88313, 'poc': 1, 'latitude': 41.399167, 'longitude': -73.443056, 'datum': 'WGS84', 'parameter_name': 'Black Carbon PM2.5 at 880 nm', 'date_local': '2024-01-01', 'time_local': '04:00', 'date_gmt': '2024-01-01', 'time_gmt': '09:00', 'sample_measurement': 0.6, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 0.2, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '894', 'method_name': 'Magee AE33/ TAPI M633 Aethalometer - Optical absorption', 'state_name': 'Connecticut', 'county_name': 'Fairfield', 'date_of_last_change': '2024-07-01'}, {'state_code': '09', 'county_code': '001', 'site_num': '1123', 'parameter_code': 88313, 'poc': 1, 'latitude': 41.399167, 'longitude': -73.443056, 'datum': 'WGS84', 'parameter_name': 'Black Carbon PM2.5 at 880 nm', 'date_local': '2024-01-01', 'time_local': '05:00', 'date_gmt': '2024-01-01', 'time_gmt': '10:00', 'sample_measurement': 1.18, 'units_of_measure': 'Micrograms/cubic meter (LC)', 'mdl': 0.2, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '894', 'method_name': 'Magee AE33/ TAPI M633 Aethalometer - Optical absorption', 'state_name': 'Connecticut', 'county_name': 'Fairfield', 'date_of_last_change': '2024-07-01'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.co_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '01', 'county_code': '073', 'site_num': '0028', 'parameter_code': 42101, 'poc': 1, 'latitude': 33.529444, 'longitude': -86.850278, 'datum': 'WGS84', 'parameter_name': 'Carbon monoxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'CO 1-hour 1971', 'date_local': '1995-01-01', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1.0375, 'first_max_value': 1.9, 'first_max_hour': 14, 'aqi': None, 'method_code': 51, 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'local_site_name': None, 'address': 'EAST THOMAS, FINLEY, 841 FINLEY AVE. BP.', 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0028', 'parameter_code': 42101, 'poc': 1, 'latitude': 33.529444, 'longitude': -86.850278, 'datum': 'WGS84', 'parameter_name': 'Carbon monoxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'CO 1-hour 1971', 'date_local': '1995-01-02', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 0.779167, 'first_max_value': 1.4, 'first_max_hour': 17, 'aqi': None, 'method_code': 51, 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'local_site_name': None, 'address': 'EAST THOMAS, FINLEY, 841 FINLEY AVE. BP.', 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0028', 'parameter_code': 42101, 'poc': 1, 'latitude': 33.529444, 'longitude': -86.850278, 'datum': 'WGS84', 'parameter_name': 'Carbon monoxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'CO 1-hour 1971', 'date_local': '1995-01-03', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1.154167, 'first_max_value': 2.9, 'first_max_hour': 17, 'aqi': None, 'method_code': 51, 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'local_site_name': None, 'address': 'EAST THOMAS, FINLEY, 841 FINLEY AVE. BP.', 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0028', 'parameter_code': 42101, 'poc': 1, 'latitude': 33.529444, 'longitude': -86.850278, 'datum': 'WGS84', 'parameter_name': 'Carbon monoxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'CO 1-hour 1971', 'date_local': '1995-01-04', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 1.0125, 'first_max_value': 1.7, 'first_max_hour': 6, 'aqi': None, 'method_code': 51, 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'local_site_name': None, 'address': 'EAST THOMAS, FINLEY, 841 FINLEY AVE. BP.', 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}, {'state_code': '01', 'county_code': '073', 'site_num': '0028', 'parameter_code': 42101, 'poc': 1, 'latitude': 33.529444, 'longitude': -86.850278, 'datum': 'WGS84', 'parameter_name': 'Carbon monoxide', 'sample_duration': '1 HOUR', 'pollutant_standard': 'CO 1-hour 1971', 'date_local': '1995-01-05', 'units_of_measure': 'Parts per million', 'event_type': 'None', 'observation_count': 24, 'observation_percent': 100.0, 'arithmetic_mean': 0.75, 'first_max_value': 1.8, 'first_max_hour': 7, 'aqi': None, 'method_code': 51, 'method_name': 'INSTRUMENTAL - NONDISPERSIVE INFRARED', 'local_site_name': None, 'address': 'EAST THOMAS, FINLEY, 841 FINLEY AVE. BP.', 'state_name': 'Alabama', 'county_name': 'Jefferson', 'city_name': 'Birmingham', 'cbsa_name': 'Birmingham-Hoover, AL', 'date_of_last_change': '2021-11-09'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '12', 'county_code': '086', 'site_num': '0030', 'parameter_code': 88502, 'poc': 1, 'latitude': 25.39122, 'longitude': -80.680819, 'datum': 'WGS84', 'parameter_name': 'Acceptable PM2.5 AQI & Speciation Mass', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1988-09-28', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 8.53658, 'first_max_value': 8.53658, 'first_max_hour': 0, 'aqi': 35, 'method_code': 707, 'method_name': 'IMPROVE Module A with Cyclone Inlet-Teflon Filter, 2.2 sq. cm. - GRAVIMETRIC', 'local_site_name': 'SITE MOVED ACROSS ROAD FROM BEARD CENTER TO BEHIND IORI RESEARCH BLD', 'address': 'EVERGLADES NP', 'state_name': 'Florida', 'county_name': 'Miami-Dade', 'city_name': 'Not in a city', 'cbsa_name': 'Miami-Fort Lauderdale-West Palm Beach, FL', 'date_of_last_change': '2015-07-22'}, {'state_code': '12', 'county_code': '086', 'site_num': '0030', 'parameter_code': 88502, 'poc': 1, 'latitude': 25.39122, 'longitude': -80.680819, 'datum': 'WGS84', 'parameter_name': 'Acceptable PM2.5 AQI & Speciation Mass', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1988-10-01', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 4.78827, 'first_max_value': 4.78827, 'first_max_hour': 0, 'aqi': 20, 'method_code': 707, 'method_name': 'IMPROVE Module A with Cyclone Inlet-Teflon Filter, 2.2 sq. cm. - GRAVIMETRIC', 'local_site_name': 'SITE MOVED ACROSS ROAD FROM BEARD CENTER TO BEHIND IORI RESEARCH BLD', 'address': 'EVERGLADES NP', 'state_name': 'Florida', 'county_name': 'Miami-Dade', 'city_name': 'Not in a city', 'cbsa_name': 'Miami-Fort Lauderdale-West Palm Beach, FL', 'date_of_last_change': '2015-07-22'}, {'state_code': '12', 'county_code': '086', 'site_num': '0030', 'parameter_code': 88502, 'poc': 1, 'latitude': 25.39122, 'longitude': -80.680819, 'datum': 'WGS84', 'parameter_name': 'Acceptable PM2.5 AQI & Speciation Mass', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1988-10-05', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 5.70064, 'first_max_value': 5.70064, 'first_max_hour': 0, 'aqi': 24, 'method_code': 707, 'method_name': 'IMPROVE Module A with Cyclone Inlet-Teflon Filter, 2.2 sq. cm. - GRAVIMETRIC', 'local_site_name': 'SITE MOVED ACROSS ROAD FROM BEARD CENTER TO BEHIND IORI RESEARCH BLD', 'address': 'EVERGLADES NP', 'state_name': 'Florida', 'county_name': 'Miami-Dade', 'city_name': 'Not in a city', 'cbsa_name': 'Miami-Fort Lauderdale-West Palm Beach, FL', 'date_of_last_change': '2015-07-22'}, {'state_code': '12', 'county_code': '086', 'site_num': '0030', 'parameter_code': 88502, 'poc': 1, 'latitude': 25.39122, 'longitude': -80.680819, 'datum': 'WGS84', 'parameter_name': 'Acceptable PM2.5 AQI & Speciation Mass', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1988-10-12', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 10.894, 'first_max_value': 10.894, 'first_max_hour': 0, 'aqi': 45, 'method_code': 707, 'method_name': 'IMPROVE Module A with Cyclone Inlet-Teflon Filter, 2.2 sq. cm. - GRAVIMETRIC', 'local_site_name': 'SITE MOVED ACROSS ROAD FROM BEARD CENTER TO BEHIND IORI RESEARCH BLD', 'address': 'EVERGLADES NP', 'state_name': 'Florida', 'county_name': 'Miami-Dade', 'city_name': 'Not in a city', 'cbsa_name': 'Miami-Fort Lauderdale-West Palm Beach, FL', 'date_of_last_change': '2015-07-22'}, {'state_code': '12', 'county_code': '086', 'site_num': '0030', 'parameter_code': 88502, 'poc': 1, 'latitude': 25.39122, 'longitude': -80.680819, 'datum': 'WGS84', 'parameter_name': 'Acceptable PM2.5 AQI & Speciation Mass', 'sample_duration': '24 HOUR', 'pollutant_standard': None, 'date_local': '1988-10-15', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 8.06122, 'first_max_value': 8.06122, 'first_max_hour': 0, 'aqi': 33, 'method_code': 707, 'method_name': 'IMPROVE Module A with Cyclone Inlet-Teflon Filter, 2.2 sq. cm. - GRAVIMETRIC', 'local_site_name': 'SITE MOVED ACROSS ROAD FROM BEARD CENTER TO BEHIND IORI RESEARCH BLD', 'address': 'EVERGLADES NP', 'state_name': 'Florida', 'county_name': 'Miami-Dade', 'city_name': 'Not in a city', 'cbsa_name': 'Miami-Fort Lauderdale-West Palm Beach, FL', 'date_of_last_change': '2015-07-22'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.temperature_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '48', 'county_code': '245', 'site_num': '0018', 'parameter_code': 62101, 'poc': 4, 'latitude': 29.942798, 'longitude': -94.00077, 'datum': 'WGS84', 'parameter_name': 'Outdoor Temperature', 'date_local': '2021-01-10', 'time_local': '22:00', 'date_gmt': '2021-01-11', 'time_gmt': '04:00', 'sample_measurement': 37.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': -60.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '40', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'state_name': 'Texas', 'county_name': 'Jefferson', 'date_of_last_change': '2021-04-23'}, {'state_code': '48', 'county_code': '245', 'site_num': '0018', 'parameter_code': 62101, 'poc': 4, 'latitude': 29.942798, 'longitude': -94.00077, 'datum': 'WGS84', 'parameter_name': 'Outdoor Temperature', 'date_local': '2021-01-24', 'time_local': '17:00', 'date_gmt': '2021-01-24', 'time_gmt': '23:00', 'sample_measurement': 69.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': -60.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '40', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'state_name': 'Texas', 'county_name': 'Jefferson', 'date_of_last_change': '2021-04-23'}, {'state_code': '48', 'county_code': '245', 'site_num': '0018', 'parameter_code': 62101, 'poc': 4, 'latitude': 29.942798, 'longitude': -94.00077, 'datum': 'WGS84', 'parameter_name': 'Outdoor Temperature', 'date_local': '2021-02-28', 'time_local': '18:00', 'date_gmt': '2021-03-01', 'time_gmt': '00:00', 'sample_measurement': 70.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': -60.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '40', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'state_name': 'Texas', 'county_name': 'Jefferson', 'date_of_last_change': '2021-05-24'}, {'state_code': '48', 'county_code': '245', 'site_num': '0018', 'parameter_code': 62101, 'poc': 4, 'latitude': 29.942798, 'longitude': -94.00077, 'datum': 'WGS84', 'parameter_name': 'Outdoor Temperature', 'date_local': '2021-03-09', 'time_local': '20:00', 'date_gmt': '2021-03-10', 'time_gmt': '02:00', 'sample_measurement': 63.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': -60.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '40', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'state_name': 'Texas', 'county_name': 'Jefferson', 'date_of_last_change': '2021-06-30'}, {'state_code': '48', 'county_code': '245', 'site_num': '0018', 'parameter_code': 62101, 'poc': 4, 'latitude': 29.942798, 'longitude': -94.00077, 'datum': 'WGS84', 'parameter_name': 'Outdoor Temperature', 'date_local': '2021-03-11', 'time_local': '23:00', 'date_gmt': '2021-03-12', 'time_gmt': '05:00', 'sample_measurement': 70.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': -60.0, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '40', 'method_name': 'INSTRUMENTAL - ELECTRONIC OR MACHINE AVG.', 'state_name': 'Texas', 'county_name': 'Jefferson', 'date_of_last_change': '2021-06-30'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.wind_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 61103, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'date_local': '2012-03-25', 'time_local': '19:00', 'date_gmt': '2012-03-26', 'time_gmt': '04:00', 'sample_measurement': 0.0, 'units_of_measure': 'Knots', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '20', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2012-05-09'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 61103, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'date_local': '2012-04-07', 'time_local': '23:00', 'date_gmt': '2012-04-08', 'time_gmt': '08:00', 'sample_measurement': 2.3000000000000003, 'units_of_measure': 'Knots', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '20', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2012-06-13'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 61103, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'date_local': '2012-04-11', 'time_local': '11:00', 'date_gmt': '2012-04-11', 'time_gmt': '20:00', 'sample_measurement': 1.9, 'units_of_measure': 'Knots', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '20', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2012-06-13'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 61103, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'date_local': '2012-04-17', 'time_local': '13:00', 'date_gmt': '2012-04-17', 'time_gmt': '22:00', 'sample_measurement': 3.3000000000000003, 'units_of_measure': 'Knots', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '20', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2012-06-13'}, {'state_code': '02', 'county_code': '068', 'site_num': '0003', 'parameter_code': 61103, 'poc': 1, 'latitude': 63.723200000000006, 'longitude': -148.9676, 'datum': 'WGS84', 'parameter_name': 'Wind Speed - Resultant', 'date_local': '2012-04-19', 'time_local': '13:00', 'date_gmt': '2012-04-19', 'time_gmt': '22:00', 'sample_measurement': 1.0, 'units_of_measure': 'Knots', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '20', 'method_name': 'INSTRUMENTAL - VECTOR SUMMATION', 'state_name': 'Alaska', 'county_name': 'Denali ', 'date_of_last_change': '2012-06-13'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.nonoxnoy_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '38', 'county_code': '057', 'site_num': '0001', 'parameter_code': 42601, 'poc': 1, 'latitude': 47.258853, 'longitude': -101.783035, 'datum': 'WGS84', 'parameter_name': 'Nitric oxide (NO)', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1992-06-17', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 20, 'observation_percent': 83.0, 'arithmetic_mean': 0.0, 'first_max_value': 0.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'local_site_name': None, 'address': 'BEULAH', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Beulah', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0001', 'parameter_code': 42601, 'poc': 1, 'latitude': 47.258853, 'longitude': -101.783035, 'datum': 'WGS84', 'parameter_name': 'Nitric oxide (NO)', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1992-01-06', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 22, 'observation_percent': 92.0, 'arithmetic_mean': 0.590909, 'first_max_value': 9.0, 'first_max_hour': 5, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'local_site_name': None, 'address': 'BEULAH', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Beulah', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0001', 'parameter_code': 42601, 'poc': 1, 'latitude': 47.258853, 'longitude': -101.783035, 'datum': 'WGS84', 'parameter_name': 'Nitric oxide (NO)', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1992-01-21', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 22, 'observation_percent': 92.0, 'arithmetic_mean': 0.0, 'first_max_value': 0.0, 'first_max_hour': 0, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'local_site_name': None, 'address': 'BEULAH', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Beulah', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0001', 'parameter_code': 42601, 'poc': 1, 'latitude': 47.258853, 'longitude': -101.783035, 'datum': 'WGS84', 'parameter_name': 'Nitric oxide (NO)', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1992-02-04', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 22, 'observation_percent': 92.0, 'arithmetic_mean': 0.227273, 'first_max_value': 5.0, 'first_max_hour': 19, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'local_site_name': None, 'address': 'BEULAH', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Beulah', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}, {'state_code': '38', 'county_code': '057', 'site_num': '0001', 'parameter_code': 42601, 'poc': 1, 'latitude': 47.258853, 'longitude': -101.783035, 'datum': 'WGS84', 'parameter_name': 'Nitric oxide (NO)', 'sample_duration': '1 HOUR', 'pollutant_standard': None, 'date_local': '1992-02-21', 'units_of_measure': 'Parts per billion', 'event_type': 'None', 'observation_count': 22, 'observation_percent': 92.0, 'arithmetic_mean': 0.181818, 'first_max_value': 4.0, 'first_max_hour': 16, 'aqi': None, 'method_code': 22, 'method_name': 'INSTRUMENTAL - CHEMILUMINESCENCE', 'local_site_name': None, 'address': 'BEULAH', 'state_name': 'North Dakota', 'county_name': 'Mercer', 'city_name': 'Beulah', 'cbsa_name': None, 'date_of_last_change': '2013-06-11'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.hap_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.rh_and_dp_hourly_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: date_local Type: DATE 
+Column name: time_local Type: STRING 
+Column name: date_gmt Type: DATE 
+Column name: time_gmt Type: STRING 
+Column name: sample_measurement Type: FLOAT64 
+Column name: units_of_measure Type: STRING 
+Column name: mdl Type: FLOAT64 
+Column name: uncertainty Type: FLOAT64 
+Column name: qualifier Type: STRING 
+Column name: method_type Type: STRING 
+Column name: method_code Type: STRING 
+Column name: method_name Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 62103, 'poc': 1, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Dew Point', 'date_local': '2017-01-01', 'time_local': '16:00', 'date_gmt': '2017-01-01', 'time_gmt': '22:00', 'sample_measurement': 17.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '41', 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'state_name': 'Indiana', 'county_name': 'Porter', 'date_of_last_change': '2017-05-23'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 62103, 'poc': 1, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Dew Point', 'date_local': '2017-01-27', 'time_local': '20:00', 'date_gmt': '2017-01-28', 'time_gmt': '02:00', 'sample_measurement': 14.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '41', 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'state_name': 'Indiana', 'county_name': 'Porter', 'date_of_last_change': '2017-05-23'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 62103, 'poc': 1, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Dew Point', 'date_local': '2017-01-31', 'time_local': '10:00', 'date_gmt': '2017-01-31', 'time_gmt': '16:00', 'sample_measurement': 26.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '41', 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'state_name': 'Indiana', 'county_name': 'Porter', 'date_of_last_change': '2017-05-23'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 62103, 'poc': 1, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Dew Point', 'date_local': '2017-02-01', 'time_local': '08:00', 'date_gmt': '2017-02-01', 'time_gmt': '14:00', 'sample_measurement': 24.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '41', 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'state_name': 'Indiana', 'county_name': 'Porter', 'date_of_last_change': '2017-05-23'}, {'state_code': '18', 'county_code': '127', 'site_num': '0011', 'parameter_code': 62103, 'poc': 1, 'latitude': 41.634104, 'longitude': -87.101452, 'datum': 'NAD83', 'parameter_name': 'Dew Point', 'date_local': '2017-02-03', 'time_local': '14:00', 'date_gmt': '2017-02-03', 'time_gmt': '20:00', 'sample_measurement': 2.0, 'units_of_measure': 'Degrees Fahrenheit', 'mdl': 0.1, 'uncertainty': nan, 'qualifier': None, 'method_type': 'Non-FRM', 'method_code': '41', 'method_name': 'INSTRUMENTAL - ELEC. OR MACH. AVG. LEVEL 1', 'state_name': 'Indiana', 'county_name': 'Porter', 'date_of_last_change': '2017-05-23'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.epa_historical_air_quality.pm25_frm_daily_summary
+Column name: state_code Type: STRING 
+Column name: county_code Type: STRING 
+Column name: site_num Type: STRING 
+Column name: parameter_code Type: INT64 
+Column name: poc Type: INT64 
+Column name: latitude Type: FLOAT64 
+Column name: longitude Type: FLOAT64 
+Column name: datum Type: STRING 
+Column name: parameter_name Type: STRING 
+Column name: sample_duration Type: STRING 
+Column name: pollutant_standard Type: STRING 
+Column name: date_local Type: DATE 
+Column name: units_of_measure Type: STRING 
+Column name: event_type Type: STRING 
+Column name: observation_count Type: INT64 
+Column name: observation_percent Type: FLOAT64 
+Column name: arithmetic_mean Type: FLOAT64 
+Column name: first_max_value Type: FLOAT64 
+Column name: first_max_hour Type: INT64 
+Column name: aqi Type: INT64 
+Column name: method_code Type: INT64 
+Column name: method_name Type: STRING 
+Column name: local_site_name Type: STRING 
+Column name: address Type: STRING 
+Column name: state_name Type: STRING 
+Column name: county_name Type: STRING 
+Column name: city_name Type: STRING 
+Column name: cbsa_name Type: STRING 
+Column name: date_of_last_change Type: DATE 
+Sample rows:
+[{'state_code': '30', 'county_code': '031', 'site_num': '0016', 'parameter_code': 88101, 'poc': 3, 'latitude': 44.661393, 'longitude': -111.105891, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM25 24-hour 2012', 'date_local': '2009-10-22', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 5.2, 'first_max_value': 5.2, 'first_max_hour': 0, 'aqi': 22, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'West Yellowstone City Center', 'address': 'ALLEY', 'state_name': 'Montana', 'county_name': 'Gallatin', 'city_name': 'West Yellowstone', 'cbsa_name': 'Bozeman, MT', 'date_of_last_change': '2021-11-08'}, {'state_code': '30', 'county_code': '031', 'site_num': '0016', 'parameter_code': 88101, 'poc': 3, 'latitude': 44.661393, 'longitude': -111.105891, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM25 24-hour 2012', 'date_local': '2009-10-23', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 5.3, 'first_max_value': 5.3, 'first_max_hour': 0, 'aqi': 22, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'West Yellowstone City Center', 'address': 'ALLEY', 'state_name': 'Montana', 'county_name': 'Gallatin', 'city_name': 'West Yellowstone', 'cbsa_name': 'Bozeman, MT', 'date_of_last_change': '2021-11-08'}, {'state_code': '30', 'county_code': '031', 'site_num': '0016', 'parameter_code': 88101, 'poc': 3, 'latitude': 44.661393, 'longitude': -111.105891, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM25 24-hour 2012', 'date_local': '2009-05-07', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 2.0, 'first_max_value': 2.0, 'first_max_hour': 0, 'aqi': 8, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'West Yellowstone City Center', 'address': 'ALLEY', 'state_name': 'Montana', 'county_name': 'Gallatin', 'city_name': 'West Yellowstone', 'cbsa_name': 'Bozeman, MT', 'date_of_last_change': '2021-11-08'}, {'state_code': '30', 'county_code': '031', 'site_num': '0016', 'parameter_code': 88101, 'poc': 3, 'latitude': 44.661393, 'longitude': -111.105891, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM25 24-hour 2012', 'date_local': '2011-03-27', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': 5.7, 'first_max_value': 5.7, 'first_max_hour': 0, 'aqi': 24, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'West Yellowstone City Center', 'address': 'ALLEY', 'state_name': 'Montana', 'county_name': 'Gallatin', 'city_name': 'West Yellowstone', 'cbsa_name': 'Bozeman, MT', 'date_of_last_change': '2021-11-08'}, {'state_code': '30', 'county_code': '031', 'site_num': '0016', 'parameter_code': 88101, 'poc': 3, 'latitude': 44.661393, 'longitude': -111.105891, 'datum': 'WGS84', 'parameter_name': 'PM2.5 - Local Conditions', 'sample_duration': '24-HR BLK AVG', 'pollutant_standard': 'PM25 24-hour 2012', 'date_local': '2009-10-28', 'units_of_measure': 'Micrograms/cubic meter (LC)', 'event_type': 'None', 'observation_count': 1, 'observation_percent': 100.0, 'arithmetic_mean': -0.4, 'first_max_value': -0.4, 'first_max_hour': 0, 'aqi': 0, 'method_code': None, 'method_name': ' - ', 'local_site_name': 'West Yellowstone City Center', 'address': 'ALLEY', 'state_name': 'Montana', 'county_name': 'Gallatin', 'city_name': 'West Yellowstone', 'cbsa_name': 'Bozeman, MT', 'date_of_last_change': '2021-11-08'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.openaq.global_air_quality
+Column name: location Type: STRING
+Column name: city Type: STRING
+Column name: country Type: STRING
+Column name: pollutant Type: STRING
+Column name: value Type: FLOAT64
+Column name: timestamp Type: TIMESTAMP
+Column name: unit Type: STRING
+Column name: source_name Type: STRING
+Column name: latitude Type: FLOAT64
+Column name: longitude Type: FLOAT64
+Column name: averaged_over_in_hours Type: FLOAT64
+Column name: location_geom Type: GEOGRAPHY
+Sample rows:
+[{'location': 'Parkway East (Near R', 'city': 'Pittsburgh', 'country': 'US', 'pollutant': 'no', 'value': 0.00702121835289348, 'timestamp': '2020-11-01 04:00:00+00:00', 'unit': 'ppm', 'source_name': 'AirNow', 'latitude': 1.0, 'longitude': 40.437431, 'averaged_over_in_hours': -79.863572, 'location_geom': 'POINT(40.437431 1)'}, {'location': 'Szczecinek, ul. Przemysłowa', 'city': 'Szczecinek', 'country': 'PL', 'pollutant': 'bc', 'value': 2.08492, 'timestamp': '2022-05-02 22:00:00+00:00', 'unit': 'µg/m³', 'source_name': 'GIOS', 'latitude': 1.0, 'longitude': 53.698902, 'averaged_over_in_hours': 16.704556, 'location_geom': 'POINT(53.698902 1)'}, {'location': 'Rybnik, ul. Borki', 'city': 'Rybnik', 'country': 'PL', 'pollutant': 'bc', 'value': 0.12172, 'timestamp': '2022-05-14 15:00:00+00:00', 'unit': 'µg/m³', 'source_name': 'GIOS', 'latitude': 1.0, 'longitude': 50.111181, 'averaged_over_in_hours': 18.516139, 'location_geom': 'POINT(50.111181 1)'}, {'location': 'Koszalin, ul. Armii Krajowej', 'city': 'Koszalin', 'country': 'PL', 'pollutant': 'bc', 'value': 1.0956, 'timestamp': '2022-04-30 15:00:00+00:00', 'unit': 'µg/m³', 'source_name': 'GIOS', 'latitude': 1.0, 'longitude': 54.193986, 'averaged_over_in_hours': 16.172544, 'location_geom': 'POINT(54.193986 1)'}, {'location': 'Gliwice, ul. Mewy', 'city': 'Gliwice', 'country': 'PL', 'pollutant': 'bc', 'value': 0.29455, 'timestamp': '2022-04-29 17:00:00+00:00', 'unit': 'µg/m³', 'source_name': 'GIOS', 'latitude': 1.0, 'longitude': 50.279481, 'averaged_over_in_hours': 18.655736, 'location_geom': 'POINT(50.279481 1)'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'epa_historical_air_quality': ['pressure_daily_summary', 'no2_hourly_summary', 'lead_daily_summary', 'pressure_hourly_summary', 'pm10_daily_summary', 'pm25_frm_hourly_summary', 'voc_daily_summary', 'co_hourly_summary', 'nonoxnoy_hourly_summary', 'temperature_daily_summary', 'o3_hourly_summary', 'no2_daily_summary', 'air_quality_annual_summary', 'so2_daily_summary', 'o3_daily_summary', 'so2_hourly_summary', 'pm25_speciation_daily_summary', 'wind_daily_summary', 'pm25_nonfrm_hourly_summary', 'rh_and_dp_daily_summary', 'pm10_hourly_summary', 'voc_hourly_summary', 'hap_daily_summary', 'pm25_speciation_hourly_summary', 'co_daily_summary', 'pm25_nonfrm_daily_summary', 'temperature_hourly_summary', 'wind_hourly_summary', 'nonoxnoy_daily_summary', 'hap_hourly_summary', 'rh_and_dp_hourly_summary', 'pm25_frm_daily_summary'], 'openaq': ['global_air_quality']}}
+
+Task: Which three cities have the largest difference between their 1990 EPA PM2.5 measurements (using units_of_measure = 'Micrograms/cubic meter (LC)' and parameter_name = 'Acceptable PM2.5 AQI & Speciation Mass') and their 2020 OpenAQ PM2.5 measurements (where pollutant = 'pm25' based on the year extracted from the timestamp), with both datasets matched by latitude and longitude rounded to two decimals, and the difference ordered from greatest to least?
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:24:27 - Thread-4267 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH epa_1990 AS (
+  SELECT
+    ROUND(latitude, 2)  AS lat2,
+    ROUND(longitude, 2) AS lon2,
+    AVG(arithmetic_mean) AS epa_pm25_1990,
+    ANY_VALUE(city_name) AS city_epa
+  FROM `bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_daily_summary`
+  WHERE parameter_name = 'Acceptable PM2.5 AQI & Speciation Mass'
+    AND units_of_measure = 'Micrograms/cubic meter (LC)'
+    AND EXTRACT(YEAR FROM `date_local`) = 1990
+  GROUP BY lat2, lon2
+),
+openaq_2020 AS (
+  SELECT
+    ROUND(latitude, 2)  AS lat2,
+    ROUND(longitude, 2) AS lon2,
+    AVG(value)          AS openaq_pm25_2020,
+    ANY_VALUE(city)     AS city_openaq
+  FROM `bigquery-public-data.openaq.global_air_quality`
+  WHERE pollutant = 'pm25'
+    AND EXTRACT(YEAR FROM `timestamp`) = 2020
+  GROUP BY lat2, lon2
+),
+joined AS (
+  SELECT
+    COALESCE(e.city_epa, o.city_openaq)               AS city,
+    e.lat2,
+    e.lon2,
+    e.epa_pm25_1990,
+    o.openaq_pm25_2020,
+    ABS(e.epa_pm25_1990 - o.openaq_pm25_2020) AS diff_pm25
+  FROM epa_1990 e
+  JOIN openaq_2020 o
+  USING (lat2, lon2)
+)
+SELECT
+  city,
+  diff_pm25
+FROM joined
+ORDER BY diff_pm25 DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:24:28 - Thread-4267 (execute) - INFO - itercount: 1
+2025-11-15 00:24:28 - Thread-4267 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: a472db4d-6697-45e7-8418-c182a4b16e37\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:24:45 - Thread-4267 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Three cities with the largest absolute difference between
+-- 1990 EPA PM2.5 (Acceptable PM2.5 AQI & Speciation Mass, LC)
+-- and 2020 OpenAQ PM2.5 (pollutant = 'pm25'),
+-- matching on latitude/longitude rounded to two decimals.
+
+WITH epa_1990 AS (
+  SELECT
+    ROUND(latitude, 2)  AS lat2,
+    ROUND(longitude, 2) AS lon2,
+    AVG(arithmetic_mean) AS epa_pm25_1990,
+    ANY_VALUE(city_name) AS city_epa
+  FROM `bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_daily_summary`
+  WHERE parameter_name = 'Acceptable PM2.5 AQI & Speciation Mass'
+    AND units_of_measure = 'Micrograms/cubic meter (LC)'
+    AND EXTRACT(YEAR FROM date_local) = 1990
+  GROUP BY lat2, lon2
+),
+
+-- The OpenAQ table is partitioned on _PARTITIONTIME (UTC date of `timestamp`).
+-- Restrict partitions to 2020 to minimize scanned bytes.
+openaq_2020 AS (
+  SELECT
+    ROUND(latitude, 2)  AS lat2,
+    ROUND(longitude, 2) AS lon2,
+    AVG(value)          AS openaq_pm25_2020,
+    ANY_VALUE(city)     AS city_openaq
+  FROM `bigquery-public-data.openaq.global_air_quality`
+  WHERE pollutant = 'pm25'
+    AND _PARTITIONTIME BETWEEN TIMESTAMP('2020-01-01') AND TIMESTAMP('2021-01-01')
+  GROUP BY lat2, lon2
+),
+
+combined AS (
+  SELECT
+    COALESCE(e.city_epa, o.city_openaq) AS city,
+    e.lat2,
+    e.lon2,
+    e.epa_pm25_1990,
+    o.openaq_pm25_2020,
+    ABS(e.epa_pm25_1990 - o.openaq_pm25_2020) AS diff_pm25
+  FROM epa_1990 e
+  JOIN openaq_2020 o
+  USING (lat2, lon2)
+  WHERE e.epa_pm25_1990 IS NOT NULL AND o.openaq_pm25_2020 IS NOT NULL
+)
+
+SELECT
+  city,
+  diff_pm25
+FROM combined
+ORDER BY diff_pm25 DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:24:45 - Thread-4267 (execute) - INFO - itercount: 2
+2025-11-15 00:24:45 - Thread-4267 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: _PARTITIONTIME at [29:9]; reason: invalidQuery, location: query, message: Unrecognized name: _PARTITIONTIME at [29:9]\n\nLocation: US\nJob ID: 8e181817-325d-4f39-bfe0-fa863f569091\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:25:08 - Thread-4267 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Three cities with the largest difference between
+    1990 EPA PM2.5 values (Acceptable PM2.5 AQI & Speciation Mass, LC units)
+    and 2020 OpenAQ PM2.5 values (pollutant = 'pm25').
+    Matching is done on latitude / longitude rounded to two decimal places. */
+
+WITH epa_1990 AS (
+  SELECT
+    ROUND(latitude, 2)  AS lat2,
+    ROUND(longitude, 2) AS lon2,
+    AVG(arithmetic_mean) AS epa_pm25_1990,
+    ANY_VALUE(city_name) AS city_epa
+  FROM `bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_daily_summary`
+  WHERE parameter_name   = 'Acceptable PM2.5 AQI & Speciation Mass'
+    AND units_of_measure = 'Micrograms/cubic meter (LC)'
+    AND EXTRACT(YEAR FROM date_local) = 1990
+  GROUP BY lat2, lon2
+),
+
+openaq_2020 AS (
+  SELECT
+    ROUND(latitude, 2)  AS lat2,
+    ROUND(longitude, 2) AS lon2,
+    AVG(value)          AS openaq_pm25_2020,
+    ANY_VALUE(city)     AS city_openaq
+  FROM `bigquery-public-data.openaq.global_air_quality`
+  WHERE pollutant = 'pm25'
+    AND timestamp BETWEEN '2020-01-01' AND '2020-12-31'
+  GROUP BY lat2, lon2
+),
+
+combined AS (
+  SELECT
+    COALESCE(e.city_epa, o.city_openaq) AS city,
+    ABS(e.epa_pm25_1990 - o.openaq_pm25_2020) AS diff_pm25
+  FROM epa_1990 e
+  JOIN openaq_2020 o
+  USING (lat2, lon2)
+)
+
+SELECT
+  city,
+  diff_pm25
+FROM combined
+ORDER BY diff_pm25 DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:25:08 - Thread-4267 (execute) - INFO - itercount: 3
+2025-11-15 00:25:08 - Thread-4267 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 595ee5ce-da0a-4580-a456-a13423312811\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:25:52 - Thread-4267 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Three cities with the largest absolute difference between
+    1990 EPA PM2.5 (Acceptable PM2.5 AQI & Speciation Mass, LC units)
+    and 2020 OpenAQ PM2.5 (pollutant = 'pm25').
+    Matching is done on latitude / longitude rounded to two decimal places.
+*/
+
+-- 1. 1990 EPA daily averages
+WITH epa_1990 AS (
+  SELECT
+    ROUND(latitude , 2) AS lat2 ,
+    ROUND(longitude, 2) AS lon2 ,
+    AVG(arithmetic_mean)            AS epa_pm25_1990 ,
+    ANY_VALUE(city_name)            AS city_epa
+  FROM `bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_daily_summary`
+  WHERE parameter_name   = 'Acceptable PM2.5 AQI & Speciation Mass'
+    AND units_of_measure = 'Micrograms/cubic meter (LC)'
+    AND EXTRACT(YEAR FROM date_local) = 1990
+  GROUP BY lat2, lon2
+),
+
+-- 2. 2020 OpenAQ hourly measurements (table is DATE-partitioned → use _PARTITIONDATE to limit scan)
+openaq_2020 AS (
+  SELECT
+    ROUND(latitude , 2) AS lat2 ,
+    ROUND(longitude, 2) AS lon2 ,
+    AVG(value)                     AS openaq_pm25_2020 ,
+    ANY_VALUE(city)                AS city_openaq
+  FROM `bigquery-public-data.openaq.global_air_quality`
+  WHERE pollutant = 'pm25'
+    AND _PARTITIONDATE BETWEEN '2020-01-01' AND '2020-12-31'
+  GROUP BY lat2, lon2
+),
+
+-- 3. Combine on matching coordinates
+combined AS (
+  SELECT
+    COALESCE(e.city_epa, o.city_openaq)           AS city ,
+    ABS(e.epa_pm25_1990 - o.openaq_pm25_2020)     AS diff_pm25
+  FROM epa_1990 e
+  JOIN openaq_2020 o
+  USING (lat2, lon2)
+)
+
+-- 4. Return the three largest differences
+SELECT
+  city ,
+  diff_pm25
+FROM combined
+ORDER BY diff_pm25 DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:25:52 - Thread-4267 (execute) - INFO - itercount: 4
+2025-11-15 00:25:52 - Thread-4267 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##400 Unrecognized name: _PARTITIONDATE at [30:9]; reason: invalidQuery, location: query, message: Unrecognized name: _PARTITIONDATE at [30:9]\n\nLocation: US\nJob ID: 9d6fe9a6-df69-4af6-b582-6714ae0f672c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:26:19 - Thread-4267 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Three cities with the largest absolute difference between
+    1990 EPA PM2.5 (Acceptable PM2.5 AQI & Speciation Mass, LC units)
+    and 2020 OpenAQ PM2.5 (pollutant = 'pm25').
+    Matching is done on latitude / longitude rounded to two decimal places.
+*/
+
+-- 1. 1990 EPA daily averages
+WITH epa_1990 AS (
+  SELECT
+    ROUND(latitude , 2) AS lat2 ,
+    ROUND(longitude, 2) AS lon2 ,
+    AVG(arithmetic_mean)            AS epa_pm25_1990 ,
+    ANY_VALUE(city_name)            AS city_epa
+  FROM `bigquery-public-data.epa_historical_air_quality.pm25_nonfrm_daily_summary`
+  WHERE parameter_name   = 'Acceptable PM2.5 AQI & Speciation Mass'
+    AND units_of_measure = 'Micrograms/cubic meter (LC)'
+    AND EXTRACT(YEAR FROM date_local) = 1990
+  GROUP BY lat2, lon2
+),
+
+-- 2. 2020 OpenAQ hourly measurements (restrict to US to control scan size)
+openaq_2020 AS (
+  SELECT
+    ROUND(latitude , 2) AS lat2 ,
+    ROUND(longitude, 2) AS lon2 ,
+    AVG(value)                     AS openaq_pm25_2020 ,
+    ANY_VALUE(city)                AS city_openaq
+  FROM `bigquery-public-data.openaq.global_air_quality`
+  WHERE country  = 'US'                   -- EPA data are US-based; limits scanned bytes
+    AND pollutant = 'pm25'
+    AND timestamp >= '2020-01-01'
+    AND timestamp <  '2021-01-01'
+  GROUP BY lat2, lon2
+),
+
+-- 3. Combine on matching coordinates
+combined AS (
+  SELECT
+    COALESCE(e.city_epa, o.city_openaq)           AS city ,
+    ABS(e.epa_pm25_1990 - o.openaq_pm25_2020)     AS diff_pm25
+  FROM epa_1990 e
+  JOIN openaq_2020 o
+  USING (lat2, lon2)
+)
+
+-- 4. Return the three largest differences
+SELECT
+  city ,
+  diff_pm25
+FROM combined
+ORDER BY diff_pm25 DESC
+LIMIT 3;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:26:19 - Thread-4267 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:26:19 - Thread-4267 (execute) - INFO - Max Iter, remove file

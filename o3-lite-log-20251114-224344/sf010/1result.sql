@@ -1,0 +1,21 @@
+WITH status_variables AS (
+    SELECT DISTINCT "VARIABLE"
+    FROM US_REAL_ESTATE.CYBERSYN.FHFA_MORTGAGE_PERFORMANCE_ATTRIBUTES
+    WHERE LOWER("VARIABLE_NAME") LIKE '%90 to 180 days past due date%'
+       OR LOWER("VARIABLE_NAME") LIKE '%in forbearance%'
+       OR LOWER("VARIABLE_NAME") LIKE '%foreclosure%'
+       OR LOWER("VARIABLE_NAME") LIKE '%bankruptcy%'
+       OR LOWER("VARIABLE_NAME") LIKE '%deed-in-lieu%'
+)
+
+SELECT
+    t."DATE",
+    ROUND(SUM(t."VALUE"), 4) AS "CUMULATIVE_NEAR_DEFAULT_RATIO"
+FROM US_REAL_ESTATE.CYBERSYN.FHFA_MORTGAGE_PERFORMANCE_TIMESERIES t
+JOIN status_variables sv
+  ON t."VARIABLE" = sv."VARIABLE"
+WHERE t."GEO_ID" = 'geoId/06'               -- California
+  AND t."DATE" >= '2023-01-01'
+  AND t."DATE" <  '2024-01-01'
+GROUP BY t."DATE"
+ORDER BY t."DATE";

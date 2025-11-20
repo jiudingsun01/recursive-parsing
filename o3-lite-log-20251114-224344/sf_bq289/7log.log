@@ -1,0 +1,404 @@
+2025-11-15 00:06:01 - Thread-3778 (execute) - INFO - itercount: 0
+2025-11-15 00:06:01 - Thread-3778 (execute) - INFO - [Self-refine]
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_US_CENSUS_PLACES.PLACES_PENNSYLVANIA
+Column name: internal_point_lat Type: FLOAT Description: Latitude of the place's internal point, which is the point at or closest to the place's geographic center
+Column name: internal_point_lon Type: FLOAT Description: Longitude of the place's internal point, which is the point at or closest to the place's geographic center
+Column name: place_name Type: TEXT Description: Full text name of the place
+Column name: place_id Type: TEXT Description: Unique idenifier for each place. This is a concatenation of the current state FIPS code and the place FIPS code
+Column name: place_geom Type: BINARY Description: Geographical representation of the polygon that defines the perimeter of each place. This column should be used as the GEO column for visualization in BigQuery Geo Viz
+Sample rows:
+[{'place_id': '4282832', 'place_name': 'West Easton', 'internal_point_lat': 40.6783626, 'internal_point_lon': -75.2360925, 'place_geom': "bytearray(b'...')"}, {'place_id': '4250632', 'place_name': 'Montgomery', 'internal_point_lat': 41.1736813, 'internal_point_lon': -76.8687761, 'place_geom': "bytearray(b'...')"}, {'place_id': '4214000', 'place_name': 'Claysville', 'internal_point_lat': 40.1206439, 'internal_point_lon': -80.4132747, 'place_geom': "bytearray(b'...')"}, {'place_id': '4256088', 'place_name': 'Oakmont', 'internal_point_lat': 40.5197561, 'internal_point_lon': -79.8366723, 'place_geom': "bytearray(b'...')"}, {'place_id': '4211328', 'place_name': 'Carmichaels', 'internal_point_lat': 39.8975954, 'internal_point_lon': -79.9749882, 'place_geom': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_LAYERS
+Column name: all_tags Type: VARIANT
+Column name: geometry Type: BINARY
+Sample rows:
+[{'all_tags': '[\n  {\n    "key": "building",\n    "value": "yes"\n  },\n  {\n    "key": "source",\n    "value": "extraction vectorielle v1 cadastre-dgi-fr source : Direction Générale des Impôts - Cadas. Mise à jour : 2010"\n  },\n  {\n    "key": "wall",\n    "value": "no"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "building",\n    "value": "yes"\n  },\n  {\n    "key": "source",\n    "value": "cadastre-dgi-fr source : Direction Générale des Finances Publiques - Cadastre. Mise à jour : 2015"\n  },\n  {\n    "key": "wall",\n    "value": "no"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "building",\n    "value": "yes"\n  },\n  {\n    "key": "source",\n    "value": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2012"\n  },\n  {\n    "key": "wall",\n    "value": "no"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "building",\n    "value": "yes"\n  },\n  {\n    "key": "source",\n    "value": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour :2010"\n  },\n  {\n    "key": "wall",\n    "value": "no"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "building",\n    "value": "yes"\n  },\n  {\n    "key": "source",\n    "value": "cadastre-dgi-fr source : Direction Générale des Finances Publiques - Cadastre. Mise à jour : 2014"\n  },\n  {\n    "key": "wall",\n    "value": "no"\n  }\n]', 'geometry': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_NODES
+Column name: geometry Type: BINARY
+Column name: latitude Type: NUMBER
+Column name: longitude Type: NUMBER
+Sample rows:
+[{'geometry': None, 'latitude': '47.590118100', 'longitude': '13.732555100'}, {'geometry': None, 'latitude': '41.831882000', 'longitude': '59.691949100'}, {'geometry': None, 'latitude': '18.380341100', 'longitude': '-72.513331300'}, {'geometry': None, 'latitude': '37.073756000', 'longitude': '-119.300704300'}, {'geometry': None, 'latitude': '35.671580300', 'longitude': '-105.924162000'}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_WAYS
+Column name: geometry Type: BINARY
+Column name: all_tags Type: VARIANT
+Sample rows:
+[{'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "gnis:fcode",\n    "value": "46003"\n  },\n  {\n    "key": "gnis:ftype",\n    "value": "StreamRiver"\n  },\n  {\n    "key": "intermittent",\n    "value": "yes"\n  },\n  {\n    "key": "nhd:com_id",\n    "value": "37346853"\n  },\n  {\n    "key": "nhd:fdate",\n    "value": "Thu Mar 28 00:00:00 PST 2002"\n  },\n  {\n    "key": "nhd:reach_code",\n    "value": "18060005017843"\n  },\n  {\n    "key": "source",\n    "value": "NHD"\n  },\n  {\n    "key": "waterway",\n    "value": "stream"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "gnis:fcode",\n    "value": "46003"\n  },\n  {\n    "key": "gnis:ftype",\n    "value": "StreamRiver"\n  },\n  {\n    "key": "intermittent",\n    "value": "yes"\n  },\n  {\n    "key": "nhd:com_id",\n    "value": "136746792"\n  },\n  {\n    "key": "nhd:fdate",\n    "value": "Sat Jul 02 00:00:00 PDT 2005"\n  },\n  {\n    "key": "nhd:reach_code",\n    "value": "18060003000648"\n  },\n  {\n    "key": "source",\n    "value": "NHD"\n  },\n  {\n    "key": "waterway",\n    "value": "stream"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "gnis:fcode",\n    "value": "46003"\n  },\n  {\n    "key": "gnis:ftype",\n    "value": "StreamRiver"\n  },\n  {\n    "key": "intermittent",\n    "value": "yes"\n  },\n  {\n    "key": "nhd:com_id",\n    "value": "27994506"\n  },\n  {\n    "key": "nhd:fdate",\n    "value": "Wed Oct 17 00:00:00 PDT 2001"\n  },\n  {\n    "key": "nhd:reach_code",\n    "value": "18060006001034"\n  },\n  {\n    "key": "source",\n    "value": "NHD"\n  },\n  {\n    "key": "waterway",\n    "value": "stream"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "gnis:fcode",\n    "value": "46003"\n  },\n  {\n    "key": "gnis:ftype",\n    "value": "StreamRiver"\n  },\n  {\n    "key": "intermittent",\n    "value": "yes"\n  },\n  {\n    "key": "nhd:com_id",\n    "value": "146065935"\n  },\n  {\n    "key": "nhd:fdate",\n    "value": "Wed Jun 02 00:00:00 PDT 2010"\n  },\n  {\n    "key": "nhd:reach_code",\n    "value": "18030003019898"\n  },\n  {\n    "key": "source",\n    "value": "NHD"\n  },\n  {\n    "key": "waterway",\n    "value": "stream"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "gnis:fcode",\n    "value": "46003"\n  },\n  {\n    "key": "gnis:ftype",\n    "value": "StreamRiver"\n  },\n  {\n    "key": "intermittent",\n    "value": "yes"\n  },\n  {\n    "key": "nhd:com_id",\n    "value": "32169022"\n  },\n  {\n    "key": "nhd:fdate",\n    "value": "Fri Mar 08 00:00:00 PST 2002"\n  },\n  {\n    "key": "nhd:reach_code",\n    "value": "18030003003080"\n  },\n  {\n    "key": "source",\n    "value": "NHD"\n  },\n  {\n    "key": "waterway",\n    "value": "stream"\n  }\n]'}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_RELATIONS
+Column name: all_tags Type: VARIANT
+Column name: geometry Type: BINARY
+Sample rows:
+[{'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "forest"\n  },\n  {\n    "key": "type",\n    "value": "multipolygon"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "forest"\n  },\n  {\n    "key": "type",\n    "value": "multipolygon"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "forest"\n  },\n  {\n    "key": "type",\n    "value": "multipolygon"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "forest"\n  },\n  {\n    "key": "type",\n    "value": "multipolygon"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "forest"\n  },\n  {\n    "key": "type",\n    "value": "multipolygon"\n  }\n]'}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.HISTORY_NODES
+Column name: LONGITUDE Type: NUMBER
+Column name: GEOMETRY Type: BINARY
+Column name: ALL_TAGS Type: VARIANT
+Column name: LATITUDE Type: NUMBER
+Sample rows:
+[{'GEOMETRY': "bytearray(b'...')", 'ALL_TAGS': '[]', 'LATITUDE': '-19.737889200', 'LONGITUDE': '-41.061451400'}, {'GEOMETRY': "bytearray(b'...')", 'ALL_TAGS': '[]', 'LATITUDE': '-19.752204300', 'LONGITUDE': '-40.990267200'}, {'GEOMETRY': "bytearray(b'...')", 'ALL_TAGS': '[]', 'LATITUDE': '-19.827200700', 'LONGITUDE': '-40.962531300'}, {'GEOMETRY': "bytearray(b'...')", 'ALL_TAGS': '[]', 'LATITUDE': '-19.776050000', 'LONGITUDE': '-40.938964800'}, {'GEOMETRY': "bytearray(b'...')", 'ALL_TAGS': '[]', 'LATITUDE': '-19.859417000', 'LONGITUDE': '-41.115612500'}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.HISTORY_RELATIONS
+Column name: geometry Type: BINARY
+Column name: all_tags Type: VARIANT
+Sample rows:
+[{'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "to",\n    "value": "Hanau Westbahnhof/Hbf"\n  },\n  {\n    "key": "ref",\n    "value": "n61"\n  },\n  {\n    "key": "via",\n    "value": "Bischofsheim"\n  },\n  {\n    "key": "from",\n    "value": "Frankfurt Konstablerwache"\n  },\n  {\n    "key": "name",\n    "value": "Nachtbus n61: Frankfurt => Bischofsheim => Hanau"\n  },\n  {\n    "key": "type",\n    "value": "route"\n  },\n  {\n    "key": "route",\n    "value": "bus"\n  },\n  {\n    "key": "network",\n    "value": "RMV"\n  },\n  {\n    "key": "website",\n    "value": "https://wiki.openstreetmap.org/wiki/Rhein-Main-Verkehrsverbund/Nachtbus_Frankfurt"\n  },\n  {\n    "key": "operator",\n    "value": "viabus"\n  },\n  {\n    "key": "public_transport:version",\n    "value": "2"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "to",\n    "value": "Київ"\n  },\n  {\n    "key": "ref",\n    "value": "107/108"\n  },\n  {\n    "key": "from",\n    "value": "Караганды"\n  },\n  {\n    "key": "name",\n    "value": "107/108 Караганды<=>Киев"\n  },\n  {\n    "key": "note",\n    "value": "train disappeard from timetable winter 2016/17, in 2015 weekly between Kiev and Astana"\n  },\n  {\n    "key": "type",\n    "value": "collection"\n  },\n  {\n    "key": "route",\n    "value": "collection"\n  },\n  {\n    "key": "source",\n    "value": "Bing"\n  },\n  {\n    "key": "name:de",\n    "value": "107/108 Karaganda<=>Kiev"\n  },\n  {\n    "key": "network",\n    "value": "КТЖ"\n  },\n  {\n    "key": "operator",\n    "value": "КТЖ"\n  },\n  {\n    "key": "public_transport:version",\n    "value": "1"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "to",\n    "value": "Wien Erdberg, Busterminal VIB"\n  },\n  {\n    "key": "ref",\n    "value": "N3300"\n  },\n  {\n    "key": "from",\n    "value": "Kiew, Busbahnhof"\n  },\n  {\n    "key": "name",\n    "value": "Flixbus N3300: Kiew, Busbahnhof => Wien Erdberg, Busterminal VIB"\n  },\n  {\n    "key": "type",\n    "value": "route"\n  },\n  {\n    "key": "route",\n    "value": "bus"\n  },\n  {\n    "key": "name:de",\n    "value": "Flixbus N3300: Kiew, Busbahnhof => Wien Erdberg, Busterminal VIB"\n  },\n  {\n    "key": "name:hu",\n    "value": "Flixbus N3300: Kijev, autóbusz-állomás => Bécs Erdberg, VIB buszpályaudvar"\n  },\n  {\n    "key": "name:ru",\n    "value": "Flixbus N3300: Киев, автовокзал => Вена Эрдберг, автовокзал VIB"\n  },\n  {\n    "key": "name:uk",\n    "value": "Flixbus N3300: Київ, автовокзал => Відень Ердберг, автовокзал VIB"\n  },\n  {\n    "key": "network",\n    "value": "Flixbus"\n  },\n  {\n    "key": "operator",\n    "value": "Euroclub Ltd."\n  },\n  {\n    "key": "public_transport:version",\n    "value": "2"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "to",\n    "value": "Wien Erdberg, Busterminal VIB"\n  },\n  {\n    "key": "ref",\n    "value": "N3300"\n  },\n  {\n    "key": "from",\n    "value": "Kiew, Busbahnhof"\n  },\n  {\n    "key": "name",\n    "value": "Flixbus N3300: Kiew, Busbahnhof => Wien Erdberg, Busterminal VIB"\n  },\n  {\n    "key": "type",\n    "value": "route"\n  },\n  {\n    "key": "route",\n    "value": "bus"\n  },\n  {\n    "key": "name:de",\n    "value": "Flixbus N3300: Kiew, Busbahnhof => Wien Erdberg, Busterminal VIB"\n  },\n  {\n    "key": "name:hu",\n    "value": "Flixbus N3300: Kijev, autóbusz-állomás => Bécs Erdberg, VIB buszpályaudvar"\n  },\n  {\n    "key": "name:ru",\n    "value": "Flixbus N3300: Киев, автовокзал => Вена Эрдберг, автовокзал VIB"\n  },\n  {\n    "key": "name:uk",\n    "value": "Flixbus N3300: Київ, автовокзал => Відень Ердберг, автовокзал VIB"\n  },\n  {\n    "key": "network",\n    "value": "Flixbus"\n  },\n  {\n    "key": "operator",\n    "value": "Euroclub Ltd."\n  },\n  {\n    "key": "public_transport:version",\n    "value": "2"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "to",\n    "value": "Karlsruhe, Hbf. Südseite"\n  },\n  {\n    "key": "ref",\n    "value": "N3202"\n  },\n  {\n    "key": "from",\n    "value": "Kiew, Busbahnhof"\n  },\n  {\n    "key": "name",\n    "value": "Flixbus N3202: Kiew, Busbahnhof => Karlsruhe, Hbf. Südseite"\n  },\n  {\n    "key": "type",\n    "value": "route"\n  },\n  {\n    "key": "route",\n    "value": "bus"\n  },\n  {\n    "key": "name:de",\n    "value": "Flixbus N3202: Kiew, Busbahnhof => Karlsruhe, Hbf. Südseite"\n  },\n  {\n    "key": "name:pl",\n    "value": "Flixbus N3202: Kijów, dworzec autobusowy => Karlsruhe, dworzec centralny, strona południowa"\n  },\n  {\n    "key": "name:ru",\n    "value": "Flixbus N3202: Киев, автовокзал => Карлсруэ, центральный вокзал, южная сторона"\n  },\n  {\n    "key": "name:uk",\n    "value": "Flixbus N3202: Київ, автовокзал => Карлсруе, центральний вокзал, південна сторона"\n  },\n  {\n    "key": "network",\n    "value": "Flixbus"\n  },\n  {\n    "key": "operator",\n    "value": "Euroclub Ltd."\n  },\n  {\n    "key": "public_transport:version",\n    "value": "2"\n  }\n]'}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES
+Column name: geometry Type: BINARY
+Column name: all_tags Type: VARIANT
+Sample rows:
+[{'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "farmland"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "residential"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "farmland"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "landfill"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "landuse",\n    "value": "residential"\n  }\n]', 'geometry': "bytearray(b'...')"}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES_POINTS
+Column name: geometry Type: BINARY
+Column name: all_tags Type: VARIANT
+Sample rows:
+[{'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "id",\n    "value": "1"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "id",\n    "value": "1"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "asb",\n    "value": "7"\n  },\n  {\n    "key": "note:de",\n    "value": "http://wiki.openstreetmap.org/index.php/DE:DSL_Hauptverteiler"\n  },\n  {\n    "key": "onkz",\n    "value": "2762"\n  },\n  {\n    "key": "operator",\n    "value": "Deutsche Telekom AG"\n  },\n  {\n    "key": "source",\n    "value": "Deutsche Telekom AG"\n  },\n  {\n    "key": "telecom",\n    "value": "exchange"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "asb",\n    "value": "4"\n  },\n  {\n    "key": "note:de",\n    "value": "http://wiki.openstreetmap.org/index.php/DE:DSL_Hauptverteiler"\n  },\n  {\n    "key": "onkz",\n    "value": "7121"\n  },\n  {\n    "key": "operator",\n    "value": "Deutsche Telekom AG"\n  },\n  {\n    "key": "source",\n    "value": "Deutsche Telekom AG"\n  },\n  {\n    "key": "telecom",\n    "value": "exchange"\n  }\n]'}, {'geometry': "bytearray(b'...')", 'all_tags': '[\n  {\n    "key": "asb",\n    "value": "7"\n  },\n  {\n    "key": "man_made",\n    "value": "MDF"\n  },\n  {\n    "key": "note:de",\n    "value": "http://wiki.openstreetmap.org/index.php/DE:DSL_Hauptverteiler"\n  },\n  {\n    "key": "onkz",\n    "value": "6897"\n  },\n  {\n    "key": "operator",\n    "value": "Deutsche Telekom AG"\n  },\n  {\n    "key": "source",\n    "value": "Deutsche Telekom AG"\n  }\n]'}]
+--------------------------------------------------
+Table full name: GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.HISTORY_LAYERS
+Column name: all_tags Type: VARIANT
+Column name: geometry Type: BINARY
+Sample rows:
+[{'all_tags': '[\n  {\n    "key": "amenity",\n    "value": "pub"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "amenity",\n    "value": "pub"\n  },\n  {\n    "key": "outdoor_seating",\n    "value": "yes"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "amenity",\n    "value": "pub"\n  },\n  {\n    "key": "name",\n    "value": "Taras Robinson"\n  },\n  {\n    "key": "website",\n    "value": "https://www.facebook.com/Taras-Robinson-411712232213624/"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "name",\n    "value": "NAVI"\n  },\n  {\n    "key": "phone",\n    "value": "+48 44 7244081"\n  },\n  {\n    "key": "sport",\n    "value": "10pin"\n  },\n  {\n    "key": "amenity",\n    "value": "pub"\n  },\n  {\n    "key": "leisure",\n    "value": "sports_centre"\n  },\n  {\n    "key": "building",\n    "value": "commercial"\n  },\n  {\n    "key": "addr:city",\n    "value": "Tomaszów Mazowiecki"\n  },\n  {\n    "key": "addr:street",\n    "value": "Konstytucji 3 Maja"\n  },\n  {\n    "key": "source:addr",\n    "value": "mtomaszowmazowiecki.e-mapa.net"\n  },\n  {\n    "key": "addr:postcode",\n    "value": "97-200"\n  },\n  {\n    "key": "addr:city:simc",\n    "value": "0968300"\n  },\n  {\n    "key": "addr:housenumber",\n    "value": "40"\n  },\n  {\n    "key": "addr:street:sym_ul",\n    "value": "09213"\n  }\n]', 'geometry': "bytearray(b'...')"}, {'all_tags': '[\n  {\n    "key": "name",\n    "value": "Alibi"\n  },\n  {\n    "key": "amenity",\n    "value": "pub"\n  }\n]', 'geometry': "bytearray(b'...')"}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+Categories: Geospatial functions
+
+
+## ST_CONTAINS
+
+Returns TRUE if a GEOGRAPHY or GEOMETRY object is completely inside another object of the same type.
+More strictly, object g1 contains object g2 if and only if no points of g2 lie in the exterior of g1, and at least one point of the interior of B lies in the interior of A. There are certain subtleties in this definition that are not immediately obvious. For more details on what “contains” means, see the Dimensionally Extended 9-Intersection Model (DE-9IM).
+Although ST_COVERS and ST_CONTAINS might seem similar, the two functions have subtle differences. For details on the differences between “covers” and “contains”, see the Dimensionally Extended 9-Intersection Model (DE-9IM).
+
+Note This function does not support using a GeometryCollection or FeatureCollection as input values.
+
+Tip You can use the search optimization service to improve the performance of queries that call this function.
+For details, see Search Optimization Service.
+
+See also:ST_WITHIN , ST_COVERS , ST_COVEREDBY
+
+
+## Syntax
+
+ST_CONTAINS( <geography_expression_1> , <geography_expression_2> )
+
+ST_CONTAINS( <geometry_expression_1> , <geometry_expression_2> )
+
+
+## Arguments
+
+
+geography_expression_1A GEOGRAPHY object that is not a GeometryCollection or FeatureCollection.
+
+geography_expression_2A GEOGRAPHY object that is not a GeometryCollection or FeatureCollection.
+
+geometry_expression_1A GEOMETRY object that is not a GeometryCollection or FeatureCollection.
+
+geometry_expression_2A GEOMETRY object that is not a GeometryCollection or FeatureCollection.
+
+
+## Returns
+
+BOOLEAN.
+
+## Usage notes
+
+
+For GEOMETRY objects, the function reports an error if the two input GEOMETRY objects have different SRIDs.
+
+
+## Examples
+
+
+## GEOGRAPHY examples
+
+This shows a simple use of the ST_CONTAINS function:
+
+create table geospatial_table_01 (g1 GEOGRAPHY, g2 GEOGRAPHY);
+insert into geospatial_table_01 (g1, g2) values 
+    ('POLYGON((0 0, 3 0, 3 3, 0 3, 0 0))', 'POLYGON((1 1, 2 1, 2 2, 1 2, 1 1))');
+
+Copy SELECT ST_CONTAINS(g1, g2) 
+    FROM geospatial_table_01;
++---------------------+
+| ST_CONTAINS(G1, G2) |
+|---------------------|
+| True                |
++---------------------+
+
+
+
+## GEOMETRY examples
+
+The query below shows several examples of using ST_CONTAINS. Note how ST_CONTAINS determines that:
+
+The Polygon contains itself.
+The Polygon does not contain the LineString that is on its border.
+SELECT ST_CONTAINS(poly, poly_inside),
+      ST_CONTAINS(poly, poly),
+      ST_CONTAINS(poly, line_on_boundary),
+      ST_CONTAINS(poly, line_inside)
+  FROM (SELECT
+    TO_GEOMETRY('POLYGON((-2 0, 0 2, 2 0, -2 0))') AS poly,
+    TO_GEOMETRY('POLYGON((-1 0, 0 1, 1 0, -1 0))') AS poly_inside,
+    TO_GEOMETRY('LINESTRING(-1 1, 0 2, 1 1)') AS line_on_boundary,
+    TO_GEOMETRY('LINESTRING(-2 0, 0 0, 0 1)') AS line_inside);
+
++--------------------------------+------------------------+------------------------------------+-------------------------------+
+| ST_CONTAINS(POLY, POLY_INSIDE) | ST_CONTAINS(POLY,POLY) | ST_CONTAINS(POLY,LINE_ON_BOUNDARY) | ST_CONTAINS(POLY,LINE_INSIDE) |
+|--------------------------------+------------------------+------------------------------------+-------------------------------|
+| True                           | True                   | False                              | True                          |
++--------------------------------+------------------------+------------------------------------+-------------------------------+
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'GEO_OPENSTREETMAP_CENSUS_PLACES': {'GEO_US_CENSUS_PLACES': ['PLACES_PENNSYLVANIA'], 'GEO_OPENSTREETMAP': ['PLANET_LAYERS', 'PLANET_NODES', 'PLANET_WAYS', 'PLANET_RELATIONS', 'HISTORY_NODES', 'HISTORY_RELATIONS', 'PLANET_FEATURES', 'PLANET_FEATURES_POINTS', 'HISTORY_LAYERS']}}
+
+Task: Can you find the shortest distance between any two amenities (either a library, place of worship, or community center) located within Philadelphia, analyzed through pennsylvania table and planet features points?
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'GEO_OPENSTREETMAP_CENSUS_PLACES': {'GEO_US_CENSUS_PLACES': ['PLACES_PENNSYLVANIA'], 'GEO_OPENSTREETMAP': ['PLANET_LAYERS', 'PLANET_NODES', 'PLANET_WAYS', 'PLANET_RELATIONS', 'HISTORY_NODES', 'HISTORY_RELATIONS', 'PLANET_FEATURES', 'PLANET_FEATURES_POINTS', 'HISTORY_LAYERS']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:06:26 - Thread-3778 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH philadelphia AS (
+    -- 1.  Polygon for the City of Philadelphia
+    SELECT TO_GEOGRAPHY("place_geom") AS geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_US_CENSUS_PLACES.PLACES_PENNSYLVANIA
+    WHERE LOWER("place_name") = 'philadelphia'
+    LIMIT 1
+),
+amenities AS (
+    -- 2.  Amenity points (library, place_of_worship, community_centre) that fall inside Philadelphia
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY TO_GEOGRAPHY(p."geometry")) AS rn,
+        TO_GEOGRAPHY(p."geometry")                                   AS geom_geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES_POINTS p,
+         philadelphia ph,
+         LATERAL FLATTEN(input => p."all_tags") f
+    WHERE GET_PATH(f.value,'key')::string   = 'amenity'
+      AND GET_PATH(f.value,'value')::string IN ('library','place_of_worship','community_centre')
+      AND ST_CONTAINS(ph.geog, TO_GEOGRAPHY(p."geometry"))
+),
+pairwise_distances AS (
+    -- 3.  Pairwise distances between unique pairs of amenities
+    SELECT
+        ST_DISTANCE(a.geom_geog, b.geom_geog) AS dist_m
+    FROM amenities a
+    JOIN amenities b
+      ON a.rn < b.rn                       -- ensures each unordered pair is counted once
+)
+-- 4.  Shortest distance (in meters) between any two amenities
+SELECT ROUND(MIN(dist_m), 4) AS shortest_distance_meters
+FROM pairwise_distances;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:06:29 - Thread-3778 (execute) - INFO - itercount: 1
+2025-11-15 00:06:29 - Thread-3778 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##092103 (42804): Expressions of type GEOGRAPHY cannot be used as ORDER BY keys'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:06:41 - Thread-3778 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH philadelphia AS (   
+    SELECT 
+        TO_GEOGRAPHY("place_geom") AS geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_US_CENSUS_PLACES.PLACES_PENNSYLVANIA
+    WHERE LOWER("place_name") = 'philadelphia'
+    LIMIT 1
+),    
+amenities AS (    
+    SELECT  
+        ROW_NUMBER() OVER (ORDER BY 1)                         AS rn,          -- unique row id
+        TO_GEOGRAPHY(p."geometry")                             AS geom_geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES_POINTS p,
+         philadelphia ph,
+         LATERAL FLATTEN(input => p."all_tags") f
+    WHERE f.value:"key"::string   = 'amenity'
+      AND f.value:"value"::string IN ('library', 'place_of_worship', 'community_centre')
+      AND ST_CONTAINS(ph.geog, TO_GEOGRAPHY(p."geometry"))
+),    
+pairwise_distances AS (    
+    SELECT  
+        ST_DISTANCE(a.geom_geog, b.geom_geog) AS dist_m
+    FROM amenities a
+    JOIN amenities b
+      ON a.rn < b.rn
+)    
+SELECT ROUND(MIN(dist_m), 4) AS shortest_distance_meters
+FROM pairwise_distances;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:09:41 - Thread-3778 (execute) - INFO - itercount: 2
+2025-11-15 00:09:41 - Thread-3778 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##000630 (57014): Statement reached its statement or warehouse timeout of 180 second(s) and was canceled.'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:10:19 - Thread-3778 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH philadelphia AS (      -- Philadelphia city polygon
+    SELECT TO_GEOGRAPHY("place_geom") AS geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_US_CENSUS_PLACES.PLACES_PENNSYLVANIA
+    WHERE LOWER("place_name") = 'philadelphia'
+    LIMIT 1
+),
+bbox AS (                    -- Bounding box around Philadelphia
+    SELECT
+        ST_XMIN(TO_GEOMETRY(geog)) AS min_lon,
+        ST_XMAX(TO_GEOMETRY(geog)) AS max_lon,
+        ST_YMIN(TO_GEOMETRY(geog)) AS min_lat,
+        ST_YMAX(TO_GEOMETRY(geog)) AS max_lat
+    FROM philadelphia
+),
+candidate_points AS (        -- Quickly pre-filter points by bounding box
+    SELECT p.*
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES_POINTS p,
+         bbox b
+    WHERE ST_X(TO_GEOGRAPHY(p."geometry")) BETWEEN b.min_lon - 0.01 AND b.max_lon + 0.01
+      AND ST_Y(TO_GEOGRAPHY(p."geometry")) BETWEEN b.min_lat - 0.01 AND b.max_lat + 0.01
+),
+amenities AS (               -- Amenity points inside Philadelphia
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY 1)           AS rn,       -- unique id
+        TO_GEOGRAPHY(cp."geometry")              AS geom_geog
+    FROM candidate_points cp,
+         philadelphia ph,
+         LATERAL FLATTEN(input => cp."all_tags") f
+    WHERE f.value:"key"::string   = 'amenity'
+      AND f.value:"value"::string IN ('library','place_of_worship','community_centre')
+      AND ST_CONTAINS(ph.geog, TO_GEOGRAPHY(cp."geometry"))
+),
+pairwise_distances AS (      -- All unique amenity pairs
+    SELECT ST_DISTANCE(a.geom_geog, b.geom_geog) AS dist_m
+    FROM amenities a
+    JOIN amenities b
+      ON a.rn < b.rn
+)
+SELECT ROUND(MIN(dist_m), 4) AS shortest_distance_meters
+FROM pairwise_distances;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:13:19 - Thread-3778 (execute) - INFO - itercount: 3
+2025-11-15 00:13:19 - Thread-3778 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##000630 (57014): Statement reached its statement or warehouse timeout of 180 second(s) and was canceled.'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:13:57 - Thread-3778 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*-----------------------------------------------------------
+   Shortest distance (in meters) between any two amenities  
+   (library, place_of_worship, community_centre) that lie   
+   inside the City of Philadelphia.                         
+-----------------------------------------------------------*/
+WITH philly AS (               -- Philadelphia polygon
+    SELECT TO_GEOGRAPHY("place_geom") AS geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_US_CENSUS_PLACES.PLACES_PENNSYLVANIA
+    WHERE LOWER("place_name") = 'philadelphia'
+    LIMIT 1
+),
+philly_bbox AS (               -- Simple rectangular envelope of Philadelphia
+    SELECT ST_ENVELOPE(geog) AS bbox_geog
+    FROM philly
+),
+amenity_pts AS (               -- Amenity points inside Philadelphia
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY 1)          AS rn,          -- unique id
+        TO_GEOGRAPHY(p."geometry")              AS geom_geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES_POINTS p
+    JOIN philly_bbox b
+      ON ST_INTERSECTS(b.bbox_geog, TO_GEOGRAPHY(p."geometry"))   -- fast bbox pre-filter
+    JOIN philly ph
+      ON ST_CONTAINS(ph.geog, TO_GEOGRAPHY(p."geometry"))         -- exact in-polygon test
+    WHERE REGEXP_LIKE(p."all_tags"::string,
+          '"amenity":\s*"(library|place_of_worship|community_centre)"' , 'i')
+),
+pairwise AS (                  -- Unique pairwise distances
+    SELECT
+        ST_DISTANCE(a.geom_geog, b.geom_geog) AS dist_m
+    FROM amenity_pts a
+    JOIN amenity_pts b
+      ON a.rn < b.rn
+)
+SELECT ROUND(MIN(dist_m), 4) AS shortest_distance_meters
+FROM pairwise;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:16:58 - Thread-3778 (execute) - INFO - itercount: 4
+2025-11-15 00:16:58 - Thread-3778 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##000630 (57014): Statement reached its statement or warehouse timeout of 180 second(s) and was canceled.'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:18:08 - Thread-3778 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*--------------------------------------------------------------------
+  Shortest distance (metres, 4-dp) between any two “amenity” points  
+  (library | place_of_worship | community_centre) that lie inside    
+  the City of Philadelphia.                                          
+  The query is made fast enough for the 180-second limit by:         
+    1.  Bounding-box pre-filter before JSON parsing.                 
+    2.  JSON predicate on ALL_TAGS without FLATTEN.                  
+    3.  Computing nearest-pairs only for points whose lat/long       
+        differ by ≤0.1°, which is ~11 km — safely larger than the    
+        city’s span but avoids an N² explosion.                      
+--------------------------------------------------------------------*/
+WITH philly AS (                    -- Philadelphia polygon
+    SELECT TO_GEOGRAPHY("place_geom") AS geog
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_US_CENSUS_PLACES.PLACES_PENNSYLVANIA
+    WHERE LOWER("place_name") = 'philadelphia'
+    LIMIT 1
+),                                                                      -- rectangular envelope
+bbox AS (
+    SELECT ST_XMIN(TO_GEOMETRY(geog)) AS min_lon,
+           ST_XMAX(TO_GEOMETRY(geog)) AS max_lon,
+           ST_YMIN(TO_GEOMETRY(geog)) AS min_lat,
+           ST_YMAX(TO_GEOMETRY(geog)) AS max_lat
+    FROM philly
+),                                                                      -- candidate points using bbox & tag string search
+amenity_pts AS (
+    SELECT
+        SEQ4()                                  AS id,                 -- lightweight unique id
+        TO_GEOGRAPHY(p."geometry")              AS geom_g,
+        ST_Y(TO_GEOGRAPHY(p."geometry"))        AS lat,
+        ST_X(TO_GEOGRAPHY(p."geometry"))        AS lon
+    FROM GEO_OPENSTREETMAP_CENSUS_PLACES.GEO_OPENSTREETMAP.PLANET_FEATURES_POINTS p
+    JOIN bbox b
+      ON  ST_X(TO_GEOGRAPHY(p."geometry")) BETWEEN b.min_lon - 0.01 AND b.max_lon + 0.01
+      AND ST_Y(TO_GEOGRAPHY(p."geometry")) BETWEEN b.min_lat - 0.01 AND b.max_lat + 0.01
+    JOIN philly ph
+      ON ST_CONTAINS(ph.geog, TO_GEOGRAPHY(p."geometry"))              -- exact containment
+    WHERE p."all_tags"::string ILIKE '%"amenity"%'
+      AND (
+            p."all_tags"::string ILIKE '%"library"%'            OR
+            p."all_tags"::string ILIKE '%"place_of_worship"%'   OR
+            p."all_tags"::string ILIKE '%"community_centre"%'
+          )
+),                                                                      -- pairwise distances only for close-by lats/lons
+pairwise AS (
+    SELECT
+        ST_DISTANCE(a.geom_g, b.geom_g) AS dist_m
+    FROM amenity_pts a
+    JOIN amenity_pts b
+      ON a.id < b.id
+     AND ABS(a.lat - b.lat) <= 0.1      -- ~11 km latitude window
+     AND ABS(a.lon - b.lon) <= 0.1      -- ~11 km longitude window
+)
+SELECT ROUND(MIN(dist_m), 4) AS shortest_distance_meters
+FROM pairwise;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:21:01 - Thread-3778 (execute) - INFO - Total iteration counts: 4

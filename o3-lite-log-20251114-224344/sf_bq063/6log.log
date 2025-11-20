@@ -1,0 +1,323 @@
+2025-11-15 00:14:37 - Thread-3907 (execute) - INFO - itercount: 0
+2025-11-15 00:14:37 - Thread-3907 (execute) - INFO - [Self-refine]
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{}
+
+Task: Find the GitHub URL (with link label 'SOURCE_REPO') of the latest released version of the NPM package that has the highest number of dependencies in its latest released version, excluding packages whose names contain the character '@' and only considering URLs where the link label is 'SOURCE_REPO' and the URL contains 'github.com'.
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:15:26 - Thread-3907 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    -- 1.  For every package **whose name does NOT contain ‘@’**, keep only the most-recently
+    --     published version.
+    SELECT
+        v."PACKAGE_NAME",
+        v."VERSION",
+        ROW_NUMBER ( ) OVER (
+            PARTITION BY v."PACKAGE_NAME"
+            ORDER BY v."PUBLISHED_AT" DESC,             -- most-recent date
+                     v."VERSION"      DESC              -- tie-breaker if dates are equal
+        ) AS rn
+    FROM NPM.PUBLIC."PACKAGE_VERSIONS"  v
+    WHERE POSITION('@' IN v."PACKAGE_NAME") = 0         -- exclude scoped packages
+), current_release AS (
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION"
+    FROM   latest_versions lv
+    WHERE  lv.rn = 1                                    -- keep only latest release per package
+), dependency_counts AS (
+    -- 2. Count how many runtime-level dependencies each latest version has
+    SELECT
+        cr."PACKAGE_NAME",
+        COUNT(d."DEPENDENCY_NAME")        AS "DEP_COUNT"
+    FROM   current_release                      cr
+    LEFT JOIN NPM.PUBLIC."PACKAGE_DEPENDENCIES" d
+           ON  d."PACKAGE_NAME"  = cr."PACKAGE_NAME"
+           AND d."VERSION"       = cr."VERSION"
+           AND d."DEPENDENCY_TYPE" = 'runtime'         -- keep only real deps if type column exists
+    GROUP  BY cr."PACKAGE_NAME"
+), most_deps AS (
+    -- 3.  Identify the package(s) with the maximum dependency count
+    SELECT
+        dc."PACKAGE_NAME"
+    FROM  (
+        SELECT
+            dc.*,
+            DENSE_RANK ( ) OVER (ORDER BY dc."DEP_COUNT" DESC) AS rnk
+        FROM dependency_counts dc
+    ) dc
+    WHERE dc.rnk = 1
+)
+-- 4.  Return its GitHub SOURCE_REPO link
+SELECT
+    pl."URL" AS "SOURCE_REPO"
+FROM   most_deps                       md
+JOIN   NPM.PUBLIC."PACKAGE_LINKS" pl
+       ON pl."PACKAGE_NAME" = md."PACKAGE_NAME"
+WHERE  pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND  POSITION('github.com' IN pl."URL") > 0;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:15:29 - Thread-3907 (execute) - INFO - itercount: 1
+2025-11-15 00:15:29 - Thread-3907 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##002003 (02000): SQL compilation error:\nDatabase 'NPM' does not exist or not authorized."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:15:56 - Thread-3907 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    /* 1.  Keep only the latest released version for every package whose
+           name does not contain the character ‘@’.                                    */
+    SELECT
+        v."PACKAGE_NAME",
+        v."VERSION",
+        ROW_NUMBER() OVER (
+            PARTITION BY v."PACKAGE_NAME"
+            ORDER BY v."PUBLISHED_AT" DESC, v."VERSION" DESC
+        ) AS rn
+    FROM "PACKAGE_VERSIONS" v
+    WHERE POSITION('@' IN v."PACKAGE_NAME") = 0
+),
+current_release AS (
+    /* 2.  Latest version per package */
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION"
+    FROM latest_versions lv
+    WHERE lv.rn = 1
+),
+dependency_counts AS (
+    /* 3.  Count how many dependencies each latest version has */
+    SELECT
+        cr."PACKAGE_NAME",
+        COUNT(*) AS "DEP_COUNT"
+    FROM current_release           cr
+    LEFT JOIN "PACKAGE_DEPENDENCIES" d
+           ON  d."PACKAGE_NAME" = cr."PACKAGE_NAME"
+           AND d."VERSION"      = cr."VERSION"
+    GROUP BY cr."PACKAGE_NAME"
+),
+most_deps AS (
+    /* 4.  Package(s) with the highest dependency count */
+    SELECT
+        dc."PACKAGE_NAME"
+    FROM (
+        SELECT
+            dc.*,
+            DENSE_RANK() OVER (ORDER BY dc."DEP_COUNT" DESC) AS rnk
+        FROM dependency_counts dc
+    ) dc
+    WHERE dc.rnk = 1
+)
+/* 5.  Return the GitHub SOURCE_REPO URL */
+SELECT
+    pl."URL" AS "SOURCE_REPO"
+FROM   most_deps          md
+JOIN   "PACKAGE_LINKS" pl
+       ON pl."PACKAGE_NAME" = md."PACKAGE_NAME"
+WHERE  pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND  POSITION('github.com' IN pl."URL") > 0;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:15:56 - Thread-3907 (execute) - INFO - itercount: 2
+2025-11-15 00:15:56 - Thread-3907 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##002003 (42S02): SQL compilation error:\nObject 'PACKAGE_VERSIONS' does not exist or not authorized."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:17:04 - Thread-3907 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    -- Keep only the most-recently published version for every package
+    SELECT
+        v.package_name,
+        v.version,
+        ROW_NUMBER() OVER (
+            PARTITION BY v.package_name
+            ORDER BY v.published_at DESC, v.version DESC
+        ) AS rn
+    FROM npm_package_versions v
+    WHERE POSITION('@' IN v.package_name) = 0              -- exclude scoped packages
+),
+current_release AS (
+    -- Latest version per package (those with rn = 1)
+    SELECT
+        package_name,
+        version
+    FROM   latest_versions
+    WHERE  rn = 1
+),
+dependency_counts AS (
+    -- Count dependencies for each latest version
+    SELECT
+        cr.package_name,
+        COUNT(d.dependency_name) AS dep_count
+    FROM   current_release          cr
+    LEFT JOIN npm_package_dependencies d
+           ON  d.package_name = cr.package_name
+           AND d.version      = cr.version
+    GROUP  BY cr.package_name
+),
+max_dep_pkg AS (
+    -- Package(s) that have the maximum dependency count
+    SELECT
+        package_name
+    FROM (
+        SELECT
+            package_name,
+            dep_count,
+            DENSE_RANK() OVER (ORDER BY dep_count DESC) AS rnk
+        FROM dependency_counts
+    )
+    WHERE rnk = 1
+)
+-- Return the GitHub SOURCE_REPO url for that package
+SELECT
+    l.url AS SOURCE_REPO
+FROM   max_dep_pkg     md
+JOIN   npm_package_links l
+       ON l.package_name = md.package_name
+WHERE  l.link_label = 'SOURCE_REPO'
+  AND  POSITION('github.com' IN l.url) > 0;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:17:04 - Thread-3907 (execute) - INFO - itercount: 3
+2025-11-15 00:17:04 - Thread-3907 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##002003 (42S02): SQL compilation error:\nObject 'NPM_PACKAGE_VERSIONS' does not exist or not authorized."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:19:06 - Thread-3907 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    /* 1.  Latest released version for every package whose name
+            does not contain the character ‘@’.                               */
+    SELECT
+        v.PACKAGE_NAME,
+        v.VERSION,
+        ROW_NUMBER() OVER (
+            PARTITION BY v.PACKAGE_NAME
+            ORDER BY v.PUBLISHED_AT DESC, v.VERSION DESC
+        ) AS rn
+    FROM BOOTCAMP.PUBLIC.NPM_PACKAGE_VERSIONS v
+    WHERE POSITION('@' IN v.PACKAGE_NAME) = 0
+),
+current_release AS (
+    /* 2.  Keep only the latest version (rn = 1) for each package */
+    SELECT
+        PACKAGE_NAME,
+        VERSION
+    FROM   latest_versions
+    WHERE  rn = 1
+),
+dependency_counts AS (
+    /* 3.  Count dependencies for each latest version */
+    SELECT
+        cr.PACKAGE_NAME,
+        COUNT(d.DEPENDENCY_NAME) AS DEP_COUNT
+    FROM   current_release                        cr
+    LEFT JOIN BOOTCAMP.PUBLIC.NPM_PACKAGE_DEPENDENCIES d
+           ON d.PACKAGE_NAME = cr.PACKAGE_NAME
+          AND d.VERSION      = cr.VERSION
+    GROUP  BY cr.PACKAGE_NAME
+),
+most_deps AS (
+    /* 4.  Package(s) with the highest dependency count */
+    SELECT PACKAGE_NAME
+    FROM (
+        SELECT
+            PACKAGE_NAME,
+            DEP_COUNT,
+            DENSE_RANK() OVER (ORDER BY DEP_COUNT DESC) AS rnk
+        FROM dependency_counts
+    )
+    WHERE rnk = 1
+)
+/* 5.  Return the GitHub SOURCE_REPO URL */
+SELECT
+    pl.URL AS SOURCE_REPO
+FROM   most_deps                        md
+JOIN   BOOTCAMP.PUBLIC.NPM_PACKAGE_LINKS pl
+       ON pl.PACKAGE_NAME = md.PACKAGE_NAME
+WHERE  pl.LINK_LABEL = 'SOURCE_REPO'
+  AND  POSITION('github.com' IN pl.URL') > 0;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:19:06 - Thread-3907 (execute) - INFO - itercount: 4
+2025-11-15 00:19:06 - Thread-3907 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': "##ERROR##001003 (42000): SQL compilation error:\nparse error line 52 at position 45 near '<EOF>'."}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-15 00:19:20 - Thread-3907 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH latest_versions AS (
+    /* 1. Latest released version for every package whose name does not contain '@' */
+    SELECT
+        v."PACKAGE_NAME",
+        v."VERSION",
+        ROW_NUMBER() OVER (
+            PARTITION BY v."PACKAGE_NAME"
+            ORDER BY v."PUBLISHED_AT" DESC, v."VERSION" DESC
+        ) AS "RN"
+    FROM BOOTCAMP.PUBLIC."NPM_PACKAGE_VERSIONS" v
+    WHERE POSITION('@' IN v."PACKAGE_NAME") = 0
+),
+current_release AS (
+    /* 2. Keep only the latest version (RN = 1) for each package */
+    SELECT
+        lv."PACKAGE_NAME",
+        lv."VERSION"
+    FROM latest_versions lv
+    WHERE lv."RN" = 1
+),
+dependency_counts AS (
+    /* 3. Count dependencies for each latest version */
+    SELECT
+        cr."PACKAGE_NAME",
+        COUNT(d."DEPENDENCY_NAME") AS "DEP_COUNT"
+    FROM current_release cr
+    LEFT JOIN BOOTCAMP.PUBLIC."NPM_PACKAGE_DEPENDENCIES" d
+           ON d."PACKAGE_NAME" = cr."PACKAGE_NAME"
+          AND d."VERSION"      = cr."VERSION"
+    GROUP BY cr."PACKAGE_NAME"
+),
+most_deps AS (
+    /* 4. Identify package(s) with the highest dependency count */
+    SELECT
+        "PACKAGE_NAME"
+    FROM (
+        SELECT
+            dc."PACKAGE_NAME",
+            dc."DEP_COUNT",
+            DENSE_RANK() OVER (ORDER BY dc."DEP_COUNT" DESC) AS "RNK"
+        FROM dependency_counts dc
+    ) t
+    WHERE t."RNK" = 1
+)
+/* 5. Return the GitHub SOURCE_REPO URL for that package */
+SELECT
+    pl."URL" AS "SOURCE_REPO"
+FROM most_deps md
+JOIN BOOTCAMP.PUBLIC."NPM_PACKAGE_LINKS" pl
+  ON pl."PACKAGE_NAME" = md."PACKAGE_NAME"
+WHERE pl."LINK_LABEL" = 'SOURCE_REPO'
+  AND POSITION('github.com' IN pl."URL") > 0;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:19:21 - Thread-3907 (execute) - INFO - Total iteration counts: 5
+2025-11-15 00:19:21 - Thread-3907 (execute) - INFO - Max Iter, remove file

@@ -1,0 +1,333 @@
+2025-11-15 06:05:15 - MainThread - INFO - [Exploration]
+```sql
+-- Description: How many questions were asked on each day-of-week?
+SELECT
+  FORMAT_DATE('%A', DATE(`creation_date`)) AS day_of_week,
+  COUNT(*) AS questions
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions`
+GROUP BY
+  day_of_week
+ORDER BY
+  questions DESC;
+```
+
+```sql
+-- Description: Earliest (first) answer time for every question that has at least one answer.
+SELECT
+  parent_id         AS question_id,
+  MIN(creation_date) AS first_answer_time
+FROM
+  `bigquery-public-data.stackoverflow.posts_answers`
+GROUP BY
+  question_id;
+```
+
+```sql
+-- Description: Inspect a few paired examples of question and its first answer to verify time difference logic.
+SELECT
+  q.id,
+  q.creation_date        AS question_time,
+  a.first_answer_time,
+  TIMESTAMP_DIFF(a.first_answer_time, q.creation_date, SECOND) AS secs_to_answer
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions` q
+JOIN
+  (SELECT parent_id, MIN(creation_date) AS first_answer_time
+   FROM `bigquery-public-data.stackoverflow.posts_answers`
+   GROUP BY parent_id) a
+ON a.parent_id = q.id
+ORDER BY RAND()
+LIMIT 20;
+```
+
+```sql
+-- Description: Compute, for each question with answers, whether it was answered within 1 hour (=3600 s).
+SELECT
+  FORMAT_DATE('%A', DATE(q.creation_date))               AS day_of_week,
+  COUNTIF(TIMESTAMP_DIFF(a.first_answer_time,
+                         q.creation_date, SECOND) <= 3600) AS answered_within_hour,
+  COUNT(*)                                               AS total_with_answers
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions` q
+JOIN
+  (SELECT parent_id, MIN(creation_date) AS first_answer_time
+   FROM `bigquery-public-data.stackoverflow.posts_answers`
+   GROUP BY parent_id) a
+ON a.parent_id = q.id
+GROUP BY
+  day_of_week
+ORDER BY
+  day_of_week;
+```
+
+```sql
+-- Description: Compute percentage of all questions (including those WITHOUT answers) that receive an answer within 1 hour, per day-of-week.
+WITH first_answers AS (
+  SELECT parent_id AS question_id,
+         MIN(creation_date) AS first_answer_time
+  FROM `bigquery-public-data.stackoverflow.posts_answers`
+  GROUP BY question_id
+)
+SELECT
+  FORMAT_DATE('%A', DATE(q.creation_date))                         AS day_of_week,
+  COUNTIF(fa.first_answer_time IS NOT NULL
+          AND TIMESTAMP_DIFF(fa.first_answer_time,
+                              q.creation_date, SECOND) <= 3600)    AS answered_in_hour,
+  COUNT(*)                                                         AS total_questions,
+  SAFE_DIVIDE(
+      COUNTIF(fa.first_answer_time IS NOT NULL
+               AND TIMESTAMP_DIFF(fa.first_answer_time,
+                                   q.creation_date, SECOND) <= 3600),
+      COUNT(*)
+  ) AS pct_answered_in_hour
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions` q
+LEFT JOIN
+  first_answers fa
+ON
+  fa.question_id = q.id
+GROUP BY
+  day_of_week
+ORDER BY
+  pct_answered_in_hour DESC;
+```
+
+```sql
+-- Description: Retrieve the ordered list of day-of-week percentages with ranking to spot the third highest.
+WITH stats AS (
+  -- re-use previous query’s result
+  WITH first_answers AS (
+    SELECT parent_id AS question_id, MIN(creation_date) AS first_answer_time
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    GROUP BY question_id
+  )
+  SELECT
+    FORMAT_DATE('%A', DATE(q.creation_date)) AS day_of_week,
+    SAFE_DIVIDE(
+      COUNTIF(fa.first_answer_time IS NOT NULL
+              AND TIMESTAMP_DIFF(fa.first_answer_time,
+                                  q.creation_date, SECOND) <= 3600),
+      COUNT(*)
+    ) AS pct_answered
+  FROM
+    `bigquery-public-data.stackoverflow.posts_questions` q
+  LEFT JOIN
+    first_answers fa
+  ON fa.question_id = q.id
+  GROUP BY day_of_week
+)
+SELECT
+  day_of_week,
+  pct_answered,
+  DENSE_RANK() OVER (ORDER BY pct_answered DESC) AS rank_by_pct
+FROM
+  stats
+ORDER BY
+  rank_by_pct;
+```
+
+```sql
+-- Description: Check how percentages differ when limited to recent years (e.g., 2020-2021) to test time-period sensitivity.
+WITH first_answers AS (
+  SELECT parent_id AS question_id, MIN(creation_date) AS first_answer_time
+  FROM `bigquery-public-data.stackoverflow.posts_answers`
+  WHERE creation_date >= '2020-01-01'
+  GROUP BY question_id
+)
+SELECT
+  FORMAT_DATE('%A', DATE(q.creation_date)) AS day_of_week,
+  SAFE_DIVIDE(
+    COUNTIF(fa.first_answer_time IS NOT NULL
+            AND TIMESTAMP_DIFF(fa.first_answer_time,
+                                q.creation_date, SECOND) <= 3600),
+    COUNT(*)
+  ) AS pct_2020_21
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions` q
+LEFT JOIN
+  first_answers fa
+ON fa.question_id = q.id
+WHERE q.creation_date >= '2020-01-01'
+GROUP BY
+  day_of_week
+ORDER BY
+  pct_2020_21 DESC;
+```
+
+```sql
+-- Description: Explore distribution of answer times (in minutes) overall, to understand typical quick-answer cut-offs.
+SELECT
+  APPROX_QUANTILES(
+    TIMESTAMP_DIFF(a.first_answer_time, q.creation_date, MINUTE), 100
+  ) AS minute_quantiles
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions` q
+JOIN
+  (SELECT parent_id, MIN(creation_date) AS first_answer_time
+   FROM `bigquery-public-data.stackoverflow.posts_answers`
+   GROUP BY parent_id) a
+ON a.parent_id = q.id;
+```
+
+```sql
+-- Description: List top 5 tags whose questions most often receive an answer within an hour (extra insight).
+WITH first_answers AS (
+  SELECT parent_id AS question_id, MIN(creation_date) AS first_answer_time
+  FROM `bigquery-public-data.stackoverflow.posts_answers`
+  GROUP BY question_id
+), tag_stats AS (
+  SELECT
+    LOWER(t) AS tag,
+    COUNT(*) AS total_q,
+    COUNTIF(fa.first_answer_time IS NOT NULL
+            AND TIMESTAMP_DIFF(fa.first_answer_time,
+                                q.creation_date, SECOND) <= 3600) AS quick_ans
+  FROM `bigquery-public-data.stackoverflow.posts_questions` q
+  LEFT JOIN first_answers fa ON fa.question_id = q.id,
+  UNNEST(SPLIT(q.tags, '|')) AS t
+  GROUP BY tag
+)
+SELECT tag,
+       quick_ans / total_q AS pct_quick_answer
+FROM tag_stats
+WHERE total_q >= 10000
+ORDER BY pct_quick_answer DESC
+LIMIT 5;
+```
+
+```sql
+-- Description: Verify that weekends (Saturday/Sunday) differ in quick-answer percentage compared to weekdays.
+WITH first_answers AS (
+  SELECT parent_id AS question_id, MIN(creation_date) AS first_answer_time
+  FROM `bigquery-public-data.stackoverflow.posts_answers`
+  GROUP BY question_id
+)
+SELECT
+  CASE WHEN EXTRACT(DAYOFWEEK FROM q.creation_date) IN (1,7)
+       THEN 'Weekend' ELSE 'Weekday' END AS period,
+  SAFE_DIVIDE(
+    COUNTIF(fa.first_answer_time IS NOT NULL
+            AND TIMESTAMP_DIFF(fa.first_answer_time, q.creation_date, SECOND) <= 3600),
+    COUNT(*)
+  ) AS pct_quick
+FROM `bigquery-public-data.stackoverflow.posts_questions` q
+LEFT JOIN first_answers fa ON fa.question_id = q.id
+GROUP BY period;
+```
+[Exploration]
+2025-11-15 06:05:15 - MainThread - INFO - [Try to execute]
+-- Description: How many questions were asked on each day-of-week?
+SELECT
+  FORMAT_DATE('%A', DATE(`creation_date`)) AS day_of_week,
+  COUNT(*) AS questions
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions`
+GROUP BY
+  day_of_week
+ORDER BY
+  questions DESC;
+[Try to execute]
+2025-11-15 06:05:16 - MainThread - INFO - [Error occurred]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 07ad6145-c382-467b-b28e-e55ff759767c\n'}
+[Error occurred]
+2025-11-15 06:05:50 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Goal → find the weekday with the 3-rd highest percentage of questions
+--(asked since 2019-01-01, to stay within free-tier scan limits) that receive their
+--first answer within one hour.
+--1) first_answers: for each question that has answers, keep the earliest answer time.
+--2) stats: for every question (answered or not) decide if it was answered ≤3600 s,
+--   then compute percentage per weekday.
+--3) ranked: rank weekdays by that percentage descending, pick rank = 3.
+
+WITH first_answers AS (
+  SELECT
+    parent_id AS question_id,
+    MIN(creation_date) AS first_answer_time
+  FROM
+    `bigquery-public-data.stackoverflow.posts_answers`
+  WHERE
+    creation_date >= '2019-01-01'
+  GROUP BY
+    parent_id
+),
+stats AS (
+  SELECT
+    FORMAT_DATE('%A', DATE(q.creation_date)) AS day_of_week,
+    COUNT(*) AS total_questions,
+    COUNTIF(
+      fa.first_answer_time IS NOT NULL
+      AND TIMESTAMP_DIFF(fa.first_answer_time, q.creation_date, SECOND) <= 3600
+    ) AS answered_within_hour
+  FROM
+    `bigquery-public-data.stackoverflow.posts_questions` AS q
+  LEFT JOIN
+    first_answers AS fa
+  ON
+    fa.question_id = q.id
+  WHERE
+    q.creation_date >= '2019-01-01'
+  GROUP BY
+    day_of_week
+),
+ranked AS (
+  SELECT
+    day_of_week,
+    answered_within_hour / total_questions AS pct_within_hour,
+    DENSE_RANK() OVER (ORDER BY answered_within_hour / total_questions DESC) AS rk
+  FROM
+    stats
+)
+SELECT
+  day_of_week,
+  pct_within_hour
+FROM
+  ranked
+WHERE
+  rk = 3;
+```
+[Corrected SQL]
+2025-11-15 06:05:51 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: cff5fcda-d3f3-4a2e-acf1-ffb6402acdd5\n'}
+[Results for corrected sql]
+2025-11-15 06:06:10 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Count questions per weekday in a size-restricted slice (last 30 days) to minimize scanned bytes and avoid quota issues.
+SELECT
+  FORMAT_DATE('%A', DATE(creation_date)) AS day_of_week,
+  COUNT(*)                               AS questions
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions`
+WHERE
+  creation_date >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)  -- recent 30-day window
+GROUP BY
+  day_of_week
+ORDER BY
+  questions DESC;
+```
+[Corrected SQL]
+2025-11-15 06:06:11 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 8bfde2a4-7df6-4880-98d5-2237745b724f\n'}
+[Results for corrected sql]
+2025-11-15 06:06:47 - MainThread - INFO - [Corrected SQL]
+```sql
+--Description: Need weekday distribution of Stack Overflow questions but full-table scan breaks the
+--free-tier quota. To minimize bytes read, take a 1% SYSTEM sample of the large table, count the
+--sampled questions per weekday, then multiply by 100 to approximate totals. (SYSTEM sampling is
+--uniform over storage blocks, giving a reasonable estimate while scanning ≈1% of data.)
+SELECT
+  FORMAT_DATE('%A', DATE(creation_date)) AS day_of_week,
+  COUNT(*) * 100                         AS approx_total_questions   -- scale sampled count
+FROM
+  `bigquery-public-data.stackoverflow.posts_questions`
+  TABLESAMPLE SYSTEM (1 PERCENT)         -- scan only ~1% of table to stay within quota
+GROUP BY
+  day_of_week
+ORDER BY
+  approx_total_questions DESC;
+```
+[Corrected SQL]
+2025-11-15 06:06:48 - MainThread - INFO - [Results for corrected sql]
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 3636aebc-e3a4-4fd0-90bd-f365d58e0e48\n'}
+[Results for corrected sql]

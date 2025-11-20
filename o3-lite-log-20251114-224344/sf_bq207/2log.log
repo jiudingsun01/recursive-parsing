@@ -1,0 +1,695 @@
+2025-11-15 00:23:29 - Thread-4237 (execute) - INFO - itercount: 0
+2025-11-15 00:23:29 - Thread-4237 (execute) - INFO - [Self-refine]
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.MATCH_2014
+Column name: publication_number Type: TEXT
+Column name: pat_no Type: TEXT
+Column name: pub_no Type: TEXT
+Sample rows:
+[{'pub_no': '20020134230', 'pat_no': '', 'publication_number': 'US-2002134230-A1'}, {'pub_no': '20020134232', 'pat_no': '', 'publication_number': 'US-2002134232-A1'}, {'pub_no': '20020134234', 'pat_no': '', 'publication_number': 'US-2002134234-A1'}, {'pub_no': '20020134237', 'pat_no': '', 'publication_number': 'US-2002134237-A1'}, {'pub_no': '20020134239', 'pat_no': '', 'publication_number': 'US-2002134239-A1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_DOCUMENT_STATS_2014
+Column name: pat_wrd_min Type: TEXT
+Column name: pat_dep_clm_ct Type: TEXT
+Column name: pat_wrd_ct Type: TEXT
+Column name: pat_no Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: pat_clm_ct Type: TEXT
+Column name: pat_wrd_avg Type: TEXT
+Column name: pat_dep_wrd_ct Type: TEXT
+Column name: pat_dep_wrd_min Type: TEXT
+Column name: pat_dep_wrd_avg Type: TEXT
+Sample rows:
+[{'pat_no': '8514856', 'pat_clm_ct': '3', 'pat_wrd_ct': '564', 'pat_wrd_min': '159', 'pat_dep_clm_ct': '20', 'pat_dep_wrd_ct': '585', 'pat_dep_wrd_min': '19', 'pat_wrd_avg': '188', 'pat_dep_wrd_avg': '29.25', 'appl_id': '12822551'}, {'pat_no': '8624634', 'pat_clm_ct': '3', 'pat_wrd_ct': '464', 'pat_wrd_min': '136', 'pat_dep_clm_ct': '20', 'pat_dep_wrd_ct': '789', 'pat_dep_wrd_min': '19', 'pat_wrd_avg': '154.6667', 'pat_dep_wrd_avg': '39.45', 'appl_id': '13551650'}, {'pat_no': '8652740', 'pat_clm_ct': '1', 'pat_wrd_ct': '427', 'pat_wrd_min': '427', 'pat_dep_clm_ct': '20', 'pat_dep_wrd_ct': '738', 'pat_dep_wrd_min': '19', 'pat_wrd_avg': '427', 'pat_dep_wrd_avg': '36.9', 'appl_id': '13018172'}, {'pat_no': '8661387', 'pat_clm_ct': '4', 'pat_wrd_ct': '448', 'pat_wrd_min': '97', 'pat_dep_clm_ct': '20', 'pat_dep_wrd_ct': '909', 'pat_dep_wrd_min': '19', 'pat_wrd_avg': '112', 'pat_dep_wrd_avg': '45.45', 'appl_id': '13740439'}, {'pat_no': '8737779', 'pat_clm_ct': '2', 'pat_wrd_ct': '378', 'pat_wrd_min': '185', 'pat_dep_clm_ct': '20', 'pat_dep_wrd_ct': '1522', 'pat_dep_wrd_min': '19', 'pat_wrd_avg': '189', 'pat_dep_wrd_avg': '76.1', 'appl_id': '13395095'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PGPUB_CLAIMS_FULLTEXT_2014
+Column name: claim_txt Type: TEXT
+Column name: ind_flg Type: TEXT
+Column name: claim_no Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: pub_no Type: TEXT
+Column name: dependencies Type: TEXT
+Sample rows:
+[{'pub_no': '20120021108', 'appl_id': '13187504', 'claim_no': '48', 'claim_txt': '48. The cold brew apparatus of claim 10, wherein the filter bag is made of a polypropylene mesh.', 'dependencies': '10', 'ind_flg': '0'}, {'pub_no': '20120021108', 'appl_id': '13187504', 'claim_no': '50', 'claim_txt': '50. The cold brew apparatus of claim 10, wherein the filter bag is made of heat sealable paper.', 'dependencies': '10', 'ind_flg': '0'}, {'pub_no': '20120021108', 'appl_id': '13187504', 'claim_no': '51', 'claim_txt': '51. The cold brew apparatus of claim 10, wherein the filter bag is made of natural fibers.', 'dependencies': '10', 'ind_flg': '0'}, {'pub_no': '20120021108', 'appl_id': '13187504', 'claim_no': '52', 'claim_txt': '52. The cold brew apparatus of claim 10, wherein the brewing bag has a transparent or semi-transparent window therein.', 'dependencies': '10', 'ind_flg': '0'}, {'pub_no': '20120021108', 'appl_id': '13187504', 'claim_no': '53', 'claim_txt': '53. The cold brew apparatus of claim 10, wherein the brewing bag includes a gusset.', 'dependencies': '10', 'ind_flg': '0'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_CLAIMS_STATS
+Column name: or_ct Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: claim_no Type: TEXT
+Column name: sf_ct Type: TEXT
+Column name: char_ct Type: TEXT
+Column name: ind_flg Type: TEXT
+Column name: cns_ct Type: TEXT
+Column name: word_ct Type: TEXT
+Column name: pat_no Type: TEXT
+Sample rows:
+[{'pat_no': '6725168', 'claim_no': '7', 'word_ct': '39', 'char_ct': '248', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '10049596'}, {'pat_no': '6189617', 'claim_no': '7', 'word_ct': '39', 'char_ct': '240', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '09196536'}, {'pat_no': '6375701', 'claim_no': '7', 'word_ct': '39', 'char_ct': '222', 'or_ct': '0', 'sf_ct': '1', 'cns_ct': '1', 'ind_flg': '0', 'appl_id': '09445960'}, {'pat_no': '6180200', 'claim_no': '7', 'word_ct': '39', 'char_ct': '295', 'or_ct': '0', 'sf_ct': '1', 'cns_ct': '1', 'ind_flg': '0', 'appl_id': '09087923'}, {'pat_no': '6246983', 'claim_no': '7', 'word_ct': '39', 'char_ct': '245', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '09129649'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_CLAIMS_STATS_2014
+Column name: sf_ct Type: TEXT
+Column name: or_ct Type: TEXT
+Column name: char_ct Type: TEXT
+Column name: cns_ct Type: TEXT
+Column name: ind_flg Type: TEXT
+Column name: word_ct Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: claim_no Type: TEXT
+Column name: pat_no Type: TEXT
+Sample rows:
+[{'pat_no': '5630497', 'claim_no': '22', 'word_ct': '39', 'char_ct': '248', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '08389241'}, {'pat_no': '5896221', 'claim_no': '22', 'word_ct': '39', 'char_ct': '236', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '08900780'}, {'pat_no': '5631042', 'claim_no': '22', 'word_ct': '39', 'char_ct': '208', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '08540123'}, {'pat_no': '6041811', 'claim_no': '22', 'word_ct': '39', 'char_ct': '237', 'or_ct': '0', 'sf_ct': '0', 'cns_ct': '0', 'ind_flg': '0', 'appl_id': '09144958'}, {'pat_no': '6407039', 'claim_no': '22', 'word_ct': '39', 'char_ct': '224', 'or_ct': '1', 'sf_ct': '0', 'cns_ct': '1', 'ind_flg': '0', 'appl_id': '09705357'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PGPUB_DOCUMENT_STATS_2014
+Column name: pub_dep_wrd_ct Type: TEXT
+Column name: pub_no Type: TEXT
+Column name: pub_dep_clm_ct Type: TEXT
+Column name: pub_wrd_min Type: TEXT
+Column name: pub_dep_wrd_min Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: pub_wrd_ct Type: TEXT
+Column name: pub_dep_wrd_avg Type: TEXT
+Column name: pub_clm_ct Type: TEXT
+Column name: pub_wrd_avg Type: TEXT
+Sample rows:
+[{'pub_no': '20110289856', 'appl_id': '13205419', 'pub_clm_ct': '9', 'pub_wrd_ct': '1044', 'pub_wrd_min': '95', 'pub_dep_clm_ct': '27', 'pub_dep_wrd_ct': '896', 'pub_dep_wrd_min': '15', 'pub_wrd_avg': '116', 'pub_dep_wrd_avg': '33.18518'}, {'pub_no': '20120029445', 'appl_id': '13252998', 'pub_clm_ct': '2', 'pub_wrd_ct': '202', 'pub_wrd_min': '91', 'pub_dep_clm_ct': '27', 'pub_dep_wrd_ct': '1468', 'pub_dep_wrd_min': '15', 'pub_wrd_avg': '101', 'pub_dep_wrd_avg': '54.37037'}, {'pub_no': '20120085116', 'appl_id': '13270753', 'pub_clm_ct': '3', 'pub_wrd_ct': '268', 'pub_wrd_min': '76', 'pub_dep_clm_ct': '27', 'pub_dep_wrd_ct': '1058', 'pub_dep_wrd_min': '15', 'pub_wrd_avg': '89.33334', 'pub_dep_wrd_avg': '39.18518'}, {'pub_no': '20120107674', 'appl_id': '13381004', 'pub_clm_ct': '1', 'pub_wrd_ct': '120', 'pub_wrd_min': '120', 'pub_dep_clm_ct': '27', 'pub_dep_wrd_ct': '898', 'pub_dep_wrd_min': '15', 'pub_wrd_avg': '120', 'pub_dep_wrd_avg': '33.25926'}, {'pub_no': '20130233246', 'appl_id': '13418221', 'pub_clm_ct': '3', 'pub_wrd_ct': '257', 'pub_wrd_min': '63', 'pub_dep_clm_ct': '27', 'pub_dep_wrd_ct': '867', 'pub_dep_wrd_min': '15', 'pub_wrd_avg': '85.66666', 'pub_dep_wrd_avg': '32.11111'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.MATCH
+Column name: pat_no Type: TEXT
+Column name: pub_no Type: TEXT
+Column name: publication_number Type: TEXT
+Sample rows:
+[{'pub_no': '20110139645', 'pat_no': '', 'publication_number': 'US-2011139645-A1'}, {'pub_no': '20110139646', 'pat_no': '', 'publication_number': 'US-2011139646-A1'}, {'pub_no': '20110139648', 'pat_no': '', 'publication_number': 'US-2011139648-A1'}, {'pub_no': '20110139649', 'pat_no': '', 'publication_number': 'US-2011139649-A1'}, {'pub_no': '20110139654', 'pat_no': '', 'publication_number': 'US-2011139654-A1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_DOCUMENT_STATS
+Column name: pat_dep_clm_ct Type: TEXT
+Column name: pat_clm_ct Type: TEXT
+Column name: pat_wrd_ct Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: pat_wrd_avg Type: TEXT
+Column name: pat_dep_wrd_min Type: TEXT
+Column name: pat_dep_wrd_ct Type: TEXT
+Column name: pat_dep_wrd_avg Type: TEXT
+Column name: pat_no Type: TEXT
+Column name: pat_wrd_min Type: TEXT
+Sample rows:
+[{'pat_no': '8305646', 'pat_clm_ct': '2', 'pat_wrd_ct': '471', 'pat_wrd_min': '218', 'pat_dep_clm_ct': '3', 'pat_dep_wrd_ct': '178', 'pat_dep_wrd_min': '33', 'pat_wrd_avg': '235.5', 'pat_dep_wrd_avg': '59.33333', 'appl_id': '11559573'}, {'pat_no': '3946637', 'pat_clm_ct': '1', 'pat_wrd_ct': '103', 'pat_wrd_min': '103', 'pat_dep_clm_ct': '3', 'pat_dep_wrd_ct': '199', 'pat_dep_wrd_min': '33', 'pat_wrd_avg': '103', 'pat_dep_wrd_avg': '66.33334', 'appl_id': None}, {'pat_no': '3988556', 'pat_clm_ct': '2', 'pat_wrd_ct': '258', 'pat_wrd_min': '117', 'pat_dep_clm_ct': '3', 'pat_dep_wrd_ct': '119', 'pat_dep_wrd_min': '33', 'pat_wrd_avg': '129', 'pat_dep_wrd_avg': '39.66667', 'appl_id': None}, {'pat_no': '4030691', 'pat_clm_ct': '2', 'pat_wrd_ct': '504', 'pat_wrd_min': '230', 'pat_dep_clm_ct': '3', 'pat_dep_wrd_ct': '188', 'pat_dep_wrd_min': '33', 'pat_wrd_avg': '252', 'pat_dep_wrd_avg': '62.66667', 'appl_id': None}, {'pat_no': '4183548', 'pat_clm_ct': '1', 'pat_wrd_ct': '326', 'pat_wrd_min': '326', 'pat_dep_clm_ct': '3', 'pat_dep_wrd_ct': '126', 'pat_dep_wrd_min': '33', 'pat_wrd_avg': '326', 'pat_dep_wrd_avg': '42', 'appl_id': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PGPUB_DOCUMENT_STATS
+Column name: pub_wrd_min Type: TEXT
+Column name: pub_no Type: TEXT
+Column name: pub_dep_wrd_min Type: TEXT
+Column name: pub_wrd_avg Type: TEXT
+Column name: pub_dep_clm_ct Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: pub_dep_wrd_ct Type: TEXT
+Column name: pub_wrd_ct Type: TEXT
+Column name: pub_clm_ct Type: TEXT
+Column name: pub_dep_wrd_avg Type: TEXT
+Sample rows:
+[{'pub_no': '20030031369', 'appl_id': '09834587', 'pub_clm_ct': '7', 'pub_wrd_ct': '1975', 'pub_wrd_min': '157', 'pub_dep_clm_ct': '86', 'pub_dep_wrd_ct': '3737', 'pub_dep_wrd_min': '7', 'pub_wrd_avg': '282.1429', 'pub_dep_wrd_avg': '43.45349'}, {'pub_no': '20020079610', 'appl_id': '09920701', 'pub_clm_ct': '6', 'pub_wrd_ct': '307', 'pub_wrd_min': '22', 'pub_dep_clm_ct': '38', 'pub_dep_wrd_ct': '661', 'pub_dep_wrd_min': '7', 'pub_wrd_avg': '51.16667', 'pub_dep_wrd_avg': '17.39474'}, {'pub_no': '20020020386', 'appl_id': '09927865', 'pub_clm_ct': '3', 'pub_wrd_ct': '585', 'pub_wrd_min': '184', 'pub_dep_clm_ct': '39', 'pub_dep_wrd_ct': '2853', 'pub_dep_wrd_min': '41', 'pub_wrd_avg': '195', 'pub_dep_wrd_avg': '73.15385'}, {'pub_no': '20020052033', 'appl_id': '09962055', 'pub_clm_ct': '16', 'pub_wrd_ct': '1228', 'pub_wrd_min': '43', 'pub_dep_clm_ct': '93', 'pub_dep_wrd_ct': '2458', 'pub_dep_wrd_min': '6', 'pub_wrd_avg': '76.75', 'pub_dep_wrd_avg': '26.43011'}, {'pub_no': '20030118218', 'appl_id': '09991589', 'pub_clm_ct': '5', 'pub_wrd_ct': '869', 'pub_wrd_min': '85', 'pub_dep_clm_ct': '45', 'pub_dep_wrd_ct': '3303', 'pub_dep_wrd_min': '40', 'pub_wrd_avg': '173.8', 'pub_dep_wrd_avg': '73.4'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_CLAIMS_FULLTEXT
+Column name: ind_flg Type: TEXT
+Column name: pat_no Type: TEXT
+Column name: claim_txt Type: TEXT
+Column name: dependencies Type: TEXT
+Column name: claim_no Type: TEXT
+Column name: appl_id Type: TEXT
+Sample rows:
+[{'pat_no': '8775049', 'claim_no': '9', 'claim_txt': '9. The method according to claim 1, wherein sample signals are derived from theoretical considerations on mixture formation and combustion.', 'dependencies': '1', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '15', 'claim_txt': '15. The method according to claim 14, wherein conclusions are drawn on irregular combustion from at least one deviation between the cylinder pressure peaks and the light signal peaks.', 'dependencies': '14', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '17', 'claim_txt': '17. The method according to claim 1, wherein a measurement of the emissions is performed simultaneously with the detection of the flame light signals.', 'dependencies': '1', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '25', 'claim_txt': '25. The method according to claim 1, wherein the evaluation of the state of the combustion is performed for each individual cylinder of the internal combustion engine.', 'dependencies': '1', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '21', 'claim_txt': '21. The apparatus according to claim 20, wherein each multichannel signal evaluation device is connected with a database in which sample signals of flame light signals with assigned particle emissions are stored.', 'dependencies': '20', 'ind_flg': '0', 'appl_id': '13306241'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PGPUB_CLAIMS_FULLTEXT
+Column name: dependencies Type: TEXT
+Column name: ind_flg Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: pub_no Type: TEXT
+Column name: claim_no Type: TEXT
+Column name: claim_txt Type: TEXT
+Sample rows:
+[{'pub_no': '20090324148', 'appl_id': '12165303', 'claim_no': '10', 'claim_txt': '10. The rotary machine of claim 1, wherein the one or more parameters related to the foil bearing comprises temperature, strain, pressure, vibration, or combinations thereof.', 'dependencies': '1', 'ind_flg': '0'}, {'pub_no': '20090324148', 'appl_id': '12165303', 'claim_no': '11', 'claim_txt': '11. The rotary machine of claim 1; wherein the fiber optic sensing system comprises a detection system configured to receive reflected light from the one or more fiber optic sensors.', 'dependencies': '1', 'ind_flg': '0'}, {'pub_no': '20090324148', 'appl_id': '12165303', 'claim_no': '13', 'claim_txt': '13. The rotary machine of claim 12; wherein the rotary machine comprises an engine coupled to the controller; wherein the controller is configured to throttle the engine when the detected one or more parameters related to the foil bearing system exceeds a threshold limit.', 'dependencies': '12', 'ind_flg': '0'}, {'pub_no': '20090324148', 'appl_id': '12165303', 'claim_no': '16', 'claim_txt': '16. A foil bearing system, comprising: a bearing shell; a top foil disposed in the bearing shell; a bump foil disposed between the bearing shell and the top foil; and a fiber optic sensing system comprising one or more fiber optic sensors disposed in the bearing shell; on the top foil; or a combinations thereof and configured to detect one or more parameters related to the foil bearing system.', 'dependencies': None, 'ind_flg': '1'}, {'pub_no': '20090324148', 'appl_id': '12165303', 'claim_no': '17', 'claim_txt': '17. The system of claim 16; wherein the fiber optic sensors are disposed in a plurality of grooves provided in the bearing shell, and the top foil.', 'dependencies': '16', 'ind_flg': '0'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_CLAIMS_FULLTEXT_2014
+Column name: pat_no Type: TEXT
+Column name: claim_no Type: TEXT
+Column name: dependencies Type: TEXT
+Column name: claim_txt Type: TEXT
+Column name: appl_id Type: TEXT
+Column name: ind_flg Type: TEXT
+Sample rows:
+[{'pat_no': '8775049', 'claim_no': '25', 'claim_txt': '25. The method according to claim 1, wherein the evaluation of the state of the combustion is performed for each individual cylinder of the internal combustion engine.', 'dependencies': '1', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '21', 'claim_txt': '21. The apparatus according to claim 20, wherein each multichannel signal evaluation device is connected with a database in which sample signals of flame light signals with assigned particle emissions are stored.', 'dependencies': '20', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '3', 'claim_txt': '3. The method according to claim 1, wherein a limit value for flame light intensity is defined and upon exceeding the limit value in at least one cylinder, a measure is performed for reducing particle emissions in the respective cylinder.', 'dependencies': '1', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '18', 'claim_txt': '18. The method according to claim 17, wherein the cumulatively detected emissions are compared with flame light signals peaks detected in a cylinder-selective manner and are assigned to the respective cylinder.', 'dependencies': '17', 'ind_flg': '0', 'appl_id': '13306241'}, {'pat_no': '8775049', 'claim_no': '16', 'claim_txt': '16. The method according to claim 14, wherein an optimization procedure is performed for the parameterization of the injection and/or the air throttling depending on the mixture state and/or the deviation of the cylinder pressure peaks from the light signal peaks.', 'dependencies': '14', 'ind_flg': '0', 'appl_id': '13306241'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNMENT_CONVEYANCE
+Column name: employer_assign Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: convey_ty Type: TEXT
+Sample rows:
+[{'rf_id': '305160114', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305160304', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305160497', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305160802', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305170764', 'convey_ty': 'assignment', 'employer_assign': '1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNMENT_CONVEYANCE_2016
+Column name: rf_id Type: TEXT
+Column name: employer_assign Type: TEXT
+Column name: convey_ty Type: TEXT
+Sample rows:
+[{'rf_id': '305130929', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305140893', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305150863', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305160304', 'convey_ty': 'assignment', 'employer_assign': '1'}, {'rf_id': '305160497', 'convey_ty': 'assignment', 'employer_assign': '1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.DOCUMENTID_ADMIN
+Column name: appno_doc_num Type: TEXT
+Column name: admin_appl_id_for_grant Type: TEXT
+Column name: admin_pat_no_for_appno Type: TEXT
+Column name: error Type: TEXT
+Column name: grant_doc_num Type: TEXT
+Column name: rf_id Type: TEXT
+Sample rows:
+[{'rf_id': '190470666', 'appno_doc_num': '11367061', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '176390534', 'appno_doc_num': '11367484', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '224270431', 'appno_doc_num': '11368304', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '174490343', 'appno_doc_num': '11368722', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '318370239', 'appno_doc_num': '11370209', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNEE_2016
+Column name: ee_name Type: TEXT
+Column name: ee_country Type: TEXT
+Column name: ee_address_1 Type: TEXT
+Column name: ee_city Type: TEXT
+Column name: ee_postcode Type: TEXT
+Column name: ee_address_2 Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: ee_state Type: TEXT
+Sample rows:
+[{'rf_id': '85010106', 'ee_name': 'JIDOSHA DENKI KOGYO KABUSHIKI KAISHA', 'ee_address_1': None, 'ee_address_2': 'NO. 1760, HIGASHIMATANO-CHO, TOTSUKA-KU', 'ee_city': 'YOKOHAMA-CITY, KANAGAWA-PREFECTURE', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '85050362', 'ee_name': 'NISSAN MOTOR CO., LTD.', 'ee_address_1': None, 'ee_address_2': 'NO. 2, TAKARA-CHO, KANAGAWA-KU', 'ee_city': 'YOKOHAMA CITY', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '85110426', 'ee_name': 'CANON KABUSHIKI KAISHA', 'ee_address_1': None, 'ee_address_2': '30-2, 3-CHOME, SHIMOMARUKO, OHTA-KU', 'ee_city': 'TOKYO', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '85130767', 'ee_name': 'SONY CORPORATION', 'ee_address_1': None, 'ee_address_2': '7-35 KITASHINAGAWA 6-CHOME, SHINAGWA-KU', 'ee_city': 'TOKYO', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '85690341', 'ee_name': 'OKI ELECTRIC INDUSTRY CO., LTD.', 'ee_address_1': None, 'ee_address_2': '7-12, TORANOMON 1-CHOME MINATO-KU', 'ee_city': 'TOKYO', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNMENT_2016
+Column name: purge_in Type: TEXT
+Column name: record_dt Type: TEXT
+Column name: caddress_3 Type: TEXT
+Column name: frame_no Type: TEXT
+Column name: caddress_4 Type: TEXT
+Column name: caddress_1 Type: TEXT
+Column name: cname Type: TEXT
+Column name: convey_text Type: TEXT
+Column name: caddress_2 Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: file_id Type: TEXT
+Column name: last_update_dt Type: TEXT
+Column name: reel_no Type: TEXT
+Column name: page_count Type: TEXT
+Sample rows:
+[{'rf_id': '325420627', 'file_id': '14', 'cname': 'CUENOT, FORSYTHE & KIM, LLC', 'caddress_1': '20283 STATE ROAD 7', 'caddress_2': 'STE. 300', 'caddress_3': 'BOCA RATON, FL 33498', 'caddress_4': None, 'reel_no': '32542', 'frame_no': '627', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-03-27', 'last_update_dt': '2016-12-27', 'page_count': '14', 'purge_in': 'N'}, {'rf_id': '315210780', 'file_id': '14', 'cname': 'DUFT BORNSEN & FETTIG LLP', 'caddress_1': '1526 SPRUCE STREET', 'caddress_2': 'STE. 302', 'caddress_3': 'BOULDER, CO 80302', 'caddress_4': None, 'reel_no': '31521', 'frame_no': '780', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2013-10-31', 'last_update_dt': '2016-11-08', 'page_count': '5', 'purge_in': 'N'}, {'rf_id': '312550075', 'file_id': '14', 'cname': 'STEVEN DRISKILL', 'caddress_1': '4000 LEGATO RD', 'caddress_2': 'STE. 310', 'caddress_3': 'FAIRFAX, VA 22033', 'caddress_4': None, 'reel_no': '31255', 'frame_no': '75', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2013-09-21', 'last_update_dt': '2014-02-27', 'page_count': '8', 'purge_in': 'N'}, {'rf_id': '325740937', 'file_id': '14', 'cname': 'MICHAEL W. PIPER', 'caddress_1': '5601 GRANITE PARKWAY', 'caddress_2': 'STE. 500', 'caddress_3': 'PLANO, TX 75024', 'caddress_4': None, 'reel_no': '32574', 'frame_no': '937', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-04-01', 'last_update_dt': '2016-10-04', 'page_count': '3', 'purge_in': 'N'}, {'rf_id': '322160586', 'file_id': '14', 'cname': 'MICHAEL W. PIPER', 'caddress_1': '5601 GRANITE PARKWAY', 'caddress_2': 'STE. 500', 'caddress_3': 'PLANO, TX 75024', 'caddress_4': None, 'reel_no': '32216', 'frame_no': '586', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-02-14', 'last_update_dt': '2016-01-19', 'page_count': '3', 'purge_in': 'N'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.DOCUMENTID_2016
+Column name: grant_doc_num Type: TEXT
+Column name: pgpub_country Type: TEXT
+Column name: grant_country Type: TEXT
+Column name: title Type: TEXT
+Column name: appno_doc_num Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: grant_date Type: TEXT
+Column name: pgpub_date Type: TEXT
+Column name: lang Type: TEXT
+Column name: pgpub_doc_num Type: TEXT
+Column name: appno_date Type: TEXT
+Column name: appno_country Type: TEXT
+Sample rows:
+[{'rf_id': '68770475', 'title': None, 'lang': None, 'appno_doc_num': None, 'appno_date': None, 'appno_country': None, 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3771466', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '69340865', 'title': None, 'lang': None, 'appno_doc_num': '05652908', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '4028950', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '70460736', 'title': None, 'lang': None, 'appno_doc_num': None, 'appno_date': None, 'appno_country': None, 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '4052684', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '70460736', 'title': None, 'lang': None, 'appno_doc_num': None, 'appno_date': None, 'appno_country': None, 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '4129840', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '71480718', 'title': None, 'lang': None, 'appno_doc_num': '05233453', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3774522', 'grant_date': None, 'grant_country': 'US'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.DOCUMENTID_ADMIN_2016
+Column name: admin_pat_no_for_appno Type: TEXT
+Column name: appno_doc_num Type: TEXT
+Column name: admin_appl_id_for_grant Type: TEXT
+Column name: error Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: grant_doc_num Type: TEXT
+Sample rows:
+[{'rf_id': '353810928', 'appno_doc_num': '14683510', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '395500045', 'appno_doc_num': '14683835', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '354060093', 'appno_doc_num': '14683985', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '358780601', 'appno_doc_num': '14684038', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}, {'rf_id': '353850965', 'appno_doc_num': '14684239', 'grant_doc_num': None, 'admin_appl_id_for_grant': None, 'admin_pat_no_for_appno': None, 'error': 'none'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNOR
+Column name: or_name Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: ack_dt Type: TEXT
+Column name: exec_dt Type: TEXT
+Sample rows:
+[{'rf_id': '241500929', 'or_name': 'JACKSON, GORDON W', 'exec_dt': '2010-03-17', 'ack_dt': None}, {'rf_id': '241520616', 'or_name': 'LESLIE, STUART', 'exec_dt': '2010-03-09', 'ack_dt': None}, {'rf_id': '241540232', 'or_name': 'LAMBERT, EDDY', 'exec_dt': '2010-02-04', 'ack_dt': None}, {'rf_id': '241540432', 'or_name': 'SALGADO, DAVID', 'exec_dt': '2010-03-29', 'ack_dt': None}, {'rf_id': '241550271', 'or_name': 'HOWE, ROGER T.', 'exec_dt': '2010-02-18', 'ack_dt': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.MATCH
+Column name: grant_doc_num Type: TEXT
+Column name: publication_number Type: TEXT
+Column name: pgpub_doc_num Type: TEXT
+Sample rows:
+[{'pgpub_doc_num': '20140007891', 'grant_doc_num': '', 'publication_number': 'US-2014007891-A1'}, {'pgpub_doc_num': '20140007893', 'grant_doc_num': '', 'publication_number': 'US-2014007893-A1'}, {'pgpub_doc_num': '20140007895', 'grant_doc_num': '', 'publication_number': 'US-2014007895-A1'}, {'pgpub_doc_num': '20140007897', 'grant_doc_num': '', 'publication_number': 'US-2014007897-A1'}, {'pgpub_doc_num': '20140007902', 'grant_doc_num': '', 'publication_number': 'US-2014007902-A1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNEE
+Column name: ee_country Type: TEXT
+Column name: ee_address_2 Type: TEXT
+Column name: ee_city Type: TEXT
+Column name: ee_name Type: TEXT
+Column name: ee_address_1 Type: TEXT
+Column name: ee_postcode Type: TEXT
+Column name: ee_state Type: TEXT
+Column name: rf_id Type: TEXT
+Sample rows:
+[{'rf_id': '56250756', 'ee_name': 'FUJI PHOTO FILM CO., LTD.', 'ee_address_1': 'NO. 210 NAKANUMA, MINAMI-ASHIGARA-SHI', 'ee_address_2': None, 'ee_city': 'KANAGAWA', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '56280778', 'ee_name': 'KRAUTKRAMER FOERSTER JAPAN CO., LTD.', 'ee_address_1': '10-12 DOGENZAKA 2-CHOME', 'ee_address_2': None, 'ee_city': 'SHIBUYA-KU, TOKYO', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '56310424', 'ee_name': 'CANON KABUSHIKI KAISHA, A CORP. OF JAPAN', 'ee_address_1': '30-2, 3-CHOME, SHIMOMARUKO', 'ee_address_2': None, 'ee_city': 'OHTA-KU, TOKYO', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '56490034', 'ee_name': 'FURUKAWA ELECTRIC CO., LTD.', 'ee_address_1': 'NO. 6-1, MARUNOUCHI 2-CHOME, CHIYODA-KU', 'ee_address_2': 'A CORP OF JAPAN', 'ee_city': 'TOKYO', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}, {'rf_id': '56530135', 'ee_name': 'MATSUSHITA ELECTRIC INDUSTRIAL CO., LTD.', 'ee_address_1': '1006, OAZA KADOMA, KADOMA-SHI', 'ee_address_2': None, 'ee_city': 'OSAKA', 'ee_state': None, 'ee_postcode': None, 'ee_country': 'JAPAN'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNMENT
+Column name: convey_text Type: TEXT
+Column name: caddress_2 Type: TEXT
+Column name: reel_no Type: TEXT
+Column name: caddress_3 Type: TEXT
+Column name: last_update_dt Type: TEXT
+Column name: file_id Type: TEXT
+Column name: record_dt Type: TEXT
+Column name: page_count Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: caddress_4 Type: TEXT
+Column name: caddress_1 Type: TEXT
+Column name: purge_in Type: TEXT
+Column name: frame_no Type: TEXT
+Column name: cname Type: TEXT
+Sample rows:
+[{'rf_id': '332310802', 'file_id': '14', 'cname': 'SOLVAY USA INC.', 'caddress_1': '8 CEDAR BROOK DRIVE', 'caddress_2': 'CN 7500', 'caddress_3': 'CRANBURY, NJ 08512', 'caddress_4': None, 'reel_no': '33231', 'frame_no': '802', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-07-02', 'last_update_dt': '2014-08-14', 'page_count': '5', 'purge_in': 'N'}, {'rf_id': '311870928', 'file_id': '14', 'cname': 'CHYRREA SEBREE', 'caddress_1': '974 CENTRE ROAD', 'caddress_2': 'CRP 721', 'caddress_3': 'WILMINGTON, DE 19805', 'caddress_4': None, 'reel_no': '31187', 'frame_no': '928', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2013-09-12', 'last_update_dt': '2014-03-13', 'page_count': '2', 'purge_in': 'N'}, {'rf_id': '337580186', 'file_id': '14', 'cname': 'CONTINENTAL AUTOMOTIVE SYSTEMS, INC. PAT', 'caddress_1': '21440 W LAKE COOK ROAD', 'caddress_2': 'FLOOR 7', 'caddress_3': 'DEER PARK, IL 60010', 'caddress_4': None, 'reel_no': '33758', 'frame_no': '186', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-09-17', 'last_update_dt': '2016-03-17', 'page_count': '3', 'purge_in': 'N'}, {'rf_id': '331590509', 'file_id': '14', 'cname': 'ROBERT L. BRANHAM', 'caddress_1': '1601 ELM STREET, SUITE 3000', 'caddress_2': 'GARDERE', 'caddress_3': 'DALLAS, TX 75201', 'caddress_4': None, 'reel_no': '33159', 'frame_no': '509', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-06-23', 'last_update_dt': '2015-12-03', 'page_count': '3', 'purge_in': 'N'}, {'rf_id': '320990424', 'file_id': '14', 'cname': 'CARINA FRAZER', 'caddress_1': '355 RIVER OAKS PARKWAY', 'caddress_2': 'IP DEPT', 'caddress_3': 'SAN JOSE, CA 95134', 'caddress_4': None, 'reel_no': '32099', 'frame_no': '424', 'convey_text': 'ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).', 'record_dt': '2014-01-30', 'last_update_dt': '2014-01-31', 'page_count': '3', 'purge_in': 'N'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.ASSIGNOR_2016
+Column name: rf_id Type: TEXT
+Column name: or_name Type: TEXT
+Column name: exec_dt Type: TEXT
+Column name: ack_dt Type: TEXT
+Sample rows:
+[{'rf_id': '242980306', 'or_name': 'BROOKS, RICHARD VALENTINE', 'exec_dt': '2010-04-16', 'ack_dt': None}, {'rf_id': '242980939', 'or_name': 'LE, QUI V., MR.', 'exec_dt': '2010-04-15', 'ack_dt': None}, {'rf_id': '242990248', 'or_name': 'D. COLLEN RESEARCH FOUNDATION VZW', 'exec_dt': '2007-09-11', 'ack_dt': None}, {'rf_id': '242990402', 'or_name': 'RIALES, BRENT', 'exec_dt': '2010-04-16', 'ack_dt': None}, {'rf_id': '242990919', 'or_name': 'LEE, HYOUNG-KI', 'exec_dt': '2010-04-09', 'ack_dt': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.DOCUMENTID
+Column name: lang Type: TEXT
+Column name: rf_id Type: TEXT
+Column name: grant_country Type: TEXT
+Column name: appno_date Type: TEXT
+Column name: grant_doc_num Type: TEXT
+Column name: pgpub_doc_num Type: TEXT
+Column name: title Type: TEXT
+Column name: pgpub_date Type: TEXT
+Column name: appno_doc_num Type: TEXT
+Column name: pgpub_country Type: TEXT
+Column name: appno_country Type: TEXT
+Column name: grant_date Type: TEXT
+Sample rows:
+[{'rf_id': '42510868', 'title': None, 'lang': None, 'appno_doc_num': '04862751', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3677049', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '42510868', 'title': None, 'lang': None, 'appno_doc_num': '05545682', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3944419', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '42660035', 'title': None, 'lang': None, 'appno_doc_num': '05078618', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3741777', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '42660035', 'title': None, 'lang': None, 'appno_doc_num': '04703671', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3553770', 'grant_date': None, 'grant_country': 'US'}, {'rf_id': '42660503', 'title': None, 'lang': None, 'appno_doc_num': '05190210', 'appno_date': None, 'appno_country': 'US', 'pgpub_doc_num': None, 'pgpub_date': None, 'pgpub_country': None, 'grant_doc_num': '3835897', 'grant_date': None, 'grant_country': 'US'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_ASSIGNMENT.MATCH_2016
+Column name: pgpub_doc_num Type: TEXT
+Column name: publication_number Type: TEXT
+Column name: grant_doc_num Type: TEXT
+Sample rows:
+[{'pgpub_doc_num': '20140007888', 'grant_doc_num': '', 'publication_number': 'US-2014007888-A1'}, {'pgpub_doc_num': '20140007891', 'grant_doc_num': '', 'publication_number': 'US-2014007891-A1'}, {'pgpub_doc_num': '20140007892', 'grant_doc_num': '', 'publication_number': 'US-2014007892-A1'}, {'pgpub_doc_num': '20140007898', 'grant_doc_num': '', 'publication_number': 'US-2014007898-A1'}, {'pgpub_doc_num': '20140007901', 'grant_doc_num': '', 'publication_number': 'US-2014007901-A1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CANCER.MATCH
+Column name: publication_number Type: TEXT
+Column name: Patent_or_Publication_ID Type: TEXT
+Sample rows:
+[{'Patent_or_Publication_ID': 'US 1151536 A', 'publication_number': 'US-1151536-A'}, {'Patent_or_Publication_ID': 'US 1500985 A', 'publication_number': 'US-1500985-A'}, {'Patent_or_Publication_ID': 'US 20010000149 A1', 'publication_number': 'US-2001000149-A1'}, {'Patent_or_Publication_ID': 'US 20010000150 A1', 'publication_number': 'US-2001000150-A1'}, {'Patent_or_Publication_ID': 'US 20010000171 A1', 'publication_number': 'US-2001000171-A1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_CANCER.PUBLICATIONS
+Column name: Other_and_Preclassification Type: TEXT
+Column name: Drugs_and_Chemistry Type: TEXT
+Column name: NIH_Federal_Grant_Number Type: TEXT
+Column name: FDA_Ingredient Type: TEXT
+Column name: Radiation_Measurement Type: TEXT
+Column name: TBD Type: TEXT
+Column name: Grant_or_Publication_Date Type: TEXT
+Column name: FDA_Application_Number Type: TEXT
+Column name: Application_Number Type: TEXT Description: Patent application number (DOCDB compatible), eg: 'US-87124404-A'. This may not always be set.
+Column name: DNA_RNA_or_Protein_Sequence Type: TEXT
+Column name: Patent_or_Publication_ID Type: TEXT
+Column name: Food_and_Nutrition Type: TEXT
+Column name: FDA_Applicant Type: TEXT
+Column name: FDA_Drug_Trade_Name Type: TEXT
+Column name: Patent_Title Type: TEXT
+Column name: USPC_Current_Cross_Reference Type: TEXT
+Column name: USPC_Current_Original Type: TEXT
+Column name: CPC_Inventive Type: TEXT
+Column name: Diagnostic_and_Surgical_Devices Type: TEXT
+Column name: Data_Science Type: TEXT
+Column name: Cells_and_Enzymes Type: TEXT
+Column name: IPC_Primary Type: TEXT
+Column name: Model_Systems_and_Animals Type: TEXT
+Column name: Family_ID Type: TEXT Description: Family ID (simple family). Grouping on family ID will return all publications associated with a simple patent family (all publications share the same priority claims).
+Column name: NIH_Grant_Recipient_Organization Type: TEXT
+Column name: CPC_Additional Type: TEXT
+Column name: FDA_Approval_Date Type: TEXT
+Column name: Filing_Date Type: TEXT Description: Is this text truncated?
+Column name: IPC_Secondary Type: TEXT
+Sample rows:
+[{'Family_ID': '35559420', 'Patent_or_Publication_ID': 'US 20060074105 A1', 'Application_Number': '11/228833', 'Filing_Date': '20050916', 'Grant_or_Publication_Date': '20060406', 'CPC_Inventive': 'C07D215/18; C07D215/233; C07D215/36; C07D215/40; C07D215/42; C07D215/44; C07D215/60; C07D239/94; C07D401/12', 'CPC_Additional': None, 'IPC_Primary': 'A61K31/4709', 'IPC_Secondary': 'C07D215/38; C07D401/02', 'USPC_Current_Original': '514/313', 'USPC_Current_Cross_Reference': '546/159', 'Patent_Title': 'Substituted quinoline and quinazoline inhibitors of quinone reductase 2', 'Drugs_and_Chemistry': '1', 'Diagnostic_and_Surgical_Devices': '0', 'Radiation_Measurement': '0', 'Data_Science': '0', 'Food_and_Nutrition': '0', 'Model_Systems_and_Animals': '0', 'Cells_and_Enzymes': '0', 'Other_and_Preclassification': '0', 'DNA_RNA_or_Protein_Sequence': '0', 'NIH_Federal_Grant_Number': None, 'NIH_Grant_Recipient_Organization': None, 'FDA_Application_Number': None, 'FDA_Drug_Trade_Name': None, 'FDA_Approval_Date': None, 'FDA_Applicant': None, 'FDA_Ingredient': None, 'TBD': None}, {'Family_ID': '26992976', 'Patent_or_Publication_ID': 'US 20080200484 A1', 'Application_Number': '11/925922', 'Filing_Date': '20071027', 'Grant_or_Publication_Date': '20080821', 'CPC_Inventive': 'A61K31/4709; A61K31/4745; A61K31/519; A61K31/522; A61K45/06; A61K31/4709; A61K31/4745; A61K31/519; A61K31/522', 'CPC_Additional': 'A61K2300/00; A61K2300/00; A61K2300/00; A61K2300/00', 'IPC_Primary': 'A61K31/4709', 'IPC_Secondary': 'A61K31/519; A61K31/522; A61P9/00', 'USPC_Current_Original': '514/263.31', 'USPC_Current_Cross_Reference': '514/262.1; 514/312', 'Patent_Title': 'Pharmaceutical Compositions Comprising A Multifunctional Phosphodiesterase Inhibitor and An Adenosine Uptake Inhibitor', 'Drugs_and_Chemistry': '1', 'Diagnostic_and_Surgical_Devices': '0', 'Radiation_Measurement': '0', 'Data_Science': '0', 'Food_and_Nutrition': '0', 'Model_Systems_and_Animals': '0', 'Cells_and_Enzymes': '0', 'Other_and_Preclassification': '0', 'DNA_RNA_or_Protein_Sequence': '1', 'NIH_Federal_Grant_Number': None, 'NIH_Grant_Recipient_Organization': None, 'FDA_Application_Number': None, 'FDA_Drug_Trade_Name': None, 'FDA_Approval_Date': None, 'FDA_Applicant': None, 'FDA_Ingredient': None, 'TBD': None}, {'Family_ID': '42340299', 'Patent_or_Publication_ID': 'US 20140378403 A1', 'Application_Number': '14/318176', 'Filing_Date': '20140627', 'Grant_or_Publication_Date': '20141225', 'CPC_Inventive': 'A61K31/47; A61K31/4725; A61K31/337; G01N33/5044; A61K31/7068; A61K31/704; A61K31/4995; A61K31/475; A61K31/4709', 'CPC_Additional': 'G01N2500/04', 'IPC_Primary': 'A61K31/4709', 'IPC_Secondary': 'A61K31/337; A61K31/475; A61K31/4995; A61K31/704; A61K31/7068; G01N33/50', 'USPC_Current_Original': '514/34', 'USPC_Current_Cross_Reference': '506/10; 514/250; 514/283; 514/314; 514/49', 'Patent_Title': 'Compounds For Reducing Drug Resistance And Uses Thereof', 'Drugs_and_Chemistry': '1', 'Diagnostic_and_Surgical_Devices': '1', 'Radiation_Measurement': '0', 'Data_Science': '0', 'Food_and_Nutrition': '0', 'Model_Systems_and_Animals': '0', 'Cells_and_Enzymes': '0', 'Other_and_Preclassification': '0', 'DNA_RNA_or_Protein_Sequence': '0', 'NIH_Federal_Grant_Number': None, 'NIH_Grant_Recipient_Organization': None, 'FDA_Application_Number': None, 'FDA_Drug_Trade_Name': None, 'FDA_Approval_Date': None, 'FDA_Applicant': None, 'FDA_Ingredient': None, 'TBD': None}, {'Family_ID': '42340299', 'Patent_or_Publication_ID': 'US 20120035126 A1', 'Application_Number': '13/144228', 'Filing_Date': '20100115', 'Grant_or_Publication_Date': '20120209', 'CPC_Inventive': 'A61K31/47; A61K31/4725; A61K31/337; G01N33/5044; A61K31/7068; A61K31/704; A61K31/4995; A61K31/475; A61K31/4709', 'CPC_Additional': 'G01N2500/04', 'IPC_Primary': 'A61K31/4709', 'IPC_Secondary': 'A61K31/4745; A61K31/4995; A61K31/704; A61K31/7068; A61P35/00; C40B30/06', 'USPC_Current_Original': '514/34', 'USPC_Current_Cross_Reference': '506/10; 514/250; 514/283; 514/314; 514/49', 'Patent_Title': 'Compounds For Reducing Drug Resistance And Uses Thereof', 'Drugs_and_Chemistry': '1', 'Diagnostic_and_Surgical_Devices': '1', 'Radiation_Measurement': '0', 'Data_Science': '0', 'Food_and_Nutrition': '0', 'Model_Systems_and_Animals': '0', 'Cells_and_Enzymes': '0', 'Other_and_Preclassification': '0', 'DNA_RNA_or_Protein_Sequence': '0', 'NIH_Federal_Grant_Number': None, 'NIH_Grant_Recipient_Organization': None, 'FDA_Application_Number': None, 'FDA_Drug_Trade_Name': None, 'FDA_Approval_Date': None, 'FDA_Applicant': None, 'FDA_Ingredient': None, 'TBD': None}, {'Family_ID': '35320170', 'Patent_or_Publication_ID': 'US 20060004041 A1', 'Application_Number': '11/120502', 'Filing_Date': '20050503', 'Grant_or_Publication_Date': '20060105', 'CPC_Inventive': 'A61K31/47; C07D217/02; C07D217/06; C07D217/08; C07D471/04; C07D401/10; C07D401/12; C07D409/12; C07D417/12; C07D401/06', 'CPC_Additional': None, 'IPC_Primary': 'A61K31/4709', 'IPC_Secondary': None, 'USPC_Current_Original': '514/309', 'USPC_Current_Cross_Reference': '514/310; 546/141; 546/146', 'Patent_Title': 'Compounds for treatment of neurodegenerative diseases', 'Drugs_and_Chemistry': '1', 'Diagnostic_and_Surgical_Devices': '0', 'Radiation_Measurement': '0', 'Data_Science': '0', 'Food_and_Nutrition': '0', 'Model_Systems_and_Animals': '0', 'Cells_and_Enzymes': '0', 'Other_and_Preclassification': '0', 'DNA_RNA_or_Protein_Sequence': '0', 'NIH_Federal_Grant_Number': None, 'NIH_Grant_Recipient_Organization': None, 'FDA_Application_Number': None, 'FDA_Drug_Trade_Name': None, 'FDA_Approval_Date': None, 'FDA_Applicant': None, 'FDA_Ingredient': None, 'TBD': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_OFFICE_ACTIONS.MATCH_APP
+Column name: application_number Type: TEXT
+Column name: app_id Type: TEXT
+Sample rows:
+[{'app_id': '13249599', 'application_number': None}, {'app_id': '12103971', 'application_number': None}, {'app_id': '12800497', 'application_number': None}, {'app_id': '12017888', 'application_number': None}, {'app_id': '13890934', 'application_number': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_OFFICE_ACTIONS.OFFICE_ACTIONS
+Column name: rejection_dp Type: TEXT
+Column name: closing_missing Type: TEXT
+Column name: rejection_103 Type: TEXT
+Column name: fp_missing Type: TEXT
+Column name: allowed_claims Type: TEXT
+Column name: rejection_112 Type: TEXT
+Column name: app_id Type: TEXT
+Column name: cite103_eq1 Type: TEXT
+Column name: header_missing Type: TEXT
+Column name: cite103_max Type: TEXT
+Column name: art_unit Type: TEXT
+Column name: rejection_fp_mismatch Type: TEXT
+Column name: uspc_class Type: TEXT
+Column name: rejection_101 Type: TEXT
+Column name: cite103_gt3 Type: TEXT
+Column name: uspc_subclass Type: TEXT
+Column name: ifw_number Type: TEXT
+Column name: signature_type Type: TEXT
+Column name: rejection_102 Type: TEXT
+Column name: cite102_gt1 Type: TEXT
+Column name: objection Type: TEXT
+Column name: mail_dt Type: TEXT
+Column name: document_cd Type: TEXT
+Sample rows:
+[{'app_id': '13759138', 'ifw_number': 'HJZTZNLTPXXIFW4', 'document_cd': 'CTFR', 'mail_dt': '2013-08-05', 'art_unit': '1612', 'uspc_class': '424', 'uspc_subclass': '400000', 'header_missing': '0', 'fp_missing': '1', 'rejection_fp_mismatch': '0', 'closing_missing': '0', 'rejection_101': '0', 'rejection_102': '1', 'rejection_103': '0', 'rejection_112': '1', 'rejection_dp': '0', 'objection': '0', 'allowed_claims': '0', 'cite102_gt1': '1', 'cite103_gt3': '0', 'cite103_eq1': '0', 'cite103_max': '0', 'signature_type': '1'}, {'app_id': '13375148', 'ifw_number': 'HPE42TOCPXXIFW4', 'document_cd': 'CTNF', 'mail_dt': '2013-12-23', 'art_unit': '1612', 'uspc_class': '424', 'uspc_subclass': '049000', 'header_missing': '1', 'fp_missing': '1', 'rejection_fp_mismatch': '0', 'closing_missing': '0', 'rejection_101': '0', 'rejection_102': '1', 'rejection_103': '0', 'rejection_112': '1', 'rejection_dp': '0', 'objection': '0', 'allowed_claims': '0', 'cite102_gt1': '0', 'cite103_gt3': '0', 'cite103_eq1': '0', 'cite103_max': '0', 'signature_type': '0'}, {'app_id': '12598395', 'ifw_number': 'H03V6DB6PXXIFW4', 'document_cd': 'CTNF', 'mail_dt': '2012-03-26', 'art_unit': '1615', 'uspc_class': '424', 'uspc_subclass': '457000', 'header_missing': '0', 'fp_missing': '0', 'rejection_fp_mismatch': '0', 'closing_missing': '0', 'rejection_101': '0', 'rejection_102': '1', 'rejection_103': '0', 'rejection_112': '1', 'rejection_dp': '1', 'objection': '0', 'allowed_claims': '0', 'cite102_gt1': '1', 'cite103_gt3': '0', 'cite103_eq1': '0', 'cite103_max': '0', 'signature_type': '0'}, {'app_id': '12491560', 'ifw_number': 'H7LZTTS4PXXIFW4', 'document_cd': 'CTFR', 'mail_dt': '2012-09-27', 'art_unit': '1617', 'uspc_class': '424', 'uspc_subclass': '070280', 'header_missing': '1', 'fp_missing': '1', 'rejection_fp_mismatch': '0', 'closing_missing': '0', 'rejection_101': '0', 'rejection_102': '1', 'rejection_103': '0', 'rejection_112': '0', 'rejection_dp': '1', 'objection': '0', 'allowed_claims': '0', 'cite102_gt1': '0', 'cite103_gt3': '0', 'cite103_eq1': '0', 'cite103_max': '0', 'signature_type': '2'}, {'app_id': '14215930', 'ifw_number': 'IQLCOQDCRXEAPX2', 'document_cd': 'CTNF', 'mail_dt': '2016-07-15', 'art_unit': '1618', 'uspc_class': '424', 'uspc_subclass': '009600', 'header_missing': '1', 'fp_missing': '0', 'rejection_fp_mismatch': '0', 'closing_missing': '0', 'rejection_101': '0', 'rejection_102': '0', 'rejection_103': '0', 'rejection_112': '1', 'rejection_dp': '0', 'objection': '1', 'allowed_claims': '0', 'cite102_gt1': '0', 'cite103_gt3': '0', 'cite103_eq1': '0', 'cite103_max': '0', 'signature_type': '1'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.PATENTS.CPC_DEFINITION
+Column name: status Type: TEXT
+Column name: precedenceLimitingReferences Type: VARIANT
+Column name: rules Type: VARIANT
+Column name: childGroups Type: VARIANT
+Column name: scopeLimitingReferences Type: VARIANT
+Column name: level Type: FLOAT
+Column name: titlePart Type: VARIANT
+Column name: definition Type: VARIANT
+Column name: residualReferences Type: VARIANT
+Column name: breakdownCode Type: BOOLEAN
+Column name: limitingReferences Type: VARIANT
+Column name: glossary Type: VARIANT
+Column name: applicationReferences Type: VARIANT
+Column name: notAllocatable Type: BOOLEAN
+Column name: dateRevised Type: FLOAT
+Column name: titleFull Type: TEXT
+Column name: informativeReferences Type: VARIANT
+Column name: symbol Type: TEXT
+Column name: synonyms Type: VARIANT
+Column name: children Type: VARIANT
+Column name: parents Type: VARIANT
+Column name: ipcConcordant Type: TEXT
+Sample rows:
+[{'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2227/10",\n  "A01K2227/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2227/108', 'synonyms': '[]', 'titleFull': 'Swine', 'titlePart': '[\n  "Swine"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2227/10",\n  "A01K2227/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2227/105', 'synonyms': '[]', 'titleFull': 'Murine', 'titlePart': '[\n  "Murine"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2227/70",\n  "A01K2227/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2227/706', 'synonyms': '[]', 'titleFull': 'Insects, e.g. Drosophila melanogaster, medfly', 'titlePart': '[\n  "Insects, e.g. Drosophila melanogaster, medfly"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2267/03",\n  "A01K2267/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2267/0393', 'synonyms': '[]', 'titleFull': 'Animal model comprising a reporter system for screening tests', 'titlePart': '[\n  "Animal model comprising a reporter system for screening tests"\n]'}, {'applicationReferences': '[]', 'breakdownCode': True, 'childGroups': '[]', 'children': '[]', 'dateRevised': 20130101.0, 'definition': '[]', 'glossary': '[]', 'informativeReferences': '[]', 'ipcConcordant': 'CPCONLY', 'level': 9.0, 'limitingReferences': '[]', 'notAllocatable': False, 'parents': '[\n  "A01K2267/03",\n  "A01K2267/00",\n  "A01K",\n  "A01",\n  "A"\n]', 'precedenceLimitingReferences': '[]', 'residualReferences': '[]', 'rules': '[]', 'scopeLimitingReferences': '[]', 'status': 'published', 'symbol': 'A01K2267/0331', 'synonyms': '[]', 'titleFull': 'Animal model for proliferative diseases', 'titlePart': '[\n  "Animal model for proliferative diseases"\n]'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.PATENTS.PUBLICATIONS
+Column name: examiner Type: VARIANT Description: Is this text truncated?
+Column name: fterm Type: VARIANT Description: For US publications only, the description in HTML, limited to the first 9 megabytes
+Column name: application_number_formatted Type: TEXT Description: Application number, formatted to the patent office format where possible.
+Column name: application_number Type: TEXT Description: Patent application number (DOCDB compatible), eg: 'US-87124404-A'. This may not always be set.
+Column name: grant_date Type: NUMBER Description: For US publications only, the claims in plain text
+Column name: cpc Type: VARIANT Description: Two-letter language code for this text
+Column name: locarno Type: VARIANT Description: Localized text
+Column name: description_localized_html Type: VARIANT Description: Localized text
+Column name: publication_date Type: NUMBER Description: Two-letter language code for this text
+Column name: kind_code Type: TEXT Description: Kind code, indicating application, grant, search report, correction, etc. These are different for each country.
+Column name: spif_publication_number Type: TEXT Description: SPIF standard (spif.group) publication number, after 2000
+Column name: ipc Type: VARIANT Description: Localized text
+Column name: pct_number Type: TEXT Description: PCT number for this application if it was part of a PCT filing, eg: 'PCT/EP2008/062623'.
+Column name: filing_date Type: NUMBER Description: Is this text truncated?
+Column name: entity_status Type: TEXT Description: The filing date.
+Column name: abstract_localized Type: VARIANT Description: Localized text
+Column name: description_localized Type: VARIANT Description: The publication abstracts in different languages
+Column name: assignee Type: VARIANT Description: Localized text
+Column name: citation Type: VARIANT Description: Two-letter language code for this text
+Column name: fi Type: VARIANT Description: Is this text truncated?
+Column name: inventor_harmonized Type: VARIANT Description: For US publications only, the claims in HTML
+Column name: claims_localized_html Type: VARIANT Description: Is this text truncated?
+Column name: inventor Type: VARIANT Description: Is this text truncated?
+Column name: claims_localized Type: VARIANT Description: Two-letter language code for this text
+Column name: application_kind Type: TEXT Description: High-level kind of the application: A=patent; U=utility; P=provision; W= PCT; F=design; T=translation.
+Column name: priority_date Type: NUMBER Description: Localized text
+Column name: title_localized Type: VARIANT Description: The publication titles in different languages
+Column name: assignee_harmonized Type: VARIANT Description: Two-letter language code for this text
+Column name: priority_claim Type: VARIANT Description: Two-letter language code for this text
+Column name: art_unit Type: TEXT Description: The grant date, or 0 if not granted.
+Column name: child Type: VARIANT Description: The publication date.
+Column name: spif_application_number Type: TEXT Description: SPIF standard (spif.group) application number, after 2000
+Column name: uspc Type: VARIANT Description: For US publications only, the description in plain text, limited to the first 9 megabytes
+Column name: family_id Type: TEXT Description: Family ID (simple family). Grouping on family ID will return all publications associated with a simple patent family (all publications share the same priority claims).
+Column name: parent Type: VARIANT Description: Is this text truncated?
+Column name: publication_number Type: TEXT Description: Patent publication number (DOCDB compatible), eg: 'US-7650331-B1'
+Column name: country_code Type: TEXT Description: Country code, eg: 'US', 'EP', etc
+Sample rows:
+[{'publication_number': 'AT-E152950-T1', 'application_number': 'AT-96104644-T', 'country_code': 'AT', 'kind_code': 'T1', 'application_kind': 'T', 'application_number_formatted': 'AT96104644T', 'pct_number': '', 'family_id': '7758635', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Einrichtung zum absaugen von mittels eines hohlfräswerkzeuges abgetragener späne",\n    "truncated": false\n  }\n]', 'abstract_localized': '[\n  {\n    "language": "en",\n    "text": "The milling tool (4) has a hollow working head into which are drawn the chippings (20) and dust, preferably from elastic material such as plastic or wood. The suction duct is a tube (2) fixed rigidly wrt. the tool and passing through the drive head (1) of the machine. This enables the suction hose (15) to be fitted with a minimum of complexity eg. no rotating seals required. An alternate solution has the driving shaft inside the fixed duct to provide extraction over the working area of the tool. In this design the extract hose is attached to a side arm at the upper end of the duct near the machine.",\n    "truncated": false\n  }\n]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 19970515, 'filing_date': 19960323, 'grant_date': 19970515, 'priority_date': 19950403, 'priority_claim': '[\n  {\n    "application_number": "DE-19512401-A",\n    "category": "",\n    "filing_date": 19950403,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "BORNEMANN, HERMANN"\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "DE",\n    "name": "BORNEMANN HERMANN"\n  }\n]', 'assignee': '[\n  "Bornemann Werkzeugtechnik Gmbh"\n]', 'assignee_harmonized': '[\n  {\n    "country_code": "DE",\n    "name": "BORNEMANN WERKZEUGTECHNIK GMBH"\n  }\n]', 'examiner': '[]', 'uspc': '[]', 'ipc': '[\n  {\n    "code": "B08B15/04",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B23Q11/00",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'cpc': '[\n  {\n    "code": "B08B15/04",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B23Q11/0046",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'fi': '[]', 'fterm': '[]', 'locarno': '[]', 'citation': '[]', 'parent': '[]', 'child': '[]', 'entity_status': '', 'art_unit': ''}, {'publication_number': 'AT-E208695-T1', 'application_number': 'AT-96119677-T', 'country_code': 'AT', 'kind_code': 'T1', 'application_kind': 'T', 'application_number_formatted': 'AT96119677T', 'pct_number': '', 'family_id': '7781268', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Verfahren zur trocknung und konditionierung von expandierbaren styrolpolymerisaten und vorrichtung zur durchfürung des verfahrens",\n    "truncated": false\n  }\n]', 'abstract_localized': '[\n  {\n    "language": "en",\n    "text": "The two-stage process is for drying and conditioning expandable styrene polymers (EPS) obtained by suspension polymerisation in presence of blowing agent, followed by separation on a centrifuge to give EPS with a residual moisture content of ca. 2% and an average particle diameter of 0.1-3.0 mm. The process comprises : (a) passing the EPS (1) through a drier (2) with a first gas stream (3) with a temperature of 20-40 degrees C, a gas/EPS ratio of 1.3-1.9 kg/kg and a residence time of 0.05-0.2 minutes then separating the EPS from the gas, and (b) contacting the EPS in a second drier (7) with a second gas stream (8) at 20-40 degrees C, with a residence time of 240-480 minutes from product inlet to outlet and a gas/EPS ratio of 0.15-0.6 kg/kg, and with the gas flow in the same and/or opposite direction to the product flow, the gas being divided into different streams (9), fed into the EPS at different levels one above the other and re-dissipitated between these levels. Also claimed is an apparatus for t his process.",\n    "truncated": false\n  }\n]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 20011115, 'filing_date': 19961209, 'grant_date': 20011115, 'priority_date': 19951227, 'priority_claim': '[\n  {\n    "application_number": "DE-19548515-A",\n    "category": "",\n    "filing_date": 19951227,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "HAMANN, BERND, DR.",\n  "BAGERITZ, HANS",\n  "KLODT, ROLF-DIETER, DR.",\n  "BOGER, JUERGEN",\n  "WINZHEIMER, BODO",\n  "LEHMANN, REINHARD"\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "DE",\n    "name": "HAMANN BERND DR"\n  },\n  {\n    "country_code": "DE",\n    "name": "BAGERITZ HANS"\n  },\n  {\n    "country_code": "DE",\n    "name": "KLODT ROLF-DIETER DR"\n  },\n  {\n    "country_code": "DE",\n    "name": "BOGER JUERGEN"\n  },\n  {\n    "country_code": "DE",\n    "name": "WINZHEIMER BODO"\n  },\n  {\n    "country_code": "DE",\n    "name": "LEHMANN REINHARD"\n  }\n]', 'assignee': '[\n  "Buna Sow Leuna Olefinverb Gmbh"\n]', 'assignee_harmonized': '[\n  {\n    "country_code": "DE",\n    "name": "BUNA SOW LEUNA OLEFINVERB GMBH"\n  }\n]', 'examiner': '[]', 'uspc': '[]', 'ipc': '[\n  {\n    "code": "B29B13/06",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C08J9/22",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "C08L25/04",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "F26B17/10",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "F26B17/14",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'cpc': '[\n  {\n    "code": "C08J9/22",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B29B13/065",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B29K2025/00",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "C08J2325/04",\n    "first": false,\n    "inventive": false,\n    "tree": []\n  },\n  {\n    "code": "F26B17/101",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "F26B17/1416",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'fi': '[]', 'fterm': '[]', 'locarno': '[]', 'citation': '[]', 'parent': '[]', 'child': '[]', 'entity_status': '', 'art_unit': ''}, {'publication_number': 'AT-E217560-T1', 'application_number': 'AT-97903856-T', 'country_code': 'AT', 'kind_code': 'T1', 'application_kind': 'T', 'application_number_formatted': 'AT97903856T', 'pct_number': '', 'family_id': '24487533', 'spif_publication_number': '', 'spif_application_number': '', 'title_localized': '[\n  {\n    "language": "de",\n    "text": "Vorrichtung und verfahren zum schärfen eines längliches rotierendes werkzeuges",\n    "truncated": false\n  }\n]', 'abstract_localized': '[\n  {\n    "language": "en",\n    "text": "A method of, and apparatus for, treating an elongate rotary tool that presents a sharp cutting edge are described. The method includes the steps of emitting under pressure from a nozzle an abrasive fluid stream comprising an abrasive grit entrained in a fluid; and impinging the abrasive fluid stream against the sharp cutting edge of the elongate rotary tool for a preselected time so as to transform the sharp cutting edge into a relatively uniformly honed edge. The apparatus includes a rotatable fixture that releasably holds the elongate rotary tool. A nozzle that emits under pressure an abrasive steam. The nozzle and the elongate rotary tool are relatively moveable so that the abrasive stream impinges the entire length of the sharp cutting edge.",\n    "truncated": false\n  }\n]', 'claims_localized': '[]', 'claims_localized_html': '[]', 'description_localized': '[]', 'description_localized_html': '[]', 'publication_date': 20020615, 'filing_date': 19970115, 'grant_date': 20020615, 'priority_date': 19960325, 'priority_claim': '[\n  {\n    "application_number": "US-62082096-A",\n    "category": "",\n    "filing_date": 19960325,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  },\n  {\n    "application_number": "US-9700844-W",\n    "category": "",\n    "filing_date": 19970115,\n    "npl_text": "",\n    "publication_number": "",\n    "type": ""\n  }\n]', 'inventor': '[\n  "SHAFFER, WILLIAM, R."\n]', 'inventor_harmonized': '[\n  {\n    "country_code": "US",\n    "name": "SHAFFER WILLIAM R"\n  }\n]', 'assignee': '[\n  "Kennametal Inc"\n]', 'assignee_harmonized': '[\n  {\n    "country_code": "US",\n    "name": "KENNAMETAL INC"\n  }\n]', 'examiner': '[]', 'uspc': '[]', 'ipc': '[\n  {\n    "code": "B24B1/00",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24B3/24",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24C1/02",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24C3/22",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  }\n]', 'cpc': '[\n  {\n    "code": "B24C11/005",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24B3/24",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24C11/005",\n    "first": true,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24B1/00",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24B3/24",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24C1/02",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  },\n  {\n    "code": "B24C3/22",\n    "first": false,\n    "inventive": true,\n    "tree": []\n  
+--------------------------------------------------
+Table full name: PATENTS_USPTO.PATENTS.DISCLOSURES_13
+Column name: serial_cleaned Type: TEXT
+Column name: sso Type: TEXT
+Column name: disclosure_event Type: TEXT
+Column name: reciprocity Type: TEXT
+Column name: patent_owner_harmonized Type: TEXT
+Column name: family_id Type: TEXT
+Column name: record_id Type: TEXT
+Column name: blanket_scope Type: TEXT
+Column name: copyright Type: TEXT
+Column name: standard Type: TEXT
+Column name: licensing_commitment Type: TEXT
+Column name: committee_project Type: TEXT
+Column name: sc_name Type: TEXT
+Column name: blanket_type Type: TEXT
+Column name: pub_cleaned Type: TEXT
+Column name: third_party Type: TEXT
+Column name: wg_name Type: TEXT
+Column name: patent_owner_unharmonized Type: TEXT
+Column name: date Type: NUMBER
+Column name: tc_name Type: TEXT
+Sample rows:
+[{'family_id': '22549751', 'record_id': 'REC00002', 'disclosure_event': 'DE0001', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19751124, 'standard': 'X3.55;X3.56', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3692255'}, {'family_id': '22549751', 'record_id': 'REC00005', 'disclosure_event': 'DE0003', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19890711, 'standard': 'X3.55;X3.56;X3.72;X3.116;X3.127;X3.136', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'Specific Terms', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3692255'}, {'family_id': '22549751', 'record_id': 'REC00008', 'disclosure_event': 'DE0004', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19890906, 'standard': '', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '2', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3692255'}, {'family_id': '23170520', 'record_id': 'REC00010', 'disclosure_event': 'DE0004', 'sso': 'ANSI', 'patent_owner_harmonized': '3M', 'patent_owner_unharmonized': '3M', 'date': 19890906, 'standard': 'X3.250 INCITS 250;NCITS', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '2', 'blanket_scope': 'X3.250 INCITS 250;NCITS', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US3861619'}, {'family_id': '22555559', 'record_id': 'REC00017', 'disclosure_event': 'DE0009', 'sso': 'ANSI', 'patent_owner_harmonized': 'Addison Fischer', 'patent_owner_unharmonized': 'Addison Fischer', 'date': 19960930, 'standard': 'X9.45', 'committee_project': '', 'tc_name': '', 'sc_name': '', 'wg_name': '', 'licensing_commitment': 'FRAND', 'copyright': '', 'blanket_type': '0', 'blanket_scope': '', 'third_party': '0', 'reciprocity': '0', 'serial_cleaned': '', 'pub_cleaned': 'US4868877'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_PTAB.TRIALS
+Column name: PatentOwnerName Type: TEXT
+Column name: FilingDate Type: TEXT
+Column name: LastModifiedDatetime Type: TEXT
+Column name: publication_number Type: TEXT
+Column name: InventorName Type: TEXT
+Column name: ApplicationNumber Type: TEXT
+Column name: TrialNumber Type: TEXT
+Column name: AccordedFilingDate Type: TEXT
+Column name: ProsecutionStatus Type: TEXT
+Column name: PatentNumber Type: TEXT
+Column name: Documents Type: VARIANT
+Column name: PetitionerPartyName Type: TEXT
+Column name: InstitutionDecisionDate Type: TEXT
+Sample rows:
+[]
+
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_PTAB.MATCH_201710
+Column name: application_number Type: TEXT
+Column name: ApplicationNumber Type: TEXT
+Sample rows:
+[{'ApplicationNumber': '07205419', 'application_number': 'US-20541988-A'}, {'ApplicationNumber': '07586391', 'application_number': 'US-58639190-A'}, {'ApplicationNumber': '07825488', 'application_number': 'US-82548892-A'}, {'ApplicationNumber': '07872674', 'application_number': 'US-87267492-A'}, {'ApplicationNumber': '07879662', 'application_number': 'US-87966292-A'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_PTAB.TRIALS_201710
+Column name: InventorName Type: TEXT
+Column name: ProsecutionStatus Type: TEXT
+Column name: Documents Type: VARIANT
+Column name: InstitutionDecisionDate Type: TEXT
+Column name: AccordedFilingDate Type: TEXT
+Column name: LastModifiedDatetime Type: TEXT
+Column name: TrialNumber Type: TEXT
+Column name: PetitionerPartyName Type: TEXT
+Column name: PatentNumber Type: TEXT
+Column name: PatentOwnerName Type: TEXT
+Column name: FilingDate Type: TEXT
+Column name: ApplicationNumber Type: TEXT
+Sample rows:
+[{'InventorName': 'Hongbing Gan', 'PatentOwnerName': 'BANDSPEED, INC.', 'LastModifiedDatetime': '2016-07-10T18:50:38', 'InstitutionDecisionDate': '', 'ProsecutionStatus': 'Filing Date Accorded', 'AccordedFilingDate': '2016-02-12', 'PatentNumber': '8873500', 'PetitionerPartyName': 'Qualcomm Incorporated', 'TrialNumber': 'IPR2016-00623', 'ApplicationNumber': '14034206', 'FilingDate': '2016-02-12', 'Documents': '[\n  {\n    "DocumentNumber": "1013",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224568,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 13320747,\n    "Title": "Exhibit 1013 Specification of the Bluetooth System",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1010",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224569,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 3392686,\n    "Title": "Exhibit 1010 US Provisional Application No. 60/264594",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1001",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224570,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 10331216,\n    "Title": "Exhibit 1001 US 8,873,500",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1005",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224571,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 1184191,\n    "Title": "Exhibit 1005 Decision Instituting IPR2015-00316",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1012",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224572,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 4253382,\n    "Title": "Exhibit 1012 US 6,909,737",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "4",\n    "FilingDatetime": "2016-02-26T12:11:04",\n    "FilingParty": "potential_patent_owner",\n    "Id": 224573,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 299509,\n    "Title": "Power of Attorney",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "power of attorney"\n  },\n  {\n    "DocumentNumber": "1002",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224574,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 2079836,\n    "Title": "Exhibit 1002 Declaration of Dr. Zhi Ding",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1014",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224575,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 2506927,\n    "Title": "Exhibit 1014 Zander article",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224576,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 506623,\n    "Title": "IPR Petition for US 8,873,500",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "petition"\n  },\n  {\n    "DocumentNumber": "1006",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224577,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 1129244,\n    "Title": "Exhibit 1006 Decision Instituting IPR2015-00531",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "3",\n    "FilingDatetime": "2016-02-25T10:22:50",\n    "FilingParty": "board",\n    "Id": 224578,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 77478,\n    "Title": "Notice of Filing Date Accorded to Petition",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "notice of filing date accorded to petition"\n  },\n  {\n    "DocumentNumber": "1007",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224579,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 25175997,\n    "Title": "Exhibit 1007 Non-final Office Action mailed 01.12.12 for Reexam No. 95/000648",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1004",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224580,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 1195684,\n    "Title": "Exhibit 1004 Decision Instituting IPR2015-00315",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "5",\n    "FilingDatetime": "2016-02-26T12:11:04",\n    "FilingParty": "potential_patent_owner",\n    "Id": 224581,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 44514,\n    "Title": "Related Matters",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "notice"\n  },\n  {\n    "DocumentNumber": "1009",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224582,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 3844883,\n    "Title": "Exhibit 1009 US 6,760,319",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1011",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224583,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 6972921,\n    "Title": "Exhibit 1011 US 7,280,580",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1003",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224584,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 1264342,\n    "Title": "Exhibit 1003 Decision Instituting IPR2015-00314",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "1008",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224585,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 25445185,\n    "Title": "Exhibit 1008 Housekeeping Amendment filed 02.11.13 in Reexam No. 95/000648",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "2",\n    "FilingDatetime": "2016-02-12T20:24:53",\n    "FilingParty": "petitioner",\n    "Id": 224586,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 54717,\n    "Title": "Power of Attorney",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "power of attorney"\n  },\n  {\n    "DocumentNumber": "6",\n    "FilingDatetime": "2016-08-24T15:23:53",\n    "FilingParty": "board",\n    "Id": 434765,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 366287,\n    "Title": "Trial Instituted Document",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "Institution Decision"\n  },\n  {\n    "DocumentNumber": "7",\n    "FilingDatetime": "2016-08-24T15:36:30",\n    "FilingParty": "board",\n    "Id": 434766,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 25591,\n    "Title": "Order - Consolidation of Proceedings",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "Order"\n  },\n  {\n    "DocumentNumber": "8",\n    "FilingDatetime": "2017-08-23T16:59:17",\n    "FilingParty": "board",\n    "Id": 737236,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 554848,\n    "Title": "COPY ONLY of Final Written Decision Entered in IPR2016-00620 (IPR2016-00623 consolidated into IPR2016-00620 on 8/24/16)",\n    "TrialNumber": "IPR2016-00623",\n    "Type": "Final Decision"\n  }\n]'}, {'InventorName': 'Dennis Benjamin', 'PatentOwnerName': 'A PTY, Ltd.', 'LastModifiedDatetime': '2016-07-10T18:50:33', 'InstitutionDecisionDate': '', 'ProsecutionStatus': 'Filing Date Accorded', 'AccordedFilingDate': '2016-02-23', 'PatentNumber': '7010572', 'PetitionerPartyName': 'RPX Corporation', 'TrialNumber': 'IPR2016-00644', 'ApplicationNumber': '09486648', 'FilingDate': '2016-02-23', 'Documents': '[\n  {\n    "DocumentNumber": "1019",\n    "FilingDatetime": "2016-02-23T21:08",\n    "FilingParty": "petitioner",\n    "Id": 225280,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 435760,\n    "Title": "Ex. 1019 - N. Borenstein and  N. Freed RFC 1341 (1992)",\n    "TrialNumber": "IPR2016-00644",\n    "Type": "exhibit"\n  },\n  {\n    "DocumentNumber": "4",\n    "FilingDatetime": "2016-03-01T13:09:06",\n    "FilingParty": "petitioner",\n    "Id": 225281,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 47023,\n    "Title": "Revised Certificate of Service",\n    "TrialNumber": "IPR2016-00644",\n    "Type": "notice"\n  },\n  {\n    "DocumentNumber": "6",\n    "FilingDatetime": "2016-03-02T08:50:34",\n    "FilingParty": "board",\n    "Id": 225282,\n    "LastModifiedDatedime": "",\n    "MediaType": "application/pdf",\n    "SizeInBytes": 77023,\n    "Title": "Notice of Filing Date Accorded to Petition",\n    "TrialNumber": "IPR2016-00644",\n    "Type": "notice of filing date accorded to petition"\n  },\n  {\n    "DocumentNumber": "1012",\n    "FilingDatetime": "2016-02-23T21:08",\n    "FilingParty": "petitioner",\n    "Id": 2252
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.CASES
+Column name: date_closed Type: TEXT
+Column name: jurisdictional_basis Type: TEXT
+Column name: case_number Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: pacer_id Type: TEXT
+Column name: referred_to Type: TEXT
+Column name: date_filed Type: TEXT
+Column name: court_name Type: TEXT
+Column name: assigned_to Type: TEXT
+Column name: related_case Type: TEXT
+Column name: demand Type: TEXT
+Column name: case_cause Type: TEXT
+Column name: lead_case Type: TEXT
+Column name: settlement Type: TEXT
+Column name: jury_demand Type: TEXT
+Column name: case_name Type: TEXT
+Column name: date_last_filed Type: TEXT
+Sample rows:
+[{'case_row_id': '70943', 'case_number': '7:94-cv-00063-AAM', 'pacer_id': None, 'case_name': 'Whiteman Industries v. Stone Construction, et al', 'court_name': 'U.S. District Court (7)', 'assigned_to': 'Senior Judge Alan A. McDonald', 'referred_to': None, 'case_cause': '28:1338 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': None, 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '57008', 'case_number': '3:13-cv-00176-MMD-WGC', 'pacer_id': None, 'case_name': 'Digcom, Inc, vs Casio Computer, et al', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge William G. Cobb', 'case_cause': '15:1126 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Plaintiff', 'jury_demand': None, 'lead_case': None, 'related_case': '3:13-cv-00177-RCJ-WGC', 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '56478', 'case_number': '3:12-cv-00652-MMD-WGC', 'pacer_id': None, 'case_name': 'Avery et al v. Barsky', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge William G. Cobb', 'case_cause': '15:1126 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Plaintiff', 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '57052', 'case_number': '3:13-cv-00352-MMD-VPC', 'pacer_id': None, 'case_name': 'Trivitis, Inc. v. Primus Pharmaceuticals, Inc.', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge Valerie P. Cooke', 'case_cause': '28:1338 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Plaintiff', 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '58295', 'case_number': '3:15-cv-00085-MMD-VPC', 'pacer_id': None, 'case_name': 'Bayer Healthcare, LLC, et al vs SHP Chemical, Inc.', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge Valerie P. Cooke', 'case_cause': '35:271 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Plaintiff', 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.PACER_CASES
+Column name: date_closed Type: TEXT
+Column name: court_name Type: TEXT
+Column name: court_code Type: TEXT
+Column name: date_filed Type: TEXT
+Column name: pacer_id Type: TEXT
+Column name: case_number Type: TEXT
+Column name: case_name Type: TEXT
+Sample rows:
+[{'case_name': 'Cirone v. Sinclair & Rush', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '05/14/2002', 'case_number': '2:2001-cv-01857', 'pacer_id': '13699', 'date_filed': '2001-09-28'}, {'case_name': "Palestrant, et al v. O'Brien, et al", 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '12/11/2002', 'case_number': '2:2002-cv-01970', 'pacer_id': '23753', 'date_filed': '2002-10-07'}, {'case_name': 'Crafco Inc v. Sealmaster Ind Inc', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '03/02/2001', 'case_number': '2:2000-cv-01538', 'pacer_id': '3939', 'date_filed': '2000-08-10'}, {'case_name': 'Progressive Elec Inc v. Independent Tech Inc', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '04/22/1998', 'case_number': '2:1997-cv-02016', 'pacer_id': '90356', 'date_filed': '1997-09-29'}, {'case_name': 'Lemelson Medical Ed v. Silicon Storage Tech', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '11/19/1998', 'case_number': '2:1998-cv-01299', 'pacer_id': '96523', 'date_filed': '1998-07-20'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.ATTORNEYS_2015
+Column name: name Type: TEXT
+Column name: position Type: TEXT
+Column name: party_type Type: TEXT
+Column name: attorney_row_count Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: party_row_count Type: TEXT
+Column name: contactinfo Type: TEXT
+Column name: case_number Type: TEXT
+Sample rows:
+[{'case_row_id': '171', 'case_number': '0:96-cv-06366-WDF', 'party_row_count': '833', 'party_type': 'ThirdParty Plaintiff ', 'attorney_row_count': '1157', 'name': 'Thomas Holland Loffredo', 'contactinfo': '(See above for address)', 'position': 'TERMINATED: 09/30/1997; LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '3284', 'case_number': '1:91-cv-02222-KMO', 'party_row_count': '14519', 'party_type': 'Counter-Claimant ', 'attorney_row_count': '35285', 'name': 'David G. Hill', 'contactinfo': '(See above for address)', 'position': 'TERMINATED: 03/02/1992; LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '3865', 'case_number': '1:92-cv-09264-MGC-MHD', 'party_row_count': '17106', 'party_type': 'ThirdParty Defendant ', 'attorney_row_count': '40772', 'name': 'William A. Alper', 'contactinfo': 'Hopgood, Calimafde, Kalil, Blaustein & Judlowe; 60 East 42nd Street; New York, NY 10165; (212) 986-2480', 'position': 'TERMINATED: 04/29/1994; LEAD ATTORNEY'}, {'case_row_id': '6081', 'case_number': '1:97-cv-00144-JPB', 'party_row_count': '27572', 'party_type': 'ThirdParty Plaintiff ', 'attorney_row_count': '64501', 'name': 'Kurt M. Rylander', 'contactinfo': '(See above for address)', 'position': 'TERMINATED: 05/06/2004; LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '6332', 'case_number': '1:97-cv-01185', 'party_row_count': '28917', 'party_type': 'Counter-Defendant ', 'attorney_row_count': '67528', 'name': 'MICHAEL E. RAY', 'contactinfo': '(See above for address)', 'position': 'TERMINATED: 01/27/1998; LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.ATTORNEYS
+Column name: party_type Type: TEXT
+Column name: contactinfo Type: TEXT
+Column name: case_number Type: TEXT
+Column name: name Type: TEXT
+Column name: party_row_count Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: attorney_row_count Type: TEXT
+Column name: position Type: TEXT
+Sample rows:
+[{'case_row_id': '8895', 'case_number': '1:01-cv-00100', 'party_row_count': '41731', 'party_type': 'Defendant', 'attorney_row_count': '98169', 'name': 'Frederick L. Cottrell , III', 'contactinfo': 'Richards, Layton & Finger, PA; One Rodney Square; 920 N. King Street; Wilmington, DE 19801; (302) 658-6541; Email: cottrell@rlf.com', 'position': 'LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '9024', 'case_number': '1:01-cv-00401', 'party_row_count': '42563', 'party_type': 'Defendant', 'attorney_row_count': '99682', 'name': 'Robert J. Katzenstein', 'contactinfo': '(See above for address)', 'position': 'LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '9581', 'case_number': '1:01-cv-10165', 'party_row_count': '45597', 'party_type': 'Defendant', 'attorney_row_count': '107154', 'name': 'Jason R. Buratti', 'contactinfo': 'Robins, Kaplan, Miller & Ciresi LLP; Suite 1200; 1801 K Street, N.W.; Washington , DC 20006; Email: jaburatti@rkmc.com', 'position': 'LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '10168', 'case_number': '1:02-cv-02590', 'party_row_count': '48752', 'party_type': 'Defendant', 'attorney_row_count': '114217', 'name': 'Mark E. Phelps', 'contactinfo': '(See above for address)', 'position': 'LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}, {'case_row_id': '10743', 'case_number': '1:03-cv-00737', 'party_row_count': '51846', 'party_type': 'Defendant', 'attorney_row_count': '122180', 'name': 'Richard L. Horwitz', 'contactinfo': 'Potter Anderson & Corroon, LLP; 1313 N. Market St., Hercules Plaza, 6th Flr.; P.O. Box 951; Wilmington, DE 19899-0951; (302) 984-6000; Email: rhorwitz@potteranderson.com', 'position': 'LEAD ATTORNEY; ATTORNEY TO BE NOTICED'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.DOCUMENTS
+Column name: long_description Type: TEXT
+Column name: date_filed Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: case_number Type: TEXT
+Column name: attachment Type: TEXT
+Column name: doc_number Type: TEXT
+Column name: doc_count Type: TEXT
+Column name: short_description Type: TEXT
+Column name: upload_date Type: TEXT
+Sample rows:
+[{'case_row_id': '53000', 'case_number': '3:04-cv-02001-JMA', 'doc_count': '46', 'attachment': None, 'date_filed': '2004-11-02', 'long_description': 'Declaration of Joseph Rego by defendant Sunrize Staging Inc, defendant Sunrize Building, defendant Lou Luly re motion to dismiss the complaint [8-1] (axr) (Entered: 11/03/2004)', 'doc_number': '10', 'short_description': None, 'upload_date': None}, {'case_row_id': '72857', 'case_number': '8:08-cv-00483-CJC-RNB', 'doc_count': '46', 'attachment': None, 'date_filed': '2008-06-17', 'long_description': 'Joint STIPULATION to Continue hearing date from July 28, 2008 to July 21, 2008 Re: Memorandum in Support of Motion, 7 , MOTION to Dismiss for Lack of Jurisdiction over Subject Matter 6 filed by Defendants Dynascan Technology Inc, Dynascan Technology Corp. (Attachments: # 1 Proposed Order)(Huang, Peter) (Entered: 06/17/2008)', 'doc_number': '10', 'short_description': None, 'upload_date': None}, {'case_row_id': '72883', 'case_number': '8:08-cv-00784-AG-RNB', 'doc_count': '46', 'attachment': None, 'date_filed': '2008-08-19', 'long_description': 'PROOF OF SERVICE Executed by Plaintiff I-Flow Corporation, upon TKJ Group Inc. served on 7/27/2008, answer due 8/16/2008. The Summons and Complaint were served by Personal service, by Federal statute, upon Kevin Farrell, Agent authorized to accept service of process on behalf of TKJ Group, Inc.. Due Dilligence declaration not attached. Original Summons Returned. (Friedland, Michael) (Entered: 08/19/2008)', 'doc_number': '10', 'short_description': None, 'upload_date': None}, {'case_row_id': '40204', 'case_number': '2:11-cv-01935-JFW-AGR', 'doc_count': '46', 'attachment': None, 'date_filed': '2011-03-15', 'long_description': 'DECLARATION of Keith A. Sipprelle Regarding Compliance with General Order Authorizing Electronic Filing filed by Plaintiff Homeland Housewares, LLC. (Sipprelle, Keith) (Entered: 03/15/2011)', 'doc_number': '10', 'short_description': None, 'upload_date': None}, {'case_row_id': '24140', 'case_number': '1:14-cv-00555-DLC', 'doc_count': '46', 'attachment': None, 'date_filed': '2014-03-12', 'long_description': 'STIPULATION AND ORDER extending defendants time to move, answer, or otherwise respond to the complaint on or before May 27, 2014. (Signed by Judge Denise L. Cote on 3/12/2014) (gr) (Entered: 03/12/2014)', 'doc_number': '10', 'short_description': None, 'upload_date': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.DOCUMENTS_2015
+Column name: doc_count Type: TEXT
+Column name: upload_date Type: TEXT
+Column name: case_number Type: TEXT
+Column name: short_description Type: TEXT
+Column name: doc_number Type: TEXT
+Column name: attachment Type: TEXT
+Column name: date_filed Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: long_description Type: TEXT
+Sample rows:
+[{'case_row_id': '5842', 'case_number': '1:96-cv-04436', 'doc_count': '63', 'attachment': None, 'date_filed': '1996-12-19', 'long_description': 'SCHEDULE set on 12/19/96 by Hon. David H. Coar : Markman Hearing hearing reset for 10:00 1/9/97 . Telephone notice (pm) (Entered: 01/06/1997)', 'doc_number': None, 'short_description': None, 'upload_date': None}, {'case_row_id': '5975', 'case_number': '1:96-cv-11090-PBS', 'doc_count': '507', 'attachment': None, 'date_filed': '1996-11-14', 'long_description': 'Proposed Interim Protective Order by Genentech, Inc. received for approval by the Court. (scj) (Entered: 11/15/1996)', 'doc_number': None, 'short_description': None, 'upload_date': None}, {'case_row_id': '6020', 'case_number': '1:97-cv-00026-SS', 'doc_count': '173', 'attachment': None, 'date_filed': '1999-05-12', 'long_description': 'Jury trial held; testimony heard on behalf of defendant; witnesses sworn; evidence submitted on behalf of defendant; plaintiff and defendant rest; testimony continued on behalf of defendant; oral and written motions for judgment by defendants Opti and TriTech; Opti\'s motions for judgment as a matter of law denied; Opti\'s motion regarding damages taken under advisement/carried; TriTech orally joins Opti regarding damages; their motion also carried and taken under advisement; Court grants TriTech\'s motions regarding 271(g) and overules all other motions written and oral; Court grants Crystal\'s motions regarding "best mode" and "inequitable conduct" as to 899 patent; "best mode", "inequitable conduct" and "on-sale bar" as to 841 patent and overruled all other motions (written order forthcoming); rebuttal testimony heard; plaintiff and defendant close; jury recessed until 5/13/99 at 8:30; charge conference held; jury notes filed (extraneous in nature) (fe) (Entered: 05/13/1999)', 'doc_number': None, 'short_description': None, 'upload_date': None}, {'case_row_id': '6038', 'case_number': '1:97-cv-00065-DB', 'doc_count': '284', 'attachment': None, 'date_filed': '1998-08-11', 'long_description': "Transcript of Proceedings re: Charles Tuan's motion to quash subp duces tecum for date of 5/1/98 (Entered: 08/11/1998)", 'doc_number': None, 'short_description': None, 'upload_date': None}, {'case_row_id': '6066', 'case_number': '1:97-cv-00117-DWM', 'doc_count': '170', 'attachment': None, 'date_filed': '1997-10-30', 'long_description': 'ORDER (2 pgs) amending consolidated case management order by Judge David W. McKeague; dispositive motions filing ddl extended to 2/1/98; discovery extended to 1/1/98; Final Pretrial Conference rescheduled to 3:30 p.m. on 6/1/98; Jury Trial rescheduled to 7/98 trial term, any motion for separate trial of some or all claims in either consolidated action must be filed by 5/1/98; pltf shall file its briefs on claim construction issues NLT 2/1/98; defts shall file their briefs NLT 3/1/98; Settlement Conference set before Magistrate Judge Scoville in the Nedgraphics case rescheduled to 9:30 a.m. on 5/27/98 and in the Cadtex case rescheduled to 5/29/98 @ 9:30 a.m. (cc: all counsel on 10/31/97) (lkd) (Entered: 10/31/1997)', 'doc_number': None, 'short_description': None, 'upload_date': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.CASES_2015
+Column name: assigned_to Type: TEXT
+Column name: pacer_id Type: TEXT
+Column name: date_last_filed Type: TEXT
+Column name: date_filed Type: TEXT
+Column name: related_case Type: TEXT
+Column name: jurisdictional_basis Type: TEXT
+Column name: settlement Type: TEXT
+Column name: demand Type: TEXT
+Column name: jury_demand Type: TEXT
+Column name: date_closed Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: case_number Type: TEXT
+Column name: case_cause Type: TEXT
+Column name: referred_to Type: TEXT
+Column name: lead_case Type: TEXT
+Column name: case_name Type: TEXT
+Column name: court_name Type: TEXT
+Sample rows:
+[{'case_row_id': '57008', 'case_number': '3:13-cv-00176-MMD-WGC', 'pacer_id': None, 'case_name': 'Digcom, Inc, vs Casio Computer, et al', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge William G. Cobb', 'case_cause': '15:1126 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Plaintiff', 'jury_demand': None, 'lead_case': None, 'related_case': '3:13-cv-00177-RCJ-WGC', 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '56478', 'case_number': '3:12-cv-00652-MMD-WGC', 'pacer_id': None, 'case_name': 'Avery et al v. Barsky', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge William G. Cobb', 'case_cause': '15:1126 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Plaintiff', 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '56446', 'case_number': '3:12-cv-00504-MMD-VPC', 'pacer_id': None, 'case_name': 'Unwired Planet, LLC v. Google, Inc.', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge Valerie P. Cooke', 'case_cause': '15:1126 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Both', 'jury_demand': None, 'lead_case': None, 'related_case': 'Federal Circuit, 15-01966', 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '56995', 'case_number': '3:13-cv-00122-MMD-WGC', 'pacer_id': None, 'case_name': 'Server Technology, Inc. v. Western Telematic, Inc.', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Miranda M. Du', 'referred_to': 'Magistrate Judge William G. Cobb', 'case_cause': '35:271 Patent Infringement', 'jurisdictional_basis': 'Federal Question', 'demand': 'Both', 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}, {'case_row_id': '51196', 'case_number': '3:00-cv-00222-PMP-PHA', 'pacer_id': None, 'case_name': 'TELXON CORPORATION V. LEMELSON MEDICAL, EDUCATION & RESEARCH FOUNDATION', 'court_name': 'District of Nevada (Reno)', 'assigned_to': 'Judge Philip M. Pro', 'referred_to': 'Phyllis H. Atkins', 'case_cause': '28:2201 Constitutionality of State Statute(s)', 'jurisdictional_basis': 'Federal Question', 'demand': None, 'jury_demand': None, 'lead_case': None, 'related_case': None, 'settlement': None, 'date_filed': None, 'date_closed': None, 'date_last_filed': None}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.NAMES
+Column name: party_row_count Type: TEXT
+Column name: name Type: TEXT
+Column name: party_type Type: TEXT
+Column name: case_number Type: TEXT
+Column name: name_row_count Type: TEXT
+Column name: case_row_id Type: TEXT
+Sample rows:
+[{'case_row_id': '35376', 'case_number': '2:05-cv-06445', 'party_row_count': '186961', 'party_type': None, 'name_row_count': '234352', 'name': 'Jack Sutton'}, {'case_row_id': '35523', 'case_number': '2:06-cv-00053', 'party_row_count': '187914', 'party_type': None, 'name_row_count': '235650', 'name': 'Peters Motor Cuts'}, {'case_row_id': '67746', 'case_number': '6:07-cv-00354', 'party_row_count': '381334', 'party_type': None, 'name_row_count': '497185', 'name': 'TERMINATED: 03/26/2008'}, {'case_row_id': '1420', 'case_number': '0:10-cv-62504-CMA', 'party_row_count': '6328', 'party_type': 'In Re', 'name_row_count': '8442', 'name': 'Tripp Scott, P.A.'}, {'case_row_id': '10906', 'case_number': '1:03-cv-01365-RLY-WTL', 'party_row_count': '52789', 'party_type': 'In Re', 'name_row_count': '65368', 'name': 'WILLIAM BALKO - COPYRIGHT LITIGATION'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.NAMES_2015
+Column name: name_row_count Type: TEXT
+Column name: case_row_id Type: TEXT
+Column name: name Type: TEXT
+Column name: party_row_count Type: TEXT
+Column name: party_type Type: TEXT
+Column name: case_number Type: TEXT
+Sample rows:
+[{'case_row_id': '35376', 'case_number': '2:05-cv-06445', 'party_row_count': '186960', 'party_type': None, 'name_row_count': '234351', 'name': 'Jack Sutton'}, {'case_row_id': '35523', 'case_number': '2:06-cv-00053', 'party_row_count': '187912', 'party_type': None, 'name_row_count': '235648', 'name': 'Peters Jewelers'}, {'case_row_id': '35523', 'case_number': '2:06-cv-00053', 'party_row_count': '187913', 'party_type': None, 'name_row_count': '235649', 'name': 'Peters Motor Cuts'}, {'case_row_id': '35523', 'case_number': '2:06-cv-00053', 'party_row_count': '187914', 'party_type': None, 'name_row_count': '235650', 'name': 'Peters Motor Cuts'}, {'case_row_id': '67746', 'case_number': '6:07-cv-00354', 'party_row_count': '381334', 'party_type': None, 'name_row_count': '497184', 'name': 'AOL LLC'}]
+--------------------------------------------------
+Table full name: PATENTS_USPTO.USPTO_OCE_LITIGATION.PACER_CASES_2015
+Column name: court_code Type: TEXT
+Column name: case_number Type: TEXT
+Column name: date_filed Type: TEXT
+Column name: case_name Type: TEXT
+Column name: pacer_id Type: TEXT
+Column name: date_closed Type: TEXT
+Column name: court_name Type: TEXT
+Sample rows:
+[{'case_name': 'PAR Technologies Inc v. Philips Elec N Amer, et al', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '01/09/2002', 'case_number': '2:2001-cv-01273', 'pacer_id': '13166', 'date_filed': '2001-07-09'}, {'case_name': "Akzo Pharma Int'l, et al v. Steris Laboratories, et al", 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '07/07/1994', 'case_number': '2:1993-cv-01071', 'pacer_id': '68655', 'date_filed': '1993-06-04'}, {'case_name': 'Yellow Dog Technologies LLC v. Fuel Recyclers Arizona LLC', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '08/05/2013', 'case_number': '4:2013-cv-00346', 'pacer_id': '781287', 'date_filed': '2013-05-15'}, {'case_name': 'CNF Tehnologies Inc v. Mobility Electronics', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '05/23/2001', 'case_number': '2:2000-cv-01198', 'pacer_id': '3631', 'date_filed': '2000-06-23'}, {'case_name': 'Triple S Plastics v. Capitol Vial Inc, et al', 'court_code': 'azd', 'court_name': 'Arizona District Court', 'date_closed': '07/15/1999', 'case_number': '4:1997-cv-00499', 'pacer_id': '242284', 'date_filed': '1997-08-06'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'PATENTS_USPTO': {'USPTO_OCE_CLAIMS': ['MATCH_2014', 'PATENT_DOCUMENT_STATS_2014', 'PGPUB_CLAIMS_FULLTEXT_2014', 'PATENT_CLAIMS_STATS', 'PATENT_CLAIMS_STATS_2014', 'PGPUB_DOCUMENT_STATS_2014', 'MATCH', 'PATENT_DOCUMENT_STATS', 'PGPUB_DOCUMENT_STATS', 'PATENT_CLAIMS_FULLTEXT', 'PGPUB_CLAIMS_FULLTEXT', 'PATENT_CLAIMS_FULLTEXT_2014'], 'USPTO_OCE_ASSIGNMENT': ['ASSIGNMENT_CONVEYANCE', 'ASSIGNMENT_CONVEYANCE_2016', 'DOCUMENTID_ADMIN', 'ASSIGNEE_2016', 'ASSIGNMENT_2016', 'DOCUMENTID_2016', 'DOCUMENTID_ADMIN_2016', 'ASSIGNOR', 'MATCH', 'ASSIGNEE', 'ASSIGNMENT', 'ASSIGNOR_2016', 'DOCUMENTID', 'MATCH_2016'], 'USPTO_OCE_CANCER': ['MATCH', 'PUBLICATIONS'], 'USPTO_OCE_OFFICE_ACTIONS': ['MATCH_APP', 'OFFICE_ACTIONS'], 'PATENTS': ['CPC_DEFINITION', 'PUBLICATIONS', 'DISCLOSURES_13'], 'USPTO_PTAB': ['TRIALS', 'MATCH_201710', 'TRIALS_201710'], 'USPTO_OCE_LITIGATION': ['CASES', 'PACER_CASES', 'ATTORNEYS_2015', 'ATTORNEYS', 'DOCUMENTS', 'DOCUMENTS_2015', 'CASES_2015', 'NAMES', 'NAMES_2015', 'PACER_CASES_2015']}}
+
+Task: Could you provide the earliest publication numbers, corresponding application numbers, claim numbers, and word counts for the top 100 independent patent claims, based on the highest word count, retrieved from claims stats within uspto_oce_claims (filtered by ind_flg='1'), matched with their publication numbers from uspto_oce_claims match, and further joined with patents publications to ensure only the earliest publication for each application is included, ordered by descending word count, and limited to the top 100 results?
+
+Please think step by step and answer only one complete SQL in snowflake dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT "COLUMN_NAME" FROM DATABASE.SCHEMA.TABLE WHERE ... ``` (Adjust "DATABASE", "SCHEMA", and "TABLE" to match actual names, ensure all column names are enclosed in double quotations)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables, ensure that all table names are explicitly listed. Union first and then add condition and selection. e.g. SELECT "col1", "col2" FROM (TABLE1 UNION ALL TABLE2) WHERE ...; Don't write sqls as (SELECT col1, col2 FROM TABLE1 WHERE ...) UNION ALL (SELECT col1, col2 FROM TABLE2 WHERE ...); Don't use ['-- Include all', '-- Omit', '-- Continue', '-- Union all', '-- ...', '-- List all', '-- Replace this', '-- Each table', '-- Add other'] to omit any table. Table names here: The table structure information is ({database name: {schema name: [table name]}}): 
+{'PATENTS_USPTO': {'USPTO_OCE_CLAIMS': ['MATCH_2014', 'PATENT_DOCUMENT_STATS_2014', 'PGPUB_CLAIMS_FULLTEXT_2014', 'PATENT_CLAIMS_STATS', 'PATENT_CLAIMS_STATS_2014', 'PGPUB_DOCUMENT_STATS_2014', 'MATCH', 'PATENT_DOCUMENT_STATS', 'PGPUB_DOCUMENT_STATS', 'PATENT_CLAIMS_FULLTEXT', 'PGPUB_CLAIMS_FULLTEXT', 'PATENT_CLAIMS_FULLTEXT_2014'], 'USPTO_OCE_ASSIGNMENT': ['ASSIGNMENT_CONVEYANCE', 'ASSIGNMENT_CONVEYANCE_2016', 'DOCUMENTID_ADMIN', 'ASSIGNEE_2016', 'ASSIGNMENT_2016', 'DOCUMENTID_2016', 'DOCUMENTID_ADMIN_2016', 'ASSIGNOR', 'MATCH', 'ASSIGNEE', 'ASSIGNMENT', 'ASSIGNOR_2016', 'DOCUMENTID', 'MATCH_2016'], 'USPTO_OCE_CANCER': ['MATCH', 'PUBLICATIONS'], 'USPTO_OCE_OFFICE_ACTIONS': ['MATCH_APP', 'OFFICE_ACTIONS'], 'PATENTS': ['CPC_DEFINITION', 'PUBLICATIONS', 'DISCLOSURES_13'], 'USPTO_PTAB': ['TRIALS', 'MATCH_201710', 'TRIALS_201710'], 'USPTO_OCE_LITIGATION': ['CASES', 'PACER_CASES', 'ATTORNEYS_2015', 'ATTORNEYS', 'DOCUMENTS', 'DOCUMENTS_2015', 'CASES_2015', 'NAMES', 'NAMES_2015', 'PACER_CASES_2015']}}
+
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-15 00:24:25 - Thread-4237 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH independent_claims AS (  -- all independent claims with word counts
+    SELECT 
+        c."appl_id",
+        c."pat_no",
+        c."claim_no",
+        TRY_CAST(c."word_ct" AS NUMBER)           AS word_ct
+    FROM PATENTS_USPTO.USPTO_OCE_CLAIMS.PATENT_CLAIMS_STATS        AS c
+    WHERE c."ind_flg" = '1'                          -- keep only independent claims
+),
+
+claims_with_pub AS (        -- add publication_number by matching on patent number
+    SELECT 
+        ic.*,
+        m."publication_number"
+    FROM independent_claims                                  AS ic
+    JOIN PATENTS_USPTO.USPTO_OCE_CLAIMS.MATCH                AS m
+          ON ic."pat_no" = m."pat_no"
+    WHERE m."publication_number" IS NOT NULL
+),
+
+earliest_pub_per_app AS (  -- find the earliest publication for every application
+    SELECT
+        p."publication_number",
+        REGEXP_SUBSTR(p."application_number", '[0-9]+')      AS appl_id,
+        p."publication_date",
+        ROW_NUMBER() OVER (PARTITION BY REGEXP_SUBSTR(p."application_number", '[0-9]+') 
+                           ORDER BY p."publication_date" ASC) AS rn
+    FROM PATENTS_USPTO.PATENTS.PUBLICATIONS  AS p
+    WHERE p."application_number" IS NOT NULL
+)
+
+SELECT
+    cwp."publication_number",
+    cwp."appl_id"          AS "application_number",
+    cwp."claim_no",
+    cwp.word_ct
+FROM claims_with_pub              AS cwp
+JOIN earliest_pub_per_app         AS e
+      ON cwp."publication_number" = e."publication_number"
+     AND e.rn = 1                  -- keep only earliest pub per application
+ORDER BY cwp.word_ct DESC          -- highest word count first
+LIMIT 100;
+```
+[Try to run SQL in self-refine]
+2025-11-15 00:27:26 - Thread-4237 (execute) - INFO - Total iteration counts: 0

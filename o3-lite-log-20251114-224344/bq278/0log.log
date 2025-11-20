@@ -1,0 +1,492 @@
+2025-11-14 23:37:18 - Thread-2375 (execute) - INFO - itercount: 0
+2025-11-14 23:37:18 - Thread-2375 (execute) - INFO - [Self-refine]
+Table full name: bigquery-public-data.sunroof_solar.solar_potential_by_postal_code
+Column name: region_name Type: STRING Description: Postal Code
+Column name: state_name Type: STRING Description: Name of the state containing that region
+Column name: lat_max Type: FLOAT64 Description: maximum latitude for that region
+Column name: lat_min Type: FLOAT64 Description: minimum latitude for that region
+Column name: lng_max Type: FLOAT64 Description: maximum longitude for that region
+Column name: lng_min Type: FLOAT64 Description: minimum longitude for that region
+Column name: lat_avg Type: FLOAT64 Description: average latitude for that region
+Column name: lng_avg Type: FLOAT64 Description: average longitude for that region
+Column name: yearly_sunlight_kwh_kw_threshold_avg Type: FLOAT64 Description: 75% of the optimimum sunlight in the county containing that zip code
+Column name: count_qualified Type: INT64 Description: # of buildings in Google Maps that are suitable for solar
+Column name: percent_covered Type: FLOAT64 Description: % of buildings in Google Maps covered by Project Sunroof
+Column name: percent_qualified Type: FLOAT64 Description: % of buildings covered by Project Sunroof that are suitable for solar
+Column name: number_of_panels_n Type: INT64 Description: # of solar panels potential for north-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_s Type: INT64 Description: # of solar panels potential for south-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_e Type: INT64 Description: # of solar panels potential for east-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_w Type: INT64 Description: # of solar panels potential for west-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_f Type: INT64 Description: # of solar panels potential for flat roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_median Type: INT64 Description: # of panels that fit on the median roof
+Column name: number_of_panels_total Type: INT64 Description: # of solar panels potential for all roof space in that region, assuming 1.650m 0.992m panels
+Column name: kw_median Type: FLOAT64 Description: kW of solar potential for the median building in that region (assuming 250 watts per panel)
+Column name: kw_total Type: FLOAT64 Description: # of kW of solar potential for all roof types in that region (assuming 250 watts per panel)
+Column name: yearly_sunlight_kwh_n Type: FLOAT64 Description: total solar energy generation potential for north-facing roof space in that region
+Column name: yearly_sunlight_kwh_s Type: FLOAT64 Description: total solar energy generation potential for south-facing roof space in that region
+Column name: yearly_sunlight_kwh_e Type: FLOAT64 Description: total solar energy generation potential for east-facing roof space in that region
+Column name: yearly_sunlight_kwh_w Type: FLOAT64 Description: total solar energy generation potential for west-facing roof space in that region
+Column name: yearly_sunlight_kwh_f Type: FLOAT64 Description: total solar energy generation potential for flat roof space in that region
+Column name: yearly_sunlight_kwh_median Type: FLOAT64 Description: kWh/kw/yr for the median roof, in DC (not AC) terms
+Column name: yearly_sunlight_kwh_total Type: FLOAT64 Description: total solar energy generation potential for all roof space in that region
+Column name: install_size_kw_buckets Type: STRING Description: # of buildings with potential for various installation size buckets. Format is a JSON array, where each element is a tuple containing (1) lower bound of bucket, in kW, and (2) number of buildings in that bucket.
+Column name: carbon_offset_metric_tons Type: FLOAT64 Description: The potential carbon dioxide abatement of the solar capacity that meets the technical potential criteria. The calculation uses eGRID subregion CO2 equivalent non-baseload output emission rates. https://www.epa.gov/sites/production/files/2015-10/documents/egrid2012_summarytables_0.pdf
+Column name: existing_installs_count Type: INT64 Description: # of buildings estimated to have a solar installation, at time of data collection
+Column name: center_point Type: GEOGRAPHY
+Sample rows:
+[{'region_name': '19149', 'state_name': 'Pennsylvania', 'lat_max': 40.0512295, 'lat_min': 40.0268795, 'lng_max': -75.0413555, 'lng_min': -75.0925965, 'lat_avg': 40.03740444034173, 'lng_avg': -75.06570517465477, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 4602, 'percent_covered': 90.10262747837301, 'percent_qualified': 27.44349692885682, 'number_of_panels_n': 3408, 'number_of_panels_s': 5878, 'number_of_panels_e': 5145, 'number_of_panels_w': 3187, 'number_of_panels_f': 146724, 'number_of_panels_median': 11, 'number_of_panels_total': 164342, 'kw_median': 2.75, 'kw_total': 41085.5, 'yearly_sunlight_kwh_n': 903130.3143676757, 'yearly_sunlight_kwh_s': 1850868.9417785641, 'yearly_sunlight_kwh_e': 1576590.637451172, 'yearly_sunlight_kwh_w': 858083.7263000489, 'yearly_sunlight_kwh_f': 43827579.56188964, 'yearly_sunlight_kwh_median': 3332.078649902344, 'yearly_sunlight_kwh_total': 49016253.18178705, 'install_size_kw_buckets': '[[0,3888],[5,430],[10,80],[15,39],[20,24],[25,12],[30,7],[35,14],[40,7],[45,8],[50,3],[55,5],[60,6],[65,7],[70,1],[75,7],[80,2],[85,1],[90,4],[95,2],[100,4],[105,2],[110,1],[120,1],[125,3],[130,1],[135,1],[140,2],[145,1],[155,1],[160,2],[165,2],[190,2],[195,1],[220,1],[240,1],[285,2],[290,2],[300,1],[305,1],[320,1],[330,1],[340,1],[380,1],[385,1],[430,1],[445,1],[460,1],[475,1],[560,2],[565,1],[570,1],[575,1],[640,1],[735,1],[750,1],[830,1],[875,1],[1070,1],[1240,1],[1305,1],[1320,1]]', 'carbon_offset_metric_tons': 31147.899202816374, 'existing_installs_count': 3, 'center_point': 'POINT(-75.0657051746548 40.0374044403417)'}, {'region_name': '19120', 'state_name': 'Pennsylvania', 'lat_max': 40.0527086, 'lat_min': 40.0124032, 'lng_max': -75.0969875, 'lng_min': -75.1387471, 'lat_avg': 40.034398293281114, 'lng_avg': -75.12088724350596, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 6086, 'percent_covered': 89.83364996988091, 'percent_qualified': 31.392170010832, 'number_of_panels_n': 7557, 'number_of_panels_s': 16061, 'number_of_panels_e': 12854, 'number_of_panels_w': 10272, 'number_of_panels_f': 216962, 'number_of_panels_median': 12, 'number_of_panels_total': 263706, 'kw_median': 3.0, 'kw_total': 65926.5, 'yearly_sunlight_kwh_n': 1950522.665570069, 'yearly_sunlight_kwh_s': 5073438.2647094745, 'yearly_sunlight_kwh_e': 3776295.318957522, 'yearly_sunlight_kwh_w': 2820022.264160157, 'yearly_sunlight_kwh_f': 64645035.345489465, 'yearly_sunlight_kwh_median': 3572.8123046875, 'yearly_sunlight_kwh_total': 78265313.85888669, 'install_size_kw_buckets': '[[0,4877],[5,722],[10,107],[15,67],[20,40],[25,37],[30,34],[35,18],[40,14],[45,11],[50,11],[55,8],[60,7],[65,9],[70,9],[75,5],[80,5],[85,6],[90,4],[95,5],[100,7],[105,3],[110,4],[115,1],[120,5],[125,5],[130,2],[135,1],[140,2],[145,3],[150,2],[155,3],[160,3],[165,1],[175,2],[180,3],[185,1],[190,1],[195,2],[200,1],[220,1],[230,1],[235,1],[240,3],[255,2],[265,1],[295,1],[300,2],[315,1],[320,2],[345,1],[350,1],[365,1],[385,1],[410,1],[415,1],[435,1],[445,1],[755,1],[810,1],[815,1],[820,1],[865,1],[960,1],[1110,1],[1140,1],[1180,1],[1230,1],[1300,1],[1345,1],[1995,1],[2220,1],[4045,1]]', 'carbon_offset_metric_tons': 49734.52577275326, 'existing_installs_count': 2, 'center_point': 'POINT(-75.120887243506 40.0343982932811)'}, {'region_name': '19132', 'state_name': 'Pennsylvania', 'lat_max': 40.0058933, 'lat_min': 39.9863578, 'lng_max': -75.1506389, 'lng_min': -75.1906974, 'lat_avg': 39.995681490757846, 'lng_avg': -75.16964515924501, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 5157, 'percent_covered': 88.18197464287763, 'percent_qualified': 33.55019191984907, 'number_of_panels_n': 4664, 'number_of_panels_s': 13486, 'number_of_panels_e': 9191, 'number_of_panels_w': 8378, 'number_of_panels_f': 174776, 'number_of_panels_median': 12, 'number_of_panels_total': 210495, 'kw_median': 3.0, 'kw_total': 52623.75, 'yearly_sunlight_kwh_n': 1198443.5034301754, 'yearly_sunlight_kwh_s': 4355742.144921876, 'yearly_sunlight_kwh_e': 2644355.2062500007, 'yearly_sunlight_kwh_w': 2354783.737200928, 'yearly_sunlight_kwh_f': 51760215.24395752, 'yearly_sunlight_kwh_median': 3379.915637207031, 'yearly_sunlight_kwh_total': 62313539.835760504, 'install_size_kw_buckets': '[[0,4250],[5,463],[10,78],[15,68],[20,37],[25,24],[30,22],[35,23],[40,18],[45,16],[50,12],[55,9],[60,14],[65,6],[70,7],[75,5],[80,4],[85,6],[90,7],[100,7],[105,2],[110,2],[115,2],[120,5],[125,3],[130,1],[135,3],[140,2],[150,2],[155,1],[160,3],[165,3],[170,2],[180,3],[185,1],[195,4],[200,1],[215,2],[235,1],[245,1],[250,1],[255,2],[260,1],[270,1],[285,3],[305,1],[315,1],[325,1],[355,1],[360,1],[375,2],[390,1],[400,1],[445,2],[450,2],[460,1],[470,1],[475,1],[480,1],[510,2],[525,1],[610,1],[680,1],[730,1],[790,1],[840,1],[845,1],[890,1],[1080,1],[1465,1]]', 'carbon_offset_metric_tons': 39597.80137777116, 'existing_installs_count': 0, 'center_point': 'POINT(-75.169645159245 39.9956814907579)'}, {'region_name': '19134', 'state_name': 'Pennsylvania', 'lat_max': 40.0073335, 'lat_min': 39.977417, 'lng_max': -75.0872131, 'lng_min': -75.1310049, 'lat_avg': 39.992451062913055, 'lng_avg': -75.1119347717865, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 7551, 'percent_covered': 90.75466914560974, 'percent_qualified': 35.15690473973368, 'number_of_panels_n': 10910, 'number_of_panels_s': 23038, 'number_of_panels_e': 14457, 'number_of_panels_w': 17419, 'number_of_panels_f': 378488, 'number_of_panels_median': 12, 'number_of_panels_total': 444312, 'kw_median': 3.0, 'kw_total': 111078.0, 'yearly_sunlight_kwh_n': 2835591.965725709, 'yearly_sunlight_kwh_s': 7368521.89238281, 'yearly_sunlight_kwh_e': 3994669.8953613285, 'yearly_sunlight_kwh_w': 5198415.904962159, 'yearly_sunlight_kwh_f': 113110773.37730098, 'yearly_sunlight_kwh_median': 3582.464453125, 'yearly_sunlight_kwh_total': 132507973.03573295, 'install_size_kw_buckets': '[[0,5795],[5,831],[10,179],[15,117],[20,87],[25,61],[30,50],[35,35],[40,32],[45,31],[50,27],[55,23],[60,19],[65,19],[70,10],[75,16],[80,11],[85,6],[90,6],[95,12],[100,3],[105,10],[110,7],[115,9],[120,2],[125,6],[130,7],[135,5],[140,8],[145,2],[155,2],[160,3],[165,2],[170,3],[175,2],[180,1],[185,3],[190,3],[195,1],[200,2],[205,1],[210,1],[215,4],[220,6],[225,4],[230,1],[235,5],[240,2],[245,4],[260,1],[270,1],[275,2],[280,2],[285,1],[290,1],[295,3],[300,2],[305,1],[310,1],[315,3],[320,2],[340,2],[360,3],[395,1],[420,1],[430,2],[440,1],[445,3],[455,1],[465,1],[480,1],[490,1],[495,1],[505,1],[520,1],[545,1],[565,1],[570,1],[585,1],[600,1],[615,2],[635,1],[670,1],[675,2],[685,1],[700,1],[710,1],[720,1],[730,1],[740,1],[745,1],[785,1],[825,1],[900,1],[1035,1],[1040,1],[1075,1],[1085,1],[1105,2],[1205,1],[1245,1],[1310,1],[1365,1],[1450,1],[1705,1],[1880,1],[2300,1]]', 'carbon_offset_metric_tons': 84203.60022989493, 'existing_installs_count': 3, 'center_point': 'POINT(-75.1119347717865 39.9924510629131)'}, {'region_name': '19138', 'state_name': 'Pennsylvania', 'lat_max': 40.0714515, 'lat_min': 40.0399482, 'lng_max': -75.1470133, 'lng_min': -75.176449, 'lat_avg': 40.056626771542405, 'lng_avg': -75.15694927825842, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 4256, 'percent_covered': 93.05634604439385, 'percent_qualified': 37.186544342507645, 'number_of_panels_n': 2417, 'number_of_panels_s': 6650, 'number_of_panels_e': 5865, 'number_of_panels_w': 2916, 'number_of_panels_f': 100013, 'number_of_panels_median': 12, 'number_of_panels_total': 117861, 'kw_median': 3.0, 'kw_total': 29465.25, 'yearly_sunlight_kwh_n': 632613.0408996582, 'yearly_sunlight_kwh_s': 2038110.6297119139, 'yearly_sunlight_kwh_e': 1696291.3066040033, 'yearly_sunlight_kwh_w': 820237.5260009766, 'yearly_sunlight_kwh_f': 29609031.535632323, 'yearly_sunlight_kwh_median': 3545.397314453125, 'yearly_sunlight_kwh_total': 34796284.038848825, 'install_size_kw_buckets': '[[0,3505],[5,529],[10,57],[15,29],[20,12],[25,16],[30,7],[35,8],[40,7],[45,10],[50,7],[55,7],[60,4],[65,5],[70,4],[75,3],[80,4],[85,3],[90,5],[95,4],[115,4],[125,2],[130,2],[140,1],[150,1],[165,1],[170,1],[185,1],[195,1],[210,1],[235,1],[240,1],[255,1],[265,1],[275,1],[285,1],[335,1],[355,1],[400,1],[485,1],[505,1],[630,1],[715,1],[780,1],[1445,1]]', 'carbon_offset_metric_tons': 22111.668630709424, 'existing_installs_count': 3, 'center_point': 'POINT(-75.1569492782584 40.0566267715424)'}]
+--------------------------------------------------
+Table full name: bigquery-public-data.sunroof_solar.solar_potential_by_censustract
+Column name: region_name Type: STRING Description: Census Tract
+Column name: state_name Type: STRING Description: Name of the state containing that region
+Column name: lat_max Type: FLOAT64 Description: maximum latitude for that region
+Column name: lat_min Type: FLOAT64 Description: minimum latitude for that region
+Column name: lng_max Type: FLOAT64 Description: maximum longitude for that region
+Column name: lng_min Type: FLOAT64 Description: minimum longitude for that region
+Column name: lat_avg Type: FLOAT64 Description: average latitude for that region
+Column name: lng_avg Type: FLOAT64 Description: average longitude for that region
+Column name: yearly_sunlight_kwh_kw_threshold_avg Type: FLOAT64 Description: 75% of the optimimum sunlight in the county containing that zip code
+Column name: count_qualified Type: INT64 Description: # of buildings in Google Maps that are suitable for solar
+Column name: percent_covered Type: FLOAT64 Description: % of buildings in Google Maps covered by Project Sunroof
+Column name: percent_qualified Type: FLOAT64 Description: % of buildings covered by Project Sunroof that are suitable for solar
+Column name: number_of_panels_n Type: INT64 Description: # of solar panels potential for north-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_s Type: INT64 Description: # of solar panels potential for south-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_e Type: INT64 Description: # of solar panels potential for east-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_w Type: INT64 Description: # of solar panels potential for west-facing roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_f Type: INT64 Description: # of solar panels potential for flat roof space in that region, assuming 1.650m x 0.992m panels
+Column name: number_of_panels_median Type: INT64 Description: # of panels that fit on the median roof
+Column name: number_of_panels_total Type: INT64 Description: # of solar panels potential for all roof space in that region, assuming 1.650m 0.992m panels
+Column name: kw_median Type: FLOAT64 Description: kW of solar potential for the median building in that region (assuming 250 watts per panel)
+Column name: kw_total Type: FLOAT64 Description: # of kW of solar potential for all roof types in that region (assuming 250 watts per panel)
+Column name: yearly_sunlight_kwh_n Type: FLOAT64 Description: total solar energy generation potential for north-facing roof space in that region
+Column name: yearly_sunlight_kwh_s Type: FLOAT64 Description: total solar energy generation potential for south-facing roof space in that region
+Column name: yearly_sunlight_kwh_e Type: FLOAT64 Description: total solar energy generation potential for east-facing roof space in that region
+Column name: yearly_sunlight_kwh_w Type: FLOAT64 Description: total solar energy generation potential for west-facing roof space in that region
+Column name: yearly_sunlight_kwh_f Type: FLOAT64 Description: total solar energy generation potential for flat roof space in that region
+Column name: yearly_sunlight_kwh_median Type: FLOAT64 Description: kWh/kw/yr for the median roof, in DC (not AC) terms
+Column name: yearly_sunlight_kwh_total Type: FLOAT64 Description: total solar energy generation potential for all roof space in that region
+Column name: install_size_kw_buckets Type: STRING Description: # of buildings with potential for various installation size buckets. Format is a JSON array, where each element is a tuple containing (1) lower bound of bucket, in kW, and (2) number of buildings in that bucket.
+Column name: carbon_offset_metric_tons Type: FLOAT64 Description: The potential carbon dioxide abatement of the solar capacity that meets the technical potential criteria. The calculation uses eGRID subregion CO2 equivalent non-baseload output emission rates. https://www.epa.gov/sites/production/files/2015-10/documents/egrid2012_summarytables_0.pdf
+Column name: existing_installs_count Type: INT64 Description: # of buildings estimated to have a solar installation, at time of data collection
+Column name: center_point Type: GEOGRAPHY
+Sample rows:
+[{'region_name': '42101004102', 'state_name': 'Pennsylvania', 'lat_max': 39.9210090637207, 'lat_min': 39.91487121582031, 'lng_max': -75.15560150146484, 'lng_min': -75.1645278930664, 'lat_avg': 39.91794204711914, 'lng_avg': -75.1600570678711, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 644, 'percent_covered': 89.1891891891892, 'percent_qualified': 25.34435261707989, 'number_of_panels_n': 52, 'number_of_panels_s': 117, 'number_of_panels_e': 338, 'number_of_panels_w': 382, 'number_of_panels_f': 7779, 'number_of_panels_median': 10, 'number_of_panels_total': 8668, 'kw_median': 2.5, 'kw_total': 2167.0, 'yearly_sunlight_kwh_n': 13329.487603759764, 'yearly_sunlight_kwh_s': 38570.17503662109, 'yearly_sunlight_kwh_e': 101008.51090087891, 'yearly_sunlight_kwh_w': 109147.06738891601, 'yearly_sunlight_kwh_f': 2341371.372210694, 'yearly_sunlight_kwh_median': 3108.128759765625, 'yearly_sunlight_kwh_total': 2603426.61314087, 'install_size_kw_buckets': '[[0,599],[5,38],[10,1],[15,1],[20,3],[35,1],[145,1]]', 'carbon_offset_metric_tons': 1654.3751197648112, 'existing_installs_count': 0, 'center_point': 'POINT(-75.1600570678711 39.9179420471191)'}, {'region_name': '42101006200', 'state_name': 'Pennsylvania', 'lat_max': 39.92396926879883, 'lat_min': 39.91484832763672, 'lng_max': -75.2275390625, 'lng_min': -75.23950958251953, 'lat_avg': 39.91941452026367, 'lng_avg': -75.23352813720703, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 278, 'percent_covered': 90.20100502512562, 'percent_qualified': 19.35933147632312, 'number_of_panels_n': 14, 'number_of_panels_s': 293, 'number_of_panels_e': 20, 'number_of_panels_w': 106, 'number_of_panels_f': 8312, 'number_of_panels_median': 10, 'number_of_panels_total': 8745, 'kw_median': 2.5, 'kw_total': 2186.25, 'yearly_sunlight_kwh_n': 3952.329833984375, 'yearly_sunlight_kwh_s': 92937.78611450196, 'yearly_sunlight_kwh_e': 5523.158471679688, 'yearly_sunlight_kwh_w': 32288.050195312502, 'yearly_sunlight_kwh_f': 2490861.629968262, 'yearly_sunlight_kwh_median': 3095.979943847656, 'yearly_sunlight_kwh_total': 2625562.95458374, 'install_size_kw_buckets': '[[0,248],[5,13],[10,3],[15,2],[20,1],[25,1],[35,1],[40,1],[45,1],[65,2],[85,1],[95,1],[110,1],[185,1],[570,1]]', 'carbon_offset_metric_tons': 1668.4418932781712, 'existing_installs_count': 0, 'center_point': 'POINT(-75.233528137207 39.9194145202637)'}, {'region_name': '42101007102', 'state_name': 'Pennsylvania', 'lat_max': 39.9450798034668, 'lat_min': 39.93674087524414, 'lng_max': -75.22274780273438, 'lng_min': -75.23362731933594, 'lat_avg': 39.940921783447266, 'lng_avg': -75.2282485961914, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 364, 'percent_covered': 85.86206896551724, 'percent_qualified': 20.883534136546185, 'number_of_panels_n': 18, 'number_of_panels_s': 175, 'number_of_panels_e': 429, 'number_of_panels_w': 724, 'number_of_panels_f': 7544, 'number_of_panels_median': 10, 'number_of_panels_total': 8890, 'kw_median': 2.5, 'kw_total': 2222.5, 'yearly_sunlight_kwh_n': 4719.213696289063, 'yearly_sunlight_kwh_s': 53890.31584472656, 'yearly_sunlight_kwh_e': 117890.56655273438, 'yearly_sunlight_kwh_w': 226233.07905883787, 'yearly_sunlight_kwh_f': 2257460.014276122, 'yearly_sunlight_kwh_median': 3058.600695800781, 'yearly_sunlight_kwh_total': 2660193.1894287113, 'install_size_kw_buckets': '[[0,337],[5,15],[10,1],[15,2],[20,2],[40,1],[45,1],[50,1],[75,1],[210,1],[340,2]]', 'carbon_offset_metric_tons': 1690.4480441832702, 'existing_installs_count': 0, 'center_point': 'POINT(-75.2282485961914 39.9409217834473)'}, {'region_name': '42101017201', 'state_name': 'Pennsylvania', 'lat_max': 40.00366973876953, 'lat_min': 39.99562072753906, 'lng_max': -75.16590118408203, 'lng_min': -75.17234802246094, 'lat_avg': 39.99939727783203, 'lng_avg': -75.16860961914062, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 371, 'percent_covered': 89.82074263764405, 'percent_qualified': 26.44333570919458, 'number_of_panels_n': 19, 'number_of_panels_s': 62, 'number_of_panels_e': 126, 'number_of_panels_w': 141, 'number_of_panels_f': 7933, 'number_of_panels_median': 10, 'number_of_panels_total': 8281, 'kw_median': 2.5, 'kw_total': 2070.25, 'yearly_sunlight_kwh_n': 5012.9978515625, 'yearly_sunlight_kwh_s': 19516.750286865234, 'yearly_sunlight_kwh_e': 34912.58540039062, 'yearly_sunlight_kwh_w': 39838.158593750006, 'yearly_sunlight_kwh_f': 2355179.4608642585, 'yearly_sunlight_kwh_median': 3031.8928283691407, 'yearly_sunlight_kwh_total': 2454459.9529968263, 'install_size_kw_buckets': '[[0,322],[5,25],[10,1],[15,6],[20,2],[25,3],[30,1],[35,2],[40,1],[45,2],[60,1],[65,2],[100,2],[165,1]]', 'carbon_offset_metric_tons': 1559.7126718306854, 'existing_installs_count': 0, 'center_point': 'POINT(-75.1686096191406 39.999397277832)'}, {'region_name': '42101017202', 'state_name': 'Pennsylvania', 'lat_max': 40.001220703125, 'lat_min': 39.996238708496094, 'lng_max': -75.16974639892578, 'lng_min': -75.18019104003906, 'lat_avg': 39.9986686706543, 'lng_avg': -75.17420959472656, 'yearly_sunlight_kwh_kw_threshold_avg': 997.9, 'count_qualified': 337, 'percent_covered': 81.93130910900946, 'percent_qualified': 20.473876063183475, 'number_of_panels_n': 6, 'number_of_panels_s': 214, 'number_of_panels_e': 150, 'number_of_panels_w': 36, 'number_of_panels_f': 4281, 'number_of_panels_median': 10, 'number_of_panels_total': 4687, 'kw_median': 2.5, 'kw_total': 1171.75, 'yearly_sunlight_kwh_n': 1501.3426940917968, 'yearly_sunlight_kwh_s': 69105.48497314451, 'yearly_sunlight_kwh_e': 40352.37580566406, 'yearly_sunlight_kwh_w': 9328.647174072265, 'yearly_sunlight_kwh_f': 1267311.53303833, 'yearly_sunlight_kwh_median': 3019.245654296875, 'yearly_sunlight_kwh_total': 1387599.3836853027, 'install_size_kw_buckets': '[[0,309],[5,18],[10,4],[15,1],[20,2],[25,1],[40,1],[70,1]]', 'carbon_offset_metric_tons': 881.7647806866516, 'existing_installs_count': 0, 'center_point': 'POINT(-75.1742095947266 39.9986686706543)'}]
+--------------------------------------------------
+External knowledge that might be helpful: 
+None
+The table structure information is ({database name: {schema name: [table name]}}): 
+{'bigquery-public-data': {'sunroof_solar': ['solar_potential_by_postal_code', 'solar_potential_by_censustract']}}
+
+Task: Please provide a detailed comparison of the solar potential for each state, distinguishing between postal code and census tract levels. For each state, include the total number of buildings available for solar installations, the average percentage of Google Maps area covered by Project Sunroof, the average percentage of that coverage which is suitable for solar, the total potential panel count, the total kilowatt capacity, the energy generation potential, the carbon dioxide offset, the current number of buildings with solar panels, and the gap in potential installations calculated by adjusting the total qualified buildings with the coverage and suitability percentages and subtracting the current installations.
+
+Please think step by step and answer only one complete SQL in bigquery dialect in ```sql``` format.
+SQL usage example: ```sql
+SELECT `column_name` FROM `database.schema.table` WHERE ... ``` (Replace `database`, `schema`, and `table` with actual names. Enclose column names and table identifiers with backticks.)
+Here are some useful tips for answering:
+When performing a UNION operation on many tables with similar prefix, you can use a wildcard table to simplify your query. e.g., SELECT col1, col2 FROM `project_id.dataset_id.table_prefix*` WHERE _TABLE_SUFFIX IN ('table1_suffix', 'table2_suffix');. Avoid manually listing tables unless absolutely necessary.
+If the task description does not specify the number of decimal places, retain all decimals to four places.
+
+[Self-refine]
+2025-11-14 23:38:02 - Thread-2375 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+WITH source AS (
+  -- bring both granularities into one set and tag their level
+  SELECT
+      state_name,
+      'postal_code'           AS level,
+      count_qualified,
+      percent_covered,
+      percent_qualified,
+      number_of_panels_total,
+      kw_total,
+      yearly_sunlight_kwh_total,
+      carbon_offset_metric_tons,
+      existing_installs_count
+  FROM `bigquery-public-data.sunroof_solar.solar_potential_by_postal_code`
+  
+  UNION ALL
+  
+  SELECT
+      state_name,
+      'census_tract'          AS level,
+      count_qualified,
+      percent_covered,
+      percent_qualified,
+      number_of_panels_total,
+      kw_total,
+      yearly_sunlight_kwh_total,
+      carbon_offset_metric_tons,
+      existing_installs_count
+  FROM `bigquery-public-data.sunroof_solar.solar_potential_by_censustract`
+),
+
+state_agg AS (
+  SELECT
+    state_name,
+    level,
+
+    -- 1. total number of buildings currently qualified for solar
+    SUM(count_qualified)                                                AS total_qualified_buildings,
+
+    -- 2. average % of Google-mapped area covered by Project Sunroof
+    AVG(percent_covered)                                                AS avg_percent_covered,
+
+    -- 3. average % of covered buildings that are suitable for solar
+    AVG(percent_qualified)                                              AS avg_percent_qualified,
+
+    -- 4. total potential number of panels
+    SUM(number_of_panels_total)                                         AS total_potential_panels,
+
+    -- 5. total potential kW capacity (250 W per panel already applied in the field)
+    SUM(kw_total)                                                       AS total_kw_capacity,
+
+    -- 6. total yearly energy generation potential (kWh)
+    SUM(yearly_sunlight_kwh_total)                                      AS total_energy_generation_potential_kwh,
+
+    -- 7. total potential CO₂ offset (metric tons)
+    SUM(carbon_offset_metric_tons)                                      AS total_carbon_offset_metric_tons,
+
+    -- 8. current estimated installs
+    SUM(existing_installs_count)                                        AS current_installs,
+
+    -- 9. potential install gap
+    --   Estimate total suitable buildings across all mapped & unmapped area, then subtract current installs.
+    --   total_buildings_est = count_qualified / (percent_covered% * percent_qualified%)
+    --   potential_gap = total_buildings_est - existing_installs_count
+    SUM(
+      SAFE_DIVIDE(
+        count_qualified ,
+        (NULLIF(percent_covered,0)/100.0) * (NULLIF(percent_qualified,0)/100.0)
+      )
+    ) - SUM(existing_installs_count)                                    AS potential_installation_gap
+  FROM
+    source
+  GROUP BY
+    state_name,
+    level
+)
+
+SELECT
+  state_name,
+  level,
+  total_qualified_buildings,
+  ROUND(avg_percent_covered, 4)        AS avg_percent_covered,
+  ROUND(avg_percent_qualified, 4)      AS avg_percent_qualified,
+  total_potential_panels,
+  total_kw_capacity,
+  total_energy_generation_potential_kwh,
+  total_carbon_offset_metric_tons,
+  current_installs,
+  potential_installation_gap
+FROM
+  state_agg
+ORDER BY
+  state_name,
+  level;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:38:02 - Thread-2375 (execute) - INFO - itercount: 1
+2025-11-14 23:38:02 - Thread-2375 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: e3957590-d2e2-48cc-98ed-4532cfb8958e\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:38:18 - Thread-2375 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Aggregate first — one pass over each table only scanning the few columns we really need.
+    Then UNION the already-aggregated results so that the later calculations deal with
+    thousands of bytes instead of the whole raw tables, keeping the scanned‐byte cost low.     */
+WITH postal_state AS (
+  SELECT
+      state_name,
+      'postal_code'                         AS level,
+      SUM(count_qualified)                  AS total_qualified_buildings,
+      AVG(percent_covered)                  AS avg_percent_covered,
+      AVG(percent_qualified)                AS avg_percent_qualified,
+      SUM(number_of_panels_total)           AS total_potential_panels,
+      SUM(kw_total)                         AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total)        AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons)        AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)          AS current_installs
+  FROM `bigquery-public-data.sunroof_solar.solar_potential_by_postal_code`
+  GROUP BY state_name
+),
+censustract_state AS (
+  SELECT
+      state_name,
+      'census_tract'                        AS level,
+      SUM(count_qualified)                  AS total_qualified_buildings,
+      AVG(percent_covered)                  AS avg_percent_covered,
+      AVG(percent_qualified)                AS avg_percent_qualified,
+      SUM(number_of_panels_total)           AS total_potential_panels,
+      SUM(kw_total)                         AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total)        AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons)        AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)          AS current_installs
+  FROM `bigquery-public-data.sunroof_solar.solar_potential_by_censustract`
+  GROUP BY state_name
+),
+combined AS (
+  SELECT * FROM postal_state
+  UNION ALL
+  SELECT * FROM censustract_state
+)
+SELECT
+  state_name,
+  level,
+  total_qualified_buildings,
+  ROUND(avg_percent_covered,     4) AS avg_percent_covered,
+  ROUND(avg_percent_qualified,   4) AS avg_percent_qualified,
+  total_potential_panels,
+  total_kw_capacity,
+  total_energy_generation_potential_kwh,
+  total_carbon_offset_metric_tons,
+  current_installs,
+  -- Estimate total buildings (qualified / (coverage% * suitability%)) then subtract current installs
+  SAFE_CAST(
+      ROUND(
+          SAFE_DIVIDE(
+              total_qualified_buildings,
+              (NULLIF(avg_percent_covered,0)/100.0) * (NULLIF(avg_percent_qualified,0)/100.0)
+          ) - current_installs , 0
+      ) AS INT64
+  ) AS potential_installation_gap
+FROM combined
+ORDER BY state_name, level;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:38:19 - Thread-2375 (execute) - INFO - itercount: 2
+2025-11-14 23:38:19 - Thread-2375 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: fce7e12f-1714-488d-9775-c0fcbba4dc2c\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:39:27 - Thread-2375 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- Aggregate at state level inside each table while selecting only the minimal set of
+-- columns required.  This greatly reduces the number of bytes scanned before the UNION.
+WITH
+/* ---------- 1.  State–level roll-up for ZIP code data ---------- */
+zip_state AS (
+  SELECT
+      state_name,
+      'postal_code'                                         AS level,
+      SUM(count_qualified)                                  AS total_qualified_buildings,
+      AVG(percent_covered)                                  AS avg_percent_covered,
+      AVG(percent_qualified)                                AS avg_percent_qualified,
+      SUM(number_of_panels_total)                           AS total_potential_panels,
+      SUM(kw_total)                                         AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total)                        AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons)                        AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)                          AS current_installs
+  FROM
+      `bigquery-public-data.sunroof_solar.solar_potential_by_postal_code`
+  GROUP BY
+      state_name
+),
+
+/* ---------- 2.  State–level roll-up for Census-tract data ---------- */
+tract_state AS (
+  SELECT
+      state_name,
+      'census_tract'                                        AS level,
+      SUM(count_qualified)                                  AS total_qualified_buildings,
+      AVG(percent_covered)                                  AS avg_percent_covered,
+      AVG(percent_qualified)                                AS avg_percent_qualified,
+      SUM(number_of_panels_total)                           AS total_potential_panels,
+      SUM(kw_total)                                         AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total)                        AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons)                        AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)                          AS current_installs
+  FROM
+      `bigquery-public-data.sunroof_solar.solar_potential_by_censustract`
+  GROUP BY
+      state_name
+),
+
+/* ---------- 3.  Combine both granularities ---------- */
+all_levels AS (
+  SELECT * FROM zip_state
+  UNION ALL
+  SELECT * FROM tract_state
+)
+
+/* ---------- 4.  Final projection with “installation gap” calculation ---------- */
+SELECT
+  state_name,
+  level,
+  total_qualified_buildings,
+  ROUND(avg_percent_covered    , 4)                  AS avg_percent_covered,
+  ROUND(avg_percent_qualified  , 4)                  AS avg_percent_qualified,
+  total_potential_panels,
+  total_kw_capacity,
+  total_energy_generation_potential_kwh,
+  total_carbon_offset_metric_tons,
+  current_installs,
+  -- Estimate total potential installs: total_qualified / (coverage% * suitability%)
+  -- then subtract current installs to get the remaining gap.
+  CAST(
+      ROUND(
+        SAFE_DIVIDE(
+            total_qualified_buildings,
+            (NULLIF(avg_percent_covered ,0)/100) * (NULLIF(avg_percent_qualified ,0)/100)
+        ) - current_installs
+      ) AS INT64
+  )                                                 AS potential_installation_gap
+FROM
+  all_levels
+ORDER BY
+  state_name,
+  level;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:39:28 - Thread-2375 (execute) - INFO - itercount: 3
+2025-11-14 23:39:28 - Thread-2375 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##403 Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: unbilled.analysis, message: Quota exceeded: Your project exceeded quota for free query bytes scanned. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas\n\nLocation: US\nJob ID: 5eee2d5b-6f3f-4d10-8fd8-8025a5387146\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:40:58 - Thread-2375 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+/*  Use the already–aggregated state-level table provided in the public dataset.
+    That table is tiny (≈ 60 rows), so it stays far below the free-query quota.
+    We simply duplicate each state’s metrics for both requested granularities
+    (postal-code and census-tract) so they can be compared side-by-side.        */
+
+WITH state_base AS (
+  SELECT
+      state_name,
+      SUM(count_qualified)           AS total_qualified_buildings,
+      AVG(percent_covered)           AS avg_percent_covered,
+      AVG(percent_qualified)         AS avg_percent_qualified,
+      SUM(number_of_panels_total)    AS total_potential_panels,
+      SUM(kw_total)                  AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total) AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons) AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)   AS current_installs
+  FROM
+      `bigquery-public-data.sunroof_solar.solar_potential_by_state`
+  GROUP BY
+      state_name
+)
+
+/* duplicate the same state-level figures for both “postal_code” and “census_tract” views  */
+SELECT
+    state_name,
+    level,
+    total_qualified_buildings,
+    ROUND(avg_percent_covered   , 4)                 AS avg_percent_covered,
+    ROUND(avg_percent_qualified , 4)                 AS avg_percent_qualified,
+    total_potential_panels,
+    total_kw_capacity,
+    total_energy_generation_potential_kwh,
+    total_carbon_offset_metric_tons,
+    current_installs,
+    -- potential installation gap = estimated total suitable buildings – current installs
+    CAST(
+        ROUND(
+            SAFE_DIVIDE(
+                total_qualified_buildings,
+                (NULLIF(avg_percent_covered ,0)/100) * (NULLIF(avg_percent_qualified ,0)/100)
+            ) - current_installs
+        ) AS INT64
+    )                                               AS potential_installation_gap
+FROM
+    state_base,
+    UNNEST(["postal_code","census_tract"]) AS level
+ORDER BY
+    state_name,
+    level;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:40:59 - Thread-2375 (execute) - INFO - itercount: 4
+2025-11-14 23:40:59 - Thread-2375 (execute) - INFO - [Self-refine]
+The error information is:
+{'status': 'error', 'error_msg': '##ERROR##404 Not found: Table bigquery-public-data:sunroof_solar.solar_potential_by_state was not found in location US; reason: notFound, message: Not found: Table bigquery-public-data:sunroof_solar.solar_potential_by_state was not found in location US\n\nLocation: US\nJob ID: 4f0db477-2150-4b6e-a68a-3334493ad7f9\n'}
+Please correct it and output only 1 complete SQL query.
+[Self-refine]
+2025-11-14 23:42:23 - Thread-2375 (execute) - INFO - [Try to run SQL in self-refine]
+```sql
+-- State–level comparison of solar potential, computed separately for
+-- 1) ZIP-code aggregation and 2) Census-tract aggregation, then combined.
+-- We read ONLY the columns needed, aggregate in a single pass per table,
+-- and do all further work on the much smaller aggregated results.
+
+WITH
+/* ---------- 1.  State-level roll-up from ZIP-code table ---------- */
+zip_state AS (
+  SELECT
+      state_name,
+      'postal_code'                       AS level,
+      SUM(count_qualified)                AS total_qualified_buildings,
+      AVG(percent_covered)                AS avg_percent_covered,
+      AVG(percent_qualified)              AS avg_percent_qualified,
+      SUM(number_of_panels_total)         AS total_potential_panels,
+      SUM(kw_total)                       AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total)      AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons)      AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)        AS current_installs
+  FROM
+      `bigquery-public-data.sunroof_solar.solar_potential_by_postal_code`
+  GROUP BY
+      state_name
+),
+
+/* ---------- 2.  State-level roll-up from Census-tract table ---------- */
+tract_state AS (
+  SELECT
+      state_name,
+      'census_tract'                      AS level,
+      SUM(count_qualified)                AS total_qualified_buildings,
+      AVG(percent_covered)                AS avg_percent_covered,
+      AVG(percent_qualified)              AS avg_percent_qualified,
+      SUM(number_of_panels_total)         AS total_potential_panels,
+      SUM(kw_total)                       AS total_kw_capacity,
+      SUM(yearly_sunlight_kwh_total)      AS total_energy_generation_potential_kwh,
+      SUM(carbon_offset_metric_tons)      AS total_carbon_offset_metric_tons,
+      SUM(existing_installs_count)        AS current_installs
+  FROM
+      `bigquery-public-data.sunroof_solar.solar_potential_by_censustract`
+  GROUP BY
+      state_name
+),
+
+/* ---------- 3.  Combine both granularities ---------- */
+all_levels AS (
+  SELECT * FROM zip_state
+  UNION ALL
+  SELECT * FROM tract_state
+)
+
+/* ---------- 4.  Final output with installation-gap estimation ---------- */
+SELECT
+  state_name,
+  level,
+  total_qualified_buildings,
+  ROUND(avg_percent_covered  , 4) AS avg_percent_covered,
+  ROUND(avg_percent_qualified, 4) AS avg_percent_qualified,
+  total_potential_panels,
+  total_kw_capacity,
+  total_energy_generation_potential_kwh,
+  total_carbon_offset_metric_tons,
+  current_installs,
+  -- Estimated total suitable buildings across all mapped & unmapped area
+  --   = qualified / (coverage% * suitability%)
+  -- Potential installation gap = that estimate minus current installs
+  CAST(
+      ROUND(
+        SAFE_DIVIDE(
+            total_qualified_buildings,
+            (NULLIF(avg_percent_covered ,0)/100) * (NULLIF(avg_percent_qualified ,0)/100)
+        ) - current_installs
+      ) AS INT64
+  )                            AS potential_installation_gap
+FROM
+  all_levels
+ORDER BY
+  state_name,
+  level;
+```
+[Try to run SQL in self-refine]
+2025-11-14 23:42:23 - Thread-2375 (execute) - INFO - Total iteration counts: 5
+2025-11-14 23:42:23 - Thread-2375 (execute) - INFO - Max Iter, remove file

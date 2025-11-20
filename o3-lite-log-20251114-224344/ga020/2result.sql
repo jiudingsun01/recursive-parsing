@@ -1,0 +1,1 @@
+SELECT 'level_fail_quickplay' AS quickplay_event;
